@@ -1,9 +1,57 @@
 {
   "schema_version": 1,
+  "orders": {
+    "base_pay": 20,
+    "pay_per_unit": 8,
+    "late_pay_ratio": 0.5
+  },
+  "fuel": {
+    "per_unit": 0.12,
+    "price_per_liter": 4,
+    "tow_cost": 80
+  },
+  "wear": {
+    "per_trip": 0.02,
+    "risk_threshold": 0.7,
+    "repair_cost": 120
+  },
+  "rent": {
+    "per_minute": 10
+  },
   "economy": {
+    "start_money": 50,
+    "offline_max_hours": 2,
     "upgrade_cost_growth": 1.15,
-    "milestone_levels": [10, 25, 50, 100],
     "milestone_multiplier": 2.0,
-    "offline_max_hours": 2
+    "milestone_levels": [
+      10,
+      25,
+      50,
+      100
+    ]
+  },
+  "fleet": {
+    "second_car_cost": 2500
+  },
+  "driver": {
+    "salary_per_hour": 2400,
+    "efficiency": 0.6
+  },
+  "xp": {
+    "per_trip": 10,
+    "level_base": 100,
+    "level_growth": 1.25
+  },
+  "business": {
+    "bakery": {
+      "base_cost": 1000,
+      "income_per_level": 2
+    }
+  },
+  "balance_targets": {
+    "first_hire_minutes": [
+      10,
+      25
+    ]
   }
 }
