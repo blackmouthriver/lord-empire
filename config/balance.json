@@ -419,7 +419,8 @@
           2,
           3,
           3
-        ]
+        ],
+        "buyable": false
       },
       {
         "id": "halcon",
@@ -434,7 +435,8 @@
           2,
           2,
           3
-        ]
+        ],
+        "buyable": true
       },
       {
         "id": "valle",
@@ -449,7 +451,8 @@
           2,
           2,
           3
-        ]
+        ],
+        "buyable": true
       }
     ],
     "personalities": {
@@ -468,7 +471,10 @@
         "efficiency": 0.55,
         "min_distance": 3
       }
-    }
+    },
+    "defeat_days": 3,
+    "buy_base_cost": 50000,
+    "buy_cost_per_taxi": 15000
   },
   "weather": {
     "seed": 2027,

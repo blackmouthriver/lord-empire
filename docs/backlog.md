@@ -421,7 +421,7 @@ Refinada el 15 dic 2026, con la fase 2 terminada y sus pruebas manuales pasadas.
 | E3-6 Mapa estratégico | HU-46, HU-47, HU-48 |
 | E3-7 Sede y negocios gestionables | HU-49, HU-50, HU-51 |
 | E3-8 Flotilla de verdad | HU-52, HU-53, HU-54 |
-| E3-9 Hegemonía | HU-55, HU-56, HU-57 |
+| E3-9 Hegemonía | HU-55, HU-56, HU-61, HU-57 |
 | E3-10 Servicio y ciudad viva | HU-58, HU-59, HU-60 |
 
 | Sprint | Historias | Horas |
@@ -431,7 +431,7 @@ Refinada el 15 dic 2026, con la fase 2 terminada y sus pruebas manuales pasadas.
 | 13 | HU-46 Rutas visibles, HU-47 Pasajero en disputa, HU-48 Negocios en el mapa | 34 |
 | 14 | HU-49 Sede de la empresa, HU-50 Gestión de cada negocio, HU-51 Más negocios | 34 |
 | 15 | HU-52 Candidatos a conductor, HU-53 Mantenimiento por taxi, HU-54 Conductor para mi taxi | 32 |
-| 16 | HU-55 Más rivales, HU-56 Vencer y comprar rivales, HU-57 Vivienda con efectos y bolsa bloqueada | 34 |
+| 16 | HU-55 Más rivales, HU-56 Vencer y comprar rivales, HU-61 Los rivales compran negocios, HU-57 Vivienda con efectos y bolsa bloqueada | 44 |
 | 17 | HU-40 Propiedades para arrendar, HU-41 Familia, HU-42 Trampas de Salgado | 32 |
 | 18 | HU-43 Capítulo 3 y su duelo, HU-44 Capítulo 4 y su duelo, HU-45 Garaje de colección | 34 |
 | 19 | HU-58 Calificación del servicio, HU-59 Recoger y dejar al pasajero, HU-60 Noticias de la ciudad | 30 |
@@ -569,13 +569,21 @@ Como jugador quiero competir contra varias empresas además de Grupo Salgado, pa
 2. El dominio por zonas y el marcador cuentan a todas las empresas.
 3. El noticiero y el panel de rivales muestran a cada una.
 
-#### HU-56 Vencer y comprar rivales · A · 12 h · Sprint 16
+#### HU-56 Vencer y comprar rivales · A · 12 h · Sprint 16 · Hecha (PR 150)
 
 Como jugador quiero saber cuándo vencí a un rival y poder comprar su empresa, para ganar la hegemonía de la ciudad.
 
 1. Un rival queda vencido si no controla ningún barrio durante `[rivals.defeat_days]` días de juego.
 2. A un rival vencido se le puede comprar la empresa: sus taxis y sus barrios pasan a mí.
 3. Dominar todos los barrios gana la ciudad (meta de la fase).
+
+#### HU-61 Los rivales compran negocios · A · 10 h · Sprint 16 · Issue #149
+
+Como jugador quiero que las empresas rivales también compren los negocios del mapa, para que la pelea por la ciudad no sea solo de taxis.
+
+1. Cada día de juego, cada empresa rival en la calle puede comprar un negocio libre que ya esté abierto para su etapa (probabilidad en `[rival.shop_buy_chance]`).
+2. Un negocio de un rival se ve en el mapa con el color de esa empresa y el jugador no lo puede comprar al precio normal: puede quitárselo pagando `[rival.shop_takeover_factor]` veces el precio.
+3. Al comprar una empresa rival (HU-56) sus negocios pasan al jugador; el noticiero avisa cuando un rival compra un negocio.
 
 #### HU-57 Vivienda con efectos y bolsa bloqueada · B · 10 h · Sprint 16
 

@@ -42,6 +42,10 @@ var zone_pending_s: float = 0.0
 ## Negocios (HU-37): id -> {level, price} y segundos de ingreso sin pagar.
 var shops: Dictionary = {}
 var shops_pending_s: float = 0.0
+## Hegemonía (HU-56): cómo va cada rival, segundos del día en curso y si se ganó la ciudad.
+var rival_standings: Array[RivalStanding] = []
+var hegemony_elapsed_s: float = 0.0
+var city_won: bool = false
 
 
 ## Agrega sus secciones al diccionario del guardado.
@@ -70,6 +74,10 @@ func write(into: Dictionary) -> void:
 	}
 	into["zones"] = {"board": zone_board.duplicate(true), "pending_s": zone_pending_s}
 	into["shops"] = {"owned": shops.duplicate(true), "pending_s": shops_pending_s}
+	var standings: Array = []
+	for standing: RivalStanding in rival_standings:
+		standings.append(standing.to_dict())
+	into["hegemony"] = {"rivals": standings, "elapsed_s": hegemony_elapsed_s, "city_won": city_won}
 
 
 ## Lee sus secciones del guardado; false si alguna falta o está mal formada.
@@ -84,7 +92,33 @@ func read(data: Dictionary) -> bool:
 		and _read_business(GameSnapshot.section(data, "business"))
 		and _read_zones(GameSnapshot.section(data, "zones"))
 		and _read_shops(GameSnapshot.section(data, "shops"))
+		and _read_hegemony(data.get("hegemony"))
 	)
+
+
+## Lee la hegemonía (HU-56); los guardados de antes no la traen y empiezan de cero.
+func _read_hegemony(raw: Variant) -> bool:
+	if raw == null:
+		return true
+	if not raw is Dictionary:
+		return false
+	var section: Dictionary = raw
+	var rivals: Variant = section.get("rivals")
+	var elapsed: Variant = section.get("elapsed_s")
+	if not rivals is Array or not SaveFields.is_number(elapsed):
+		return false
+	if not section.get("city_won") is bool:
+		return false
+	for entry: Variant in rivals:
+		var standing: RivalStanding = (
+			RivalStanding.from_dict(entry) if entry is Dictionary else null
+		)
+		if standing == null:
+			return false
+		rival_standings.append(standing)
+	hegemony_elapsed_s = maxf(float(elapsed), 0.0)
+	city_won = section["city_won"]
+	return true
 
 
 ## Lee los negocios (HU-37); que tengan sentido lo revisa Shops.

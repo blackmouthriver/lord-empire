@@ -89,6 +89,11 @@ var zone_pending_s: float = 0.0
 ## ingreso sin pagar. Solo los cambia Shops.
 var shops: Dictionary = {}
 var shops_pending_s: float = 0.0
+## Hegemonía (HU-56): cómo va cada empresa rival, segundos del día de juego en curso y si el
+## jugador ya ganó la ciudad. Solo los cambia Hegemony.
+var rival_standings: Array[RivalStanding] = []
+var hegemony_elapsed_s: float = 0.0
+var city_won: bool = false
 
 
 func add_money(amount: BigNumber) -> void:

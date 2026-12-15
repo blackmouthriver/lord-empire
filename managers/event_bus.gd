@@ -250,3 +250,12 @@ signal shops_paid(amount: float)
 ## Se pidió mostrar u ocultar las rutas de la flotilla y los rivales (HU-46). Solo es vista.
 @warning_ignore("unused_signal")
 signal routes_view_toggled(visible: bool)
+## Una empresa rival quedó vencida: lleva [rival.defeat_days] días sin barrios (HU-56).
+@warning_ignore("unused_signal")
+signal rival_defeated(company: int)
+## El jugador compró la empresa rival company; cars son los carros que llegaron a su flotilla.
+@warning_ignore("unused_signal")
+signal rival_bought(company: int, cars: int)
+## El jugador domina todos los barrios: ganó la ciudad (HU-56).
+@warning_ignore("unused_signal")
+signal city_won

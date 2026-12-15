@@ -2,17 +2,20 @@ class_name RivalPanel
 extends PanelContainer
 ## Panel de los rivales (HU-23, HU-55): cada empresa rival con su estilo, sus taxis en la
 ## calle, sus viajes de hoy y sus barrios, y el marcador del día contra el rival que más
-## lleva. Solo dibuja: los datos vienen de los gestores Rivals y Zones.
+## lleva. Las vencidas se pueden comprar (HU-56). Solo dibuja y envía comandos: los datos
+## vienen de los gestores Rivals, Zones y Hegemony.
 
 const ROW_FONT_SIZE: int = 26
 ## Cuánto se aclara el color de cada empresa para que se lea sobre el fondo.
 const NAME_TINT: float = 0.45
+const BUY_BUTTON_SIZE: Vector2 = Vector2(200, 72)
 
 
 func _ready() -> void:
 	hide()
 	%RivalTitle.text = tr("RIVALS_TITLE")
-	%RivalInfo.text = tr("RIVALS_INFO")
+	var defeat_days: int = int(Config.get_float("rival", "defeat_days"))
+	%RivalInfo.text = tr("RIVALS_INFO") + " " + tr("RIVAL_DEFEAT_HINT") % defeat_days
 	%ScoreTitle.text = tr("RIVAL_SCORE_TITLE")
 	%RivalClose.text = tr("CLOSE")
 	%RivalClose.pressed.connect(hide)
@@ -21,6 +24,8 @@ func _ready() -> void:
 	EventBus.zone_owner_changed.connect(
 		func(_district: int, _owner: int, _previous: int) -> void: _refresh()
 	)
+	EventBus.rival_defeated.connect(func(_company: int) -> void: _refresh())
+	EventBus.money_changed.connect(func(_total: BigNumber) -> void: _refresh())
 
 
 ## Abre el panel con los datos al día.
@@ -48,22 +53,53 @@ func _refresh() -> void:
 	%LeaderLabel.text = leader_text
 
 
-## Fila de la empresa rival index.
+## Fila de la empresa rival index: su estado y, si está vencida y vende, "Comprar".
 func _company_row(index: int) -> Control:
 	var rival: RivalCompany = Rivals.company(index)
+	var row: HBoxContainer = HBoxContainer.new()
 	var label: Label = Label.new()
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.custom_minimum_size.x = %RivalInfo.custom_minimum_size.x
 	label.add_theme_font_size_override("font_size", ROW_FONT_SIZE)
 	label.add_theme_color_override("font_color", rival.color.lerp(Color.WHITE, NAME_TINT))
+	label.text = _company_text(index, rival)
+	row.add_child(label)
+	var standing: RivalStanding = Hegemony.standing(index)
+	if standing != null and standing.defeated and not standing.bought:
+		row.add_child(_buy_button(index, rival))
+	return row
+
+
+func _company_text(index: int, rival: RivalCompany) -> String:
 	var who: String = tr(rival.name_key)
+	var standing: RivalStanding = Hegemony.standing(index)
+	if standing != null and standing.bought:
+		return tr("RIVAL_BOUGHT_ROW") % who
+	if standing != null and standing.defeated:
+		return tr("RIVAL_DEFEATED_ROW") % [who, standing.days_without]
 	if Rivals.wanted_taxis(index) == 0 and Rivals.taxi_count(index) == 0:
-		label.text = tr("RIVAL_COMPANY_SOON") % who
-		return label
+		return tr("RIVAL_COMPANY_SOON") % who
 	var style: String = tr("RIVAL_STYLE_" + rival.personality.id.to_upper())
 	var districts: int = Zones.board().count_of(ZoneBoard.rival_owner(index))
-	label.text = (
+	return (
 		tr("RIVAL_COMPANY_ROW")
 		% [who, style, Rivals.taxi_count(index), Rivals.rival_trips_today(index), districts]
 	)
-	return label
+
+
+func _buy_button(index: int, rival: RivalCompany) -> Button:
+	var button: Button = Button.new()
+	button.custom_minimum_size = BUY_BUTTON_SIZE
+	button.add_theme_font_size_override("font_size", ROW_FONT_SIZE)
+	if not rival.buyable:
+		button.text = tr("RIVAL_NOT_FOR_SALE")
+		button.disabled = true
+		return button
+	button.text = tr("RIVAL_BUY") % Hegemony.buy_cost(index).to_short_string()
+	button.disabled = not Hegemony.can_buy(index)
+	button.pressed.connect(
+		func() -> void:
+			Hegemony.buy(index)
+			_refresh()
+	)
+	return button
