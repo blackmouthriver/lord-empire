@@ -71,3 +71,17 @@ func test_rentals_round_trip_and_old_saves() -> void:
 	assert_int(GameSnapshot.from_dict(data, 0.0).extra.rentals.size()).is_equal(0)
 	data["rentals"] = {"owned": {"loft": {"value": -1}}, "elapsed_s": 0}
 	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()
+
+
+func test_family_round_trip_and_old_saves() -> void:
+	var shot: GameSnapshot = _snapshot()
+	shot.extra.rosa_last_visit_day = 4
+	shot.extra.rosa_bonus_left_s = 90.0
+	var data: Dictionary = _through_json(shot.to_dict(1000.0))
+	var loaded: GameSnapshot = GameSnapshot.from_dict(data, 0.0)
+	assert_int(loaded.extra.rosa_last_visit_day).is_equal(4)
+	assert_float(loaded.extra.rosa_bonus_left_s).is_equal(90.0)
+	data.erase("family")
+	assert_int(GameSnapshot.from_dict(data, 0.0).extra.rosa_last_visit_day).is_equal(-1)
+	data["family"] = {"last_visit_day": "x", "bonus_left_s": 0}
+	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()

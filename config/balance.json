@@ -936,5 +936,11 @@
     "leave_on_raise_chance": 0.5,
     "sell_ratio": 0.8,
     "dominated_bonus": 0.25
+  },
+  "family": {
+    "rosa_xp_bonus": 0.25,
+    "rosa_bonus_minutes": 3,
+    "valeria_salary_discount": 0.05,
+    "tono_repair_discount": 0.2
   }
 }

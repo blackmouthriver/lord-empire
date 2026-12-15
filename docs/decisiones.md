@@ -4,6 +4,7 @@ Todas las decisiones del proyecto, la más nueva arriba. Las de arquitectura tie
 
 | Fecha | Decisión | Detalle |
 | --- | --- | --- |
+| 15 dic 2026 | Familia (HU-41): doña Rosa +25 % de experiencia por 3 min de juego, una visita por día de juego; Valeria -5 % en salarios; Toño -20 % en reparaciones hasta tener taller mecánico propio. Frases de los tres escritas por Claude. | Propuesto por Claude, sin confirmar. |
 | 15 dic 2026 | Propiedades para arrendar (HU-40): loft $25.000 ($600/día, servicios $120), casa $60.000 ($1.400, $250), edificio $200.000 ($4.500, $800); administrador 10 % del arriendo; pierde 3 %/día tras 2 días con servicios sin pagar; eventos 25 %/día; venta 80 % del valor, +25 % en barrio propio. Son aparte de las viviendas (no se vive en ellas). | Propuesto por Claude, sin confirmar. |
 | 15 dic 2026 | Vivienda con efectos (HU-57): cerca de la sede = 4 cuadras, +5 % conductores; barrio propio +1 reputación/día, de rival −1; casa descuidada = renta sin pagar (−1 reputación/día, −10 % experiencia); oficina en casa $5.000, +3 %/nivel, 3 niveles. La bolsa se abre con 2 ciudades dominadas. | Propuesto por Claude, sin confirmar. |
 | 15 dic 2026 | Los rivales compran negocios (HU-61): 35 % por empresa y por día de juego; quitarle un negocio a un rival cuesta 1,5 veces su precio; un rival vencido conserva sus negocios hasta que se compra la empresa. | Propuesto por Claude, sin confirmar. |

@@ -73,11 +73,15 @@ func test_city_shops_open_later_and_help_the_company() -> void:
 	assert_bool(Shops.is_unlocked("restaurant")).is_true()
 	GameState.wear = 0.5
 	var repair: float = Garage.repair_cost().to_float()
+	# Con taller propio se acaba el descuento del primo Toño (HU-41).
+	var tono: float = Family.repair_discount()
 	var fuel: float = Fleet.driver_settings()["fuel_cost_per_block"]
 	assert_bool(Shops.buy("mechanic")).is_true()
 	assert_bool(Shops.buy("gas")).is_true()
 	assert_float(Shops.effect("repair")).is_equal(0.25)
-	assert_float(Garage.repair_cost().to_float()).is_equal_approx(repair * 0.75, 0.01)
+	assert_float(Garage.repair_cost().to_float()).is_equal_approx(
+		repair * 0.75 / (1.0 - tono), 0.01
+	)
 	assert_float(Fleet.driver_settings()["fuel_cost_per_block"]).is_equal_approx(fuel * 0.8, 0.0001)
 	assert_float(Shops.effect("nada")).is_equal(0.0)
 	GameState.wear = 0.0

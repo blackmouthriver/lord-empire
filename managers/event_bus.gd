@@ -280,3 +280,6 @@ signal rentals_paid(net: float)
 ## Se tocó en el mapa la propiedad para arrendar id (HU-40).
 @warning_ignore("unused_signal")
 signal property_tapped(id: String)
+## Se visitó a doña Rosa: empieza su bono de experiencia (HU-41).
+@warning_ignore("unused_signal")
+signal rosa_visited

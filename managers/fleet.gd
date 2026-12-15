@@ -109,7 +109,9 @@ func fire_driver(index: int) -> bool:
 
 ## Salario por hora de juego de cada conductor.
 func salary_per_hour() -> float:
-	return Config.get_float("driver", "salary_per_hour") * Company.salary_factor()
+	# Valeria lleva las cuentas (HU-41): salarios un poco más bajos.
+	var factor: float = Company.salary_factor() * (1.0 - Family.salary_discount())
+	return Config.get_float("driver", "salary_per_hour") * factor
 
 
 ## true si el conductor index tiene salario sin pagar.

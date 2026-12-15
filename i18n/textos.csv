@@ -463,3 +463,19 @@ RENTAL_CHOICE_IGNORE,Dejarlo así (pierde valor),Leave it (loses value)
 RENTAL_CHOICE_ACCEPT,Renovar igual,Renew as is
 RENTAL_CHOICE_RAISE,Subir el arriendo,Raise the rent
 RENTAL_EVENT_TOAST,Un inquilino de %s pide una decisión.,A tenant at %s needs a decision.
+FAMILY_OPEN,Familia,Family
+FAMILY_TITLE,La familia,The family
+FAMILY_ROSA,Doña Rosa (mamá),Doña Rosa (mom)
+FAMILY_ROSA_LINE,"""Mijo, siéntate y come algo antes de salir. Con la barriga llena se maneja mejor.""","""Sit down and eat something before you go, mijo. You drive better on a full stomach."""
+FAMILY_ROSA_BONUS,Visítala una vez al día: +%d %% de experiencia por un rato.,Visit her once a day: +%d%% experience for a while.
+FAMILY_ROSA_ACTIVE,Bono activo: +%d %% de experiencia (%d min).,Bonus active: +%d%% experience (%d min).
+FAMILY_ROSA_VISIT,Visitar a doña Rosa,Visit Doña Rosa
+FAMILY_ROSA_VISITED,Ya la visitaste hoy,You already visited her today
+FAMILY_ROSA_TOAST,Doña Rosa te dio de comer: ¡más experiencia por un rato!,Doña Rosa fed you: more experience for a while!
+FAMILY_VALERIA,Valeria (hermana),Valeria (sister)
+FAMILY_VALERIA_LINE,"""Yo llevo las cuentas de la empresa. Nadie cobra un peso de más.""","""I keep the company's books. Nobody gets paid a peso too much."""
+FAMILY_VALERIA_BONUS,Salarios de los conductores -%d %%.,Driver salaries -%d%%.
+FAMILY_TONO,Toño (primo),Toño (cousin)
+FAMILY_TONO_LINE,"""Tráeme el carro, primo. Te lo dejo como nuevo y te cobro barato.""","""Bring me the car, cuz. I'll make it like new and charge you cheap."""
+FAMILY_TONO_BONUS,Reparaciones -%d %% mientras no tengas taller propio.,Repairs -%d%% while you have no workshop of your own.
+FAMILY_TONO_DONE,Ya tienes taller mecánico: Toño trabaja ahí.,You own a mechanic shop now: Toño works there.

@@ -602,7 +602,7 @@ Como jugador quiero comprar apartamentos, casas y edificios para arrendarlos, pa
 3. Eventos de inquilinos con una decisión pequeña (no paga, daño, quiere renovar).
 4. Plusvalía: cerca de barrios dominados la propiedad vale más al venderla.
 
-#### HU-41 Familia · B · 10 h · Sprint 17
+#### HU-41 Familia · B · 10 h · Sprint 17 · Hecha (PR 154)
 
 Como jugador quiero que la familia de Mateo (doña Rosa, Valeria y el primo Toño) me ayude, para que la historia se sienta en el juego.
 

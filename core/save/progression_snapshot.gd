@@ -51,6 +51,9 @@ var rival_shops: Dictionary = {}
 ## Propiedades para arrendar (HU-40) y segundos del día en curso.
 var rentals: Dictionary[String, RentalProperty] = {}
 var rentals_elapsed_s: float = 0.0
+## Familia (HU-41): último día de visita a doña Rosa y segundos que le quedan a su bono.
+var rosa_last_visit_day: int = -1
+var rosa_bonus_left_s: float = 0.0
 
 
 ## Agrega sus secciones al diccionario del guardado.
@@ -92,6 +95,7 @@ func write(into: Dictionary) -> void:
 	for id: String in rentals:
 		owned_rentals[id] = rentals[id].to_dict()
 	into["rentals"] = {"owned": owned_rentals, "elapsed_s": rentals_elapsed_s}
+	into["family"] = {"last_visit_day": rosa_last_visit_day, "bonus_left_s": rosa_bonus_left_s}
 
 
 ## Lee sus secciones del guardado; false si alguna falta o está mal formada.
@@ -108,7 +112,25 @@ func read(data: Dictionary) -> bool:
 		and _read_shops(GameSnapshot.section(data, "shops"))
 		and _read_hegemony(data.get("hegemony"))
 		and _read_rentals(data.get("rentals"))
+		and _read_family(data.get("family"))
 	)
+
+
+## Lee la familia (HU-41); los guardados de antes no la traen.
+func _read_family(raw: Variant) -> bool:
+	if raw == null:
+		return true
+	if not raw is Dictionary:
+		return false
+	var section: Dictionary = raw
+	if not (
+		SaveFields.is_number(section.get("last_visit_day"))
+		and SaveFields.is_number(section.get("bonus_left_s"))
+	):
+		return false
+	rosa_last_visit_day = maxi(int(section["last_visit_day"]), -1)
+	rosa_bonus_left_s = maxf(float(section["bonus_left_s"]), 0.0)
+	return true
 
 
 ## Lee las propiedades para arrendar (HU-40); los guardados de antes no las traen.
