@@ -942,5 +942,16 @@
     "rosa_bonus_minutes": 3,
     "valeria_salary_discount": 0.05,
     "tono_repair_discount": 0.2
+  },
+  "tricks": {
+    "min_stage": 2,
+    "chance_per_day": 0.35,
+    "warning_days": 1,
+    "fake_reviews_loss": 6,
+    "max_reputation_fraction": 0.2,
+    "ad_cost": 800,
+    "loyalty_hours": 4,
+    "lawyer_cost": 2500,
+    "lawsuit_days": 2
   }
 }

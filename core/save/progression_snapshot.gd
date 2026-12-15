@@ -54,6 +54,9 @@ var rentals_elapsed_s: float = 0.0
 ## Familia (HU-41): último día de visita a doña Rosa y segundos que le quedan a su bono.
 var rosa_last_visit_day: int = -1
 var rosa_bonus_left_s: float = 0.0
+## Trampas de Salgado (HU-42): la que viene (o null) y negocios cerrados (id -> días).
+var rival_trick: RivalTrick = null
+var closed_shops: Dictionary = {}
 
 
 ## Agrega sus secciones al diccionario del guardado.
@@ -96,6 +99,10 @@ func write(into: Dictionary) -> void:
 		owned_rentals[id] = rentals[id].to_dict()
 	into["rentals"] = {"owned": owned_rentals, "elapsed_s": rentals_elapsed_s}
 	into["family"] = {"last_visit_day": rosa_last_visit_day, "bonus_left_s": rosa_bonus_left_s}
+	into["tricks"] = {
+		"pending": rival_trick.to_dict() if rival_trick != null else null,
+		"closed": closed_shops.duplicate(),
+	}
 
 
 ## Lee sus secciones del guardado; false si alguna falta o está mal formada.
@@ -113,7 +120,28 @@ func read(data: Dictionary) -> bool:
 		and _read_hegemony(data.get("hegemony"))
 		and _read_rentals(data.get("rentals"))
 		and _read_family(data.get("family"))
+		and _read_tricks(data.get("tricks"))
 	)
+
+
+## Lee las trampas de Salgado (HU-42); los guardados de antes no las traen.
+func _read_tricks(raw: Variant) -> bool:
+	if raw == null:
+		return true
+	if not raw is Dictionary or not (raw as Dictionary).get("closed") is Dictionary:
+		return false
+	var section: Dictionary = raw
+	var pending: Variant = section.get("pending")
+	if pending != null:
+		rival_trick = RivalTrick.from_dict(pending) if pending is Dictionary else null
+		if rival_trick == null:
+			return false
+	for key: Variant in section["closed"]:
+		var days: Variant = (section["closed"] as Dictionary)[key]
+		if not SaveFields.is_number(days):
+			return false
+		closed_shops[str(key)] = int(days)
+	return true
 
 
 ## Lee la familia (HU-41); los guardados de antes no la traen.

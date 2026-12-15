@@ -159,6 +159,9 @@ func advance(seconds: float) -> void:
 	var total: float = 0.0
 	var reputation: int = 0
 	for shop_id: String in GameState.shops:
+		# Un negocio cerrado por denuncia (HU-42) no gana ni cobra estos días.
+		if Tricks.is_closed(shop_id):
+			continue
 		total += ShopStaff.ledger(shop_id, GameState.shops_pending_s).net()
 		reputation += _rules.reputation_delta(price(shop_id))
 	# Radio y canal de TV propios (HU-51) suben la reputación en cada cobro.
@@ -177,7 +180,7 @@ func work_offline(seconds: float) -> float:
 	var net: float = 0.0
 	for shop_id: String in GameState.shops:
 		var manager: ManagerSpec = catalog.find_manager(ShopStaff.manager_of(shop_id))
-		if manager == null:
+		if manager == null or Tricks.is_closed(shop_id):
 			continue
 		var books: ShopLedger = ShopStaff.ledger(shop_id, seconds)
 		# offline_net ya descuenta el salario del gerente.

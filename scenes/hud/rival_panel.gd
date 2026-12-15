@@ -9,6 +9,8 @@ const ROW_FONT_SIZE: int = 26
 ## Cuánto se aclara el color de cada empresa para que se lea sobre el fondo.
 const NAME_TINT: float = 0.45
 const BUY_BUTTON_SIZE: Vector2 = Vector2(200, 72)
+## Color del aviso de trampa (HU-42).
+const TRICK_COLOR: Color = Color(1.0, 0.6, 0.4)
 
 
 func _ready() -> void:
@@ -26,6 +28,8 @@ func _ready() -> void:
 	)
 	EventBus.rival_defeated.connect(func(_company: int) -> void: _refresh())
 	EventBus.money_changed.connect(func(_total: BigNumber) -> void: _refresh())
+	EventBus.trick_rumor.connect(func(_kind: int) -> void: _refresh())
+	EventBus.trick_landed.connect(func(_kind: int, _defended: bool) -> void: _refresh())
 
 
 ## Abre el panel con los datos al día.
@@ -40,6 +44,8 @@ func _refresh() -> void:
 	var list: VBoxContainer = %CompanyList
 	for child: Node in list.get_children():
 		child.queue_free()
+	if Tricks.pending() != null:
+		list.add_child(_trick_row(Tricks.pending()))
 	for index: int in Rivals.companies().size():
 		list.add_child(_company_row(index))
 	%PlayerScore.text = tr("RIVAL_SCORE_PLAYER") % Rivals.player_trips_today()
@@ -103,3 +109,34 @@ func _buy_button(index: int, rival: RivalCompany) -> Button:
 			_refresh()
 	)
 	return button
+
+
+## Fila de la trampa que viene (HU-42): el rumor y el botón para defenderse a tiempo.
+func _trick_row(trick: RivalTrick) -> Control:
+	var row: VBoxContainer = VBoxContainer.new()
+	var kind: String = RivalTrick.Kind.keys()[trick.kind]
+	var label: Label = Label.new()
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.add_theme_font_size_override("font_size", ROW_FONT_SIZE)
+	label.add_theme_color_override("font_color", TRICK_COLOR)
+	label.text = tr("TRICK_RUMOR_" + kind) % trick.days_left
+	if trick.kind == RivalTrick.Kind.LAWSUIT and Shops.catalog.find(trick.target) != null:
+		label.text += " (" + tr(Shops.catalog.find(trick.target).name_key) + ")"
+	row.add_child(label)
+	var button: Button = Button.new()
+	button.custom_minimum_size = Vector2(0.0, BUY_BUTTON_SIZE.y)
+	button.add_theme_font_size_override("font_size", ROW_FONT_SIZE)
+	if trick.defended:
+		button.text = tr("TRICK_DEFENDED")
+		button.disabled = true
+	else:
+		var cost: String = BigNumber.from_float(Tricks.defense_cost()).to_short_string()
+		button.text = tr("TRICK_DEFEND_" + kind) % cost
+		button.disabled = not Tricks.can_defend()
+		button.pressed.connect(
+			func() -> void:
+				Tricks.defend()
+				_refresh()
+		)
+	row.add_child(button)
+	return row

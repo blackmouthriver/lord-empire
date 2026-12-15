@@ -19,6 +19,7 @@ static func wire(main: Node, close_panels: Callable, toast: Callable) -> void:
 	var housing: HousingPanel = main.get_node("%HousingPanel")
 	housing.rentals_requested.connect(_opener(close_panels, rentals.open))
 	_wire_family(main, close_panels, toast)
+	_wire_tricks(toast)
 	EventBus.property_tapped.connect(
 		func(id: String) -> void:
 			close_panels.call()
@@ -93,6 +94,20 @@ static func _wire_family(main: Node, close_panels: Callable, toast: Callable) ->
 	profile.family_requested.connect(_opener(close_panels, family.open))
 	EventBus.rosa_visited.connect(
 		func() -> void: toast.call(_tr("FAMILY_ROSA_TOAST"), TOAST_SECONDS)
+	)
+
+
+## Trampas de Salgado (HU-42): avisos del rumor y de cómo terminó.
+static func _wire_tricks(toast: Callable) -> void:
+	EventBus.trick_rumor.connect(
+		func(_kind: int) -> void: toast.call(_tr("TRICK_TOAST_RUMOR"), LONG_TOAST_SECONDS)
+	)
+	EventBus.trick_landed.connect(
+		func(kind: int, defended: bool) -> void:
+			var key: String = (
+				"TRICK_TOAST_BLOCKED" if defended else "TRICK_TOAST_" + RivalTrick.Kind.keys()[kind]
+			)
+			toast.call(_tr(key), LONG_TOAST_SECONDS)
 	)
 
 

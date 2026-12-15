@@ -105,6 +105,10 @@ var rentals_elapsed_s: float = 0.0
 ## Solo los cambia Family.
 var rosa_last_visit_day: int = -1
 var rosa_bonus_left_s: float = 0.0
+## Trampas de Salgado (HU-42): la que viene (o null) y los negocios cerrados por denuncia
+## (id -> días que faltan). Solo los cambia Tricks.
+var rival_trick: RivalTrick = null
+var closed_shops: Dictionary[String, int] = {}
 
 
 func add_money(amount: BigNumber) -> void:

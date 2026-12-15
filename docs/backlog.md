@@ -611,7 +611,7 @@ Como jugador quiero que la familia de Mateo (doña Rosa, Valeria y el primo Toñ
 3. El primo Toño hace reparaciones más baratas antes de tener taller propio.
 4. Una pantalla "Familia" con cada uno, su bono y su diálogo.
 
-#### HU-42 Trampas de Salgado · A · 12 h · Sprint 17
+#### HU-42 Trampas de Salgado · A · 12 h · Sprint 17 · Hecha (PR 155)
 
 Como jugador quiero que Salgado me haga trampas que pueda ver venir y defender, para que el rival se sienta peligroso pero justo.
 

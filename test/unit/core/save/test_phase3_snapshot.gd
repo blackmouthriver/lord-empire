@@ -85,3 +85,17 @@ func test_family_round_trip_and_old_saves() -> void:
 	assert_int(GameSnapshot.from_dict(data, 0.0).extra.rosa_last_visit_day).is_equal(-1)
 	data["family"] = {"last_visit_day": "x", "bonus_left_s": 0}
 	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()
+
+
+func test_tricks_round_trip_and_old_saves() -> void:
+	var shot: GameSnapshot = _snapshot()
+	shot.extra.rival_trick = RivalTrick.new(RivalTrick.Kind.LAWSUIT, 1, "fruit")
+	shot.extra.closed_shops = {"gas": 2}
+	var data: Dictionary = _through_json(shot.to_dict(1000.0))
+	var loaded: GameSnapshot = GameSnapshot.from_dict(data, 0.0)
+	assert_int(loaded.extra.rival_trick.kind).is_equal(RivalTrick.Kind.LAWSUIT)
+	assert_int(loaded.extra.closed_shops["gas"]).is_equal(2)
+	data.erase("tricks")
+	assert_object(GameSnapshot.from_dict(data, 0.0).extra.rival_trick).is_null()
+	data["tricks"] = {"pending": {"kind": 7}, "closed": {}}
+	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()
