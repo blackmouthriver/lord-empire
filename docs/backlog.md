@@ -167,7 +167,7 @@ Como jugador, quiero ver cómo mi personaje progresa, para sentir que salgo adel
 2. **Dado** que la experiencia llega al umbral del nivel (`[xp.level_curve]`), **entonces** subo de nivel y se ve una animación de celebración.
 3. **Dado** mi nivel, **entonces** el título corresponde a la tabla de `config/` (por ejemplo nivel 1 "Taxista novato", nivel 5 "Taxista de confianza").
 4. **Dado** el perfil, **entonces** muestra nombre, nivel, título, vivienda actual y carro.
-5. **Dado** que alcanzo el nivel `[xp.second_look_level]`, **entonces** el personaje cambia a su segunda apariencia.
+5. **Dado** que alcanzo el nivel de una nueva etapa (`[career.stage_levels]`), **entonces** el personaje cambia de ropa: un traje por título (decidido por jhonnatan el 15 dic).
 
 Pruebas: umbrales de nivel; experiencia que sobra pasa al siguiente nivel; título por nivel; varios niveles de una vez.
 

@@ -1,6 +1,7 @@
 class_name Career
 extends RefCounted
-## Etapas de la vida del personaje (título, vivienda, carro) y su apariencia según el nivel.
+## Etapas de la vida del personaje según el nivel. Cada etapa trae título, vivienda, carro
+## y ropa propios: la apariencia del personaje es el mismo índice de la etapa.
 
 
 ## Índice de la etapa para un nivel: la última cuyo nivel mínimo ya se alcanzó.
@@ -10,8 +11,3 @@ static func stage_for(level: int, stage_levels: Array[int]) -> int:
 		if level >= stage_levels[i]:
 			stage = i
 	return stage
-
-
-## Apariencia: 0 la inicial; 1 desde second_look_level.
-static func look_for(level: int, second_look_level: int) -> int:
-	return 1 if level >= second_look_level else 0
