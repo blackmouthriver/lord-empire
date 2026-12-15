@@ -14,3 +14,4 @@ ORDER_BUSY,Termina el viaje en curso antes de aceptar otro,Finish your current r
 ORDER_NO_ROUTE_TO_ORIGIN,No hay ruta hasta el pasajero,There is no route to the passenger
 FUEL_WARNING,Cuidado: la gasolina no alcanza para este viaje,Careful: you don't have enough fuel for this ride
 REPUTATION_LABEL,Reputación %d,Reputation %d
+MONEY_GAIN,+$%s,+$%s

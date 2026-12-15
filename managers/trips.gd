@@ -76,8 +76,20 @@ func _on_taxi_arrived(node_id: int) -> void:
 		EventBus.trip_picked_up.emit(trip)
 		Driving.request_drive_to(trip.order.destination)
 		return
+	_complete(trip)
+
+
+## Deja al pasajero: cobra (completo o una parte si es tarde) y ajusta la reputación.
+func _complete(trip: Trip) -> void:
 	var on_time: bool = not trip.is_late(Services.clock.now_unix())
+	var late_ratio: float = Config.get_float("orders", "late_pay_ratio")
+	var paid: BigNumber = Fare.payout(trip.order.pay, on_time, late_ratio)
 	GameState.active_trip = null
+	GameState.add_money(paid)
+	var bonus: int = int(Config.get_float("reputation", "on_time_bonus"))
+	var penalty: int = int(Config.get_float("reputation", "late_penalty"))
+	_change_reputation(Fare.reputation_delta(on_time, bonus, penalty))
+	EventBus.trip_paid.emit(paid, Driving.taxi_position())
 	EventBus.trip_completed.emit(trip, on_time)
 
 

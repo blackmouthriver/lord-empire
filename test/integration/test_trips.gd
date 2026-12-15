@@ -87,13 +87,60 @@ func test_free_drive_is_blocked_during_a_trip() -> void:
 func test_trip_goes_to_origin_then_destination_and_completes() -> void:
 	var order: Order = _spawn_order()
 	Trips.accept(order.id)
-	for i: int in 2000:
-		if not Trips.has_active_trip():
-			break
-		Driving.advance(0.1)
+	_drive_until_done()
 	assert_bool(Trips.has_active_trip()).is_false()
 	assert_int(GameState.taxi_node).is_equal(order.destination)
 	assert_array(_completed).contains_exactly([true])
+
+
+func test_on_time_trip_pays_full_and_raises_reputation() -> void:
+	GameState.money = BigNumber.zero()
+	var order: Order = _spawn_order()
+	var start_reputation: int = GameState.reputation
+	Trips.accept(order.id)
+	_drive_until_done()
+	assert_float(GameState.money.to_float()).is_equal_approx(order.pay.to_float(), 0.001)
+	assert_int(GameState.reputation).is_equal(start_reputation + 1)
+
+
+func test_late_trip_pays_half_and_lowers_reputation() -> void:
+	GameState.money = BigNumber.zero()
+	var order: Order = _spawn_order()
+	var start_reputation: int = GameState.reputation
+	Trips.accept(order.id)
+	_clock.advance(order.time_limit_s + 1.0)
+	_drive_until_done()
+	var ratio: float = Config.get_float("orders", "late_pay_ratio")
+	assert_float(GameState.money.to_float()).is_equal_approx(order.pay.to_float() * ratio, 0.001)
+	assert_int(GameState.reputation).is_equal(start_reputation - 1)
+	assert_array(_completed).contains_exactly([false])
+
+
+func test_reputation_never_goes_above_maximum() -> void:
+	GameState.reputation = int(Config.get_float("reputation", "max"))
+	var order: Order = _spawn_order()
+	Trips.accept(order.id)
+	_drive_until_done()
+	assert_int(GameState.reputation).is_equal(int(Config.get_float("reputation", "max")))
+
+
+func test_payment_is_announced_on_the_event_bus() -> void:
+	var paid: Array[BigNumber] = []
+	var listener: Callable = func(amount: BigNumber, _at: Vector2) -> void: paid.append(amount)
+	EventBus.trip_paid.connect(listener)
+	var order: Order = _spawn_order()
+	Trips.accept(order.id)
+	_drive_until_done()
+	EventBus.trip_paid.disconnect(listener)
+	assert_int(paid.size()).is_equal(1)
+	assert_float(paid[0].to_float()).is_equal_approx(order.pay.to_float(), 0.001)
+
+
+func _drive_until_done() -> void:
+	for i: int in 2000:
+		if not Trips.has_active_trip():
+			return
+		Driving.advance(0.1)
 
 
 func _on_completed(_trip: Trip, on_time: bool) -> void:

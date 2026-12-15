@@ -6,7 +6,7 @@ Bitácora del proyecto. Al empezar una sesión se lee "Estado actual"; al termin
 
 - **Fase:** 0, fundación (15 dic 2026 a 3 ene 2027).
 - **Hecho:** repositorio con estructura, CI en verde, backlog del MVP, documentos de memoria, skills de Claude, prueba de rendimiento lista, modelo económico v1 (`docs/balance/modelo-economico.xlsx`) con todas las metas en OK.
-- **En curso:** sprint 1 terminado: HU-01, HU-04 y HU-02 fusionadas (PR 47, 48, 49) y PM-03 y PM-04 pasadas en el motorola edge 30 neo. Falta repetirlas en el Moto G22. Sprint 2 en curso (jhonnatan confirmó): HU-03 Aceptar o rechazar en PR. F0-01 y F0-02 (jhonnatan), repetir la prueba de rendimiento en el Moto G22.
+- **En curso:** sprint 1 terminado: HU-01, HU-04 y HU-02 fusionadas (PR 47, 48, 49) y PM-03 y PM-04 pasadas en el motorola edge 30 neo. Falta repetirlas en el Moto G22. Sprint 2 en curso (jhonnatan confirmó): HU-03 fusionada (PR 51, falta PM-05). HU-05 Cobrar en PR. F0-01 y F0-02 (jhonnatan), repetir la prueba de rendimiento en el Moto G22.
 - **Siguiente:** sprint 2: HU-03 Aceptar o rechazar, HU-05 Cobrar, HU-06 Gasolina, HU-08 Nombre, HU-16 Ticks. Revisar con la simulación (HU-15) si la distancia de los pedidos al azar (promedio mayor que las 6 cuadras del modelo) necesita un tope. F0-05 y F0-06 siguen pendientes.
 - **Bloqueos:** ninguno.
 
@@ -14,7 +14,8 @@ Bitácora del proyecto. Al empezar una sesión se lee "Estado actual"; al termin
 
 ### 15 dic 2026 (sprint 2)
 
-- HU-03 Aceptar o rechazar: `OrderQueue` (heap por pago y vencimiento; el tablero de pedidos lo usa), `Reputation`, `TripRules`, `Trip` y `TripPreview` en `core/`, gestor `Trips`, panel de detalle del pedido. Valores nuevos propuestos: `fuel.tank_liters` 6 y sección `reputation` (inicio 50, de 0 a 100, castigo por rechazo 1). Tocar una esquina sin pedido sigue moviendo el taxi libre; durante un viaje no.
+- HU-03 Aceptar o rechazar: `OrderQueue` (heap por pago y vencimiento; el tablero de pedidos lo usa), `Reputation`, `TripRules`, `Trip` y `TripPreview` en `core/`, gestor `Trips`, panel de detalle del pedido. Valores nuevos propuestos: `fuel.tank_liters` 6 y sección `reputation` (inicio 50, de 0 a 100, castigo por rechazo 1). Tocar una esquina sin pedido sigue moviendo el taxi libre; durante un viaje no. Fusionada (PR 51).
+- HU-05 Cobrar y ganar reputación: `Fare` en `core/trips/`; `Trips` cobra al dejar al pasajero (completo a tiempo, 50 % tarde), sube o baja la reputación y avisa `trip_paid`; texto "+$68" que sube sobre el taxi.
 
 ### 15 dic 2026 (pruebas manuales del sprint 1)
 
