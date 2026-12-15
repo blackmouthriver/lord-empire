@@ -423,3 +423,6 @@ RIVAL_DEFEAT_HINT,"Un rival queda vencido si pasa %d días sin ningún barrio. D
 RIVAL_DEFEATED_TOAST,%s quedó vencida. Mira si la puedes comprar en el panel de rivales.,%s is defeated. Check if you can buy it in the rivals panel.
 RIVAL_BOUGHT_TOAST,Compraste %s: %d carros nuevos en tu flotilla.,You bought %s: %d new cars in your fleet.
 CITY_WON_TOAST,¡Ganaste la ciudad! Todos los barrios son tuyos.,You won the city! Every district is yours.
+SHOP_RIVAL_OWNED,%s · es de %s,%s · owned by %s
+SHOP_TAKE_OVER,Quitárselo por %s,Take it over for %s
+NEWS_RIVAL_SHOP,%s compró %s y le gana terreno a {name},%s bought %s and gains ground on {name}

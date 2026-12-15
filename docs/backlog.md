@@ -577,7 +577,7 @@ Como jugador quiero saber cuándo vencí a un rival y poder comprar su empresa, 
 2. A un rival vencido se le puede comprar la empresa: sus taxis y sus barrios pasan a mí.
 3. Dominar todos los barrios gana la ciudad (meta de la fase).
 
-#### HU-61 Los rivales compran negocios · A · 10 h · Sprint 16 · Issue #149
+#### HU-61 Los rivales compran negocios · A · 10 h · Sprint 16 · Issue #149 · Hecha (PR 151)
 
 Como jugador quiero que las empresas rivales también compren los negocios del mapa, para que la pelea por la ciudad no sea solo de taxis.
 

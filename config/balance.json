@@ -474,7 +474,9 @@
     },
     "defeat_days": 3,
     "buy_base_cost": 50000,
-    "buy_cost_per_taxi": 15000
+    "buy_cost_per_taxi": 15000,
+    "shop_buy_chance": 0.35,
+    "shop_takeover_factor": 1.5
   },
   "weather": {
     "seed": 2027,

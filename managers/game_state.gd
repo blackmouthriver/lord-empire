@@ -94,6 +94,9 @@ var shops_pending_s: float = 0.0
 var rival_standings: Array[RivalStanding] = []
 var hegemony_elapsed_s: float = 0.0
 var city_won: bool = false
+## Negocios de las empresas rivales (HU-61): id del negocio -> índice de la empresa. Solo los
+## cambia RivalShops.
+var rival_shops: Dictionary[String, int] = {}
 
 
 func add_money(amount: BigNumber) -> void:

@@ -46,6 +46,8 @@ var shops_pending_s: float = 0.0
 var rival_standings: Array[RivalStanding] = []
 var hegemony_elapsed_s: float = 0.0
 var city_won: bool = false
+## Negocios de los rivales (HU-61): id del negocio -> empresa; que calcen lo revisa RivalShops.
+var rival_shops: Dictionary = {}
 
 
 ## Agrega sus secciones al diccionario del guardado.
@@ -77,7 +79,12 @@ func write(into: Dictionary) -> void:
 	var standings: Array = []
 	for standing: RivalStanding in rival_standings:
 		standings.append(standing.to_dict())
-	into["hegemony"] = {"rivals": standings, "elapsed_s": hegemony_elapsed_s, "city_won": city_won}
+	into["hegemony"] = {
+		"rivals": standings,
+		"elapsed_s": hegemony_elapsed_s,
+		"city_won": city_won,
+		"shops": rival_shops.duplicate(),
+	}
 
 
 ## Lee sus secciones del guardado; false si alguna falta o está mal formada.
@@ -104,10 +111,14 @@ func _read_hegemony(raw: Variant) -> bool:
 		return false
 	var section: Dictionary = raw
 	var rivals: Variant = section.get("rivals")
-	var elapsed: Variant = section.get("elapsed_s")
-	if not rivals is Array or not SaveFields.is_number(elapsed):
-		return false
-	if not section.get("city_won") is bool:
+	var shops_now: Variant = section.get("shops", {})
+	var shape_ok: bool = (
+		rivals is Array
+		and SaveFields.is_number(section.get("elapsed_s"))
+		and section.get("city_won") is bool
+		and shops_now is Dictionary
+	)
+	if not shape_ok:
 		return false
 	for entry: Variant in rivals:
 		var standing: RivalStanding = (
@@ -116,8 +127,9 @@ func _read_hegemony(raw: Variant) -> bool:
 		if standing == null:
 			return false
 		rival_standings.append(standing)
-	hegemony_elapsed_s = maxf(float(elapsed), 0.0)
+	hegemony_elapsed_s = maxf(float(section["elapsed_s"]), 0.0)
 	city_won = section["city_won"]
+	rival_shops = (shops_now as Dictionary).duplicate()
 	return true
 
 
