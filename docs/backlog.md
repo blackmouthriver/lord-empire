@@ -645,7 +645,7 @@ Como jugador quiero que cada pasajero califique mi servicio y deje un comentario
 3. Se muestra la calificación con un comentario corto del pasajero (textos en es y en), y un promedio de servicio en el perfil.
 4. Los viajes de los conductores de la flotilla también se califican con las mismas reglas.
 
-#### HU-59 Recoger y dejar al pasajero · A · 8 h · Sprint 19 · Issue #146
+#### HU-59 Recoger y dejar al pasajero · A · 8 h · Sprint 19 · Issue #146 · Hecha (PR 158)
 
 Como jugador quiero ver cuándo recojo y cuándo dejo al pasajero, para que el viaje se sienta real y no salga solo hacia el destino.
 

@@ -8,7 +8,9 @@
     "max_visible": 4,
     "expire_s": 30,
     "time_limit_base_s": 10,
-    "time_limit_per_unit_s": 2.5
+    "time_limit_per_unit_s": 2.5,
+    "pickup_wait_s": 8,
+    "dropoff_show_s": 4
   },
   "fuel": {
     "per_unit": 0.12,

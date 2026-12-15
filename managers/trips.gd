@@ -1,7 +1,11 @@
 extends Node
 ## Gestor de viajes: aceptar o rechazar pedidos, recoger al pasajero y llevarlo al destino.
 ##
-## Flujo: escena -> accept()/reject() -> reglas de core -> Driving -> EventBus -> escenas.
+## Al llegar al origen el taxi espera a que el jugador toque "Recoger" (HU-59); si tarda más de
+## [orders] pickup_wait_s, el pasajero sube solo y cuenta como recogida tarde.
+##
+## Flujo: escena -> accept()/reject()/pick_up_passenger() -> reglas de core -> Driving ->
+## EventBus -> escenas.
 
 
 func _ready() -> void:
@@ -9,6 +13,7 @@ func _ready() -> void:
 	EventBus.taxi_out_of_fuel.connect(_fail_active_trip)
 	EventBus.taxi_broke_down.connect(_fail_active_trip)
 	EventBus.order_taken.connect(_on_order_taken)
+	EventBus.sim_ticked.connect(advance)
 	start()
 
 
@@ -93,12 +98,36 @@ func _on_taxi_arrived(node_id: int) -> void:
 		return
 	if trip.phase == Trip.Phase.TO_PICKUP:
 		Orders.take(trip.order.id, Fleet.COMPANY)
-		trip.pick_up()
-		EventBus.trip_picked_up.emit(trip)
-		if GameState.active_trip == trip:
-			Driving.request_drive_to(trip.order.destination)
+		trip.arrive_at_pickup()
+		EventBus.trip_at_pickup.emit(trip)
 		return
-	_complete(trip)
+	if trip.phase == Trip.Phase.TO_DESTINATION:
+		_complete(trip)
+
+
+## Comando: el jugador recoge al pasajero que espera en el origen. false si no hay ninguno.
+func pick_up_passenger() -> bool:
+	var trip: Trip = GameState.active_trip
+	if trip == null or trip.phase != Trip.Phase.AT_PICKUP:
+		return false
+	_board(trip)
+	return true
+
+
+## Pasa seconds de juego: si el pasajero espera demasiado en el origen, sube solo.
+func advance(seconds: float) -> void:
+	var trip: Trip = GameState.active_trip
+	if trip == null:
+		return
+	if trip.wait_at_pickup(seconds, Config.get_float("orders", "pickup_wait_s")):
+		_board(trip)
+
+
+func _board(trip: Trip) -> void:
+	trip.pick_up()
+	EventBus.trip_picked_up.emit(trip)
+	if GameState.active_trip == trip:
+		Driving.request_drive_to(trip.order.destination)
 
 
 ## Deja al pasajero: cobra (completo o una parte si es tarde) y ajusta la reputación.

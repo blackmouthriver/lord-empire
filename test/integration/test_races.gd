@@ -74,7 +74,7 @@ func test_player_first_to_pickup_takes_the_passenger() -> void:
 	GameState.order_board.claim(order.id, Rivals.COMPANY)
 	Driving.place_taxi(order.origin)
 	EventBus.taxi_arrived.emit(order.origin)
-	assert_int(GameState.active_trip.phase).is_equal(Trip.Phase.TO_DESTINATION)
+	assert_int(GameState.active_trip.phase).is_equal(Trip.Phase.AT_PICKUP)
 	assert_object(GameState.order_board.find(order.id)).is_null()
 	assert_array(_taken).contains_exactly(["player:true"])
 	assert_bool(Orders.take(order.id, Rivals.COMPANY)).is_false()

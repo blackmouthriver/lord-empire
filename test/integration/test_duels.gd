@@ -68,7 +68,7 @@ func test_winning_pays_big_and_closes_the_chapter() -> void:
 	var vip: Order = _start_duel()
 	var gold: int = Rewards.gold()
 	var trip: Trip = Trip.new(vip, START)
-	EventBus.trip_picked_up.emit(trip)
+	EventBus.trip_at_pickup.emit(trip)
 	assert_bool(Duels.has_vip()).is_true()
 	EventBus.trip_completed.emit(trip, true)
 	assert_array(_results).is_equal([true])
@@ -90,7 +90,7 @@ func test_salgado_arriving_first_loses_and_allows_a_rematch() -> void:
 func test_late_delivery_loses() -> void:
 	var vip: Order = _start_duel()
 	var trip: Trip = Trip.new(vip, START)
-	EventBus.trip_picked_up.emit(trip)
+	EventBus.trip_at_pickup.emit(trip)
 	EventBus.trip_completed.emit(trip, false)
 	assert_array(_results).is_equal([false])
 	assert_int(GameState.chapter_index).is_equal(0)
