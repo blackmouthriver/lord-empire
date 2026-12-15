@@ -20,6 +20,7 @@ static func steps() -> Dictionary:
 		7: v7_to_v8,
 		8: v8_to_v9,
 		9: v9_to_v10,
+		10: v10_to_v11,
 	}
 
 
@@ -105,4 +106,11 @@ static func v8_to_v9(payload: Dictionary) -> Dictionary:
 static func v9_to_v10(payload: Dictionary) -> Dictionary:
 	var result: Dictionary = payload.duplicate(true)
 	result["world"] = {"game_time_s": 0.0}
+	return result
+
+
+## Versión 11 (HU-25): recompensa diaria sin reclamar y sin lingotes.
+static func v10_to_v11(payload: Dictionary) -> Dictionary:
+	var result: Dictionary = payload.duplicate(true)
+	result["rewards"] = {"daily_last_day": -1, "daily_streak": 0, "gold": 0}
 	return result

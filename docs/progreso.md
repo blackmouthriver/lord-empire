@@ -12,6 +12,10 @@ Bitácora del proyecto. Al empezar una sesión se lee "Estado actual"; al termin
 
 ## Bitácora
 
+### 15 dic 2026 (HU-25 Recompensa diaria)
+
+- `Calendar`, `DailyStreak`, `Reward` y `DailyRewardTable` en `core/rewards/`. El reloj da la zona horaria (`GameClock.utc_offset_s`) para que el día cambie a la medianoche del jugador. Autoload `Rewards` con la racha y los lingotes (segunda moneda, solo se gana). Panel "Hoy" con los 7 días, botón "Hoy (!)" en la barra superior; se abre solo al entrar si hay premio. Si el reloj retrocede no se entrega nada. Guardado versión 11. 481 pruebas.
+
 ### 15 dic 2026 (HU-24 Lluvia y hora pico)
 
 - `WeatherRules` y `WeatherState` en `core/weather/`: hora del día desde el tiempo de juego, aguacero por día con semilla y aviso, hora pico de 7 a 9 y de 17 a 19 solo en las avenidas (columna 4 y fila 8). `CityGraph.apply_street_factors` cambia los pesos desde el original; `OrderConditions` en el tablero (con lluvia: pedidos cada 0,7 del intervalo, pago y tiempo × 1,3). Autoload `Weather`, el día empieza a las 10:00; Fleet y Rivals olvidan sus rutas al cambiar el clima. Hora y clima en la barra de nivel, lluvia con partículas de CPU y tono oscuro, avenidas en rojo en hora pico, aviso antes de llover. Guardado versión 10 con el tiempo de juego (el clima se calcula, no se guarda). Simulación: taxi propio minuto 16,5, primera contratación minuto 35,0, 67 de 900 minutos con lluvia. 464 pruebas.

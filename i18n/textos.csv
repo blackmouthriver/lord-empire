@@ -181,3 +181,14 @@ WEATHER_CLOCK,%s · %s,%s · %s
 WEATHER_RAIN,Lluvia,Rain
 WEATHER_RUSH,Hora pico,Rush hour
 RAIN_WARNING,"Va a llover pronto: más pedidos y mejor pagados, pero las calles van lentas.","Rain is coming: more and better-paid orders, but slower streets."
+TODAY,Hoy,Today
+TODAY_ALERT,Hoy (!),Today (!)
+DAILY_TITLE,Recompensa diaria: día %d de la racha,Daily reward: streak day %d
+DAILY_DAY,Día %d,Day %d
+DAILY_CLAIM,Reclamar,Claim
+DAILY_COME_BACK,Vuelve mañana por más,Come back tomorrow for more
+DAILY_CLOCK_BACK,La hora del celular retrocedió,The phone's clock went back
+DAILY_CLAIMED,"¡Recompensa del día %d reclamada!","Day %d reward claimed!"
+MONEY_SHORT,$%s,$%s
+GOLD_SHORT,%d lingotes,%d gold bars
+GOLD_LABEL,Lingotes: %d,Gold bars: %d

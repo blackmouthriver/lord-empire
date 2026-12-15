@@ -371,7 +371,7 @@ Como jugador quiero que la ciudad cambie con la lluvia y la hora pico, para tene
 
 Manual: ver la lluvia, el aviso, el taxi más lento y los pedidos que pagan más; mirar que no se trabe en el celular.
 
-#### HU-25 Recompensa diaria con racha · A · 8 h · Sprint 8
+#### HU-25 Recompensa diaria con racha · A · 8 h · Sprint 8 · Hecha (PR 96)
 
 Una recompensa al abrir el juego cada día, con racha de 7 días; el día 7 da lingotes (segunda moneda, que por ahora solo se gana). Si el reloj del celular retrocede no se entrega nada. Valores en `[daily_reward]`.
 

@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=21 format=3]
 
 [ext_resource type="Script" path="res://scenes/main/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/city/city.tscn" id="2_city"]
@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" path="res://scenes/hud/prologue_screen.tscn" id="17_prologue"]
 [ext_resource type="PackedScene" path="res://scenes/hud/rival_panel.tscn" id="18_rival"]
 [ext_resource type="Script" path="res://scenes/hud/rain_layer.gd" id="19_rain"]
+[ext_resource type="PackedScene" path="res://scenes/hud/today_panel.tscn" id="20_today"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
@@ -74,6 +75,13 @@ theme_override_font_sizes/font_size = 24
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="TodayButton" type="Button" parent="Hud/TopBar/Row"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 64)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 24
+
 [node name="Toast" type="Label" parent="Hud"]
 unique_name_in_owner = true
 visible = false
@@ -114,6 +122,9 @@ unique_name_in_owner = true
 unique_name_in_owner = true
 
 [node name="HousingPanel" parent="Hud" instance=ExtResource("16_housing")]
+unique_name_in_owner = true
+
+[node name="TodayPanel" parent="Hud" instance=ExtResource("20_today")]
 unique_name_in_owner = true
 
 [node name="RivalPanel" parent="Hud" instance=ExtResource("18_rival")]

@@ -204,3 +204,17 @@ func test_game_time_round_trip_and_bad_type() -> void:
 	assert_float(GameSnapshot.from_dict(data, 0.0).game_time_s).is_equal(4321.0)
 	data["world"]["game_time_s"] = "tarde"
 	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()
+
+
+func test_rewards_round_trip_and_bad_type() -> void:
+	var shot: GameSnapshot = _snapshot()
+	shot.daily_last_day = 20437
+	shot.daily_streak = 3
+	shot.gold_bars = 12
+	var data: Dictionary = _through_json(shot.to_dict(1000.0))
+	var loaded: GameSnapshot = GameSnapshot.from_dict(data, 0.0)
+	assert_int(loaded.daily_last_day).is_equal(20437)
+	assert_int(loaded.daily_streak).is_equal(3)
+	assert_int(loaded.gold_bars).is_equal(12)
+	data["rewards"]["gold"] = null
+	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()

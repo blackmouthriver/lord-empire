@@ -6,7 +6,7 @@ extends RefCounted
 ## Los límites (dinero creíble, gasolina dentro del tanque...) los revisa SaveSanity.
 
 ## Versión actual del formato. Si cambia, se agrega un paso en SaveMigrator.
-const VERSION: int = 10
+const VERSION: int = 11
 
 var saved_at: float = 0.0
 var money: BigNumber = BigNumber.zero()
@@ -48,6 +48,10 @@ var rival_player_trips: int = 0
 var rival_trips: int = 0
 ## Segundos de juego activo (HU-24): de aquí salen la hora y el clima.
 var game_time_s: float = 0.0
+## Recompensa diaria y lingotes (HU-25).
+var daily_last_day: int = -1
+var daily_streak: int = 0
+var gold_bars: int = 0
 
 
 ## Diccionario para guardar. now sirve para guardar cuánto lleva el viaje en curso.
@@ -74,6 +78,8 @@ func to_dict(now: float) -> Dictionary:
 			"rival_trips": rival_trips,
 		},
 		"world": {"game_time_s": game_time_s},
+		"rewards":
+		{"daily_last_day": daily_last_day, "daily_streak": daily_streak, "gold": gold_bars},
 		"home":
 		{
 			"id": home_id,
@@ -122,8 +128,23 @@ static func from_dict(data: Dictionary, now: float) -> GameSnapshot:
 		return null
 	if not snapshot._read_rival(_section(data, "rival"), _section(data, "world")):
 		return null
+	if not snapshot._read_rewards(_section(data, "rewards")):
+		return null
 	snapshot.prologue_seen = seen
 	return snapshot
+
+
+## Lee la racha diaria y los lingotes (HU-25); false si están mal formados.
+func _read_rewards(rewards: Dictionary) -> bool:
+	var numbers: Dictionary[String, float] = _read_numbers(
+		rewards, ["daily_last_day", "daily_streak", "gold"]
+	)
+	if numbers.is_empty():
+		return false
+	daily_last_day = int(numbers["daily_last_day"])
+	daily_streak = int(numbers["daily_streak"])
+	gold_bars = int(numbers["gold"])
+	return true
 
 
 ## Lee el marcador del rival (HU-23) y el tiempo de juego (HU-24); false si están mal formados.
