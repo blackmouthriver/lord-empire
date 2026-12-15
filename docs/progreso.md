@@ -6,11 +6,16 @@ Bitácora del proyecto. Al empezar una sesión se lee "Estado actual"; al termin
 
 - **Fase:** 0, fundación (15 dic 2026 a 3 ene 2027).
 - **Hecho:** repositorio con estructura, CI en verde, backlog del MVP, documentos de memoria, skills de Claude, prueba de rendimiento lista, modelo económico v1 (`docs/balance/modelo-economico.xlsx`) con todas las metas en OK.
-- **En curso:** sprints 1, 2 y 3 terminados (PR 47 a 63) y sus pruebas manuales pasadas en el motorola edge 30 neo, salvo PM-06 sin dinero (cubierto por pruebas automáticas). Falta repetir todo en el Moto G22. Sprint 4 propuesto: ropa por título, HU-17 Pausa, HU-12 Ganancias offline, HU-07 Desgaste y HU-09 Prólogo. Hecho: ropa por título (en PR).
+- **En curso:** sprints 1, 2 y 3 terminados (PR 47 a 63) y sus pruebas manuales pasadas en el motorola edge 30 neo, salvo PM-06 sin dinero (cubierto por pruebas automáticas). Falta repetir todo en el Moto G22. Sprint 4 propuesto: ropa por título, HU-17 Pausa, HU-12 Ganancias offline, HU-07 Desgaste y HU-09 Prólogo. Hecho: ropa por título (PR 64). En curso: HU-12 Ganancias offline (en PR).
 - **Siguiente:** HU-17 Pausa y ciclo de vida. Revisar con la simulación (HU-15) si la distancia de los pedidos al azar necesita un tope. F0-05 y F0-06 siguen pendientes.
 - **Bloqueos:** ninguno.
 
 ## Bitácora
+
+### 15 dic 2026 (HU-12 Ganancias offline)
+
+- `OfflinePeriod` en `core/offline/` (tiempo pagable, tope de horas, hora que retrocede), gestor `Offline` y `Fleet.work_offline`, que corre al conductor con las mismas reglas que el juego activo en pasos de `[economy.offline_step_s]` 1 s con su propio tablero de pedidos. Al cargar la partida se paga el tiempo desde el guardado y sale la ventana "Mientras no estabas". Prueba: 1 h offline da lo mismo que 1 h en ticks de 0,1 s con margen menor al 5 %. Valor nuevo propuesto: `economy.offline_min_seconds` 60.
+- jhonnatan pidió al empezar alquilar un taxi de una gama y luego comprar el propio, con desgaste, mejoras y vivienda en el mapa. Decidió: taxis en el sprint 4 y mejoras y vivienda en el sprint 5.
 
 ### 15 dic 2026 (ropa por título)
 

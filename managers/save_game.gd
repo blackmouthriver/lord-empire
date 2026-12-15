@@ -70,8 +70,8 @@ func save_game() -> bool:
 	return storage.rename_slot(TEMP_SLOT, MAIN_SLOT)
 
 
-## Carga la partida más nueva que sirva y la aplica. Con ALL_DAMAGED no cambia nada: la escena
-## ofrece empezar de nuevo.
+## Carga la partida más nueva que sirva, la aplica y paga las ganancias offline desde que se
+## guardó. Con ALL_DAMAGED no cambia nada: la escena ofrece empezar de nuevo.
 func load_game() -> LoadOutcome:
 	var slots: Array[String] = [MAIN_SLOT]
 	slots.append_array(BACKUP_SLOTS)
@@ -164,6 +164,7 @@ func _pick_and_apply(found: Array[GameSnapshot], any_file: bool) -> LoadOutcome:
 			push_warning("Guardado %d descartado: valores no creíbles." % i)
 			continue
 		apply(candidate)
+		Offline.catch_up(candidate.saved_at, Services.clock.now_unix())
 		return LoadOutcome.LOADED if i == 0 else LoadOutcome.LOADED_BACKUP
 	return LoadOutcome.ALL_DAMAGED
 
