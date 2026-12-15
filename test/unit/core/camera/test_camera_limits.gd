@@ -1,0 +1,57 @@
+extends GdUnitTestSuite
+## Pruebas de CameraLimits: zoom con tope y cámara siempre dentro del mapa.
+
+const MAP: Rect2 = Rect2(0.0, 0.0, 2000.0, 3000.0)
+const VIEWPORT: Vector2 = Vector2(720.0, 1280.0)
+
+
+func test_clamp_zoom_respects_limits() -> void:
+	assert_float(CameraLimits.clamp_zoom(3.0, 0.5, 2.0)).is_equal(2.0)
+	assert_float(CameraLimits.clamp_zoom(0.1, 0.5, 2.0)).is_equal(0.5)
+	assert_float(CameraLimits.clamp_zoom(1.2, 0.5, 2.0)).is_equal(1.2)
+
+
+func test_min_zoom_to_fit_keeps_view_inside_map() -> void:
+	# 720 / 2000 = 0.36 y 1280 / 3000 = 0.4266...: manda el eje más ajustado.
+	var fit: float = CameraLimits.min_zoom_to_fit(VIEWPORT, MAP.size)
+	assert_float(fit).is_equal_approx(1280.0 / 3000.0, 0.0001)
+
+
+func test_center_inside_map_does_not_move() -> void:
+	var center: Vector2 = Vector2(1000.0, 1500.0)
+	assert_that(CameraLimits.clamp_center(center, VIEWPORT, 1.0, MAP)).is_equal(center)
+
+
+func test_center_is_pushed_back_at_the_edges() -> void:
+	var clamped: Vector2 = CameraLimits.clamp_center(Vector2(-500.0, 9000.0), VIEWPORT, 1.0, MAP)
+	assert_that(clamped).is_equal(Vector2(360.0, 2360.0))
+
+
+func test_zoomed_in_camera_can_go_closer_to_the_edge() -> void:
+	var clamped: Vector2 = CameraLimits.clamp_center(Vector2(0.0, 0.0), VIEWPORT, 2.0, MAP)
+	assert_that(clamped).is_equal(Vector2(180.0, 320.0))
+
+
+func test_view_larger_than_map_is_centered() -> void:
+	var small_map: Rect2 = Rect2(100.0, 100.0, 400.0, 400.0)
+	var clamped: Vector2 = CameraLimits.clamp_center(Vector2(0.0, 0.0), VIEWPORT, 1.0, small_map)
+	assert_that(clamped).is_equal(Vector2(300.0, 300.0))
+
+
+func test_visible_rect_never_leaves_the_map() -> void:
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = 1234
+	for i: int in 200:
+		var zoom: float = rng.randf_range(0.5, 2.0)
+		var wanted: Vector2 = Vector2(
+			rng.randf_range(-3000.0, 5000.0), rng.randf_range(-3000.0, 6000.0)
+		)
+		var center: Vector2 = CameraLimits.clamp_center(wanted, VIEWPORT, zoom, MAP)
+		var visible: Rect2 = CameraLimits.visible_rect(center, VIEWPORT, zoom)
+		assert_bool(MAP.grow(0.001).encloses(visible)).is_true()
+
+
+func test_pinch_zoom_follows_finger_distance() -> void:
+	assert_float(CameraLimits.pinch_zoom(1.0, 100.0, 200.0)).is_equal(2.0)
+	assert_float(CameraLimits.pinch_zoom(1.0, 200.0, 100.0)).is_equal(0.5)
+	assert_float(CameraLimits.pinch_zoom(1.5, 0.0, 100.0)).is_equal(1.5)

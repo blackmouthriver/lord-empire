@@ -4,6 +4,8 @@ Todas las decisiones del proyecto, la más nueva arriba. Las de arquitectura tie
 
 | Fecha | Decisión | Detalle |
 | --- | --- | --- |
+| 15 dic 2026 | Sprint 1 del MVP se adelanta; se empieza por HU-01 | Pedido de jhonnatan |
+| 15 dic 2026 | Mapas como grafo en JSON (`data/maps/`); autoload `World` para datos fijos y `Config` para leer `balance.json` | HU-01 |
 | 15 dic 2026 | Claude puede fusionar sus PR cuando el CI está en verde y avisa al hacerlo | ADR 0006 |
 | 15 dic 2026 | main sin protección técnica (GitHub Free privado): regla del equipo, todo por PR | ADR 0006 |
 | 15 dic 2026 | Orientación vertical, 720 × 1280 | ADR 0005 |
