@@ -101,3 +101,15 @@ func test_own_taxi_unlocks_fleet_cars() -> void:
 	assert_bool(Fleet.can_buy_car()).is_false()
 	Garage.buy_own_taxi()
 	assert_bool(Fleet.can_buy_car()).is_true()
+
+
+func test_block_key_says_what_is_missing() -> void:
+	GameState.money = BigNumber.from_float(_cost() - 1.0)
+	assert_str(Garage.own_taxi_block_key()).is_equal("CAR_BUY_BLOCK_MONEY")
+	GameState.money = BigNumber.from_float(_cost() * 2.0)
+	GameState.rent_debt = 5.0
+	assert_str(Garage.own_taxi_block_key()).is_equal("CAR_BUY_BLOCK_DEBT")
+	GameState.rent_debt = 0.0
+	assert_str(Garage.own_taxi_block_key()).is_empty()
+	assert_bool(Garage.buy_own_taxi()).is_true()
+	assert_str(Garage.own_taxi_block_key()).is_equal("CAR_BUY_BLOCK_NO_RENTAL")

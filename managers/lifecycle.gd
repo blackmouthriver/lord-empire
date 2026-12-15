@@ -9,6 +9,8 @@ extends Node
 const NOT_PAUSED: float = -1.0
 
 var _paused_at: float = NOT_PAUSED
+## true si el jugador tocó "Pausa" en Ajustes: al volver del segundo plano sigue en pausa.
+var _manual: bool = false
 
 
 func _ready() -> void:
@@ -20,9 +22,28 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_PAUSED:
 		pause_at(Services.clock.now_unix())
 		get_tree().paused = true
-	elif what == NOTIFICATION_APPLICATION_RESUMED:
+	elif what == NOTIFICATION_APPLICATION_RESUMED and not _manual:
 		get_tree().paused = false
 		resume_at(Services.clock.now_unix())
+
+
+## Comando: pausar el juego desde Ajustes. Se detienen el reloj del viaje y la simulación.
+func pause_game() -> void:
+	_manual = true
+	pause_at(Services.clock.now_unix())
+	get_tree().paused = true
+
+
+## Comando: seguir jugando tras la pausa de Ajustes. Devuelve las ganancias offline pagadas.
+func resume_game() -> float:
+	_manual = false
+	get_tree().paused = false
+	return resume_at(Services.clock.now_unix())
+
+
+## true si el jugador pausó el juego desde Ajustes.
+func is_manually_paused() -> bool:
+	return _manual
 
 
 ## true si el juego está en pausa por ir a segundo plano.

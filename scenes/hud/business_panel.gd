@@ -24,8 +24,12 @@ var _expanded: String = ""
 ## Negocio que se tocó en el mapa (HU-48): solo se muestra ese; vacío muestra todos.
 var _only: String = ""
 
+## Vuelve a armar el panel sin perder un toque (ver RefreshGate).
+var _gate: RefreshGate
+
 
 func _ready() -> void:
+	_gate = RefreshGate.attach(self, _refresh)
 	hide()
 	custom_minimum_size = PANEL_SIZE
 	var style: StyleBoxFlat = StyleBoxFlat.new()
@@ -74,7 +78,7 @@ func _show() -> void:
 
 func _refresh_if_open() -> void:
 	if visible:
-		_refresh()
+		_gate.request()
 
 
 func _refresh() -> void:

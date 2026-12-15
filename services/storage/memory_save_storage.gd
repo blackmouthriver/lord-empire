@@ -29,3 +29,8 @@ func rename_slot(from: String, to: String) -> bool:
 	slots[to] = slots[from]
 	slots.erase(from)
 	return true
+
+
+func remove_slot(slot: String) -> bool:
+	slots.erase(slot)
+	return true

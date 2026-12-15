@@ -55,6 +55,17 @@ func is_autosave_enabled() -> bool:
 	return _autosave_enabled
 
 
+## Comando: borrar la partida y sus respaldos para empezar de cero ("Empezar de nuevo" en
+## Ajustes). Apaga el guardado automático para que el juego no vuelva a escribirla al cerrarse.
+## false si algún archivo no se pudo borrar.
+func erase_all() -> bool:
+	set_autosave(false)
+	var ok: bool = true
+	for slot: String in [MAIN_SLOT, TEMP_SLOT] + BACKUP_SLOTS:
+		ok = storage.remove_slot(slot) and ok
+	return ok
+
+
 ## Comando: guardar ya. false si no se pudo escribir.
 func save_game() -> bool:
 	_since_save = 0.0

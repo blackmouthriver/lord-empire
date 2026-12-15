@@ -102,6 +102,20 @@ func can_buy_own_taxi() -> bool:
 	)
 
 
+## Por qué no se puede comprar el taxi propio ahora (clave de texto), o "" si se puede. Así el
+## botón desactivado dice qué falta en vez de no hacer nada.
+func own_taxi_block_key() -> String:
+	if not has_car() or GameState.car_owned:
+		return "CAR_BUY_BLOCK_NO_RENTAL"
+	if GameState.rent_debt > 0.0:
+		return "CAR_BUY_BLOCK_DEBT"
+	if Trips.has_active_trip():
+		return "CAR_BUY_BLOCK_TRIP"
+	if not GameState.money.is_greater_or_equal(own_taxi_cost()):
+		return "CAR_BUY_BLOCK_MONEY"
+	return ""
+
+
 ## Comando: comprar el taxi propio y devolver el alquilado. Se deja de pagar renta; el taxi
 ## llega nuevo y con el tanque lleno. false si no se puede.
 func buy_own_taxi() -> bool:

@@ -78,3 +78,25 @@ func test_follow_step_is_frame_rate_independent() -> void:
 	for i: int in 60:
 		at_60 = CameraLimits.follow_step(at_60, target, 1.0 / 60.0, 4.0)
 	assert_float(at_30.distance_to(at_60)).is_less(0.01)
+
+
+func test_usable_size_leaves_out_the_bars() -> void:
+	var usable: Vector2 = CameraLimits.usable_size(VIEWPORT, 148.0, 206.0)
+	assert_that(usable).is_equal(Vector2(720.0, 926.0))
+
+
+func test_usable_size_never_reaches_zero() -> void:
+	assert_float(CameraLimits.usable_size(VIEWPORT, 900.0, 900.0).y).is_equal(1.0)
+
+
+func test_inset_offset_moves_the_center_toward_the_bigger_bar() -> void:
+	# Abajo hay 58 px más que arriba: el centro sube 29 px de pantalla (14,5 de mundo con zoom 2).
+	var offset: Vector2 = CameraLimits.inset_offset(148.0, 206.0, 2.0)
+	assert_that(offset).is_equal(Vector2(0.0, 14.5))
+
+
+func test_edge_of_the_map_is_reachable_with_bars() -> void:
+	# Con la vista útil, el borde de arriba del mapa queda justo bajo la barra de arriba.
+	var usable: Vector2 = CameraLimits.usable_size(VIEWPORT, 148.0, 206.0)
+	var center: Vector2 = CameraLimits.clamp_center(Vector2(0.0, 0.0), usable, 1.0, MAP)
+	assert_that(center).is_equal(Vector2(360.0, 463.0))

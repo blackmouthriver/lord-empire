@@ -53,6 +53,9 @@ func _refresh() -> void:
 	%CarBuy.visible = not GameState.car_owned
 	%CarBuy.text = tr("CAR_BUY_OWN") % Garage.own_taxi_cost().to_short_string()
 	%CarBuy.disabled = not Garage.can_buy_own_taxi()
+	var block: String = Garage.own_taxi_block_key()
+	if not GameState.car_owned and not block.is_empty():
+		_info.text += "\n" + tr(block)
 	if GameState.rent_debt > 0.0:
 		_info.text += (
 			"\n" + tr("CAR_DEBT") % BigNumber.from_float(GameState.rent_debt).to_short_string()

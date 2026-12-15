@@ -14,7 +14,6 @@ var _toast_serial: int = 0
 var _districts_shown: bool = false
 
 @onready var _money_label: Label = %MoneyLabel
-@onready var _top_row: HBoxContainer = %Row
 @onready var _toast: Label = %Toast
 @onready var _reputation_label: Label = %ReputationLabel
 @onready var _fuel_label: Label = %FuelLabel
@@ -22,6 +21,7 @@ var _districts_shown: bool = false
 
 
 func _ready() -> void:
+	$Hud/TopBar.add_theme_stylebox_override("panel", HudLayout.bar_style())
 	EventBus.money_changed.connect(_on_money_changed)
 	_on_money_changed(GameState.money)
 	EventBus.route_not_found.connect(_on_route_not_found)
@@ -29,15 +29,15 @@ func _ready() -> void:
 	_on_reputation_changed(GameState.reputation)
 	EventBus.fuel_changed.connect(_on_fuel_changed)
 	EventBus.player_named.connect(_on_player_named)
-	var level_bar: LevelBar = %LevelBar
+	var nav: NavBar = %NavBar
 	var profile: ProfilePanel = %ProfilePanel
-	level_bar.profile_requested.connect(
+	nav.profile_requested.connect(
 		func() -> void:
 			_close_panels()
 			profile.open()
 	)
 	var car: CarPanel = %CarPanel
-	level_bar.taxi_requested.connect(
+	nav.taxi_requested.connect(
 		func() -> void:
 			_close_panels()
 			car.open()
@@ -66,7 +66,7 @@ func _ready() -> void:
 			upgrades.open_for(Company, "COMPANY_TITLE", "COMPANY_HINT")
 	)
 	CompanyLinks.wire(self, _close_panels, _show_toast)
-	level_bar.fleet_requested.connect(
+	nav.fleet_requested.connect(
 		func() -> void:
 			_close_panels()
 			fleet.open()
@@ -79,13 +79,13 @@ func _ready() -> void:
 			prologue.open()
 	)
 	var housing: HousingPanel = %HousingPanel
-	level_bar.home_requested.connect(
+	nav.home_requested.connect(
 		func() -> void:
 			_close_panels()
 			housing.open()
 	)
 	var rival: RivalPanel = %RivalPanel
-	level_bar.rival_requested.connect(
+	nav.rival_requested.connect(
 		func() -> void:
 			_close_panels()
 			rival.open()
@@ -119,7 +119,7 @@ func _ready() -> void:
 			)
 	)
 	var settings: SettingsPanel = %SettingsPanel
-	level_bar.settings_requested.connect(
+	nav.settings_requested.connect(
 		func() -> void:
 			_close_panels()
 			settings.open()
@@ -260,9 +260,9 @@ func _connect_today() -> void:
 ## Botones Barrios (HU-34, HU-35) y Negocios (HU-37). Barrios abre su panel; con los barrios
 ## pintados, los oculta.
 func _connect_districts() -> void:
-	var button: Button = %DistrictsButton
+	var nav: NavBar = %NavBar
+	var button: Button = nav.districts_button
 	var panel: DistrictsPanel = %DistrictsPanel
-	button.text = tr("DISTRICTS")
 	button.pressed.connect(
 		func() -> void:
 			if _districts_shown:
@@ -279,12 +279,8 @@ func _connect_districts() -> void:
 	EventBus.zones_paid.connect(
 		func(amount: float) -> void: _show_toast(tr("ZONES_PAID") % roundi(amount))
 	)
-	var routes: Button = %RoutesButton
-	routes.text = tr("ROUTES")
-	routes.toggled.connect(func(on: bool) -> void: EventBus.routes_view_toggled.emit(on))
-	var shops: Button = %ShopsButton
-	shops.text = tr("SHOPS")
-	shops.pressed.connect(
+	nav.routes_button.toggled.connect(func(on: bool) -> void: EventBus.routes_view_toggled.emit(on))
+	nav.shops_button.pressed.connect(
 		func() -> void:
 			_close_panels()
 			%BusinessPanel.open()
@@ -303,7 +299,8 @@ func _connect_districts() -> void:
 
 func _show_districts(shown: bool) -> void:
 	_districts_shown = shown
-	%DistrictsButton.text = tr("DISTRICTS_HIDE") if shown else tr("DISTRICTS")
+	var nav: NavBar = %NavBar
+	nav.districts_button.text = tr("DISTRICTS_HIDE") if shown else tr("DISTRICTS")
 	EventBus.districts_view_toggled.emit(shown)
 
 
@@ -332,7 +329,8 @@ func _add_benchmark_button() -> void:
 	button.pressed.connect(
 		func() -> void: get_tree().change_scene_to_file("res://spikes/rendimiento/benchmark.tscn")
 	)
-	_top_row.add_child(button)
+	var nav: NavBar = %NavBar
+	nav.add_map_button(button)
 
 
 ## Un momento del capítulo (HU-29): sus viñetas y, abajo, lo que costó la caída o el premio.

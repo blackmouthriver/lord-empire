@@ -17,8 +17,12 @@ const HINT_COLOR: Color = Color(0.7, 0.74, 0.82)
 
 var _rows: VBoxContainer
 
+## Vuelve a armar el panel sin perder un toque (ver RefreshGate).
+var _gate: RefreshGate
+
 
 func _ready() -> void:
+	_gate = RefreshGate.attach(self, _refresh)
 	hide()
 	custom_minimum_size = PANEL_SIZE
 	var style: StyleBoxFlat = StyleBoxFlat.new()
@@ -54,7 +58,7 @@ func open() -> void:
 
 func _refresh_if_open() -> void:
 	if visible:
-		_refresh()
+		_gate.request()
 
 
 func _refresh() -> void:

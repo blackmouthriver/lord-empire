@@ -77,3 +77,18 @@ func test_pause_does_not_make_the_ride_late() -> void:
 func test_game_stays_in_portrait() -> void:
 	var orientation: int = ProjectSettings.get_setting("display/window/handheld/orientation")
 	assert_int(orientation).is_equal(DisplayServer.SCREEN_PORTRAIT)
+
+
+func test_manual_pause_stops_the_game_until_resumed() -> void:
+	var order: Order = Order.new(1, 4, 9, 5)
+	order.time_limit_s = 60.0
+	GameState.active_trip = Trip.new(order, START)
+	_clock.advance(10.0)
+	Lifecycle.pause_game()
+	var paused_tree: bool = Lifecycle.get_tree().paused
+	_clock.advance(AWAY_S)
+	Lifecycle.resume_game()
+	assert_bool(paused_tree).is_true()
+	assert_bool(Lifecycle.get_tree().paused).is_false()
+	assert_bool(Lifecycle.is_manually_paused()).is_false()
+	assert_bool(GameState.active_trip.is_late(START + AWAY_S + 60.0)).is_false()

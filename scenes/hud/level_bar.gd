@@ -1,15 +1,11 @@
 class_name LevelBar
 extends PanelContainer
-## Barra de nivel bajo la barra superior: nivel, progreso de experiencia, hora y clima (HU-24)
-## y botones de taxi,
-## flotilla, vivienda, rival, perfil y ajustes.
+## Barra de nivel bajo la barra superior: nivel, progreso de experiencia, hora y clima (HU-24).
+## Los botones de secciones están en la barra de navegación de abajo (NavBar).
 
-signal taxi_requested
-signal profile_requested
-signal fleet_requested
-signal home_requested
-signal rival_requested
-signal settings_requested
+## Colores de la barra de experiencia: fondo claro para que se vea sobre la barra oscura.
+const XP_BACK_COLOR: Color = Color(0.28, 0.3, 0.36)
+const XP_FILL_COLOR: Color = Color(1.0, 0.8, 0.25)
 
 @onready var _level: Label = %LevelLabel
 @onready var _bar: ProgressBar = %XpBar
@@ -17,18 +13,9 @@ signal settings_requested
 
 
 func _ready() -> void:
-	%TaxiButton.text = tr("TAXI")
-	%TaxiButton.pressed.connect(func() -> void: taxi_requested.emit())
-	%ProfileButton.text = tr("PROFILE")
-	%ProfileButton.pressed.connect(func() -> void: profile_requested.emit())
-	%FleetButton.text = tr("FLEET")
-	%FleetButton.pressed.connect(func() -> void: fleet_requested.emit())
-	%HomeButton.text = tr("HOME")
-	%HomeButton.pressed.connect(func() -> void: home_requested.emit())
-	%RivalButton.text = tr("RIVAL")
-	%RivalButton.pressed.connect(func() -> void: rival_requested.emit())
-	%SettingsButton.text = tr("SETTINGS")
-	%SettingsButton.pressed.connect(func() -> void: settings_requested.emit())
+	add_theme_stylebox_override("panel", HudLayout.bar_style())
+	_bar.add_theme_stylebox_override("background", _bar_box(XP_BACK_COLOR))
+	_bar.add_theme_stylebox_override("fill", _bar_box(XP_FILL_COLOR))
 	EventBus.xp_changed.connect(_on_xp_changed)
 	_on_xp_changed(GameState.level, Progress.progress_ratio())
 	EventBus.game_hour_changed.connect(func(_hour: float) -> void: _update_clock())
@@ -51,3 +38,10 @@ func _update_clock() -> void:
 		condition = tr("WEATHER_RUSH")
 	var time: String = Weather.clock_text()
 	_clock.text = time if condition.is_empty() else tr("WEATHER_CLOCK") % [time, condition]
+
+
+func _bar_box(color: Color) -> StyleBoxFlat:
+	var box: StyleBoxFlat = StyleBoxFlat.new()
+	box.bg_color = color
+	box.set_corner_radius_all(8)
+	return box
