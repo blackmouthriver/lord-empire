@@ -7,10 +7,14 @@ Bitácora del proyecto. Al empezar una sesión se lee "Estado actual"; al termin
 - **Fase:** 0, fundación (15 dic 2026 a 3 ene 2027).
 - **Hecho:** repositorio con estructura, CI en verde, backlog del MVP, documentos de memoria, skills de Claude, prueba de rendimiento lista, modelo económico v1 (`docs/balance/modelo-economico.xlsx`) con todas las metas en OK.
 - **En curso:** sprints 1 y 2 terminados (PR 47 a 55) y sus pruebas manuales pasadas en el motorola edge 30 neo, salvo el caso del botón de gasolina sin dinero (PM-06), que falta confirmar. Falta repetir todo en el Moto G22. Sprint 3 en curso: cámara que sigue al taxi (PR 57), HU-10 Evolución del personaje (PR 58), HU-13 Guardar y cargar (PR 59), HU-11 Primer conductor (PR 60), HU-14 Idiomas (PR 61) y HU-15 Simulación de balance (en PR).
-- **Siguiente:** pruebas manuales del sprint 3 en el celular (PM-07, PM-10, PM-11 y el caso pendiente de PM-06) y planear el sprint 4. Revisar con la simulación (HU-15) si la distancia de los pedidos al azar (promedio mayor que las 6 cuadras del modelo) necesita un tope. F0-05 y F0-06 siguen pendientes.
+- **Siguiente:** planear el sprint 4. Queda sin probar en el celular el caso de PM-06 sin dinero. Revisar con la simulación (HU-15) si la distancia de los pedidos al azar (promedio mayor que las 6 cuadras del modelo) necesita un tope. F0-05 y F0-06 siguen pendientes.
 - **Bloqueos:** ninguno.
 
 ## Bitácora
+
+### 15 dic 2026 (pruebas manuales del sprint 3)
+
+- jhonnatan corrió las pruebas del sprint 3 en el motorola edge 30 neo y todo pasa: la barra de nivel avanza y sale confeti; el perfil muestra los datos; al cerrar y abrir se conservan dinero, nivel y nombre; se compra el segundo carro con $2.500; la celebración del primer conductor sale y el conductor gana dinero; al despedirlo desaparece; el inglés se mantiene al reabrir. PM-06 sin dinero sigue sin probar (siempre tuvo dinero). En sus capturas se veían dos paneles abiertos a la vez: ahora abrir uno cierra los otros.
 
 ### 15 dic 2026 (sprint 3)
 
