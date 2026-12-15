@@ -99,7 +99,11 @@ func test_repair_costs_money_and_resets_wear() -> void:
 	Garage.restore("compact", false, 0.0, 0.5, false)
 	GameState.money = BigNumber.from_float(1000.0)
 	var cost: float = Garage.repair_cost().to_float()
-	assert_float(cost).is_equal(ceilf(0.5 * Config.get_float("wear", "repair_cost")))
+	# El primo Toño (HU-41) repara más barato mientras no haya taller propio.
+	var full_cost: float = (
+		Config.get_float("wear", "repair_cost") * (1.0 - Family.repair_discount())
+	)
+	assert_float(cost).is_equal(ceilf(0.5 * full_cost))
 	assert_bool(Garage.repair()).is_true()
 	assert_float(GameState.wear).is_equal(0.0)
 	assert_float(GameState.money.to_float()).is_equal_approx(1000.0 - cost, 0.001)

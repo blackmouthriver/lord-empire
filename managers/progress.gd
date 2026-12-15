@@ -56,7 +56,8 @@ func stage_text(kind: String) -> String:
 
 func _on_trip_completed(_trip: Trip, _on_time: bool) -> void:
 	# La cama de la vivienda (HU-21) da un poco más de experiencia.
-	add_xp(Config.get_float("xp", "per_trip") * (1.0 + Housing.xp_bonus() - HomeLife.xp_penalty()))
+	var bonus: float = Housing.xp_bonus() - HomeLife.xp_penalty() + Family.xp_bonus()
+	add_xp(Config.get_float("xp", "per_trip") * (1.0 + bonus))
 
 
 func _announce_xp() -> void:

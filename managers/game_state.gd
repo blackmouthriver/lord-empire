@@ -101,6 +101,10 @@ var rival_shops: Dictionary[String, int] = {}
 ## los cambia Rentals.
 var rentals: Dictionary[String, RentalProperty] = {}
 var rentals_elapsed_s: float = 0.0
+## Familia (HU-41): día de la última visita a doña Rosa y segundos que le quedan a su bono.
+## Solo los cambia Family.
+var rosa_last_visit_day: int = -1
+var rosa_bonus_left_s: float = 0.0
 
 
 func add_money(amount: BigNumber) -> void:

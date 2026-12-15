@@ -18,6 +18,7 @@ static func wire(main: Node, close_panels: Callable, toast: Callable) -> void:
 	var rentals: RentalsPanel = main.get_node("%RentalsPanel")
 	var housing: HousingPanel = main.get_node("%HousingPanel")
 	housing.rentals_requested.connect(_opener(close_panels, rentals.open))
+	_wire_family(main, close_panels, toast)
 	EventBus.property_tapped.connect(
 		func(id: String) -> void:
 			close_panels.call()
@@ -82,6 +83,16 @@ static func wire(main: Node, close_panels: Callable, toast: Callable) -> void:
 		func(driver_name: String, tier: int) -> void:
 			var tier_name: String = _tr(Recruiting.tiers().name_key(tier))
 			toast.call(_tr("DRIVER_PROMOTED") % [driver_name, tier_name], LONG_TOAST_SECONDS)
+	)
+
+
+## La familia (HU-41) se abre desde el perfil.
+static func _wire_family(main: Node, close_panels: Callable, toast: Callable) -> void:
+	var family: FamilyPanel = main.get_node("%FamilyPanel")
+	var profile: ProfilePanel = main.get_node("%ProfilePanel")
+	profile.family_requested.connect(_opener(close_panels, family.open))
+	EventBus.rosa_visited.connect(
+		func() -> void: toast.call(_tr("FAMILY_ROSA_TOAST"), TOAST_SECONDS)
 	)
 
 
