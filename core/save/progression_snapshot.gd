@@ -2,8 +2,8 @@ class_name ProgressionSnapshot
 extends RefCounted
 ## Parte del guardado que agrega la fase 2 en adelante: marcador del rival (HU-23), tiempo de
 ## juego (HU-24), recompensa diaria y lingotes (HU-25), retos (HU-26), pasajeros (HU-28),
-## capítulos (HU-29), mejoras de la empresa (HU-31) y
-## la panadería (HU-32).
+## capítulos (HU-29), mejoras de la empresa (HU-31), la panadería (HU-32) y el dominio por
+## zonas (HU-35).
 ## GameSnapshot la escribe y la lee dentro del mismo diccionario.
 
 ## Marcador del día contra el rival: segundos del día y viajes de cada empresa.
@@ -32,6 +32,9 @@ var company_upgrades: Dictionary = {}
 var bakery_state: int = 0
 var bakery_loan_left: float = 0.0
 var bakery_pending_s: float = 0.0
+## Dominio por zonas (HU-35): ZoneBoard.to_dict() y segundos de ingreso sin pagar.
+var zone_board: Dictionary = {}
+var zone_pending_s: float = 0.0
 
 
 ## Agrega sus secciones al diccionario del guardado.
@@ -57,6 +60,7 @@ func write(into: Dictionary) -> void:
 	into["business"] = {
 		"bakery": bakery_state, "loan_left": bakery_loan_left, "pending_s": bakery_pending_s
 	}
+	into["zones"] = {"board": zone_board.duplicate(true), "pending_s": zone_pending_s}
 
 
 ## Lee sus secciones del guardado; false si alguna falta o está mal formada.
@@ -69,7 +73,20 @@ func read(data: Dictionary) -> bool:
 		and _read_chapters(GameSnapshot.section(data, "chapters"))
 		and _read_company(GameSnapshot.section(data, "company"))
 		and _read_business(GameSnapshot.section(data, "business"))
+		and _read_zones(GameSnapshot.section(data, "zones"))
 	)
+
+
+## Lee el dominio por zonas (HU-35); que calce con los barrios lo revisa Zones.
+func _read_zones(zones: Dictionary) -> bool:
+	var stored: Variant = zones.get("board")
+	var pending: Variant = zones.get("pending_s")
+	if not stored is Dictionary or not SaveFields.is_number(pending):
+		return false
+	var board: Dictionary = stored
+	zone_board = board.duplicate(true)
+	zone_pending_s = pending
+	return true
 
 
 ## Lee las mejoras de la empresa (HU-31); que los niveles tengan sentido lo revisa Company.

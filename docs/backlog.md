@@ -434,7 +434,7 @@ Como jugador quiero ver el mapa dividido en barrios de Ciudad de México con nom
 2. Un botón "Barrios" muestra el mapa con los barrios pintados y su nombre.
 3. El detalle de un pedido dice de qué barrio a qué barrio va.
 
-#### HU-35 Dominio por zonas · A · 12 h · Sprint 11
+#### HU-35 Dominio por zonas · A · 12 h · Sprint 11 · Hecha (PR 119)
 
 Como jugador quiero ganarle barrios a Salgado haciendo más viajes que él, para tener una meta de conquista e ingresos pasivos.
 

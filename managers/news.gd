@@ -26,6 +26,7 @@ func _ready() -> void:
 		func(_first: bool) -> void: push(Headline.new("NEWS_DRIVER_HIRED"))
 	)
 	EventBus.home_bought.connect(func(_id: String) -> void: push(Headline.new("NEWS_HOME_BOUGHT")))
+	EventBus.zone_owner_changed.connect(_on_zone_owner_changed)
 
 
 ## Noticiero vacío (partida nueva o al cargar).
@@ -89,3 +90,12 @@ func _on_rival_score(mine: int, theirs: int) -> void:
 func _on_leveled_up(_level: int, new_stage: bool) -> void:
 	if new_stage:
 		push(Headline.new("NEWS_NEW_TITLE", [Progress.stage_text("TITLE")]))
+
+
+## Barrio ganado o perdido (HU-35).
+func _on_zone_owner_changed(district: int, owner: int, previous: int) -> void:
+	var name_key: String = World.district_map.district(district).name_key
+	if owner == ZoneBoard.Owner.PLAYER:
+		push(Headline.new("NEWS_ZONE_WON", [tr(name_key)]))
+	elif previous == ZoneBoard.Owner.PLAYER:
+		push(Headline.new("NEWS_ZONE_LOST", [tr(name_key)]))

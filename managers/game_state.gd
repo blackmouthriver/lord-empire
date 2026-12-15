@@ -78,6 +78,10 @@ var company_upgrades: Dictionary = {}
 var bakery_state: int = 0
 var bakery_loan_left: float = 0.0
 var bakery_pending_s: float = 0.0
+## Dominio por zonas (HU-35): viajes por barrio y dueños; segundos de ingreso sin pagar. Solo
+## los cambia Zones.
+var zone_board: ZoneBoard = null
+var zone_pending_s: float = 0.0
 
 
 func add_money(amount: BigNumber) -> void:

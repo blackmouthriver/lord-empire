@@ -155,6 +155,7 @@ func _on_took_order(order: Order, path: Array[int], taxi: RivalTaxi) -> void:
 func _on_delivered(_net: float, taxi: RivalTaxi) -> void:
 	if taxi.walker != null:
 		taxi.rest_position = taxi.walker.position_at(taxi.walker.total_cost())
+		EventBus.rival_delivered.emit(taxi.rest_position)
 	GameState.rival_score.add_rival_trip()
 	_emit_score()
 

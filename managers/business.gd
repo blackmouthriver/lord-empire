@@ -60,14 +60,15 @@ func choose(choice: BakeryRules.Choice) -> bool:
 	return true
 
 
-## Avanza seconds de juego: con la panadería abierta, paga lo acumulado cada pay_every_s.
+## Avanza seconds de juego: con la panadería abierta, paga lo acumulado cada pay_every_s
+## (más si su barrio es del jugador, HU-35).
 func advance(seconds: float) -> void:
 	if _rules == null or GameState.bakery_state != BakeryRules.State.OPEN:
 		return
 	GameState.bakery_pending_s += maxf(seconds, 0.0)
 	if GameState.bakery_pending_s < _rules.pay_every_s:
 		return
-	var amount: float = _rules.income(GameState.bakery_pending_s)
+	var amount: float = _rules.income(GameState.bakery_pending_s) * Zones.bakery_factor()
 	GameState.bakery_pending_s = 0.0
 	var had_loan: bool = GameState.bakery_loan_left > 0.0
 	var parts: Array[float] = BakeryRules.split(

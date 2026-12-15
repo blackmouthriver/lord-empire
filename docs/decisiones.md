@@ -4,6 +4,7 @@ Todas las decisiones del proyecto, la más nueva arriba. Las de arquitectura tie
 
 | Fecha | Decisión | Detalle |
 | --- | --- | --- |
+| 15 dic 2026 | Dominio por zonas (HU-35): ventana de 3 días de juego, $20 por minuto por barrio propio, panadería × 1,5 si Roma es del jugador; con empate se queda el dueño anterior. | Propuesto por Claude, sin confirmar. El ingreso cuenta solo con el juego abierto (como la panadería). |
 | 15 dic 2026 | Barrios (HU-34): 6 barrios rectangulares de CDMX (Polanco, Juárez, Condesa, Roma, Doctores, Centro) en `data/city/districts.json`. | El botón Barrios va abajo a la derecha porque la barra de botones ya no tiene espacio. Propuesto por Claude, sin confirmar. |
 | 15 dic 2026 | Fase 3 en 4 sprints (HU-34 a HU-45): barrios y dominio por zonas, central de despacho, negocios de barrio y ciudad con gerentes, propiedades para arrendar, familia (doña Rosa, Valeria, Toño), trampas de Salgado, capítulos 3 y 4 con sus duelos y garaje de colección. Se siguen encadenando los sprints y las pruebas manuales van al final de la fase. | Propuesta de Claude a partir del documento de diseño v4. |
 | 15 dic 2026 | Guerra de precios del capítulo 2: 2 días de juego, pedidos × 0,8 de pago y × 0,7 de espera (`[price_war]`); cuentan viajes del jugador y sus conductores contra los de Salgado; premio $5.000 + 20 lingotes; revancha a los 3 viajes. | Valores y textos propuestos por Claude, sin confirmar; revisar el balance con las pruebas manuales. |
