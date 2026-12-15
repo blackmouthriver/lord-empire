@@ -4,6 +4,7 @@ Todas las decisiones del proyecto, la más nueva arriba. Las de arquitectura tie
 
 | Fecha | Decisión | Detalle |
 | --- | --- | --- |
+| 15 dic 2026 | Pasajeros recurrentes: Aurelio (nivel 2: $150, $300, $800 + 3 lingotes) y Camila (nivel 4: $200, $400, $1.000 + 3 lingotes) en `data/story/passengers.json`; un viaje especial cada `[passengers.trips_between]` 6 viajes, paga × 1,5 y dura × 2; solo el jugador lo toma. Guardado versión 13. | Textos y nombres propuestos por Claude, sin confirmar. |
 | 15 dic 2026 | Noticiero: cinta abajo de la pantalla con hasta `[news.max_queued]` 5 noticias en cola y 6 titulares de relleno; corre a 140 px/s. Textos de los titulares propuestos por Claude, sin confirmar | HU-27 |
 | 15 dic 2026 | Retos diarios: 3 por día de calendario de 6 tipos en `[challenges]` (8-15 viajes $300; 2-4 con lluvia $400; 5-10 a tiempo $300; ganar $500-1.500 $250 + 1 lingote; 3-6 viajes de ventaja sobre Salgado $500 + 1 lingote; 10-30 viajes de conductores $400), elegidos con semilla del día; premios y meta de dinero +100 % por etapa. Guardado versión 12. Valores propuestos, sin confirmar | HU-26 |
 | 15 dic 2026 | Recompensa diaria: racha de 7 días ($100, 150, 200, 300, 400, 600 y $1.000 + 5 lingotes) en `[daily_reward]`; el dinero crece +100 % por etapa (`stage_bonus` 1); el día cambia a la medianoche local; saltarse un día reinicia la racha; con el reloj atrasado no se entrega nada. Guardado versión 11. Valores propuestos, sin confirmar | HU-25 |

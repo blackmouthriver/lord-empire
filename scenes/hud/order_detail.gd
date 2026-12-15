@@ -40,6 +40,9 @@ func _on_order_tapped(order_id: int) -> void:
 		return
 	_order_id = order_id
 	var order: Order = info.order
+	_title.text = tr("ORDER_DETAIL_TITLE")
+	if order.is_special():
+		_title.text = tr("ORDER_SPECIAL_TITLE") % Passengers.passenger_name(order)
 	_route.text = (
 		tr("ORDER_DETAIL_ROUTE") % [_corner_name(order.origin), _corner_name(order.destination)]
 	)

@@ -6,7 +6,7 @@ extends RefCounted
 ## Los límites (dinero creíble, gasolina dentro del tanque...) los revisa SaveSanity.
 
 ## Versión actual del formato. Si cambia, se agrega un paso en SaveMigrator.
-const VERSION: int = 12
+const VERSION: int = 13
 
 var saved_at: float = 0.0
 var money: BigNumber = BigNumber.zero()
@@ -42,24 +42,13 @@ var home_rent_debt: float = 0.0
 var home_upgrades: Dictionary = {}
 ## Historia (HU-09).
 var prologue_seen: bool = false
-## Marcador del día contra el rival (HU-23): segundos del día y viajes de cada empresa.
-var rival_elapsed_s: float = 0.0
-var rival_player_trips: int = 0
-var rival_trips: int = 0
-## Segundos de juego activo (HU-24): de aquí salen la hora y el clima.
-var game_time_s: float = 0.0
-## Recompensa diaria y lingotes (HU-25).
-var daily_last_day: int = -1
-var daily_streak: int = 0
-var gold_bars: int = 0
-## Retos diarios (HU-26): día y retos como diccionarios ({id, target, progress, claimed}).
-var challenges_day: int = -1
-var challenges: Array[Dictionary] = []
+## Lo de la fase 2 en adelante: rival, hora, premios, retos y pasajeros.
+var extra: ProgressionSnapshot = ProgressionSnapshot.new()
 
 
 ## Diccionario para guardar. now sirve para guardar cuánto lleva el viaje en curso.
 func to_dict(now: float) -> Dictionary:
-	return {
+	var result: Dictionary = {
 		SaveMigrator.VERSION_KEY: VERSION,
 		"saved_at": now,
 		"money": money.to_dict(),
@@ -74,21 +63,6 @@ func to_dict(now: float) -> Dictionary:
 		"trip": _trip_or_null(now),
 		"fleet": _fleet_to_dict(),
 		"story": {"prologue_seen": prologue_seen},
-		"rival":
-		{
-			"elapsed_s": rival_elapsed_s,
-			"player_trips": rival_player_trips,
-			"rival_trips": rival_trips,
-		},
-		"world": {"game_time_s": game_time_s},
-		"rewards":
-		{
-			"daily_last_day": daily_last_day,
-			"daily_streak": daily_streak,
-			"gold": gold_bars,
-			"challenges_day": challenges_day,
-			"challenges": challenges.duplicate(true),
-		},
 		"home":
 		{
 			"id": home_id,
@@ -106,6 +80,8 @@ func to_dict(now: float) -> Dictionary:
 			"upgrades": taxi_upgrades.duplicate(),
 		},
 	}
+	extra.write(result)
+	return result
 
 
 ## Hora de la grúa gratis, o null si nunca se usó (JSON no guarda infinito).
@@ -127,62 +103,22 @@ static func from_dict(data: Dictionary, now: float) -> GameSnapshot:
 	var snapshot: GameSnapshot = GameSnapshot.new()
 	if not snapshot._read_player(data) or not snapshot._read_trip(data.get("trip"), now):
 		return null
-	var fleet: Dictionary = _section(data, "fleet")
-	var car: Dictionary = _section(data, "car")
-	var home: Dictionary = _section(data, "home")
-	var seen: Variant = _section(data, "story").get("prologue_seen")
+	var fleet: Dictionary = section(data, "fleet")
+	var car: Dictionary = section(data, "car")
+	var home: Dictionary = section(data, "home")
+	var seen: Variant = section(data, "story").get("prologue_seen")
 	if not snapshot._read_fleet(fleet) or not snapshot._read_car(car):
 		return null
 	if not snapshot._read_home(home) or not seen is bool:
 		return null
-	if not snapshot._read_rival(_section(data, "rival"), _section(data, "world")):
-		return null
-	if not snapshot._read_rewards(_section(data, "rewards")):
+	if not snapshot.extra.read(data):
 		return null
 	snapshot.prologue_seen = seen
 	return snapshot
 
 
-## Lee la racha diaria, los lingotes (HU-25) y los retos (HU-26); false si están mal formados.
-## Cada reto lo revisa después ChallengeCatalog.restore.
-func _read_rewards(rewards: Dictionary) -> bool:
-	var numbers: Dictionary[String, float] = _read_numbers(
-		rewards, ["daily_last_day", "daily_streak", "gold", "challenges_day"]
-	)
-	var list: Variant = rewards.get("challenges")
-	if numbers.is_empty() or not list is Array:
-		return false
-	daily_last_day = int(numbers["daily_last_day"])
-	daily_streak = int(numbers["daily_streak"])
-	gold_bars = int(numbers["gold"])
-	challenges_day = int(numbers["challenges_day"])
-	var stored: Array = list
-	for item: Variant in stored:
-		if not item is Dictionary:
-			return false
-		challenges.append(item)
-	return true
-
-
-## Lee el marcador del rival (HU-23) y el tiempo de juego (HU-24); false si están mal formados.
-func _read_rival(rival: Dictionary, world: Dictionary) -> bool:
-	var numbers: Dictionary[String, float] = _read_numbers(
-		rival, ["elapsed_s", "player_trips", "rival_trips"]
-	)
-	if numbers.is_empty():
-		return false
-	var time: Dictionary[String, float] = _read_numbers(world, ["game_time_s"])
-	if time.is_empty():
-		return false
-	game_time_s = time["game_time_s"]
-	rival_elapsed_s = numbers["elapsed_s"]
-	rival_player_trips = int(numbers["player_trips"])
-	rival_trips = int(numbers["rival_trips"])
-	return true
-
-
 ## Sección data[key] como diccionario; vacío si falta o no es un diccionario.
-static func _section(data: Dictionary, key: String) -> Dictionary:
+static func section(data: Dictionary, key: String) -> Dictionary:
 	var stored: Variant = data.get(key)
 	return stored if stored is Dictionary else {}
 
@@ -193,7 +129,11 @@ func _read_home(home: Dictionary) -> bool:
 	var stored_owned: Variant = home.get("owned")
 	var stored_debt: Variant = home.get("rent_debt")
 	var stored_upgrades: Variant = home.get("upgrades")
-	if not stored_id is String or not stored_owned is Array or not _is_number(stored_debt):
+	if (
+		not stored_id is String
+		or not stored_owned is Array
+		or not SaveFields.is_number(stored_debt)
+	):
 		return false
 	if not stored_upgrades is Dictionary:
 		return false
@@ -211,7 +151,7 @@ func _read_home(home: Dictionary) -> bool:
 
 ## Lee el taxi (modelo, renta y desgaste); false si está mal formado.
 func _read_car(car: Dictionary) -> bool:
-	var numbers: Dictionary[String, float] = _read_numbers(car, ["wear", "rent_debt"])
+	var numbers: Dictionary[String, float] = SaveFields.numbers(car, ["wear", "rent_debt"])
 	var model: Variant = car.get("model")
 	var owned: Variant = car.get("owned")
 	var stored_broken: Variant = car.get("broken")
@@ -232,7 +172,7 @@ func _read_car(car: Dictionary) -> bool:
 
 ## Lee dinero, nombre, nivel, taxi, reputación y gasolina; false si algo está mal formado.
 func _read_player(data: Dictionary) -> bool:
-	var numbers: Dictionary[String, float] = _read_numbers(
+	var numbers: Dictionary[String, float] = SaveFields.numbers(
 		data, ["saved_at", "level", "xp", "taxi_node", "reputation", "fuel"]
 	)
 	var money_data: Variant = data.get("money")
@@ -241,7 +181,7 @@ func _read_player(data: Dictionary) -> bool:
 	var tow_at: Variant = data.get("last_free_tow_at")
 	if numbers.is_empty() or not money_data is Dictionary or not stored_name is String:
 		return false
-	if not stored_stranded is bool or not (tow_at == null or _is_number(tow_at)):
+	if not stored_stranded is bool or not (tow_at == null or SaveFields.is_number(tow_at)):
 		return false
 	var money_dict: Dictionary = money_data
 	var money_value: BigNumber = _read_money(money_dict)
@@ -286,7 +226,7 @@ func _read_fleet(fleet: Dictionary) -> bool:
 	var cars: Variant = fleet.get("cars")
 	var hired_before: Variant = fleet.get("hired_before")
 	var list: Variant = fleet.get("drivers")
-	if not _is_number(cars) or not hired_before is bool or not list is Array:
+	if not SaveFields.is_number(cars) or not hired_before is bool or not list is Array:
 		return false
 	var cars_value: float = cars
 	fleet_cars = int(cars_value)
@@ -317,7 +257,7 @@ static func _trip_to_dict(active: Trip, now: float) -> Dictionary:
 
 
 static func _trip_from_dict(data: Dictionary, now: float) -> Trip:
-	var numbers: Dictionary[String, float] = _read_numbers(
+	var numbers: Dictionary[String, float] = SaveFields.numbers(
 		data,
 		["order_id", "origin", "destination", "distance", "time_limit_s", "phase", "elapsed_s"]
 	)
@@ -344,28 +284,7 @@ static func _trip_from_dict(data: Dictionary, now: float) -> Trip:
 
 
 static func _read_money(data: Dictionary) -> BigNumber:
-	var numbers: Dictionary[String, float] = _read_numbers(data, ["m", "e"])
+	var numbers: Dictionary[String, float] = SaveFields.numbers(data, ["m", "e"])
 	if numbers.is_empty():
 		return null
 	return BigNumber.new(numbers["m"], int(numbers["e"]))
-
-
-## Lee las llaves como números finitos; vacío si alguna falta o no es número.
-static func _read_numbers(data: Dictionary, keys: Array[String]) -> Dictionary[String, float]:
-	var result: Dictionary[String, float] = {}
-	for key: String in keys:
-		var raw: Variant = data.get(key)
-		if not _is_number(raw):
-			return {}
-		var number: float = raw
-		result[key] = number
-	return result
-
-
-static func _is_number(value: Variant) -> bool:
-	if value is int:
-		return true
-	if value is float:
-		var number: float = value
-		return is_finite(number)
-	return false

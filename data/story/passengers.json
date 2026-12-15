@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "passengers": [
+    {
+      "id": "aurelio",
+      "name_key": "PASSENGER_AURELIO",
+      "unlock_level": 2,
+      "steps": [
+        {"line": "PASSENGER_AURELIO_1", "money": 150},
+        {"line": "PASSENGER_AURELIO_2", "money": 300},
+        {"line": "PASSENGER_AURELIO_3", "money": 800, "gold": 3}
+      ]
+    },
+    {
+      "id": "camila",
+      "name_key": "PASSENGER_CAMILA",
+      "unlock_level": 4,
+      "steps": [
+        {"line": "PASSENGER_CAMILA_1", "money": 200},
+        {"line": "PASSENGER_CAMILA_2", "money": 400},
+        {"line": "PASSENGER_CAMILA_3", "money": 1000, "gold": 3}
+      ]
+    }
+  ]
+}

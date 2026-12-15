@@ -37,6 +37,17 @@ func try_spawn(now: float) -> Order:
 	return order
 
 
+## Crea un pedido ya mismo, sin esperar el turno ni mirar el tope (para pedidos especiales,
+## HU-28). null si no hay viajes posibles. No cambia el turno de los pedidos normales.
+func spawn_extra(now: float) -> Order:
+	var order: Order = _generator.generate(_next_id, now)
+	if order == null:
+		return null
+	_next_id += 1
+	_orders.insert(order)
+	return order
+
+
 ## Cambia cómo salen los pedidos nuevos (clima). El turno ya agendado no cambia.
 func set_conditions(conditions: OrderConditions) -> void:
 	_conditions = conditions if conditions != null else OrderConditions.new()

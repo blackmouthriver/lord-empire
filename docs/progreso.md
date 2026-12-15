@@ -7,10 +7,14 @@ Bitácora del proyecto. Al empezar una sesión se lee "Estado actual"; al termin
 - **Fase:** 0, fundación (15 dic 2026 a 3 ene 2027).
 - **Hecho:** repositorio con estructura, CI en verde, backlog del MVP, documentos de memoria, skills de Claude, prueba de rendimiento lista, modelo económico v1 (`docs/balance/modelo-economico.xlsx`) con todas las metas en OK.
 - **En curso:** sprints 1 a 4 terminados (PR 47 a 73) y sus pruebas manuales pasadas en el motorola edge 30 neo (la agencia de alquiler no se vio en el celular porque la partida ya tenía taxi). Falta repetir todo en el Moto G22. Sprint 5: precios nuevos y barra de nivel en dos filas (PR 75 fusionado), HU-22 Flotilla (PR 76), HU-20 Mejoras del taxi (PR 77) fusionadas; HU-21 Vivienda (PR 78) fusionadas y probadas en el celular.
-- **Siguiente:** fase 2 (Rival), sprints 7 y 8 hechos (HU-23 a HU-27); sigue el sprint 9 (HU-28 a HU-30). jhonnatan pidió encadenar los sprints y hacer las pruebas manuales al final de la fase; deja sus sugerencias para el final de todas las fases. F0-05 y F0-06 siguen pendientes.
+- **Siguiente:** fase 2 (Rival), sprints 7 y 8 hechos (HU-23 a HU-27) y HU-28 hecha; sigue HU-29 y HU-30 (sprint 9). jhonnatan pidió encadenar los sprints y hacer las pruebas manuales al final de la fase; deja sus sugerencias para el final de todas las fases. F0-05 y F0-06 siguen pendientes.
 - **Bloqueos:** ninguno.
 
 ## Bitácora
+
+### 15 dic 2026 (HU-28 Pasajeros recurrentes)
+
+- `Order` ahora puede ser especial (`passenger_id`, `story_step`); `PassengerStory` y `PassengerBook` en `core/story/` leen `data/story/passengers.json`: Aurelio (desde nivel 2) y Camila (desde nivel 4), 3 viajes cada uno con su frase y premio. Autoload `Passengers`: cada `[passengers.trips_between]` 6 viajes sale el siguiente viaje especial (estrella dorada en el mapa, paga × 1,5, dura × 2); el rival y los conductores no lo toman. Al terminarlo sale un diálogo con la frase y el premio. Guardado v13: los campos de progresión pasan a `ProgressionSnapshot` (y `SaveFields`) para que `GameSnapshot` no pase de 400 líneas. Arreglo: el noticiero reinicia líder y hora pico al empezar. Textos de los pasajeros propuestos por Claude. 523 pruebas.
 
 ### 15 dic 2026 (HU-27 Noticiero)
 

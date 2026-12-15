@@ -430,5 +430,10 @@
       "NEWS_FILLER_6"
     ],
     "scroll_speed": 140
+  },
+  "passengers": {
+    "trips_between": 6,
+    "pay_factor": 1.5,
+    "expire_factor": 2.0
   }
 }

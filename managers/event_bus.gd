@@ -158,3 +158,9 @@ signal challenges_changed
 ## Se cumplió un reto del día (falta cobrarlo).
 @warning_ignore("unused_signal")
 signal challenge_completed(challenge: Challenge)
+## Apareció el viaje especial de un pasajero recurrente (HU-28).
+@warning_ignore("unused_signal")
+signal passenger_waiting(order: Order)
+## Se terminó el viaje especial step (desde 0) del pasajero id y dejó reward.
+@warning_ignore("unused_signal")
+signal passenger_trip_done(id: String, step: int, reward: Reward)

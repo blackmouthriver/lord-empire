@@ -13,6 +13,9 @@ var time_limit_s: float
 var created_at: float
 ## Momento (hora del reloj del juego) en que el pedido sin aceptar desaparece.
 var expires_at: float
+## Pasajero recurrente (HU-28): id del pasajero y paso de su historia; "" si es un pedido normal.
+var passenger_id: String = ""
+var story_step: int = -1
 
 
 func _init(p_id: int, p_origin: int, p_destination: int, p_distance: int) -> void:
@@ -20,6 +23,11 @@ func _init(p_id: int, p_origin: int, p_destination: int, p_distance: int) -> voi
 	origin = p_origin
 	destination = p_destination
 	distance = p_distance
+
+
+## true si es el viaje especial de un pasajero recurrente (con estrella).
+func is_special() -> bool:
+	return not passenger_id.is_empty()
 
 
 ## true si ya venció en el momento now.
