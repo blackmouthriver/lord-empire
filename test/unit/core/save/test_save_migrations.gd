@@ -84,3 +84,10 @@ func test_v8_to_v9_starts_the_rival_score_at_zero() -> void:
 	assert_int(migrated["rival"]["player_trips"]).is_equal(0)
 	assert_int(migrated["rival"]["rival_trips"]).is_equal(0)
 	assert_bool(original.has("rival")).is_false()
+
+
+func test_v9_to_v10_starts_game_time_at_zero() -> void:
+	var original: Dictionary = {"version": 9}
+	var migrated: Dictionary = SaveMigrations.v9_to_v10(original)
+	assert_float(migrated["world"]["game_time_s"]).is_equal(0.0)
+	assert_bool(original.has("world")).is_false()

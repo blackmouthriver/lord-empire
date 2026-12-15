@@ -195,3 +195,12 @@ func test_rival_score_round_trip_and_bad_type() -> void:
 	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()
 	data.erase("rival")
 	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()
+
+
+func test_game_time_round_trip_and_bad_type() -> void:
+	var shot: GameSnapshot = _snapshot()
+	shot.game_time_s = 4321.0
+	var data: Dictionary = _through_json(shot.to_dict(1000.0))
+	assert_float(GameSnapshot.from_dict(data, 0.0).game_time_s).is_equal(4321.0)
+	data["world"]["game_time_s"] = "tarde"
+	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()

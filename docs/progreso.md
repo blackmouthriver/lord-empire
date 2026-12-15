@@ -12,6 +12,10 @@ Bitácora del proyecto. Al empezar una sesión se lee "Estado actual"; al termin
 
 ## Bitácora
 
+### 15 dic 2026 (HU-24 Lluvia y hora pico)
+
+- `WeatherRules` y `WeatherState` en `core/weather/`: hora del día desde el tiempo de juego, aguacero por día con semilla y aviso, hora pico de 7 a 9 y de 17 a 19 solo en las avenidas (columna 4 y fila 8). `CityGraph.apply_street_factors` cambia los pesos desde el original; `OrderConditions` en el tablero (con lluvia: pedidos cada 0,7 del intervalo, pago y tiempo × 1,3). Autoload `Weather`, el día empieza a las 10:00; Fleet y Rivals olvidan sus rutas al cambiar el clima. Hora y clima en la barra de nivel, lluvia con partículas de CPU y tono oscuro, avenidas en rojo en hora pico, aviso antes de llover. Guardado versión 10 con el tiempo de juego (el clima se calcula, no se guarda). Simulación: taxi propio minuto 16,5, primera contratación minuto 35,0, 67 de 900 minutos con lluvia. 464 pruebas.
+
 ### 15 dic 2026 (HU-23 Grupo Salgado en la calle)
 
 - Fase 2 refinada en `docs/backlog.md` (HU-23 a HU-33, sprints 7 a 10, issues 83 a 93). `RivalPersonality`, `RivalScore` y `RivalRules` en `core/rival/`; `DriverAgent.order_filter`; `MapPaths` compartido con Fleet. Autoload `Rivals`: taxis morados de Grupo Salgado (1, 1, 2, 2, 3, 3 por etapa) que salen después del prólogo, solo miran pedidos con 8 s en el tablero, avisan al llevarse uno y llevan el marcador del día (día de juego de 10 min). Botón y panel "Rival". Guardado versión 9. La simulación incluye al rival: taxi propio minuto 17,1 y primera contratación minuto 37,8 (meta 25 a 40); Salgado hace 511 viajes en 30 días. 440 pruebas.

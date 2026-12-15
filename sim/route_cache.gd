@@ -22,3 +22,8 @@ func find(from_node: int, to_node: int) -> Route:
 ## Cuántas rutas hay guardadas.
 func size() -> int:
 	return _routes.size()
+
+
+## Olvida las rutas guardadas (por ejemplo, al cambiar el peso de las calles por el clima).
+func clear() -> void:
+	_routes.clear()

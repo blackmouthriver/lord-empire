@@ -15,6 +15,8 @@ func _ready() -> void:
 	if _personality == null:
 		push_error("La personalidad del rival en config/balance.json no es válida.")
 	EventBus.sim_ticked.connect(advance)
+	# Con lluvia u hora pico cambian los pesos: las rutas guardadas ya no sirven.
+	EventBus.weather_changed.connect(func(_rain: bool, _rush: bool) -> void: _routes.clear())
 	EventBus.trip_completed.connect(func(_trip: Trip, _on_time: bool) -> void: _player_trip())
 	EventBus.driver_delivered.connect(
 		func(_amount: BigNumber, _at: Vector2) -> void: _player_trip()

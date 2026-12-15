@@ -10,6 +10,8 @@ var _rules: OrderRules
 var _orders: OrderQueue = OrderQueue.new()
 var _next_spawn_at: float
 var _next_id: int = 1
+## Cambios del clima para los pedidos nuevos (HU-24).
+var _conditions: OrderConditions = OrderConditions.new()
 
 
 func _init(generator: OrderGenerator, rules: OrderRules, start_time: float) -> void:
@@ -23,15 +25,21 @@ func _init(generator: OrderGenerator, rules: OrderRules, start_time: float) -> v
 func try_spawn(now: float) -> Order:
 	if now < _next_spawn_at:
 		return null
-	_next_spawn_at = now + _rules.spawn_interval_s
+	_next_spawn_at = now + _rules.spawn_interval_s * _conditions.spawn_factor
 	if _orders.size() >= _rules.max_visible:
 		return null
 	var order: Order = _generator.generate(_next_id, now)
 	if order == null:
 		return null
+	_conditions.apply(order)
 	_next_id += 1
 	_orders.insert(order)
 	return order
+
+
+## Cambia cómo salen los pedidos nuevos (clima). El turno ya agendado no cambia.
+func set_conditions(conditions: OrderConditions) -> void:
+	_conditions = conditions if conditions != null else OrderConditions.new()
 
 
 ## Quita los pedidos vencidos y los devuelve.

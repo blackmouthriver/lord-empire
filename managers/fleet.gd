@@ -15,6 +15,8 @@ var _routes: RouteCache = null
 
 func _ready() -> void:
 	EventBus.sim_ticked.connect(advance)
+	# Con lluvia u hora pico cambian los pesos: las rutas guardadas ya no sirven.
+	EventBus.weather_changed.connect(func(_rain: bool, _rush: bool) -> void: _routes.clear())
 	start()
 
 

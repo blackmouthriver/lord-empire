@@ -21,6 +21,7 @@ func start(rng: RandomNumberGenerator) -> void:
 	var rules: OrderRules = OrderRules.from_dict(Config.get_section("orders"))
 	var generator: OrderGenerator = OrderGenerator.new(World.city_graph, rules, rng)
 	GameState.order_board = OrderBoard.new(generator, rules, Services.clock.now_unix())
+	Weather.apply_to_board(GameState.order_board)
 
 
 ## Vence los pedidos viejos y crea uno nuevo si ya toca.

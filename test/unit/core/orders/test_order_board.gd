@@ -122,3 +122,21 @@ func test_remaining_ratio_counts_down() -> void:
 	assert_float(order.remaining_ratio(clock.now_unix())).is_equal(0.5)
 	clock.advance(100.0)
 	assert_float(order.remaining_ratio(clock.now_unix())).is_equal(0.0)
+
+
+func test_conditions_change_rate_and_pay_of_new_orders() -> void:
+	var clock: FakeClock = FakeClock.new(START)
+	var board: OrderBoard = _board(clock)
+	board.set_conditions(OrderConditions.new(0.5, 2.0, 1.0))
+	clock.advance(8.0)
+	var order: Order = board.try_spawn(clock.now_unix())
+	assert_float(order.pay.to_float()).is_equal((20.0 + 8.0 * order.distance) * 2.0)
+	# El siguiente sale a la mitad del intervalo.
+	clock.advance(4.0)
+	assert_object(board.try_spawn(clock.now_unix())).is_not_null()
+	# Sin condiciones vuelve el intervalo normal (el turno ya agendado no cambia).
+	board.set_conditions(null)
+	clock.advance(4.0)
+	assert_object(board.try_spawn(clock.now_unix())).is_not_null()
+	clock.advance(4.0)
+	assert_object(board.try_spawn(clock.now_unix())).is_null()

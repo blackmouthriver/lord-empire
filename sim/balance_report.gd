@@ -26,6 +26,8 @@ var max_drivers: int = 0
 var rival_trips: int = 0
 var max_rival_taxis: int = 0
 var active_minutes: float = 0.0
+## Minutos de juego activo con lluvia (HU-24).
+var rain_minutes: float = 0.0
 
 
 ## true si la primera contratación cae entre min_minutes y max_minutes de juego activo.
@@ -47,6 +49,7 @@ func to_markdown() -> String:
 		"| Renta de vivienda pagada | $%s |" % _money(home_rent_paid),
 		"| Dinero máximo | $%s |" % _money(max_money),
 		"| Minutos de juego activo | %.0f |" % active_minutes,
+		"| Minutos con lluvia | %.0f |" % rain_minutes,
 		"| Viajes del jugador | %d |" % player_trips,
 		"| Veces que tanqueó | %d |" % refuels,
 		"| Conductores a la vez (máximo) | %d |" % max_drivers,

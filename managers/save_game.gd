@@ -119,6 +119,7 @@ func snapshot() -> GameSnapshot:
 	shot.rival_elapsed_s = GameState.rival_score.elapsed_s
 	shot.rival_player_trips = GameState.rival_score.player_trips
 	shot.rival_trips = GameState.rival_score.rival_trips
+	shot.game_time_s = GameState.game_time_s
 	# Un trabajo a medias se pierde: cada conductor vuelve a donde lo empezó.
 	shot.drivers = Fleet.records()
 	return shot
@@ -136,6 +137,7 @@ func apply(shot: GameSnapshot) -> void:
 	Fleet.restore(shot.fleet_cars, shot.has_hired_before, shot.drivers)
 	Housing.restore(shot.home_id, shot.owned_homes, shot.home_rent_debt, shot.home_upgrades)
 	Rivals.restore(shot.rival_elapsed_s, shot.rival_player_trips, shot.rival_trips)
+	Weather.restore(shot.game_time_s)
 	# Antes del nombre: al cargar el nombre, la pantalla decide si muestra el prólogo.
 	Story.restore(shot.prologue_seen)
 	Profile.restore_name(shot.player_name)
