@@ -45,3 +45,6 @@ signal trip_completed(trip: Trip, on_time: bool)
 ## La reputación cambió.
 @warning_ignore("unused_signal")
 signal reputation_changed(new_value: int)
+## Se cobró un viaje: amount es un BigNumber; world_position es dónde quedó el taxi.
+@warning_ignore("unused_signal")
+signal trip_paid(amount: BigNumber, world_position: Vector2)
