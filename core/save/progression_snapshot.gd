@@ -54,6 +54,8 @@ var rentals_elapsed_s: float = 0.0
 ## Familia (HU-41): último día de visita a doña Rosa y segundos que le quedan a su bono.
 var rosa_last_visit_day: int = -1
 var rosa_bonus_left_s: float = 0.0
+## Sede congelada por la alcaldía (HU-44).
+var hq_frozen: bool = false
 ## Trampas de Salgado (HU-42): la que viene (o null) y negocios cerrados (id -> días).
 var rival_trick: RivalTrick = null
 var closed_shops: Dictionary = {}
@@ -79,7 +81,9 @@ func write(into: Dictionary) -> void:
 		"progress": passenger_progress.duplicate(), "trips_since": trips_since_special
 	}
 	into["chapters"] = {"chapter": chapter_index, "beat": chapter_beat, "trips": chapter_trips}
-	into["company"] = {"upgrades": company_upgrades.duplicate(), "hq": hq_level}
+	into["company"] = {
+		"upgrades": company_upgrades.duplicate(), "hq": hq_level, "hq_frozen": hq_frozen
+	}
 	into["business"] = {
 		"bakery": bakery_state, "loan_left": bakery_loan_left, "pending_s": bakery_pending_s
 	}
@@ -245,6 +249,11 @@ func _read_company(company: Dictionary) -> bool:
 	if not upgrades is Dictionary or not SaveFields.is_number(hq):
 		return false
 	hq_level = int(hq)
+	# La sede congelada (HU-44) es opcional: los guardados de antes no la traen.
+	var frozen: Variant = company.get("hq_frozen", false)
+	if not frozen is bool:
+		return false
+	hq_frozen = frozen
 	var stored: Dictionary = upgrades
 	company_upgrades = stored.duplicate()
 	return true

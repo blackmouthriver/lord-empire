@@ -353,8 +353,12 @@ func _on_duel_finished(won: bool, chapter_index: int) -> void:
 	if chapter == null or chapter.duel == null:
 		return
 	if not won:
-		var war: bool = chapter.duel.kind == DuelSpec.Kind.PRICE_WAR
-		_show_toast(tr("PRICE_WAR_LOST" if war else "DUEL_LOST"), LONG_TOAST_SECONDS)
+		var lost_keys: Dictionary = {
+			DuelSpec.Kind.PRICE_WAR: "PRICE_WAR_LOST",
+			DuelSpec.Kind.RETENTION: "RETENTION_LOST",
+			DuelSpec.Kind.TENDER: "TENDER_LOST",
+		}
+		_show_toast(tr(lost_keys.get(chapter.duel.kind, "DUEL_LOST")), LONG_TOAST_SECONDS)
 		return
 	_close_panels()
 	var prologue: PrologueScreen = %PrologueScreen

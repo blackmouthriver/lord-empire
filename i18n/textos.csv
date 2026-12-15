@@ -499,3 +499,38 @@ TRICK_TOAST_FAKE_REVIEWS,Reseñas falsas: bajó tu reputación.,Fake reviews: yo
 TRICK_TOAST_POACH_DRIVER,Salgado se llevó a uno de tus conductores.,Salgado took one of your drivers.
 TRICK_TOAST_LAWSUIT,Una denuncia cerró uno de tus negocios unos días.,A lawsuit closed one of your businesses for a few days.
 SHOP_CLOSED_LAWSUIT,Cerrado por denuncia: %d día(s),Closed by a lawsuit: %d day(s)
+CH3_TITLE,Capítulo 3: La flotilla,Chapter 3: The fleet
+CH3_1,{name} ya no maneja solo: sus primeros conductores salen cada mañana en los taxis de la familia.,{name} no longer drives alone: their first drivers head out every morning in the family's taxis.
+CH3_2,"Valeria lleva las cuentas en un cuaderno. «Si seguimos así, el otro año tenemos diez carros.»","Valeria keeps the books in a notebook. ""If we keep this up, next year we'll have ten cars."""
+CH3_3,"En la radio se oye a Víctor Salgado: «Las empresas pequeñas no duran.»","On the radio, Víctor Salgado says: ""Small companies don't last."""
+CH3_4,"Un lunes, los dos mejores conductores no llegan. Contestan el teléfono desde un taxi morado.","One Monday, the two best drivers don't show up. They answer the phone from a purple taxi."
+CH3_5,Salgado les ofreció el doble de sueldo. Se fueron sin despedirse.,Salgado offered them double pay. They left without saying goodbye.
+CH3_6,{name} se sienta en el garaje vacío. Por primera vez piensa en rendirse.,{name} sits in the empty garage. For the first time they think about giving up.
+CH3_7,"Valeria llega con café y el cuaderno. «Salgado compra gente. Nosotros la cuidamos.»","Valeria arrives with coffee and the notebook. ""Salgado buys people. We take care of them."""
+CH3_8,{name} llama a los conductores que quedan y les promete un mejor trato.,{name} calls the drivers who stayed and promises them better treatment.
+CH3_9,"La flotilla vuelve a la calle. Esta vez, nadie se va sin pelear.","The fleet is back on the street. This time, nobody leaves without a fight."
+CH3_D1,Salgado ofreció más y más. Esta vez el equipo de {name} se quedó.,Salgado offered more and more. This time {name}'s team stayed.
+CH3_D2,"«Aquí uno es familia», le dice un conductor a un periodista. Salgado apaga la radio.","""Here you're family,"" a driver tells a reporter. Salgado turns off the radio."
+RETENTION_START,¡Duelo! Salgado quiere llevarse a tu equipo. Iguala sus ofertas tocando el aviso de abajo.,Duel! Salgado wants to take your team. Match his offers by tapping the banner below.
+RETENTION_BANNER,Retén a tu equipo: se fueron %d (máximo %d) · quedan %s,Keep your team: %d left (max %d) · %s to go
+RETENTION_OFFER,Salgado tienta a %s: toca para igualar ($%s) · %d s,Salgado tempts %s: tap to match ($%s) · %d s
+RETENTION_A_DRIVER,un conductor,a driver
+RETENTION_LOST,Salgado se llevó a demasiados conductores. Habrá revancha en unos viajes.,Salgado took too many drivers. You'll get a rematch in a few trips.
+CH4_TITLE,Capítulo 4: La empresa,Chapter 4: The company
+CH4_1,"Con papeles, sello y una placa en la puerta nace Rivas Movilidad.","With paperwork, a stamp and a sign on the door, Rivas Movilidad is born."
+CH4_2,"Los taxis de {name} ya pelean barrio por barrio contra el morado de Salgado.","{name}'s taxis now fight district by district against Salgado's purple."
+CH4_3,"Doña Rosa enmarca la primera factura. «Mi hijo, empresario.»","Doña Rosa frames the first invoice. ""My child, a business owner."""
+CH4_4,Llega una carta de la alcaldía: Rivas Movilidad está acusada de operar sin permisos.,A letter arrives from city hall: Rivas Movilidad is accused of operating without permits.
+CH4_5,"La denuncia la firmó un abogado de Grupo Salgado. Le congelan la sede mientras investigan.","The complaint was signed by a Grupo Salgado lawyer. The headquarters is frozen while they investigate."
+CH4_6,Hay que pagar abogados y multas. {name} pierde parte de sus ahorros.,There are lawyers and fines to pay. {name} loses part of their savings.
+CH4_7,La abogada Inés Duarte revisa cada papel: todo está en regla.,Inés Duarte the lawyer checks every paper: everything is in order.
+CH4_8,"Los vecinos llegan a la audiencia a contar cómo los taxis de {name} los ayudaron.","Neighbors come to the hearing to tell how {name}'s taxis helped them."
+CH4_9,La alcaldía archiva la denuncia y libera la sede. Salgado no dice nada.,City hall drops the complaint and frees the headquarters. Salgado says nothing.
+CH4_D1,"La alcaldía anuncia al ganador: Rivas Movilidad llevará a los viajeros del aeropuerto.","City hall announces the winner: Rivas Movilidad will carry the airport's travelers."
+CH4_D2,"En el aeropuerto, un taxi con el logo de {name} espera en la primera fila.","At the airport, a taxi with {name}'s logo waits in the first row."
+TENDER_START,"¡Licitación del aeropuerto! La alcaldía cuenta viajes, barrios y reputación. Supera a Salgado.","Airport tender! City hall counts trips, districts and reputation. Beat Salgado."
+TENDER_BANNER,Licitación: tú %d pts · Salgado %d pts · quedan %s,Tender: you %d pts · Salgado %d pts · %s left
+TENDER_LOST,La alcaldía eligió a Salgado. Habrá otra licitación en unos viajes.,City hall chose Salgado. There will be another tender in a few trips.
+HQ_FROZEN,Sede congelada por la alcaldía,Headquarters frozen by city hall
+HQ_FROZEN_TOAST,La alcaldía congeló tu sede: no se puede mejorar por ahora.,City hall froze your headquarters: it can't be upgraded for now.
+HQ_UNFROZEN_TOAST,¡La sede quedó libre! Ya puedes mejorarla.,Your headquarters is free! You can upgrade it again.

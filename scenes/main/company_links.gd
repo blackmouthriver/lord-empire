@@ -20,6 +20,18 @@ static func wire(main: Node, close_panels: Callable, toast: Callable) -> void:
 	housing.rentals_requested.connect(_opener(close_panels, rentals.open))
 	_wire_family(main, close_panels, toast)
 	_wire_tricks(toast)
+	EventBus.retention_started.connect(
+		func(_seconds: float) -> void: toast.call(_tr("RETENTION_START"), LONG_TOAST_SECONDS)
+	)
+	EventBus.tender_started.connect(
+		func(_seconds: float) -> void: toast.call(_tr("TENDER_START"), LONG_TOAST_SECONDS)
+	)
+	EventBus.hq_frozen_changed.connect(
+		func(frozen: bool) -> void:
+			toast.call(
+				_tr("HQ_FROZEN_TOAST" if frozen else "HQ_UNFROZEN_TOAST"), LONG_TOAST_SECONDS
+			)
+	)
 	EventBus.property_tapped.connect(
 		func(id: String) -> void:
 			close_panels.call()

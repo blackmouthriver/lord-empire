@@ -292,3 +292,15 @@ signal trick_defended(kind: int)
 ## Cayó la trampa kind; defended dice si la defensa la paró.
 @warning_ignore("unused_signal")
 signal trick_landed(kind: int, defended: bool)
+## Empezó el duelo del capítulo 3: retener al equipo durante duration_s segundos (HU-43).
+@warning_ignore("unused_signal")
+signal retention_started(duration_s: float)
+## Salgado le ofrece más sueldo al conductor driver_name; hay unos segundos para igualarlo.
+@warning_ignore("unused_signal")
+signal retention_offer(driver_name: String)
+## Empezó la licitación del aeropuerto, el duelo del capítulo 4 (HU-44).
+@warning_ignore("unused_signal")
+signal tender_started(duration_s: float)
+## La alcaldía congeló (frozen) o liberó la sede en el capítulo 4 (HU-44).
+@warning_ignore("unused_signal")
+signal hq_frozen_changed(frozen: bool)

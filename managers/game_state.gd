@@ -76,6 +76,8 @@ var company_upgrades: Dictionary = {}
 ## Nivel de la sede de la empresa (HU-49): 0 garaje, 1 oficina, 2 edificio, 3 torre. Solo lo
 ## cambia Headquarters.
 var hq_level: int = 0
+## La alcaldía congeló la sede en el capítulo 4 (HU-44). Solo lo cambia Headquarters.
+var hq_frozen: bool = false
 ## Panadería (HU-32): estado (BakeryRules.State), deuda del préstamo y segundos sin pagar. Solo
 ## los cambia Business.
 var bakery_state: int = 0

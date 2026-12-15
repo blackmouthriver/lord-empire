@@ -99,3 +99,14 @@ func test_tricks_round_trip_and_old_saves() -> void:
 	assert_object(GameSnapshot.from_dict(data, 0.0).extra.rival_trick).is_null()
 	data["tricks"] = {"pending": {"kind": 7}, "closed": {}}
 	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()
+
+
+func test_frozen_headquarters_round_trip() -> void:
+	var shot: GameSnapshot = _snapshot()
+	shot.extra.hq_frozen = true
+	var data: Dictionary = _through_json(shot.to_dict(1000.0))
+	assert_bool(GameSnapshot.from_dict(data, 0.0).extra.hq_frozen).is_true()
+	(data["company"] as Dictionary).erase("hq_frozen")
+	assert_bool(GameSnapshot.from_dict(data, 0.0).extra.hq_frozen).is_false()
+	data["company"]["hq_frozen"] = "si"
+	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()
