@@ -21,6 +21,15 @@ func get_float(section: String, key: String) -> float:
 	return values[key]
 
 
+## Sección completa de balance (por ejemplo "orders"); vacía si no existe.
+func get_section(section: String) -> Dictionary:
+	if not _balance.has(section):
+		push_error("Falta la sección de balance %s" % section)
+		return {}
+	var values: Dictionary = _balance[section]
+	return values
+
+
 ## Lee un JSON del proyecto (res://) y lo devuelve como Dictionary; vacío si falla.
 func load_json(path: String) -> Dictionary:
 	var text: String = FileAccess.get_file_as_string(path)

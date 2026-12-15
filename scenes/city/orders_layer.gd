@@ -1,0 +1,85 @@
+class_name OrdersLayer
+extends Node2D
+## Dibuja los pedidos visibles: el pasajero en el origen con un anillo de tiempo que se acaba,
+## el pago estimado y una bandera del mismo color en el destino. Arte de relleno.
+
+const PALETTE: Array[Color] = [
+	Color(0.95, 0.3, 0.45),
+	Color(0.35, 0.8, 0.45),
+	Color(0.6, 0.45, 0.95),
+	Color(1.0, 0.55, 0.15),
+]
+const PIN_RADIUS: float = 20.0
+const RING_RADIUS: float = 28.0
+const RING_WIDTH: float = 6.0
+const RING_POINTS: int = 32
+const FLAG_SIZE: Vector2 = Vector2(22.0, 16.0)
+const FLAG_POLE: float = 34.0
+const FLAG_POLE_WIDTH: float = 4.0
+const OUTLINE_COLOR: Color = Color(1.0, 1.0, 1.0)
+const LABEL_OFFSET: Vector2 = Vector2(-40.0, -40.0)
+const LABEL_WIDTH: float = 80.0
+const LABEL_FONT_SIZE: int = 26
+const LABEL_OUTLINE: int = 6
+const LABEL_OUTLINE_COLOR: Color = Color(0.1, 0.1, 0.12)
+
+var _orders: Dictionary = {}
+
+
+func _ready() -> void:
+	EventBus.order_spawned.connect(_on_order_spawned)
+	EventBus.order_expired.connect(_on_order_removed)
+	for order: Order in GameState.order_board.visible_orders():
+		_orders[order.id] = order
+
+
+func _process(_delta: float) -> void:
+	if not _orders.is_empty():
+		queue_redraw()
+
+
+func _on_order_spawned(order: Order) -> void:
+	_orders[order.id] = order
+	queue_redraw()
+
+
+func _on_order_removed(order: Order) -> void:
+	_orders.erase(order.id)
+	queue_redraw()
+
+
+func _draw() -> void:
+	var now: float = Services.clock.now_unix()
+	for order: Order in _orders.values():
+		var color: Color = PALETTE[order.id % PALETTE.size()]
+		_draw_flag(_node_position(order.destination), color)
+		_draw_pin(_node_position(order.origin), color, order.remaining_ratio(now))
+		_draw_pay(_node_position(order.origin), order.pay)
+
+
+func _draw_pin(center: Vector2, color: Color, remaining: float) -> void:
+	draw_circle(center, PIN_RADIUS + RING_WIDTH / 2.0, OUTLINE_COLOR)
+	draw_circle(center, PIN_RADIUS, color)
+	var end_angle: float = -PI / 2.0 + TAU * remaining
+	draw_arc(center, RING_RADIUS, -PI / 2.0, end_angle, RING_POINTS, color, RING_WIDTH)
+
+
+func _draw_flag(base: Vector2, color: Color) -> void:
+	var top: Vector2 = base - Vector2(0.0, FLAG_POLE)
+	draw_line(base, top, OUTLINE_COLOR, FLAG_POLE_WIDTH)
+	draw_rect(Rect2(top, FLAG_SIZE), color)
+
+
+func _draw_pay(origin: Vector2, pay: BigNumber) -> void:
+	var font: Font = ThemeDB.fallback_font
+	var text: String = tr("ORDER_PAY") % pay.to_short_string()
+	var at: Vector2 = origin + LABEL_OFFSET
+	var align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_CENTER
+	draw_string_outline(
+		font, at, text, align, LABEL_WIDTH, LABEL_FONT_SIZE, LABEL_OUTLINE, LABEL_OUTLINE_COLOR
+	)
+	draw_string(font, at, text, align, LABEL_WIDTH, LABEL_FONT_SIZE)
+
+
+func _node_position(node_id: int) -> Vector2:
+	return World.city_layout.grid_to_world(World.city_graph.node_grid_position(node_id))
