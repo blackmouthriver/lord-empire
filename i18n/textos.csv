@@ -203,3 +203,19 @@ CHALLENGE_PROGRESS,%d / %d,%d / %d
 CHALLENGE_CLAIM,Cobrar %s,Claim %s
 CHALLENGE_CLAIMED,Cobrado,Claimed
 CHALLENGE_DONE,"¡Reto cumplido: %s!","Challenge done: %s!"
+NEWS_RAIN_SOON,"Clima: se viene un aguacero sobre la ciudad. Los taxistas esperan más pedidos.","Weather: a downpour is coming. Cab drivers expect more orders."
+NEWS_RUSH,"Tráfico: empieza la hora pico y las avenidas están llenas.","Traffic: rush hour starts and the avenues are packed."
+NEWS_PLAYER_AHEAD,"Hoy {name} le gana a Grupo Salgado en número de viajes.","Today {name} beats Salgado Group in number of trips."
+NEWS_RIVAL_AHEAD,"Grupo Salgado presume que hoy domina las calles.","Salgado Group brags that it rules the streets today."
+NEWS_NEW_TITLE,"Gente de la ciudad: {name} ya es %s.","City people: {name} is now %s."
+NEWS_OWN_TAXI,"{name} compró su propio taxi. ¿El inicio de una empresa?","{name} bought their own cab. The start of a company?"
+NEWS_FLEET_CAR,"La flotilla de {name} ya tiene %d carros.","{name}'s fleet now has %d cars."
+NEWS_DRIVER_HIRED,"{name} contrata a un nuevo conductor.","{name} hires a new driver."
+NEWS_HOME_BOUGHT,"{name} estrena casa propia.","{name} moves into their own home."
+NEWS_FILLER_1,"Rumores: Víctor Salgado busca comprar más rutas en el barrio.","Rumors: Víctor Salgado wants to buy more routes in the neighborhood."
+NEWS_FILLER_2,"Los tacos al pastor de la esquina siguen siendo los favoritos de los taxistas.","The corner's tacos al pastor are still the cab drivers' favorite."
+NEWS_FILLER_3,"El metro anuncia obras; más gente buscará taxi esta semana.","The subway announces works; more people will look for cabs this week."
+NEWS_FILLER_4,"Consejo del día: llegar a tiempo sube la reputación.","Tip of the day: arriving on time raises your reputation."
+NEWS_FILLER_5,"Encuesta: los pasajeros prefieren taxistas que juegan limpio.","Poll: passengers prefer cab drivers who play fair."
+NEWS_FILLER_6,"Concierto el sábado en el centro: se esperan muchos viajes.","Concert on Saturday downtown: lots of trips expected."
+NEWS_TAG,NOTICIAS,NEWS

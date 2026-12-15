@@ -418,5 +418,17 @@
         "money": 400
       }
     ]
+  },
+  "news": {
+    "max_queued": 5,
+    "fillers": [
+      "NEWS_FILLER_1",
+      "NEWS_FILLER_2",
+      "NEWS_FILLER_3",
+      "NEWS_FILLER_4",
+      "NEWS_FILLER_5",
+      "NEWS_FILLER_6"
+    ],
+    "scroll_speed": 140
   }
 }

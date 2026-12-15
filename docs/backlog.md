@@ -379,7 +379,7 @@ Una recompensa al abrir el juego cada día, con racha de 7 días; el día 7 da l
 
 Tres retos al día elegidos con semilla de la fecha (por ejemplo: 10 viajes con lluvia, gánale 5 pedidos a Salgado, 3 viajes a tiempo seguidos), con progreso visible y premio en dinero o lingotes.
 
-#### HU-27 Noticiero de la ciudad · B · 8 h · Sprint 8
+#### HU-27 Noticiero de la ciudad · B · 8 h · Sprint 8 · Hecha (PR 98)
 
 Cinta de titulares abajo de la pantalla: lluvia que viene, hora pico, rumores de Salgado y logros del jugador. Textos en `i18n/textos.csv`.
 

@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3]
+[gd_scene load_steps=22 format=3]
 
 [ext_resource type="Script" path="res://scenes/main/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/city/city.tscn" id="2_city"]
@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" path="res://scenes/hud/rival_panel.tscn" id="18_rival"]
 [ext_resource type="Script" path="res://scenes/hud/rain_layer.gd" id="19_rain"]
 [ext_resource type="PackedScene" path="res://scenes/hud/today_panel.tscn" id="20_today"]
+[ext_resource type="Script" path="res://scenes/hud/news_ticker.gd" id="21_news"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
@@ -37,6 +38,18 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("19_rain")
+
+[node name="NewsTicker" type="Control" parent="Hud"]
+layout_mode = 3
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -56.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+script = ExtResource("21_news")
 
 [node name="TopBar" type="PanelContainer" parent="Hud"]
 anchors_preset = 10
