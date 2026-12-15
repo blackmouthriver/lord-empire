@@ -8,11 +8,7 @@ extends RefCounted
 static func is_plausible(
 	snapshot: GameSnapshot, limits: SaveLimits, previous: GameSnapshot = null
 ) -> bool:
-	if snapshot.money.is_negative() or snapshot.level < 1 or snapshot.xp < 0.0:
-		return false
-	if snapshot.fuel < 0.0 or snapshot.fuel > limits.tank_liters:
-		return false
-	if snapshot.reputation < limits.reputation_min or snapshot.reputation > limits.reputation_max:
+	if not _are_values_in_range(snapshot, limits):
 		return false
 	if not limits.graph.has_node(snapshot.taxi_node):
 		return false
@@ -30,6 +26,17 @@ static func is_money_growth_ok(before: BigNumber, after: BigNumber, limits: Save
 	if floor_value.compare(allowed) > 0:
 		allowed = floor_value
 	return allowed.is_greater_or_equal(after)
+
+
+static func _are_values_in_range(snapshot: GameSnapshot, limits: SaveLimits) -> bool:
+	if snapshot.money.is_negative() or snapshot.level < 1 or snapshot.xp < 0.0:
+		return false
+	if snapshot.fuel < 0.0 or snapshot.fuel > limits.tank_liters:
+		return false
+	return (
+		snapshot.reputation >= limits.reputation_min
+		and snapshot.reputation <= limits.reputation_max
+	)
 
 
 ## El nombre puede estar vacío (aún no lo eligió) o cumplir las reglas de NameRules.

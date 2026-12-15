@@ -15,7 +15,9 @@ const MAX_LENGTH: int = 1_048_576
 ## Texto listo para escribir en disco con payload firmado con key.
 static func encode(payload: Dictionary, key: PackedByteArray) -> String:
 	var body: String = JSON.stringify(payload, "", true, true)
-	var envelope: Dictionary = {"format": FORMAT, "payload": body, "signature": signature_of(body, key)}
+	var envelope: Dictionary = {
+		"format": FORMAT, "payload": body, "signature": signature_of(body, key)
+	}
 	return JSON.stringify(envelope, "\t", true, true)
 
 

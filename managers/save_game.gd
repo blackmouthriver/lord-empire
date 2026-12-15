@@ -152,7 +152,9 @@ func _read_slot(slot: String) -> GameSnapshot:
 		return null
 	var read: SaveReadResult = SaveCodec.decode(storage.read_text(slot), _key())
 	if not read.is_ok():
-		push_warning("Guardado %s descartado (%s)." % [slot, SaveReadResult.Status.keys()[read.status]])
+		push_warning(
+			"Guardado %s descartado (%s)." % [slot, SaveReadResult.Status.keys()[read.status]]
+		)
 		return null
 	var payload: Dictionary = _migrator.migrate(read.payload, GameSnapshot.VERSION)
 	if payload.is_empty():

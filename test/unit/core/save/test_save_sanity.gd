@@ -3,11 +3,14 @@ extends GdUnitTestSuite
 
 
 func _limits() -> SaveLimits:
-	var graph: CityGraph = CityGraph.from_dict(
-		{
-			"nodes": [{"id": 0, "x": 0, "y": 0}, {"id": 1, "x": 1, "y": 0}],
-			"edges": [{"from": 0, "to": 1, "weight": 1.0}],
-		}
+	var graph: CityGraph = (
+		CityGraph
+		. from_dict(
+			{
+				"nodes": [{"id": 0, "x": 0, "y": 0}, {"id": 1, "x": 1, "y": 0}],
+				"edges": [{"from": 0, "to": 1, "weight": 1.0}],
+			}
+		)
 	)
 	var limits: SaveLimits = SaveLimits.new(graph, 6.0)
 	limits.reputation_min = 0
@@ -74,4 +77,7 @@ func test_money_growth_floor() -> void:
 	var limits: SaveLimits = _limits()
 	var zero: BigNumber = BigNumber.zero()
 	assert_bool(SaveSanity.is_money_growth_ok(zero, BigNumber.from_float(1000.0), limits)).is_true()
-	assert_bool(SaveSanity.is_money_growth_ok(zero, BigNumber.from_float(1001.0), limits)).is_false()
+	(
+		assert_bool(SaveSanity.is_money_growth_ok(zero, BigNumber.from_float(1001.0), limits))
+		. is_false()
+	)
