@@ -7,10 +7,14 @@ Bitácora del proyecto. Al empezar una sesión se lee "Estado actual"; al termin
 - **Fase:** 0, fundación (15 dic 2026 a 3 ene 2027).
 - **Hecho:** repositorio con estructura, CI en verde, backlog del MVP, documentos de memoria, skills de Claude, prueba de rendimiento lista, modelo económico v1 (`docs/balance/modelo-economico.xlsx`) con todas las metas en OK.
 - **En curso:** sprints 1 a 4 terminados (PR 47 a 73) y sus pruebas manuales pasadas en el motorola edge 30 neo (la agencia de alquiler no se vio en el celular porque la partida ya tenía taxi). Falta repetir todo en el Moto G22. Sprint 5: precios nuevos y barra de nivel en dos filas (PR 75 fusionado), HU-22 Flotilla (PR 76), HU-20 Mejoras del taxi (PR 77) fusionadas; HU-21 Vivienda (PR 78) fusionadas y probadas en el celular.
-- **Siguiente:** fase 2 (Rival), sprints 7 y 8 hechos (HU-23 a HU-27) sprint 9 hecho (HU-28 a HU-30), HU-31 y HU-32 hechas; sigue HU-33 (sprint 10) y luego las pruebas manuales de la fase 2. jhonnatan pidió encadenar los sprints y hacer las pruebas manuales al final de la fase; deja sus sugerencias para el final de todas las fases. F0-05 y F0-06 siguen pendientes.
+- **Siguiente:** fase 2 (Rival), sprints 7 y 8 hechos (HU-23 a HU-27) sprints 7 a 10 hechos (HU-23 a HU-33): fase 2 programada; faltan las pruebas manuales de la fase 2 en el celular. jhonnatan pidió encadenar los sprints y hacer las pruebas manuales al final de la fase; deja sus sugerencias para el final de todas las fases. F0-05 y F0-06 siguen pendientes.
 - **Bloqueos:** ninguno.
 
 ## Bitácora
+
+### 15 dic 2026 (HU-33 Duelo del capítulo 2)
+
+- `DuelSpec` ahora tiene tipo (`vip_race` o `price_war`) y días de duración; `PriceWar` en `core/story/` y autoload `PriceWars`. El capítulo 2 termina con una guerra de precios 3 viajes después de la reapertura: dura 2 días de juego (20 min activos); los pedidos pagan × `[price_war.pay_factor]` 0,8 y salen × 0,7 más seguido; cuentan los viajes del jugador y sus conductores contra los del Grupo Salgado. Gana con más viajes: $5.000 + 20 lingotes; si pierde, revancha a los 3 viajes. El aviso morado muestra el marcador y el tiempo. Una guerra a medias no se guarda (se repite). Sprint 10 y fase 2 terminados. 581 pruebas.
 
 ### 15 dic 2026 (HU-32 Capítulo 2)
 

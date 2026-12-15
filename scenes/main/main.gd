@@ -100,6 +100,9 @@ func _ready() -> void:
 			_show_toast(tr("DUEL_START"), LONG_TOAST_SECONDS)
 	)
 	EventBus.duel_finished.connect(_on_duel_finished)
+	EventBus.price_war_started.connect(
+		func(_seconds: float) -> void: _show_toast(tr("PRICE_WAR_START"), LONG_TOAST_SECONDS)
+	)
 	EventBus.bakery_paid.connect(_on_bakery_paid)
 	EventBus.passenger_waiting.connect(
 		func(order: Order) -> void:
@@ -280,11 +283,14 @@ func _on_chapter_beat(chapter_index: int, beat_index: int, lost: float, reward: 
 		_show_toast(tr("CHAPTER_REWARD") % _prize_text(reward), LONG_TOAST_SECONDS)
 
 
-## Fin del duelo (HU-30): si ganó, las viñetas de la victoria y el premio; si no, la revancha.
+## Fin del duelo (HU-30, HU-33): si ganó, las viñetas de la victoria y el premio; si no, la revancha.
 func _on_duel_finished(won: bool, chapter_index: int) -> void:
 	var chapter: Chapter = Chapters.book().chapter(chapter_index)
-	if not won or chapter == null or chapter.duel == null:
-		_show_toast(tr("DUEL_LOST"), LONG_TOAST_SECONDS)
+	if chapter == null or chapter.duel == null:
+		return
+	if not won:
+		var war: bool = chapter.duel.kind == DuelSpec.Kind.PRICE_WAR
+		_show_toast(tr("PRICE_WAR_LOST" if war else "DUEL_LOST"), LONG_TOAST_SECONDS)
 		return
 	_close_panels()
 	var prologue: PrologueScreen = %PrologueScreen

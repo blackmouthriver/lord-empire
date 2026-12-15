@@ -67,6 +67,9 @@ func apply_to_board(board: OrderBoard) -> void:
 		var conditions: OrderConditions = _state.order_conditions(_rules)
 		# La central de radio de la empresa (HU-31) acorta la espera entre pedidos.
 		conditions.spawn_factor *= Company.dispatch_factor()
+		# La guerra de precios (HU-33): pedidos más baratos pero más seguidos.
+		conditions.spawn_factor *= PriceWars.spawn_factor()
+		conditions.pay_factor *= PriceWars.pay_factor()
 		board.set_conditions(conditions)
 
 

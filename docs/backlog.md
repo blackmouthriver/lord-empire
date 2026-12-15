@@ -403,7 +403,7 @@ Carrera por el pasajero VIP: llevarlo antes que el taxi de Salgado, con tiempo l
 
 Escenas del capítulo 2: la panadería con la hermana (primer negocio simple), el incendio y el seguro o el préstamo.
 
-#### HU-33 Duelo del capítulo 2 · B · 10 h · Sprint 10
+#### HU-33 Duelo del capítulo 2 · B · 10 h · Sprint 10 · Hecha (PR 104)
 
 Guerra de precios en tu barrio contra Salgado durante un fin de semana de juego.
 

@@ -31,3 +31,19 @@ func test_bad_duel_is_rejected() -> void:
 	data = _data()
 	data["panels"] = []
 	assert_object(DuelSpec.from_dict(data, 4)).is_null()
+
+
+func test_reads_price_war() -> void:
+	var data: Dictionary = _data()
+	data.erase("pay_factor")
+	data["kind"] = "price_war"
+	data["duration_days"] = 2
+	var spec: DuelSpec = DuelSpec.from_dict(data, 4)
+	assert_int(spec.kind).is_equal(DuelSpec.Kind.PRICE_WAR)
+	assert_float(spec.duration_days).is_equal(2.0)
+	assert_float(spec.pay_factor).is_equal(1.0)
+	data.erase("duration_days")
+	assert_object(DuelSpec.from_dict(data, 4)).is_null()
+	data["kind"] = "tennis"
+	assert_object(DuelSpec.from_dict(data, 4)).is_null()
+	assert_int(DuelSpec.from_dict(_data(), 4).kind).is_equal(DuelSpec.Kind.VIP_RACE)

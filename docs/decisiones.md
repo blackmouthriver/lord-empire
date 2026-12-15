@@ -4,6 +4,7 @@ Todas las decisiones del proyecto, la más nueva arriba. Las de arquitectura tie
 
 | Fecha | Decisión | Detalle |
 | --- | --- | --- |
+| 15 dic 2026 | Guerra de precios del capítulo 2: 2 días de juego, pedidos × 0,8 de pago y × 0,7 de espera (`[price_war]`); cuentan viajes del jugador y sus conductores contra los de Salgado; premio $5.000 + 20 lingotes; revancha a los 3 viajes. | Valores y textos propuestos por Claude, sin confirmar; revisar el balance con las pruebas manuales. |
 | 15 dic 2026 | Capítulo 2 desde el nivel 5: panadería de la hermana Lucía ($30 por minuto de juego activo), incendio a los 6 viajes (−15 %), seguro $800 o préstamo de $1.500 pagado con la mitad de lo que deja; reapertura con $1.000 + 8 lingotes. Valores en `[bakery]`. Guardado versión 16. | Nombre de la hermana, textos y valores propuestos por Claude, sin confirmar. |
 | 15 dic 2026 | Mejoras de la empresa en `[upgrades.company]`: central de radio ($1.500) → capacitación de conductores ($2.000) → convenio de salarios ($2.500), 3 niveles de 10 % cada una; se abren al contratar el primer conductor. Guardado versión 15. | Precios propuestos por Claude, sin confirmar. |
 | 15 dic 2026 | Duelo del capítulo 1: pedido VIP 3 viajes después de la recuperación, paga × 3; Salgado tarda el tiempo del jugador × `[duel.slack]` 1,4 + 10 s (mínimo 20 s); premio $2.500 + 15 lingotes; si pierde, revancha a los 3 viajes sin castigo. El capítulo 2 empieza solo después de ganarlo. | Valores y textos propuestos por Claude, sin confirmar. |
