@@ -49,6 +49,7 @@ func _ready() -> void:
 	EventBus.money_changed.connect(func(_total: BigNumber) -> void: _refresh_if_open())
 	EventBus.shop_changed.connect(func(_id: String) -> void: _refresh_if_open())
 	EventBus.shop_bought.connect(func(_id: String) -> void: _refresh_if_open())
+	EventBus.rival_bought_shop.connect(func(_id: String, _company: int) -> void: _refresh_if_open())
 
 
 ## Muestra la lista de negocios.
@@ -111,6 +112,8 @@ func _shop_row(spec: ShopSpec) -> VBoxContainer:
 			_label(tr("SHOP_LOCKED") % [tr(spec.name_key), needed], TEXT_SIZE, LOCKED_COLOR)
 		)
 		return row
+	if level == 0 and RivalShops.owner_of(spec.id) >= 0:
+		return _rival_shop_row(row, spec)
 	if level == 0:
 		var line: String = tr("SHOP_FOR_SALE") % [tr(spec.name_key), roundi(spec.income_per_minute)]
 		row.add_child(_label(line + _effect_text(spec), TEXT_SIZE, Color.WHITE))
@@ -136,6 +139,20 @@ func _shop_row(spec: ShopSpec) -> VBoxContainer:
 		_button(tr(PRICE_KEYS[price]), func() -> void: Shops.set_price(spec.id, next))
 	)
 	_add_manager_rows(row, spec.id)
+	return row
+
+
+## Negocio de un rival (HU-61): de quién es y "Quitárselo" pagando más.
+func _rival_shop_row(row: VBoxContainer, spec: ShopSpec) -> VBoxContainer:
+	var rival: RivalCompany = Rivals.company(RivalShops.owner_of(spec.id))
+	var line: String = tr("SHOP_RIVAL_OWNED") % [tr(spec.name_key), tr(rival.name_key)]
+	row.add_child(_label(line, TEXT_SIZE, rival.color.lerp(Color.WHITE, 0.45)))
+	var take: Button = _button(
+		tr("SHOP_TAKE_OVER") % _money(RivalShops.takeover_cost(spec.id)),
+		func() -> void: RivalShops.take_over(spec.id)
+	)
+	take.disabled = not RivalShops.can_take_over(spec.id)
+	row.add_child(take)
 	return row
 
 

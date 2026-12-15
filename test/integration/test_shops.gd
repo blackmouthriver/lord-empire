@@ -8,6 +8,8 @@ func before_test() -> void:
 	Trips.start()
 	Progress.restore(Config.get_int_array("career", "stage_levels")[1], 0.0)
 	Shops.start()
+	# Sin negocios de rivales que hayan quedado de otras pruebas (HU-61).
+	RivalShops.start()
 	GameState.add_money(BigNumber.from_float(100000.0))
 
 

@@ -244,9 +244,11 @@ func test_hegemony_round_trip_and_old_saves() -> void:
 	standing.days_without = 2
 	shot.extra.rival_standings = [standing]
 	shot.extra.city_won = true
+	shot.extra.rival_shops = {"gas": 1}
 	var data: Dictionary = _through_json(shot.to_dict(1000.0))
 	var loaded: GameSnapshot = GameSnapshot.from_dict(data, 0.0)
 	assert_int(loaded.extra.rival_standings[0].days_without).is_equal(2)
+	assert_int(int(loaded.extra.rival_shops["gas"])).is_equal(1)
 	assert_bool(loaded.extra.city_won).is_true()
 	data.erase("hegemony")
 	assert_array(GameSnapshot.from_dict(data, 0.0).extra.rival_standings).is_empty()

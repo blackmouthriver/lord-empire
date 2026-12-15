@@ -39,6 +39,7 @@ func _ready() -> void:
 	EventBus.shop_changed.connect(func(_id: String) -> void: queue_redraw())
 	EventBus.leveled_up.connect(func(_level: int, _stage: bool) -> void: queue_redraw())
 	EventBus.bakery_changed.connect(func(_state: int) -> void: queue_redraw())
+	EventBus.rival_bought_shop.connect(func(_id: String, _company: int) -> void: queue_redraw())
 
 
 ## Esquina de cada edificio en el mapa: id del negocio -> nodo. Incluye la panadería.
@@ -83,6 +84,13 @@ func _draw_shop(rect: Rect2, spec: ShopSpec) -> void:
 	if level > 0:
 		_draw_building(rect, SHOP_COLORS.get(spec.id, LOCKED_COLOR))
 		_draw_label(rect, tr("LEVEL_SHORT") % level, Color.WHITE)
+		return
+	# Negocio de un rival (HU-61): del color de su empresa, con el precio para quitárselo.
+	var rival: RivalCompany = Rivals.company(RivalShops.owner_of(spec.id))
+	if rival != null:
+		_draw_building(rect, rival.color)
+		var cost: String = BigNumber.from_float(RivalShops.takeover_cost(spec.id)).to_short_string()
+		_draw_label(rect, "$" + cost, Color.WHITE)
 		return
 	_draw_building(rect, LOCKED_COLOR)
 	_draw_lock(rect)

@@ -80,13 +80,14 @@ func price(shop_id: String) -> ShopRules.Price:
 	)
 
 
-## true si se puede comprar ahora (abierto, sin comprar y con dinero).
+## true si se puede comprar ahora (abierto, sin comprar, no es de un rival y con dinero).
 func can_buy(shop_id: String) -> bool:
 	var spec: ShopSpec = catalog.find(shop_id)
 	return (
 		spec != null
 		and is_unlocked(shop_id)
 		and level(shop_id) == 0
+		and RivalShops.owner_of(shop_id) < 0
 		and GameState.money.to_float() >= spec.cost
 	)
 

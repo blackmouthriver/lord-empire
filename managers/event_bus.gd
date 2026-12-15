@@ -259,3 +259,9 @@ signal rival_bought(company: int, cars: int)
 ## El jugador domina todos los barrios: ganó la ciudad (HU-56).
 @warning_ignore("unused_signal")
 signal city_won
+## Terminó un día de juego para la pelea por la ciudad (HU-56); lo usa RivalShops (HU-61).
+@warning_ignore("unused_signal")
+signal city_day_ended
+## Una empresa rival compró un negocio del mapa (HU-61).
+@warning_ignore("unused_signal")
+signal rival_bought_shop(shop_id: String, company: int)

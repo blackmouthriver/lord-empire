@@ -47,6 +47,11 @@ func _ready() -> void:
 			push(Headline.new("NEWS_RIVAL_BOUGHT", [_rival_name(company)]))
 	)
 	EventBus.city_won.connect(func() -> void: push(Headline.new("NEWS_CITY_WON")))
+	EventBus.rival_bought_shop.connect(
+		func(shop_id: String, company: int) -> void:
+			var shop: String = tr(Shops.catalog.find(shop_id).name_key)
+			push(Headline.new("NEWS_RIVAL_SHOP", [_rival_name(company), shop]))
+	)
 
 
 ## Noticiero vacío (partida nueva o al cargar).

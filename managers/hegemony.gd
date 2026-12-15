@@ -90,6 +90,7 @@ func advance(seconds: float) -> void:
 	while GameState.hegemony_elapsed_s >= day_s:
 		GameState.hegemony_elapsed_s -= day_s
 		_end_day()
+		EventBus.city_day_ended.emit()
 
 
 func _end_day() -> void:

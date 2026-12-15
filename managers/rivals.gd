@@ -40,10 +40,10 @@ func restore(
 	elapsed_s: float,
 	player_trips: int,
 	rival_trips: int,
-	companies: PackedInt32Array = PackedInt32Array()
+	company_trips: PackedInt32Array = PackedInt32Array()
 ) -> void:
 	start()
-	GameState.rival_score.restore(elapsed_s, player_trips, rival_trips, companies)
+	GameState.rival_score.restore(elapsed_s, player_trips, rival_trips, company_trips)
 
 
 ## Empresas rivales de la ciudad, en el orden de config.

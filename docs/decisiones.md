@@ -4,6 +4,7 @@ Todas las decisiones del proyecto, la más nueva arriba. Las de arquitectura tie
 
 | Fecha | Decisión | Detalle |
 | --- | --- | --- |
+| 15 dic 2026 | Los rivales compran negocios (HU-61): 35 % por empresa y por día de juego; quitarle un negocio a un rival cuesta 1,5 veces su precio; un rival vencido conserva sus negocios hasta que se compra la empresa. | Propuesto por Claude, sin confirmar. |
 | 15 dic 2026 | Vencer y comprar rivales (HU-56): vencido tras 3 días de juego sin barrios (solo cuenta si ya llegó a la ciudad); compra $50.000 + $15.000 por taxi; Grupo Salgado no vende (es el villano de la historia). Ganar la ciudad = todos los barrios del jugador. Los rivales compran negocios (HU-61) va en el sprint 16 a pedido de jhonnatan. | Propuesto por Claude, sin confirmar. |
 | 15 dic 2026 | Más rivales (HU-55): Transportes Halcón (conservador, base 118, taxis 0/1/1/2/2/3) y Taxis del Valle (equilibrado, nueva personalidad: decide cada 4,5 s, rinde 0,55, viajes de 3+ cuadras; base 79, taxis 0/0/1/2/2/3). El marcador del día compara al jugador contra el rival que más lleva. Mejoras de jhonnatan HU-58 a HU-60 van en un sprint 19 al final de la fase 3. | Propuesto por Claude, sin confirmar. |
 | 15 dic 2026 | Conductor para mi taxi (HU-54): se abre en la etapa 3 (Dueño de flotilla, nivel 15) con 3 conductores; al volver a manejar sin carro libre, el conductor espera sin cobrar. | Propuesto por Claude, sin confirmar. |
