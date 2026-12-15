@@ -86,6 +86,11 @@
     "name_min_length": 2,
     "name_max_length": 20
   },
+  "save": {
+    "autosave_s": 30,
+    "max_money_growth": 1000,
+    "money_growth_floor": 1000
+  },
   "sim": {
     "ticks_per_second": 10,
     "max_ticks_per_frame": 10

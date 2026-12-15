@@ -5,6 +5,11 @@ extends Node
 const DEBUG_BUTTON_MIN_SIZE: Vector2 = Vector2(0.0, 72.0)
 ## Segundos que se ve un aviso corto.
 const TOAST_SECONDS: float = 2.0
+## El aviso de respaldo dura más: es importante y más largo de leer.
+const BACKUP_TOAST_SECONDS: float = 5.0
+
+## Cuenta los avisos para que el temporizador de uno viejo no oculte uno nuevo.
+var _toast_serial: int = 0
 
 @onready var _money_label: Label = %MoneyLabel
 @onready var _top_row: HBoxContainer = %Row
@@ -27,6 +32,20 @@ func _ready() -> void:
 	_on_fuel_changed(GameState.fuel)
 	if OS.is_debug_build():
 		_add_benchmark_button()
+	_load_saved_game()
+
+
+## Carga la partida guardada y activa el guardado automático. Si ningún guardado sirve, pregunta
+## antes de guardar encima.
+func _load_saved_game() -> void:
+	var outcome: int = SaveGame.load_game()
+	if outcome == SaveGame.LoadOutcome.ALL_DAMAGED:
+		var damaged: SaveDamagedPanel = %SaveDamagedPanel
+		damaged.open()
+		return
+	SaveGame.set_autosave(true)
+	if outcome == SaveGame.LoadOutcome.LOADED_BACKUP:
+		_show_toast(tr("SAVE_RESTORED_BACKUP"), BACKUP_TOAST_SECONDS)
 
 
 func _on_money_changed(new_total: BigNumber) -> void:
@@ -49,10 +68,16 @@ func _on_player_named(player_name: String) -> void:
 	_show_toast(tr("WELCOME") % player_name)
 
 
-func _show_toast(text: String) -> void:
+func _show_toast(text: String, seconds: float = TOAST_SECONDS) -> void:
 	_toast.text = text
 	_toast.show()
-	get_tree().create_timer(TOAST_SECONDS).timeout.connect(_toast.hide)
+	_toast_serial += 1
+	var serial: int = _toast_serial
+	get_tree().create_timer(seconds).timeout.connect(
+		func() -> void:
+			if serial == _toast_serial:
+				_toast.hide()
+	)
 
 
 ## Solo en compilaciones de depuración: abre la prueba de rendimiento del Moto G22.

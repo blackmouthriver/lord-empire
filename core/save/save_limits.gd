@@ -1,0 +1,19 @@
+class_name SaveLimits
+extends RefCounted
+## Límites de cordura para aceptar un guardado. Vienen de config/balance.json y del mapa.
+
+var graph: CityGraph
+var tank_liters: float
+var reputation_min: int
+var reputation_max: int
+var name_min_length: int
+var name_max_length: int
+## Cuántas veces puede crecer el dinero entre un guardado y el anterior.
+var max_money_growth: float
+## Por debajo de este dinero no se revisa el crecimiento (de $0 a $500 es normal).
+var money_growth_floor: float
+
+
+func _init(p_graph: CityGraph, p_tank_liters: float) -> void:
+	graph = p_graph
+	tank_liters = p_tank_liters

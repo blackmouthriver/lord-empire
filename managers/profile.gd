@@ -26,6 +26,13 @@ func confirm_name(player_name: String) -> bool:
 	return true
 
 
+## Carga el nombre de una partida guardada (lo usa SaveGame). Vacío = aún no lo eligió.
+func restore_name(player_name: String) -> void:
+	GameState.player_name = player_name
+	if not player_name.is_empty():
+		EventBus.player_named.emit(player_name)
+
+
 ## true si ya hay nombre (la partida empezó).
 func has_name() -> bool:
 	return not GameState.player_name.is_empty()

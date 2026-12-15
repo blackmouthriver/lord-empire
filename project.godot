@@ -30,6 +30,7 @@ Orders="*res://managers/orders.gd"
 Trips="*res://managers/trips.gd"
 Simulation="*res://managers/simulation.gd"
 Progress="*res://managers/progress.gd"
+SaveGame="*res://managers/save_game.gd"
 
 [debug]
 

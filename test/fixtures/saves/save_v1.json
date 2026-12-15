@@ -1,0 +1,5 @@
+{
+	"format": "lord-empire-save",
+	"payload": "{\"fuel\":4.5,\"last_free_tow_at\":null,\"level\":3,\"money\":{\"e\":2,\"m\":3.45},\"player_name\":\"Mateo Rivas\",\"reputation\":53,\"save_version\":1,\"saved_at\":1765800012.0,\"stranded\":false,\"taxi_node\":76,\"trip\":{\"destination\":45,\"distance\":5,\"elapsed_s\":12.0,\"order_id\":12,\"origin\":30,\"pay\":{\"e\":1,\"m\":6.0},\"phase\":0,\"time_limit_s\":22.5},\"xp\":40.0}",
+	"signature": "f9599e03c00ddd7b892fa58d782e425e8c90ca557144af016a0834b951b7988f"
+}
