@@ -29,6 +29,7 @@ func _reset() -> void:
 	Orders.start(RandomNumberGenerator.new())
 	Garage.start()
 	Economy.start()
+	Zones.start()
 	Trips.start()
 	Fleet.start()
 	Housing.start()

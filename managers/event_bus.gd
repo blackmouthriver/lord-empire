@@ -200,3 +200,12 @@ signal price_war_started(seconds: float)
 ## Se pidió mostrar u ocultar los barrios pintados en el mapa (HU-34). Solo es vista.
 @warning_ignore("unused_signal")
 signal districts_view_toggled(visible: bool)
+## Un taxi del rival dejó a su pasajero en ese punto del mapa (HU-35).
+@warning_ignore("unused_signal")
+signal rival_delivered(world_position: Vector2)
+## Un barrio cambió de dueño (HU-35): owner y previous son ZoneBoard.Owner.
+@warning_ignore("unused_signal")
+signal zone_owner_changed(district: int, owner: int, previous: int)
+## Los barrios propios pagaron su ingreso pasivo (HU-35).
+@warning_ignore("unused_signal")
+signal zones_paid(amount: float)

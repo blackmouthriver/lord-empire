@@ -290,3 +290,12 @@ DISTRICT_ROMA,Roma,Roma
 DISTRICT_DOCTORES,Doctores,Doctores
 DISTRICT_CENTRO,Centro,Downtown
 ORDER_CORNER_DISTRICT,%s (%s),%s (%s)
+NEWS_ZONE_WON,{name} ahora domina %s,{name} now rules %s
+NEWS_ZONE_LOST,Grupo Salgado le quitó %s a {name},Grupo Salgado took %s from {name}
+ZONES_TITLE,Barrios,Areas
+ZONES_HINT,Quien hace más viajes en los últimos %d días domina el barrio. Cada barrio tuyo deja $%d por minuto.,Whoever makes the most trips in the last %d days rules the area. Each of your areas pays $%d per minute.
+ZONE_MINE,Tuyo · %d contra %d,Yours · %d vs %d
+ZONE_RIVAL,De Salgado · %d contra %d · te faltan %d,Salgado's · %d vs %d · you need %d
+ZONE_FREE,Libre · %d contra %d · te faltan %d,Free · %d vs %d · you need %d
+ZONES_PAID,Tus barrios dejaron $%d,Your areas paid $%d
+SHOW_ON_MAP,Ver en el mapa,Show on map

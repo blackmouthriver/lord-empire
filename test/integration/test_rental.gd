@@ -37,6 +37,7 @@ func _reset() -> void:
 	Driving.place_taxi(World.taxi_start_node)
 	Garage.start()
 	Economy.start()
+	Zones.start()
 	Trips.start()
 
 

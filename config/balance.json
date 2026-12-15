@@ -481,5 +481,12 @@
   "price_war": {
     "pay_factor": 0.8,
     "spawn_factor": 0.7
+  },
+  "zones": {
+    "window_days": 3,
+    "income_per_minute": 20,
+    "pay_every_s": 60,
+    "bakery_district": "roma",
+    "bakery_bonus": 1.5
   }
 }

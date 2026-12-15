@@ -10,6 +10,8 @@ const LONG_TOAST_SECONDS: float = 5.0
 
 ## Cuenta los avisos para que el temporizador de uno viejo no oculte uno nuevo.
 var _toast_serial: int = 0
+## true mientras los barrios están pintados en el mapa (HU-34).
+var _districts_shown: bool = false
 
 @onready var _money_label: Label = %MoneyLabel
 @onready var _top_row: HBoxContainer = %Row
@@ -176,6 +178,7 @@ func _close_panels() -> void:
 		"RivalPanel",
 		"TodayPanel",
 		"SettingsPanel",
+		"DistrictsPanel",
 	]:
 		var panel: Control = get_node("%" + panel_name)
 		panel.hide()
@@ -243,15 +246,33 @@ func _connect_today() -> void:
 	_update_today_button()
 
 
-## Botón Barrios (HU-34): pinta u oculta los barrios en el mapa.
+## Botón Barrios (HU-34, HU-35): abre el panel de barrios; con los barrios pintados, los oculta.
 func _connect_districts() -> void:
 	var button: Button = %DistrictsButton
+	var panel: DistrictsPanel = %DistrictsPanel
 	button.text = tr("DISTRICTS")
-	button.toggled.connect(
-		func(on: bool) -> void:
-			button.text = tr("DISTRICTS_HIDE") if on else tr("DISTRICTS")
-			EventBus.districts_view_toggled.emit(on)
+	button.pressed.connect(
+		func() -> void:
+			if _districts_shown:
+				_show_districts(false)
+			else:
+				_close_panels()
+				panel.open()
 	)
+	panel.map_requested.connect(
+		func() -> void:
+			panel.hide()
+			_show_districts(true)
+	)
+	EventBus.zones_paid.connect(
+		func(amount: float) -> void: _show_toast(tr("ZONES_PAID") % roundi(amount))
+	)
+
+
+func _show_districts(shown: bool) -> void:
+	_districts_shown = shown
+	%DistrictsButton.text = tr("DISTRICTS_HIDE") if shown else tr("DISTRICTS")
+	EventBus.districts_view_toggled.emit(shown)
 
 
 func _update_today_button() -> void:

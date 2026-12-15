@@ -7,10 +7,14 @@ Bitácora del proyecto. Al empezar una sesión se lee "Estado actual"; al termin
 - **Fase:** 0, fundación (15 dic 2026 a 3 ene 2027).
 - **Hecho:** repositorio con estructura, CI en verde, backlog del MVP, documentos de memoria, skills de Claude, prueba de rendimiento lista, modelo económico v1 (`docs/balance/modelo-economico.xlsx`) con todas las metas en OK.
 - **En curso:** sprints 1 a 4 terminados (PR 47 a 73) y sus pruebas manuales pasadas en el motorola edge 30 neo (la agencia de alquiler no se vio en el celular porque la partida ya tenía taxi). Falta repetir todo en el Moto G22. Sprint 5: precios nuevos y barra de nivel en dos filas (PR 75 fusionado), HU-22 Flotilla (PR 76), HU-20 Mejoras del taxi (PR 77) fusionadas; HU-21 Vivienda (PR 78) fusionadas y probadas en el celular.
-- **Siguiente:** fase 2 (Rival), sprints 7 y 8 hechos (HU-23 a HU-27) fase 2 terminada y probada en el celular (13 de 13 pruebas manuales pasaron). Fase 3 refinada: sprints 11 a 14, HU-34 a HU-45; sprint 11 en curso (HU-34 hecha). jhonnatan pidió encadenar los sprints y hacer las pruebas manuales al final de la fase; deja sus sugerencias para el final de todas las fases. F0-05 y F0-06 siguen pendientes.
+- **Siguiente:** fase 2 (Rival), sprints 7 y 8 hechos (HU-23 a HU-27) fase 2 terminada y probada en el celular (13 de 13 pruebas manuales pasaron). Fase 3 refinada: sprints 11 a 14, HU-34 a HU-45; sprint 11 en curso (HU-34 y HU-35 hechas). jhonnatan pidió encadenar los sprints y hacer las pruebas manuales al final de la fase; deja sus sugerencias para el final de todas las fases. F0-05 y F0-06 siguen pendientes.
 - **Bloqueos:** ninguno.
 
 ## Bitácora
+
+### 15 dic 2026 (HU-35 Dominio por zonas)
+
+- `ZoneBoard` en `core/zones/`: viajes del jugador (y sus conductores) y del Grupo Salgado por barrio en los últimos `[zones.window_days]` 3 días de juego (un casillero por día); quien tiene más controla el barrio, con empate se queda el dueño anterior. Autoload `Zones`: cuenta cada viaje en el barrio donde termina (señal nueva `rival_delivered`), paga `[zones.income_per_minute]` $20 por minuto de juego por barrio propio (cada 60 s) y la panadería gana × `[zones.bakery_bonus]` 1,5 si Roma es tuya. El botón Barrios abre un panel con el dueño, el marcador y los viajes que faltan; "Ver en el mapa" pinta los barrios. El noticiero avisa al ganar o perder un barrio. Guardado v17. Valores propuestos por Claude, sin confirmar. 597 pruebas.
 
 ### 15 dic 2026 (HU-34 Barrios de la ciudad)
 
