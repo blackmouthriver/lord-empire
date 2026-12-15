@@ -7,10 +7,13 @@ var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 func _ready() -> void:
 	_rng.randomize()
 	start(_rng)
+	EventBus.player_named.connect(func(_player_name: String) -> void: start(_rng))
 
 
+## Los pedidos solo llegan cuando la partida empezó (el jugador ya eligió nombre).
 func _process(_delta: float) -> void:
-	update(Services.clock.now_unix())
+	if Profile.has_name():
+		update(Services.clock.now_unix())
 
 
 ## Empieza un tablero vacío con ese generador de azar (las pruebas pasan uno con semilla).

@@ -23,3 +23,12 @@ OUT_OF_FUEL,Te quedaste sin gasolina. El viaje se perdió.,You ran out of fuel. 
 TOW_PAID,Llamar grúa ($%s),Call tow truck ($%s)
 TOW_FREE,Llamar grúa gratis,Call free tow truck
 TOW_WAIT,Grúa gratis en %d h %d min,Free tow in %d h %d min
+DEFAULT_PLAYER_NAME,Mateo Rivas,Mateo Rivas
+NAME_TITLE,¿Cómo te llamas?,What's your name?
+NAME_HINT,Puedes dejar el nombre sugerido o escribir el tuyo.,You can keep the suggested name or type your own.
+NAME_CONTINUE,Continuar,Continue
+NAME_EMPTY,Escribe un nombre,Type a name
+NAME_TOO_SHORT,El nombre debe tener al menos %d letras,The name needs at least %d letters
+NAME_TOO_LONG,El nombre puede tener máximo %d caracteres,The name can have at most %d characters
+NAME_INVALID,"Usa solo letras, espacios, guion y apóstrofo","Use only letters, spaces, hyphens and apostrophes"
+WELCOME,"¡A trabajar, %s!","Time to work, %s!"

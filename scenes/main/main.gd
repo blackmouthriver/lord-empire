@@ -20,6 +20,7 @@ func _ready() -> void:
 	EventBus.reputation_changed.connect(_on_reputation_changed)
 	_on_reputation_changed(GameState.reputation)
 	EventBus.fuel_changed.connect(_on_fuel_changed)
+	EventBus.player_named.connect(_on_player_named)
 	_on_fuel_changed(GameState.fuel)
 	if OS.is_debug_build():
 		_add_benchmark_button()
@@ -38,7 +39,15 @@ func _on_fuel_changed(liters: float) -> void:
 
 
 func _on_route_not_found(_node_id: int) -> void:
-	_toast.text = tr("NO_ROUTE")
+	_show_toast(tr("NO_ROUTE"))
+
+
+func _on_player_named(player_name: String) -> void:
+	_show_toast(tr("WELCOME") % player_name)
+
+
+func _show_toast(text: String) -> void:
+	_toast.text = text
 	_toast.show()
 	get_tree().create_timer(TOAST_SECONDS).timeout.connect(_toast.hide)
 
