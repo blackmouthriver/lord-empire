@@ -50,8 +50,7 @@
   "xp": {
     "per_trip": 10,
     "level_base": 100,
-    "level_growth": 1.25,
-    "second_look_level": 5
+    "level_growth": 1.25
   },
   "business": {
     "bakery": {

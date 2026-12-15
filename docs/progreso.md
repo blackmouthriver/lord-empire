@@ -6,11 +6,15 @@ Bitácora del proyecto. Al empezar una sesión se lee "Estado actual"; al termin
 
 - **Fase:** 0, fundación (15 dic 2026 a 3 ene 2027).
 - **Hecho:** repositorio con estructura, CI en verde, backlog del MVP, documentos de memoria, skills de Claude, prueba de rendimiento lista, modelo económico v1 (`docs/balance/modelo-economico.xlsx`) con todas las metas en OK.
-- **En curso:** sprints 1 y 2 terminados (PR 47 a 55) y sus pruebas manuales pasadas en el motorola edge 30 neo, salvo el caso del botón de gasolina sin dinero (PM-06), que falta confirmar. Falta repetir todo en el Moto G22. Sprint 3 en curso: cámara que sigue al taxi (PR 57), HU-10 Evolución del personaje (PR 58), HU-13 Guardar y cargar (PR 59), HU-11 Primer conductor (PR 60), HU-14 Idiomas (PR 61) y HU-15 Simulación de balance (en PR).
-- **Siguiente:** planear el sprint 4. Queda sin probar en el celular el caso de PM-06 sin dinero. Revisar con la simulación (HU-15) si la distancia de los pedidos al azar (promedio mayor que las 6 cuadras del modelo) necesita un tope. F0-05 y F0-06 siguen pendientes.
+- **En curso:** sprints 1, 2 y 3 terminados (PR 47 a 63) y sus pruebas manuales pasadas en el motorola edge 30 neo, salvo PM-06 sin dinero (cubierto por pruebas automáticas). Falta repetir todo en el Moto G22. Sprint 4 propuesto: ropa por título, HU-17 Pausa, HU-12 Ganancias offline, HU-07 Desgaste y HU-09 Prólogo. Hecho: ropa por título (en PR).
+- **Siguiente:** HU-17 Pausa y ciclo de vida. Revisar con la simulación (HU-15) si la distancia de los pedidos al azar necesita un tope. F0-05 y F0-06 siguen pendientes.
 - **Bloqueos:** ninguno.
 
 ## Bitácora
+
+### 15 dic 2026 (ropa por título)
+
+- jhonnatan aprobó los títulos en los niveles 1, 5, 15, 30, 50 y 80 y pidió que la ropa cambie en cada título. `Progress.look()` ahora es la etapa y el avatar de relleno tiene 6 trajes (gorra y camiseta, camisa y corbata, chaleco amarillo de flotilla, traje azul, traje negro con sombrero, levita vino con sombrero de copa). Se quitó `xp.second_look_level` de `config/balance.json`.
 
 ### 15 dic 2026 (pruebas manuales del sprint 3)
 

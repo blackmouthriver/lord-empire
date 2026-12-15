@@ -44,9 +44,9 @@ func stage() -> int:
 	return Career.stage_for(GameState.level, Config.get_int_array("career", "stage_levels"))
 
 
-## Apariencia actual del personaje (0 inicial, 1 segunda).
+## Apariencia actual del personaje: un traje por etapa (0 taxista novato ... 5 Lord).
 func look() -> int:
-	return Career.look_for(GameState.level, int(Config.get_float("xp", "second_look_level")))
+	return stage()
 
 
 ## Texto de la etapa actual: kind es "TITLE", "HOME" o "CAR".

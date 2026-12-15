@@ -4,6 +4,7 @@ Todas las decisiones del proyecto, la más nueva arriba. Las de arquitectura tie
 
 | Fecha | Decisión | Detalle |
 | --- | --- | --- |
+| 15 dic 2026 | Títulos en los niveles 1, 5, 15, 30, 50 y 80 (`career.stage_levels`) y un traje distinto por título; se quita `xp.second_look_level` | jhonnatan, HU-10 |
 | 15 dic 2026 | Simulación de balance: estrategia fija del bot en `[balance_sim]` (2 sesiones de 15 min al día, rendimiento 0,7 como el modelo); el CI corre 1 día en las pruebas y 30 días en un paso aparte con resumen | HU-15 |
 | 15 dic 2026 | Idioma: se guarda en `user://settings.json` (JSON, no ConfigFile, para no interpretar objetos desde `user://`); al cambiarlo se vuelve a cargar la escena principal | HU-14 |
 | 15 dic 2026 | Conductor: toma pedidos del mismo tablero que el jugador con `DriverBrain` (ganancia neta por tiempo de manejo); rinde `[driver.efficiency]` descansando entre viajes; paga la gasolina de cada viaje; no cambia la reputación del jugador; un trabajo a medias se pierde al guardar | HU-11 |

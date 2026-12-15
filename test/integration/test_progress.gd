@@ -45,3 +45,13 @@ func test_level_up_without_new_stage() -> void:
 
 func _on_level_up(new_level: int, new_stage: bool) -> void:
 	_level_ups.append([new_level, new_stage])
+
+
+func test_each_title_brings_its_own_outfit() -> void:
+	var stage_levels: Array[int] = Config.get_int_array("career", "stage_levels")
+	for i: int in stage_levels.size():
+		Progress.restore(stage_levels[i], 0.0)
+		assert_int(Progress.look()).is_equal(i)
+		if stage_levels[i] > 1:
+			Progress.restore(stage_levels[i] - 1, 0.0)
+			assert_int(Progress.look()).is_equal(i - 1)
