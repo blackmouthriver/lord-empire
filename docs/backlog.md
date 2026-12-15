@@ -147,7 +147,7 @@ Como jugador, quiero ponerle nombre a mi personaje o dejar el sugerido, para sen
 
 Pruebas: vacío, 1 carácter, 21 caracteres, tildes, ñ, solo espacios, números, emojis. Manual: PM-01, PM-02.
 
-### HU-09 Prólogo · B · 10 h · Sprint 5
+### HU-09 Prólogo · B · 10 h · Sprint 6
 
 Como jugador, quiero conocer la historia de mi personaje, para engancharme.
 
@@ -231,7 +231,7 @@ Como equipo, queremos simular 30 días de partida en segundos, para detectar una
 
 1. **Dado** `config/balance.json`, **cuando** corro la simulación, **entonces** un bot juega 30 días con una estrategia fija y semilla fija.
 2. **Dado** el resultado, **entonces** se genera un resumen: dinero por día, día de la primera contratación, dinero máximo.
-3. **Dado** un cambio en config/, **entonces** el CI corre la simulación y falla si la primera contratación cae fuera de `[balance_targets.first_hire_minutes]` 10 a 25 minutos de juego activo.
+3. **Dado** un cambio en config/, **entonces** el CI corre la simulación y falla si la primera contratación cae fuera de `[balance_targets.first_hire_minutes]` 25 a 40 minutos de juego activo (antes 10 a 25; cambiado el 15 dic al subir los precios).
 
 ### HU-16 Simulación por ticks · A · 8 h · Sprint 2 (técnica)
 
@@ -265,7 +265,7 @@ Depende de: HU-18, HU-07.
 2. **Dado** el taxi propio, **entonces** es muy parecido al alquilado más barato y tiene desgaste y reparación (HU-07).
 3. **Dado** el taxi propio, **entonces** queda listo para su árbol de mejoras (HU-20, sprint 5).
 4. **Dado** que no tengo taxi propio, **entonces** no puedo comprar el segundo carro ni contratar (HU-11).
-5. **Dado** el cambio, **entonces** la simulación de balance (HU-15) se ajusta y la primera contratación sigue entre 10 y 25 minutos de juego activo.
+5. **Dado** el cambio, **entonces** la simulación de balance (HU-15) se ajusta y la primera contratación cae entre 25 y 40 minutos de juego activo.
 
 Pruebas: compra con y sin dinero; fin de la renta; orden de desbloqueo; meta de balance. Manual: PM-15 (nueva).
 
@@ -287,9 +287,10 @@ Manual: PM-12, PM-13.
 | 2 | 18 a 31 ene | HU-03, HU-05, HU-06, HU-08, HU-16 | 36 |
 | 3 | 1 a 14 feb | HU-10, HU-11, HU-13, HU-14, HU-15 | 56 |
 | 4 | 15 a 28 feb | HU-07, HU-12, HU-17, HU-18, HU-19, ropa por título | 40 |
-| 5 | 1 a 14 mar | HU-20, HU-21, HU-09, pulido y puerta | 34 |
+| 5 | 1 a 14 mar | HU-22, HU-20, HU-21, pulido | 40 |
+| 6 | 15 a 28 mar | HU-09, pulido y puerta | — |
 
-El 15 dic jhonnatan decidió meter el taxi alquilado y el propio (HU-18, HU-19) en el sprint 4 y las mejoras y la vivienda (HU-20, HU-21) en el sprint 5, con el prólogo (HU-09). Esto adelanta parte de E2-3 y E3-3.
+El 15 dic jhonnatan también decidió subir los precios (taxi propio $2.000, segundo carro $2.500), poder tener varios carros y conductores (HU-22) en el sprint 5 y pasar el prólogo al sprint 6. Antes había decidido meter el taxi alquilado y el propio (HU-18, HU-19) en el sprint 4 y las mejoras y la vivienda (HU-20, HU-21) en el sprint 5. Esto adelanta parte de E2-3 y E3-3.
 
 El sprint 3 está cargado: si al final del sprint 2 la velocidad real es menor a 35 h, HU-14 pasa al sprint 4 y HU-07 y HU-09 quedan como candidatas a recorte.
 
@@ -300,6 +301,17 @@ El sprint 3 está cargado: si al final del sprint 2 la velocidad real es menor a
 Cada épica se divide en historias con criterios completos un mes antes de su fase.
 
 ### Sprint 5 (por refinar al cerrar el sprint 4)
+
+#### HU-22 Flotilla: varios carros y conductores · A · 14 h · Sprint 5
+
+Como dueño, quiero comprar varios carros y contratar varios conductores, para que mi empresa crezca. Pedido por jhonnatan el 15 dic (adelanta parte de E3-2).
+
+1. **Dado** el taxi propio, **cuando** compro carros para conductores, **entonces** cada carro cuesta `[fleet.second_car_cost]` el primero y sube `[fleet.car_cost_growth]` cada uno, hasta `[fleet.max_cars]`.
+2. **Dado** un carro sin conductor, **cuando** contrato, **entonces** el conductor trabaja solo con la misma lógica que el primero y cobra su salario.
+3. **Dado** varios conductores, **entonces** el panel de flotilla los lista con su estado y se puede despedir a cada uno.
+4. **Dado** que no alcanza para los salarios, **entonces** avisan y renuncian como en HU-11, uno por uno.
+5. **Dado** la partida guardada, **entonces** se conservan todos los carros y conductores (migración del guardado).
+6. **Dado** las ganancias offline, **entonces** cuentan a todos los conductores.
 
 #### HU-20 Mejoras del taxi propio · A · 12 h · Sprint 5
 
