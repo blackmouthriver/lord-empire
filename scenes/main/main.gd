@@ -90,6 +90,11 @@ func _ready() -> void:
 	)
 	_connect_today()
 	EventBus.chapter_beat_reached.connect(_on_chapter_beat)
+	EventBus.duel_started.connect(
+		func(_order: Order, _seconds: float) -> void:
+			_show_toast(tr("DUEL_START"), LONG_TOAST_SECONDS)
+	)
+	EventBus.duel_finished.connect(_on_duel_finished)
 	EventBus.passenger_waiting.connect(
 		func(order: Order) -> void:
 			_show_toast(
@@ -261,7 +266,23 @@ func _on_chapter_beat(chapter_index: int, beat_index: int, lost: float, reward: 
 		var amount: String = BigNumber.from_float(lost).to_short_string()
 		_show_toast(tr("CHAPTER_LOSS") % (tr("MONEY_SHORT") % amount), LONG_TOAST_SECONDS)
 	elif not reward.is_empty():
-		var prize: String = tr("MONEY_SHORT") % BigNumber.from_float(reward.money).to_short_string()
-		if reward.gold > 0:
-			prize += " + " + tr("GOLD_SHORT") % reward.gold
-		_show_toast(tr("CHAPTER_REWARD") % prize, LONG_TOAST_SECONDS)
+		_show_toast(tr("CHAPTER_REWARD") % _prize_text(reward), LONG_TOAST_SECONDS)
+
+
+## Fin del duelo (HU-30): si ganó, las viñetas de la victoria y el premio; si no, la revancha.
+func _on_duel_finished(won: bool, chapter_index: int) -> void:
+	var chapter: Chapter = Chapters.book().chapter(chapter_index)
+	if not won or chapter == null or chapter.duel == null:
+		_show_toast(tr("DUEL_LOST"), LONG_TOAST_SECONDS)
+		return
+	_close_panels()
+	var prologue: PrologueScreen = %PrologueScreen
+	prologue.open_sequence(chapter.duel.win_sequence, tr(chapter.title_key))
+	_show_toast(tr("CHAPTER_REWARD") % _prize_text(chapter.duel.reward), LONG_TOAST_SECONDS)
+
+
+func _prize_text(reward: Reward) -> String:
+	var prize: String = tr("MONEY_SHORT") % BigNumber.from_float(reward.money).to_short_string()
+	if reward.gold > 0:
+		prize += " + " + tr("GOLD_SHORT") % reward.gold
+	return prize

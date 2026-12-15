@@ -33,14 +33,26 @@ func is_valid_progress(chapter_index: int, beat_index: int, trips: int) -> bool:
 		return false
 	if chapter_index == _chapters.size():
 		return beat_index == 0
-	return beat_index >= 0 and beat_index < _chapters[chapter_index].size()
+	var current: Chapter = _chapters[chapter_index]
+	if current.is_duel_pending(beat_index):
+		return true
+	return beat_index >= 0 and beat_index < current.size()
 
 
-## Avance después de terminar el momento beat_index: [capítulo, momento].
+## Avance después de terminar el momento beat_index: [capítulo, momento]. Si el capítulo tiene
+## duelo, después del último momento queda esperándolo (momento = cantidad de momentos).
 func advance(chapter_index: int, beat_index: int) -> Array[int]:
 	var current: Chapter = chapter(chapter_index)
 	if current == null:
 		return [chapter_index, beat_index]
-	if beat_index + 1 < current.size():
+	if beat_index + 1 < current.size() or current.is_duel_pending(beat_index + 1):
 		return [chapter_index, beat_index + 1]
 	return [chapter_index + 1, 0]
+
+
+## Avance después de ganar el duelo del capítulo: el siguiente capítulo.
+func after_duel(chapter_index: int) -> Array[int]:
+	var next: Array[int] = [chapter_index, 0]
+	if chapter(chapter_index) != null:
+		next[0] = chapter_index + 1
+	return next

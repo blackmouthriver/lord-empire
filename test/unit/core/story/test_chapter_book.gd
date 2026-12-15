@@ -36,3 +36,18 @@ func test_valid_progress() -> void:
 	assert_bool(book.is_valid_progress(0, 2, 0)).is_false()
 	assert_bool(book.is_valid_progress(3, 0, 0)).is_false()
 	assert_bool(book.is_valid_progress(0, 0, -1)).is_false()
+
+
+func test_duel_waits_after_the_last_beat() -> void:
+	var data: Dictionary = _chapter("c1", 1)
+	data["duel"] = {
+		"after_trips": 3,
+		"pay_factor": 3.0,
+		"money": 100,
+		"panels": [{"text_key": "W", "color": "#000000"}],
+	}
+	var book: ChapterBook = ChapterBook.from_list([data], 4)
+	assert_array(book.advance(0, 0)).is_equal([0, 1])
+	assert_bool(book.is_valid_progress(0, 1, 0)).is_true()
+	assert_array(book.after_duel(0)).is_equal([1, 0])
+	assert_array(book.after_duel(5)).is_equal([5, 0])

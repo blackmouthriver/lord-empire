@@ -41,9 +41,14 @@ func test_chapter_one_data_is_valid_and_translated() -> void:
 	assert_object(chapter).is_not_null()
 	assert_str(tr(chapter.title_key)).is_not_equal(chapter.title_key)
 	for beat: ChapterBeat in chapter.beats:
-		for i: int in beat.sequence.size():
-			var key: String = beat.sequence.panel(i).text_key
-			assert_str(tr(key)).is_not_equal(key)
+		_assert_translated(beat.sequence)
+	_assert_translated(chapter.duel.win_sequence)
+
+
+func _assert_translated(sequence: StorySequence) -> void:
+	for i: int in sequence.size():
+		var key: String = sequence.panel(i).text_key
+		assert_str(tr(key)).is_not_equal(key)
 
 
 func test_intro_waits_for_the_unlock_level() -> void:
@@ -72,6 +77,10 @@ func test_recovery_pays_and_finishes_the_chapter() -> void:
 	_trips(4)
 	assert_array(_beats).is_equal(["0:0", "0:1", "0:2"])
 	assert_int(Rewards.gold()).is_greater(gold)
+	assert_int(GameState.chapter_index).is_equal(0)
+	assert_bool(Chapters.current().is_duel_pending(GameState.chapter_beat)).is_true()
+	assert_bool(Chapters.check()).is_false()
+	Chapters.finish_duel()
 	assert_int(GameState.chapter_index).is_equal(1)
 	assert_object(Chapters.current()).is_null()
 

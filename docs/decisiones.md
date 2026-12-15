@@ -4,6 +4,7 @@ Todas las decisiones del proyecto, la más nueva arriba. Las de arquitectura tie
 
 | Fecha | Decisión | Detalle |
 | --- | --- | --- |
+| 15 dic 2026 | Duelo del capítulo 1: pedido VIP 3 viajes después de la recuperación, paga × 3; Salgado tarda el tiempo del jugador × `[duel.slack]` 1,4 + 10 s (mínimo 20 s); premio $2.500 + 15 lingotes; si pierde, revancha a los 3 viajes sin castigo. El capítulo 2 empieza solo después de ganarlo. | Valores y textos propuestos por Claude, sin confirmar. |
 | 15 dic 2026 | Capítulo 1 "El taxi alquilado" desde el nivel 3 en `data/story/chapters.json`: presentación, robo del taxi a los 5 viajes (pierde 20 % del dinero, tope `[story.max_loss_fraction]` 30 %) y recuperación a los 4 viajes con $600 + 5 lingotes. Guardado versión 14. | Textos propuestos por Claude, sin confirmar. |
 | 15 dic 2026 | Pasajeros recurrentes: Aurelio (nivel 2: $150, $300, $800 + 3 lingotes) y Camila (nivel 4: $200, $400, $1.000 + 3 lingotes) en `data/story/passengers.json`; un viaje especial cada `[passengers.trips_between]` 6 viajes, paga × 1,5 y dura × 2; solo el jugador lo toma. Guardado versión 13. | Textos y nombres propuestos por Claude, sin confirmar. |
 | 15 dic 2026 | Noticiero: cinta abajo de la pantalla con hasta `[news.max_queued]` 5 noticias en cola y 6 titulares de relleno; corre a 140 px/s. Textos de los titulares propuestos por Claude, sin confirmar | HU-27 |

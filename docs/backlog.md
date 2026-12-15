@@ -391,7 +391,7 @@ Don Aurelio y Camila aparecen como pedidos con estrella; cada uno tiene 3 viajes
 
 Escenas del capítulo 1 con su caída (le roban el taxi en una carrera) y cómo se levanta (un cliente agradecido lo ayuda). La caída nunca quita más de una parte de lo que tiene el jugador.
 
-#### HU-30 Duelo del capítulo 1 · A · 10 h · Sprint 9
+#### HU-30 Duelo del capítulo 1 · A · 10 h · Sprint 9 · Hecha (PR 101)
 
 Carrera por el pasajero VIP: llevarlo antes que el taxi de Salgado, con tiempo límite y recompensa grande.
 

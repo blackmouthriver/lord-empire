@@ -7,10 +7,14 @@ Bitácora del proyecto. Al empezar una sesión se lee "Estado actual"; al termin
 - **Fase:** 0, fundación (15 dic 2026 a 3 ene 2027).
 - **Hecho:** repositorio con estructura, CI en verde, backlog del MVP, documentos de memoria, skills de Claude, prueba de rendimiento lista, modelo económico v1 (`docs/balance/modelo-economico.xlsx`) con todas las metas en OK.
 - **En curso:** sprints 1 a 4 terminados (PR 47 a 73) y sus pruebas manuales pasadas en el motorola edge 30 neo (la agencia de alquiler no se vio en el celular porque la partida ya tenía taxi). Falta repetir todo en el Moto G22. Sprint 5: precios nuevos y barra de nivel en dos filas (PR 75 fusionado), HU-22 Flotilla (PR 76), HU-20 Mejoras del taxi (PR 77) fusionadas; HU-21 Vivienda (PR 78) fusionadas y probadas en el celular.
-- **Siguiente:** fase 2 (Rival), sprints 7 y 8 hechos (HU-23 a HU-27) HU-28 y HU-29 hechas; sigue HU-30 (sprint 9). jhonnatan pidió encadenar los sprints y hacer las pruebas manuales al final de la fase; deja sus sugerencias para el final de todas las fases. F0-05 y F0-06 siguen pendientes.
+- **Siguiente:** fase 2 (Rival), sprints 7 y 8 hechos (HU-23 a HU-27) sprint 9 hecho (HU-28 a HU-30); sigue el sprint 10 (HU-31 a HU-33). jhonnatan pidió encadenar los sprints y hacer las pruebas manuales al final de la fase; deja sus sugerencias para el final de todas las fases. F0-05 y F0-06 siguen pendientes.
 - **Bloqueos:** ninguno.
 
 ## Bitácora
+
+### 15 dic 2026 (HU-30 Duelo del capítulo 1)
+
+- `DuelSpec` y `DuelRace` en `core/story/`; el capítulo 1 termina con un duelo (en `data/story/chapters.json`). 3 viajes después de la recuperación sale un pedido VIP (estrella dorada, paga × 3) y el taxi de Salgado sale por él: tarda lo que tardaría el jugador × `[duel.slack]` 1,4 más `[duel.accept_s]` 10 s (mínimo 20 s). Gana si lo recoge antes y lo deja a tiempo: $2.500 + 15 lingotes y viñetas de la victoria; si pierde, revancha a los 3 viajes. Autoload `Duels` (cuenta con los ticks del juego, así la pausa no cuenta), aviso morado arriba del noticiero con la cuenta atrás, `Trips.cancel_active_trip()`. Sprint 9 terminado. 550 pruebas.
 
 ### 15 dic 2026 (HU-29 Capítulo 1)
 

@@ -49,3 +49,19 @@ func test_fall_never_takes_more_than_the_cap() -> void:
 	assert_float(Chapter.loss(1000.0, 0.9, 0.3)).is_equal(300.0)
 	assert_float(Chapter.loss(0.0, 0.2, 0.3)).is_equal(0.0)
 	assert_float(Chapter.loss(-50.0, 0.2, 0.3)).is_equal(0.0)
+
+
+func test_duel_is_read_and_pending_after_the_beats() -> void:
+	var data: Dictionary = _data()
+	data["duel"] = {
+		"after_trips": 3,
+		"pay_factor": 3.0,
+		"money": 100,
+		"panels": [{"text_key": "W", "color": "#000000"}],
+	}
+	var chapter: Chapter = Chapter.from_dict(data, 4)
+	assert_bool(chapter.is_duel_pending(2)).is_true()
+	assert_bool(chapter.is_duel_pending(1)).is_false()
+	data["duel"]["money"] = 0
+	assert_object(Chapter.from_dict(data, 4)).is_null()
+	assert_bool(Chapter.from_dict(_data(), 4).is_duel_pending(2)).is_false()

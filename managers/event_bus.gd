@@ -169,3 +169,15 @@ signal passenger_trip_done(id: String, step: int, reward: Reward)
 ## y reward el premio (puede estar vacío).
 @warning_ignore("unused_signal")
 signal chapter_beat_reached(chapter_index: int, beat_index: int, lost: float, reward: Reward)
+
+## Empezó el duelo del capítulo (HU-30): order es el pedido VIP y seconds lo que tarda Salgado.
+@warning_ignore("unused_signal")
+signal duel_started(order: Order, seconds: float)
+
+## El jugador recogió al VIP antes que Salgado.
+@warning_ignore("unused_signal")
+signal duel_picked_up
+
+## Terminó el duelo: won dice si ganó; chapter_index es el capítulo que cerró.
+@warning_ignore("unused_signal")
+signal duel_finished(won: bool, chapter_index: int)

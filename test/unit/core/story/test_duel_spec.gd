@@ -1,0 +1,33 @@
+extends GdUnitTestSuite
+## Pruebas de DuelSpec: los datos del duelo de fin de capítulo.
+
+
+func _data() -> Dictionary:
+	return {
+		"after_trips": 3,
+		"pay_factor": 3.0,
+		"money": 2500,
+		"gold": 15,
+		"panels": [{"text_key": "W", "color": "#000000"}],
+	}
+
+
+func test_reads_duel() -> void:
+	var spec: DuelSpec = DuelSpec.from_dict(_data(), 4)
+	assert_int(spec.after_trips).is_equal(3)
+	assert_float(spec.pay_factor).is_equal(3.0)
+	assert_float(spec.reward.money).is_equal(2500.0)
+	assert_int(spec.reward.gold).is_equal(15)
+	assert_int(spec.win_sequence.size()).is_equal(1)
+
+
+func test_bad_duel_is_rejected() -> void:
+	var data: Dictionary = _data()
+	data["pay_factor"] = 0.5
+	assert_object(DuelSpec.from_dict(data, 4)).is_null()
+	data = _data()
+	data.erase("after_trips")
+	assert_object(DuelSpec.from_dict(data, 4)).is_null()
+	data = _data()
+	data["panels"] = []
+	assert_object(DuelSpec.from_dict(data, 4)).is_null()
