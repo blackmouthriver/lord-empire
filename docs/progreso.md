@@ -6,11 +6,15 @@ Bitácora del proyecto. Al empezar una sesión se lee "Estado actual"; al termin
 
 - **Fase:** 0, fundación (15 dic 2026 a 3 ene 2027).
 - **Hecho:** repositorio con estructura, CI en verde, backlog del MVP, documentos de memoria, skills de Claude, prueba de rendimiento lista, modelo económico v1 (`docs/balance/modelo-economico.xlsx`) con todas las metas en OK.
-- **En curso:** sprints 1 a 4 terminados (PR 47 a 73) y sus pruebas manuales pasadas en el motorola edge 30 neo (la agencia de alquiler no se vio en el celular porque la partida ya tenía taxi). Falta repetir todo en el Moto G22. Sprint 5: precios nuevos y barra de nivel en dos filas (PR 75 fusionado), HU-22 Flotilla (PR 76), HU-20 Mejoras del taxi (PR 77) fusionadas; HU-21 Vivienda en PR.
-- **Siguiente:** instalar el sprint 5 en el celular y correr sus pruebas manuales; después el sprint 6 (prólogo HU-09). HU-09 Prólogo pasa al sprint 6. F0-05 y F0-06 siguen pendientes.
+- **En curso:** sprints 1 a 4 terminados (PR 47 a 73) y sus pruebas manuales pasadas en el motorola edge 30 neo (la agencia de alquiler no se vio en el celular porque la partida ya tenía taxi). Falta repetir todo en el Moto G22. Sprint 5: precios nuevos y barra de nivel en dos filas (PR 75 fusionado), HU-22 Flotilla (PR 76), HU-20 Mejoras del taxi (PR 77) fusionadas; HU-21 Vivienda (PR 78) fusionadas y probadas en el celular.
+- **Siguiente:** sprint 6 (prólogo HU-09). Sprint 5 instalado y con sus pruebas manuales pasadas. HU-09 Prólogo pasa al sprint 6. F0-05 y F0-06 siguen pendientes.
 - **Bloqueos:** ninguno.
 
 ## Bitácora
+
+### 15 dic 2026 (pruebas del sprint 5)
+
+- Sprint 5 instalado en el motorola edge 30 neo (commit 81fb99b), sin errores en logcat. Arrancó una partida nueva porque el juego se había desinstalado; jhonnatan siguió con ella. Pasaron las 11 pruebas: agencia al empezar, casita dorada, panel de vivienda, mudarse, vivienda real en el perfil, árbol de mejoras con tanque bloqueado, motor más rápido, segundo carro más caro, 2 conductores en el mapa, despedir a uno y guardado de todo.
 
 ### 15 dic 2026 (HU-21 Vivienda en el mapa)
 
