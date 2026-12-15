@@ -265,3 +265,6 @@ signal city_day_ended
 ## Una empresa rival compró un negocio del mapa (HU-61).
 @warning_ignore("unused_signal")
 signal rival_bought_shop(shop_id: String, company: int)
+## Al cerrar el día la vivienda subió (delta > 0) o bajó la reputación (HU-57).
+@warning_ignore("unused_signal")
+signal home_reputation(delta: int)

@@ -1,6 +1,6 @@
 class_name CompanyLinks
 extends RefCounted
-## Conexiones de la pantalla principal con la empresa (HU-49 a HU-56): la sede y sus accesos
+## Conexiones de la pantalla principal con la empresa (HU-49 a HU-57): la sede y sus accesos
 ## (flotilla, mejoras, taller) y los avisos de la empresa. Separado de main.gd para que no
 ## pase de 400 líneas.
 
@@ -18,6 +18,17 @@ static func wire(main: Node, close_panels: Callable, toast: Callable) -> void:
 	EventBus.hq_tapped.connect(_opener(close_panels, hq.open))
 	hq.fleet_requested.connect(_opener(close_panels, fleet.open))
 	hq.maintenance_requested.connect(_opener(close_panels, maintenance.open))
+	hq.stocks_requested.connect(
+		func() -> void:
+			var needed: int = int(Config.get_float("stocks", "cities_needed"))
+			if HomeLife.stocks_locked():
+				toast.call(_tr("STOCKS_LOCKED") % needed, LONG_TOAST_SECONDS)
+	)
+	EventBus.home_reputation.connect(
+		func(delta: int) -> void:
+			var key: String = "HOME_REPUTATION_UP" if delta > 0 else "HOME_REPUTATION_DOWN"
+			toast.call(_tr(key) % delta, TOAST_SECONDS)
+	)
 	hq.company_requested.connect(
 		_opener(
 			close_panels,

@@ -151,6 +151,7 @@ HOUSING_BUY,Comprar ($%s),Buy ($%s)
 HOUSING_UPGRADES,Mejoras de la casa,Home upgrades
 HOME_UPGRADE_BED,Cama cómoda,Comfy bed
 HOME_UPGRADE_WORKSHOP,Taller en casa,Home workshop
+HOME_UPGRADE_OFFICE,Oficina en casa,Home office
 HOME_EFFECT_XP,Experiencia por viaje: +%d %%,Experience per ride: +%d%%
 HOME_EFFECT_REPAIR,Reparaciones: -%d %%,Repairs: -%d%%
 PROLOGUE_1,"Ciudad de México. Veinte millones de personas y una ciudad que nunca se detiene.","Mexico City. Twenty million people and a city that never stops."
@@ -426,3 +427,13 @@ CITY_WON_TOAST,¡Ganaste la ciudad! Todos los barrios son tuyos.,You won the cit
 SHOP_RIVAL_OWNED,%s · es de %s,%s · owned by %s
 SHOP_TAKE_OVER,Quitárselo por %s,Take it over for %s
 NEWS_RIVAL_SHOP,%s compró %s y le gana terreno a {name},%s bought %s and gains ground on {name}
+HOME_EFFECT_OFFICE,Tus conductores rinden +%d %%,Your drivers work +%d%% better
+HOME_NEAR_HQ,Cerca de la sede: conductores +%d %%,Near the HQ: drivers +%d%%
+HOME_AREA_MINE,Barrio tuyo: +1 reputación al día,Your district: +1 reputation a day
+HOME_AREA_RIVAL,Barrio de un rival: -1 reputación al día,Rival's district: -1 reputation a day
+HOME_NEGLECTED,Casa descuidada (renta sin pagar): -1 reputación al día y -%d %% de experiencia,Neglected home (unpaid rent): -1 reputation a day and -%d%% experience
+HOME_NO_EFFECTS,Tu barrio no te ayuda ni te perjudica.,Your district neither helps nor hurts you.
+HOME_REPUTATION_UP,Tu barrio te quiere: +%d de reputación.,Your district likes you: +%d reputation.
+HOME_REPUTATION_DOWN,Tu vivienda te resta reputación: %d.,Your home costs you reputation: %d.
+STOCKS_BUTTON,Bolsa 🔒,Stock market 🔒
+STOCKS_LOCKED,Domina %d ciudades para salir a bolsa y comprar acciones.,Rule %d cities to go public and buy shares.

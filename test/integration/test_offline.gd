@@ -97,14 +97,16 @@ func test_short_absence_pays_nothing() -> void:
 	assert_int(_earned.size()).is_equal(0)
 
 
+## Se comparan 3 horas: en 1 hora el azar de los pedidos solo ya movía la diferencia cerca
+## del 5 % (con los efectos de la vivienda, HU-57, llegó a 5,7 %; en 3 horas queda en 0,5 %).
 func test_offline_matches_active_play_within_five_percent() -> void:
 	var tick_s: float = 1.0 / Config.get_float("sim", "ticks_per_second")
 	_hire_with_money(RICH)
-	var active: float = Offline.simulate(START, HOUR_S, tick_s)
+	var active: float = Offline.simulate(START, 3.0 * HOUR_S, tick_s)
 	_reset()
 	_hire_with_money(RICH)
 	var offline: float = Offline.simulate(
-		START, HOUR_S, Config.get_float("economy", "offline_step_s")
+		START, 3.0 * HOUR_S, Config.get_float("economy", "offline_step_s")
 	)
 	assert_float(active).is_greater(0.0)
 	assert_float(absf(offline - active) / active).is_less_equal(0.05)
