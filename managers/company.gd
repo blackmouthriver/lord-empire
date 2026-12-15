@@ -37,6 +37,16 @@ func salary_factor() -> float:
 	return 1.0 - _tree.bonus(UpgradeTrack.Stat.SALARY, GameState.company_upgrades)
 
 
+## Cuánto más rinden los conductores con la central de despacho (HU-36); 0 sin central.
+func central_bonus() -> float:
+	return _tree.bonus(UpgradeTrack.Stat.CENTRAL, GameState.company_upgrades)
+
+
+## true si la empresa tiene la central de despacho (HU-36).
+func has_central() -> bool:
+	return central_bonus() > 0.0
+
+
 func _is_open() -> bool:
 	return GameState.has_hired_before
 

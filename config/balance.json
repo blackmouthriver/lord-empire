@@ -236,6 +236,16 @@
         "max_level": 3,
         "base_cost": 2500,
         "requires": "training"
+      },
+      {
+        "id": "central",
+        "name_key": "COMPANY_CENTRAL",
+        "stat": "central",
+        "step": 0.15,
+        "max_level": 1,
+        "base_cost": 8000,
+        "requires": "payroll",
+        "min_level": 30
       }
     ]
   },
@@ -488,5 +498,8 @@
     "pay_every_s": 60,
     "bakery_district": "roma",
     "bakery_bonus": 1.5
+  },
+  "dispatch": {
+    "urgency_weight": 0.01
   }
 }

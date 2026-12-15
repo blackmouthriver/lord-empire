@@ -5,7 +5,7 @@ extends RefCounted
 ## comprados son un diccionario id -> nivel.
 
 ## Si se puede comprar el próximo nivel de una rama.
-enum Check { OK, MAXED, LOCKED, NO_MONEY, UNKNOWN }
+enum Check { OK, MAXED, LOCKED, NO_MONEY, UNKNOWN, NEEDS_LEVEL }
 
 var _tracks: Array[UpgradeTrack] = []
 
@@ -59,8 +59,11 @@ func next_cost(track_id: String, levels: Dictionary, growth: float) -> BigNumber
 	return BigNumber.from_float(roundf(track.base_cost * next_level * factor))
 
 
-## Si se puede comprar el próximo nivel de track_id con money.
-func check(track_id: String, levels: Dictionary, money: BigNumber, growth: float) -> Check:
+## Si se puede comprar el próximo nivel de track_id con money. player_level cuenta para las
+## ramas con nivel mínimo (HU-36).
+func check(
+	track_id: String, levels: Dictionary, money: BigNumber, growth: float, player_level: int = 0
+) -> Check:
 	var track: UpgradeTrack = find(track_id)
 	if track == null:
 		return Check.UNKNOWN
@@ -68,6 +71,8 @@ func check(track_id: String, levels: Dictionary, money: BigNumber, growth: float
 		return Check.MAXED
 	if not track.requires.is_empty() and level_of(levels, track.requires) < 1:
 		return Check.LOCKED
+	if player_level < track.min_level:
+		return Check.NEEDS_LEVEL
 	if not money.is_greater_or_equal(next_cost(track_id, levels, growth)):
 		return Check.NO_MONEY
 	return Check.OK

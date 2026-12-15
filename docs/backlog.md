@@ -443,7 +443,7 @@ Como jugador quiero ganarle barrios a Salgado haciendo más viajes que él, para
 3. El panel de barrios muestra quién controla cada uno y cuánto falta para ganarlo; el noticiero avisa cuando se gana o se pierde uno.
 4. Se guarda el marcador de cada barrio.
 
-#### HU-36 Central de despacho · A · 12 h · Sprint 11
+#### HU-36 Central de despacho · A · 12 h · Sprint 11 · Hecha (PR 120)
 
 Como dueño de una flotilla quiero una central que asigne los pedidos a mis conductores, para que trabajen mejor sin que yo los mire.
 

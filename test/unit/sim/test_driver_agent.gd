@@ -127,3 +127,18 @@ class FixedGenerator:
 		order.created_at = now
 		order.expires_at = now + _fixed_rules.expire_s
 		return order
+
+
+func test_dispatched_agent_waits_for_the_central() -> void:
+	var agent: DriverAgent = _agent()
+	agent.dispatched = true
+	var board: OrderBoard = _board()
+	agent.advance(10.0, board, _graph())
+	assert_object(agent.job).is_null()
+	var order: Order = board.visible_orders()[0]
+	var pick: DriverPick = DriverBrain.evaluate(order, agent.node, _graph(), 1.0)
+	assert_bool(agent.take(pick, board)).is_true()
+	assert_bool(agent.is_busy()).is_true()
+	# Ya no está en el tablero ni puede tomar otro mientras trabaja.
+	assert_bool(agent.take(pick, board)).is_false()
+	assert_bool(agent.take(null, board)).is_false()

@@ -32,6 +32,8 @@ var router: Callable = Callable()
 ## Opcional: Callable(Order) -> bool para no mirar un pedido (por ejemplo, el rival solo mira
 ## los que llevan un rato en el tablero).
 var order_filter: Callable = Callable()
+## true si una central de despacho (HU-36) le asigna los pedidos: no elige solo.
+var dispatched: bool = false
 
 
 func _init(start_node: int, settings: Dictionary) -> void:
@@ -47,7 +49,7 @@ func _init(start_node: int, settings: Dictionary) -> void:
 func advance(seconds: float, board: OrderBoard, graph: CityGraph) -> float:
 	if job == null:
 		decide_in -= seconds
-		if decide_in <= 0.0:
+		if decide_in <= 0.0 and not dispatched:
 			decide_in = decision_s
 			try_take(board, graph)
 		return 0.0
@@ -72,9 +74,18 @@ func try_take(board: OrderBoard, graph: CityGraph) -> bool:
 		if not order_filter.is_valid() or order_filter.call(order):
 			orders.append(order)
 	var pick: DriverPick = DriverBrain.choose(orders, node, graph, fuel_cost_per_block, router)
-	if pick == null or (accept_filter.is_valid() and not accept_filter.call(pick)):
+	return take(pick, board)
+
+
+## Toma el pedido elegido (por él mismo o por la central). false si es null, no conviene o ya
+## no está en el tablero.
+func take(pick: DriverPick, board: OrderBoard) -> bool:
+	if pick == null or pick.score <= 0.0 or job != null:
 		return false
-	board.remove(pick.order.id)
+	if accept_filter.is_valid() and not accept_filter.call(pick):
+		return false
+	if not board.remove(pick.order.id):
+		return false
 	var drive_s: float = pick.total_cost() * seconds_per_unit
 	var rest_s: float = DriverJob.rest_for(drive_s + decision_s, efficiency)
 	job = DriverJob.new(pick.order, pick.path(), drive_s, rest_s)
