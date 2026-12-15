@@ -132,8 +132,9 @@ func apply(shot: GameSnapshot) -> void:
 	Trips.restore(shot.trip, shot.reputation)
 	Fleet.restore(shot.fleet_cars, shot.has_hired_before, shot.drivers)
 	Housing.restore(shot.home_id, shot.owned_homes, shot.home_rent_debt, shot.home_upgrades)
-	Profile.restore_name(shot.player_name)
+	# Antes del nombre: al cargar el nombre, la pantalla decide si muestra el prólogo.
 	Story.restore(shot.prologue_seen)
+	Profile.restore_name(shot.player_name)
 
 
 ## El tanque más grande (agencia o taxi propio con todas las mejoras): el guardado no puede

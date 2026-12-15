@@ -12,6 +12,10 @@ Bitácora del proyecto. Al empezar una sesión se lee "Estado actual"; al termin
 
 ## Bitácora
 
+### 15 dic 2026 (arreglo del prólogo al cargar)
+
+- Al instalar el sprint 6, el prólogo salía con una partida que ya lo tenía visto: al cargar, el nombre se avisaba antes de leer la marca. Ahora `SaveGame.apply` carga la marca de Story antes del nombre, y una prueba lo vigila.
+
 ### 15 dic 2026 (HU-09 Prólogo)
 
 - `StoryPanel` y `StorySequence` en `core/story/`: viñetas desde `data/story/prologue.json`, tope `[story.prologue_max_panels]` 8 y avance. Autoload `Story` con la marca de visto (guardado versión 8). `PrologueScreen`: tocar avanza, Saltar termina, la última viñeta tiene "¡A trabajar!"; los textos pueden llevar {name}. Sale después de elegir el nombre y antes de la agencia; "Ver la historia" en el perfil lo repite. Arreglo: el panel de vivienda ahora se cierra al abrir otro panel. 412 pruebas.
