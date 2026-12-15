@@ -94,6 +94,7 @@ func _ready() -> void:
 		func() -> void: _show_toast(tr("RAIN_WARNING"), LONG_TOAST_SECONDS)
 	)
 	_connect_today()
+	_connect_districts()
 	EventBus.chapter_beat_reached.connect(_on_chapter_beat)
 	EventBus.duel_started.connect(
 		func(_order: Order, _seconds: float) -> void:
@@ -240,6 +241,17 @@ func _connect_today() -> void:
 			_show_toast(tr("CHALLENGE_DONE") % (tr(challenge.spec.text_key) % challenge.target))
 	)
 	_update_today_button()
+
+
+## Botón Barrios (HU-34): pinta u oculta los barrios en el mapa.
+func _connect_districts() -> void:
+	var button: Button = %DistrictsButton
+	button.text = tr("DISTRICTS")
+	button.toggled.connect(
+		func(on: bool) -> void:
+			button.text = tr("DISTRICTS_HIDE") if on else tr("DISTRICTS")
+			EventBus.districts_view_toggled.emit(on)
+	)
 
 
 func _update_today_button() -> void:

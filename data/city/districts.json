@@ -1,0 +1,12 @@
+{
+	"schema_version": 1,
+	"map_id": "barrio_01",
+	"districts": [
+		{"id": "polanco", "name_key": "DISTRICT_POLANCO", "color": "#4f8ff7", "from": [0, 0], "to": [4, 4]},
+		{"id": "juarez", "name_key": "DISTRICT_JUAREZ", "color": "#f7b34f", "from": [5, 0], "to": [8, 4]},
+		{"id": "condesa", "name_key": "DISTRICT_CONDESA", "color": "#5fd07a", "from": [0, 5], "to": [4, 9]},
+		{"id": "roma", "name_key": "DISTRICT_ROMA", "color": "#e46fb3", "from": [5, 5], "to": [8, 9]},
+		{"id": "doctores", "name_key": "DISTRICT_DOCTORES", "color": "#a07cf0", "from": [0, 10], "to": [4, 15]},
+		{"id": "centro", "name_key": "DISTRICT_CENTRO", "color": "#f06b5a", "from": [5, 10], "to": [8, 15]}
+	]
+}

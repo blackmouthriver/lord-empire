@@ -47,3 +47,14 @@ func test_camera_config_is_consistent() -> void:
 	assert_float(zoom_min).is_equal(0.5)
 	assert_float(zoom_max).is_equal(2.0)
 	assert_float(zoom_min).is_less(zoom_max)
+
+
+func test_every_corner_has_a_district_with_text() -> void:
+	assert_array(World.district_map.errors()).is_empty()
+	assert_int(World.district_map.size()).is_greater_equal(6)
+	for node_id: int in World.city_graph.node_ids():
+		assert_object(World.district_of_node(node_id)).is_not_null()
+	for i: int in World.district_map.size():
+		var key: String = World.district_map.district(i).name_key
+		assert_str(TranslationServer.translate(key)).is_not_equal(key)
+	assert_object(World.district_of_node(-1)).is_null()

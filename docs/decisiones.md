@@ -4,6 +4,7 @@ Todas las decisiones del proyecto, la más nueva arriba. Las de arquitectura tie
 
 | Fecha | Decisión | Detalle |
 | --- | --- | --- |
+| 15 dic 2026 | Barrios (HU-34): 6 barrios rectangulares de CDMX (Polanco, Juárez, Condesa, Roma, Doctores, Centro) en `data/city/districts.json`. | El botón Barrios va abajo a la derecha porque la barra de botones ya no tiene espacio. Propuesto por Claude, sin confirmar. |
 | 15 dic 2026 | Fase 3 en 4 sprints (HU-34 a HU-45): barrios y dominio por zonas, central de despacho, negocios de barrio y ciudad con gerentes, propiedades para arrendar, familia (doña Rosa, Valeria, Toño), trampas de Salgado, capítulos 3 y 4 con sus duelos y garaje de colección. Se siguen encadenando los sprints y las pruebas manuales van al final de la fase. | Propuesta de Claude a partir del documento de diseño v4. |
 | 15 dic 2026 | Guerra de precios del capítulo 2: 2 días de juego, pedidos × 0,8 de pago y × 0,7 de espera (`[price_war]`); cuentan viajes del jugador y sus conductores contra los de Salgado; premio $5.000 + 20 lingotes; revancha a los 3 viajes. | Valores y textos propuestos por Claude, sin confirmar; revisar el balance con las pruebas manuales. |
 | 15 dic 2026 | Capítulo 2 desde el nivel 5: panadería de la hermana Valeria ($30 por minuto de juego activo), incendio a los 6 viajes (−15 %), seguro $800 o préstamo de $1.500 pagado con la mitad de lo que deja; reapertura con $1.000 + 8 lingotes. Valores en `[bakery]`. Guardado versión 16. | Nombre de la hermana, textos y valores propuestos por Claude, sin confirmar. |

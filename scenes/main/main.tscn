@@ -121,6 +121,22 @@ horizontal_alignment = 1
 vertical_alignment = 2
 autowrap_mode = 3
 
+[node name="DistrictsButton" type="Button" parent="Hud"]
+unique_name_in_owner = true
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -156.0
+offset_top = -284.0
+offset_right = -16.0
+offset_bottom = -220.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 24
+toggle_mode = true
+
 [node name="OrderDetail" parent="Hud" instance=ExtResource("3_detail")]
 
 [node name="LevelBar" parent="Hud" instance=ExtResource("6_level")]

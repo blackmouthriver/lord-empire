@@ -426,7 +426,7 @@ Refinada el 15 dic 2026, con la fase 2 terminada y sus pruebas manuales pasadas.
 | 13 | HU-40 Propiedades para arrendar, HU-41 Familia, HU-42 Trampas de Salgado | 32 |
 | 14 | HU-43 Capítulo 3 y su duelo, HU-44 Capítulo 4 y su duelo, HU-45 Garaje de colección | 34 |
 
-#### HU-34 Barrios de la ciudad · A · 10 h · Sprint 11
+#### HU-34 Barrios de la ciudad · A · 10 h · Sprint 11 · Hecha (PR 118)
 
 Como jugador quiero ver el mapa dividido en barrios de Ciudad de México con nombre, para saber dónde trabajo y qué zonas me faltan.
 

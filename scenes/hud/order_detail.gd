@@ -1,6 +1,6 @@
 class_name OrderDetail
 extends PanelContainer
-## Detalle de un pedido tocado: origen, destino, pago, tiempo y distancia, con Aceptar y Rechazar.
+## Detalle de un pedido tocado: origen y destino con su barrio, pago, tiempo y distancia, con Aceptar y Rechazar.
 ##
 ## Solo muestra y envía comandos al gestor Trips; nunca cambia el estado.
 
@@ -91,7 +91,12 @@ func _on_order_gone(order: Order) -> void:
 		hide()
 
 
-## Nombre corto de una esquina: letra de la columna y número de la fila (por ejemplo "D9").
+## Nombre corto de una esquina con su barrio (HU-34): letra de la columna y número de la fila,
+## por ejemplo "D9 (Roma)".
 func _corner_name(node_id: int) -> String:
 	var cell: Vector2i = World.city_graph.node_grid_position(node_id)
-	return "%s%d" % [COLUMN_LETTERS[cell.x % COLUMN_LETTERS.length()], cell.y + 1]
+	var corner: String = "%s%d" % [COLUMN_LETTERS[cell.x % COLUMN_LETTERS.length()], cell.y + 1]
+	var district: District = World.district_of_node(node_id)
+	if district == null:
+		return corner
+	return tr("ORDER_CORNER_DISTRICT") % [corner, tr(district.name_key)]

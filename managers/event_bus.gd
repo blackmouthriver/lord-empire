@@ -197,3 +197,6 @@ signal bakery_paid(amount: float, loan_done: bool)
 ## Empezó la guerra de precios del capítulo 2 (HU-33); dura seconds de juego.
 @warning_ignore("unused_signal")
 signal price_war_started(seconds: float)
+## Se pidió mostrar u ocultar los barrios pintados en el mapa (HU-34). Solo es vista.
+@warning_ignore("unused_signal")
+signal districts_view_toggled(visible: bool)

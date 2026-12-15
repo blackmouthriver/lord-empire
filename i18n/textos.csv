@@ -281,3 +281,12 @@ PRICE_WAR_BANNER,Guerra de precios: tú %d · Salgado %d · quedan %s,Price war:
 PRICE_WAR_LOST,Salgado hizo más viajes este fin de semana. Habrá revancha en unos viajes.,Salgado made more trips this weekend. You'll get a rematch in a few trips.
 CH2_D1,"El lunes, los vecinos solo hablan de una cosa: los taxis de {name} nunca dejaron de pasar.","On Monday, the neighbors only talk about one thing: {name}'s taxis never stopped coming."
 CH2_D2,Salgado sube otra vez sus tarifas. El barrio ya eligió de qué lado está.,Salgado raises his fares again. The neighborhood has chosen its side.
+DISTRICTS,Barrios,Areas
+DISTRICTS_HIDE,Ocultar,Hide
+DISTRICT_POLANCO,Polanco,Polanco
+DISTRICT_JUAREZ,Juárez,Juárez
+DISTRICT_CONDESA,Condesa,Condesa
+DISTRICT_ROMA,Roma,Roma
+DISTRICT_DOCTORES,Doctores,Doctores
+DISTRICT_CENTRO,Centro,Downtown
+ORDER_CORNER_DISTRICT,%s (%s),%s (%s)
