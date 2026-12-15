@@ -14,6 +14,8 @@ const XP_FILL_COLOR: Color = Color(1.0, 0.8, 0.25)
 
 func _ready() -> void:
 	add_theme_stylebox_override("panel", HudLayout.bar_style())
+	HudLayout.style_label(_level)
+	HudLayout.style_label(_clock)
 	_bar.add_theme_stylebox_override("background", _bar_box(XP_BACK_COLOR))
 	_bar.add_theme_stylebox_override("fill", _bar_box(XP_FILL_COLOR))
 	EventBus.xp_changed.connect(_on_xp_changed)

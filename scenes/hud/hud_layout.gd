@@ -10,8 +10,8 @@ const TOP_BAR_HEIGHT: float = 88.0
 const LEVEL_BAR_HEIGHT: float = 60.0
 ## Cinta de noticias, justo encima de la navegación.
 const NEWS_HEIGHT: float = 56.0
-## Barra de navegación de abajo: fila de vistas del mapa y fila de secciones.
-const NAV_HEIGHT: float = 150.0
+## Barra de navegación de abajo: fila de la pestaña elegida y fila de pestañas con ícono.
+const NAV_HEIGHT: float = 160.0
 ## Espacio entre una barra y un aviso que flota sobre el mapa.
 const GAP: float = 12.0
 ## Píxeles que debe moverse el dedo para que una lista empiece a desplazarse. Sin esto, un
@@ -19,6 +19,10 @@ const GAP: float = 12.0
 const SCROLL_DEADZONE: int = 24
 ## Fondo de las barras: opaco para que se note dónde termina el mapa.
 const BAR_COLOR: Color = Color(0.09, 0.1, 0.14, 1.0)
+## Texto de las barras: blanco con contorno oscuro para que se lea bien sobre la barra.
+const TEXT_COLOR: Color = Color(1.0, 1.0, 1.0)
+const OUTLINE_COLOR: Color = Color(0.0, 0.0, 0.0)
+const OUTLINE_SIZE: int = 4
 
 
 ## Alto de todo lo que está fijo arriba del mapa.
@@ -43,3 +47,10 @@ static func bar_style() -> StyleBoxFlat:
 	style.bg_color = BAR_COLOR
 	style.set_content_margin_all(6.0)
 	return style
+
+
+## Texto claro con contorno, para los rótulos de las barras fijas.
+static func style_label(label: Label) -> void:
+	label.add_theme_color_override("font_color", TEXT_COLOR)
+	label.add_theme_color_override("font_outline_color", OUTLINE_COLOR)
+	label.add_theme_constant_override("outline_size", OUTLINE_SIZE)

@@ -9,6 +9,8 @@ signal story_requested
 signal family_requested
 ## Se pidió abrir el garaje de colección (HU-45).
 signal collection_requested
+## Se pidieron los premios del día y los desafíos (antes, botón "Hoy" de la barra de arriba).
+signal rewards_requested
 
 @onready var _avatar: Avatar = %Avatar
 @onready var _name: Label = %ProfileName
@@ -25,6 +27,7 @@ func _ready() -> void:
 	%ProfileStory.pressed.connect(func() -> void: story_requested.emit())
 	_add_button("FAMILY_OPEN", family_requested)
 	_add_button("COLLECTION_OPEN", collection_requested)
+	_add_button("NAV_REWARDS", rewards_requested)
 	EventBus.xp_changed.connect(func(_level_value: int, _progress: float) -> void: _refresh())
 	EventBus.player_named.connect(func(_player_name: String) -> void: _refresh())
 
