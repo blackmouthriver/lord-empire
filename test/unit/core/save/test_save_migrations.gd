@@ -99,3 +99,11 @@ func test_v10_to_v11_starts_without_rewards() -> void:
 	assert_int(migrated["rewards"]["daily_last_day"]).is_equal(-1)
 	assert_int(migrated["rewards"]["gold"]).is_equal(0)
 	assert_bool(original.has("rewards")).is_false()
+
+
+func test_v11_to_v12_adds_empty_challenges() -> void:
+	var original: Dictionary = {"version": 11, "rewards": {"gold": 3}}
+	var migrated: Dictionary = SaveMigrations.v11_to_v12(original)
+	assert_int(migrated["rewards"]["challenges_day"]).is_equal(-1)
+	assert_array(migrated["rewards"]["challenges"]).is_empty()
+	assert_bool(original["rewards"].has("challenges")).is_false()

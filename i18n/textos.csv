@@ -192,3 +192,14 @@ DAILY_CLAIMED,"¡Recompensa del día %d reclamada!","Day %d reward claimed!"
 MONEY_SHORT,$%s,$%s
 GOLD_SHORT,%d lingotes,%d gold bars
 GOLD_LABEL,Lingotes: %d,Gold bars: %d
+CHALLENGES_TITLE,Retos de hoy,Today's challenges
+CHALLENGE_TRIPS,Completa %d viajes,Complete %d trips
+CHALLENGE_RAIN,Haz %d viajes con lluvia,Make %d trips in the rain
+CHALLENGE_ON_TIME,Llega a tiempo en %d viajes,Arrive on time on %d trips
+CHALLENGE_EARN,Gana $%d en viajes,Earn $%d from trips
+CHALLENGE_BEAT_RIVAL,Sácale %d viajes de ventaja a Salgado,Get %d trips ahead of Salgado
+CHALLENGE_DRIVERS,Tus conductores hacen %d viajes,Your drivers make %d trips
+CHALLENGE_PROGRESS,%d / %d,%d / %d
+CHALLENGE_CLAIM,Cobrar %s,Claim %s
+CHALLENGE_CLAIMED,Cobrado,Claimed
+CHALLENGE_DONE,"¡Reto cumplido: %s!","Challenge done: %s!"

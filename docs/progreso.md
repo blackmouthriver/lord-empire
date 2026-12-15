@@ -12,6 +12,10 @@ Bitácora del proyecto. Al empezar una sesión se lee "Estado actual"; al termin
 
 ## Bitácora
 
+### 15 dic 2026 (HU-26 Retos diarios)
+
+- `ChallengeSpec`, `Challenge` y `ChallengeCatalog` en `core/challenges/`: 6 tipos (viajes, viajes con lluvia, a tiempo, ganar dinero, ventaja sobre Salgado, viajes de conductores), 3 por día elegidos con la semilla del día; sin conductores no sale el reto de conductores; la meta de dinero y los premios crecen con la etapa. Autoload `Challenges` escucha viajes, pagos, conductores y el marcador del rival; se cobran en el panel "Hoy" con `Rewards.grant`. Aviso al cumplir uno y (!) en el botón. Guardado versión 12. 498 pruebas.
+
 ### 15 dic 2026 (HU-25 Recompensa diaria)
 
 - `Calendar`, `DailyStreak`, `Reward` y `DailyRewardTable` en `core/rewards/`. El reloj da la zona horaria (`GameClock.utc_offset_s`) para que el día cambie a la medianoche del jugador. Autoload `Rewards` con la racha y los lingotes (segunda moneda, solo se gana). Panel "Hoy" con los 7 días, botón "Hoy (!)" en la barra superior; se abre solo al entrar si hay premio. Si el reloj retrocede no se entrega nada. Guardado versión 11. 481 pruebas.
