@@ -6,7 +6,7 @@ Bitácora del proyecto. Al empezar una sesión se lee "Estado actual"; al termin
 
 - **Fase:** 0, fundación (15 dic 2026 a 3 ene 2027).
 - **Hecho:** repositorio con estructura, CI en verde, backlog del MVP, documentos de memoria, skills de Claude, prueba de rendimiento lista, modelo económico v1 (`docs/balance/modelo-economico.xlsx`) con todas las metas en OK.
-- **En curso:** F0-01 entorno Windows (jhonnatan), F0-02 despliegue al Moto G22, correr la prueba de rendimiento en el Moto G22 (jhonnatan, ver `spikes/rendimiento/README.md`).
+- **En curso:** F0-01 entorno Windows (jhonnatan), F0-02 despliegue al Moto G22, repetir la prueba de rendimiento en el Moto G22 cuando esté disponible.
 - **Siguiente:** F0-05 logger y F0-06 mapa de pantallas (Claude); luego planear el sprint 1 (4 ene 2027).
 - **Bloqueos:** ninguno.
 
@@ -21,7 +21,8 @@ Bitácora del proyecto. Al empezar una sesión se lee "Estado actual"; al termin
 - jhonnatan autorizó a Claude a fusionar sus PR con CI en verde.
 - PR 42: 13 skills de GodotPrompter v1.18.1 (MIT) + 5 propias en `.claude/skills/`. Fusionado.
 - PR 43: prueba de rendimiento del Moto G22 (`spikes/rendimiento/`), botón solo en debug. Fusionado.
-- Modelo económico v1: primera contratación en el minuto 22, nivel 5 en 25 min, segundo carro se paga en 0,6 h, salario 37 % del bruto. Valores iniciales en `config/balance.json`.
+- Modelo económico v1: primera contratación en el minuto 22, nivel 5 en 25 min, segundo carro se paga en 0,6 h, salario 37 % del bruto. Valores iniciales en `config/balance.json` (PR 44).
+- Godot 4.8 instalado en la PC de jhonnatan; preset Android en el repo (PR 45). APK debug instalado en un motorola edge 30 neo: la prueba de rendimiento pasa (90 FPS en todas las fases, tope de pantalla; Dijkstra < 1 ms). Resultados en `spikes/rendimiento/resultados.md`.
 
 ### 14 dic 2026
 
