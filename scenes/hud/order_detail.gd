@@ -30,8 +30,9 @@ func _ready() -> void:
 	_close.pressed.connect(hide)
 	EventBus.order_tapped.connect(_on_order_tapped)
 	EventBus.order_expired.connect(_on_order_gone)
-	EventBus.driver_took_order.connect(_on_order_gone)
-	EventBus.rival_took_order.connect(_on_order_gone)
+	EventBus.order_taken.connect(
+		func(order: Order, _company: String, _contested: bool) -> void: _on_order_gone(order)
+	)
 
 
 func _on_order_tapped(order_id: int) -> void:

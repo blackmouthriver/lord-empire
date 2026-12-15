@@ -494,7 +494,7 @@ Como dueño de una empresa quiero ver la ruta y el pasajero de cada taxi de mi f
 2. Los taxis rivales también muestran su ruta y su pasajero, con el color de su empresa.
 3. Un botón muestra u oculta las rutas para no llenar el mapa.
 
-#### HU-47 Pasajero en disputa · A · 12 h · Sprint 13
+#### HU-47 Pasajero en disputa · A · 12 h · Sprint 13 · Hecha (PR 137)
 
 Como jugador quiero ver cuándo dos empresas van por el mismo pasajero, para saber quién lo toma primero y reaccionar.
 

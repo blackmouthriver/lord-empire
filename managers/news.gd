@@ -27,6 +27,7 @@ func _ready() -> void:
 	)
 	EventBus.home_bought.connect(func(_id: String) -> void: push(Headline.new("NEWS_HOME_BOUGHT")))
 	EventBus.zone_owner_changed.connect(_on_zone_owner_changed)
+	EventBus.order_taken.connect(_on_order_taken)
 
 
 ## Noticiero vacío (partida nueva o al cargar).
@@ -99,3 +100,10 @@ func _on_zone_owner_changed(district: int, owner: int, previous: int) -> void:
 		push(Headline.new("NEWS_ZONE_WON", [tr(name_key)]))
 	elif previous == ZoneBoard.Owner.PLAYER:
 		push(Headline.new("NEWS_ZONE_LOST", [tr(name_key)]))
+
+
+## Pasajero en disputa (HU-47): el titular cuenta quién llegó primero.
+func _on_order_taken(_order: Order, company: String, contested: bool) -> void:
+	if not contested:
+		return
+	push(Headline.new("NEWS_RACE_WON" if company == Fleet.COMPANY else "NEWS_RACE_LOST"))

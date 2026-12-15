@@ -50,3 +50,17 @@ func test_rest_for_efficiency() -> void:
 	assert_float(DriverJob.rest_for(30.0, 0.6)).is_equal_approx(20.0, 0.0001)
 	assert_float(DriverJob.rest_for(30.0, 1.0)).is_equal(0.0)
 	assert_float(DriverJob.rest_for(30.0, 0.0)).is_equal(0.0)
+
+
+func test_pickup_is_waited_until_the_taxi_arrives() -> void:
+	var job: DriverJob = DriverJob.new(Order.new(1, 0, 3, 3), [0, 1, 2, 3], 10.0, 0.0)
+	assert_bool(job.needs_pickup()).is_false()
+	job.wait_pickup(4.0)
+	job.advance(3.0)
+	assert_bool(job.needs_pickup()).is_false()
+	job.advance(1.0)
+	assert_bool(job.needs_pickup()).is_true()
+	job.picked = true
+	assert_bool(job.needs_pickup()).is_false()
+	job.wait_pickup(50.0)
+	assert_float(job.pickup_s).is_equal(10.0)

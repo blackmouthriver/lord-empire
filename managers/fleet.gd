@@ -6,6 +6,8 @@ extends Node
 ## Cada conductor toma pedidos del mismo tablero que el jugador con DriverAgent.
 
 const HOUR_S: float = 3600.0
+## Nombre de la empresa del jugador en la carrera por los pasajeros (HU-47).
+const COMPANY: String = "player"
 
 ## Mientras se calculan ganancias offline no se avisa de cada viaje.
 var _quiet: bool = false
@@ -227,12 +229,16 @@ func _add_driver(contract: DriverContract, node_id: int) -> void:
 	var agent: DriverAgent = DriverAgent.new(node_id, driver_settings())
 	agent.router = _routes.find
 	agent.dispatched = Company.has_central()
+	agent.race_mode = true
+	agent.company = COMPANY
 	# Los pasajeros recurrentes (HU-28) solo viajan con el jugador.
 	agent.order_filter = func(order: Order) -> bool: return not order.is_special()
 	var driver: FleetDriver = FleetDriver.new(contract, agent)
 	driver.rest_position = _node_position(node_id)
 	agent.took_order.connect(_on_agent_took_order.bind(driver))
 	agent.delivered.connect(_on_agent_delivered.bind(driver))
+	agent.picked_up.connect(_on_agent_picked_up)
+	agent.lost_race.connect(_on_agent_lost_race.bind(driver))
 	GameState.drivers.append(driver)
 
 
@@ -259,6 +265,17 @@ func _on_agent_delivered(net: float, driver: FleetDriver) -> void:
 	EventBus.driver_delivered.emit(amount, driver.rest_position)
 
 
+func _on_agent_picked_up(order: Order, contested: bool) -> void:
+	if not _quiet:
+		EventBus.order_taken.emit(order, COMPANY, contested)
+
+
+## Otra empresa llegó primero (HU-47): el conductor queda libre en esa esquina.
+func _on_agent_lost_race(order: Order, driver: FleetDriver) -> void:
+	driver.walker = null
+	driver.rest_position = _node_position(order.origin)
+
+
 ## Central de despacho (HU-36): reparte los pedidos del tablero entre los conductores libres.
 func _dispatch(board: OrderBoard) -> void:
 	var free: Array[DriverAgent] = []
@@ -271,7 +288,7 @@ func _dispatch(board: OrderBoard) -> void:
 		return
 	var orders: Array[Order] = []
 	for order: Order in board.visible_orders():
-		if not order.is_special():
+		if not order.is_special() and not board.is_claimed_by(order.id, COMPANY):
 			orders.append(order)
 	var plan: Dictionary[int, Order] = DispatchCenter.assign(
 		orders,

@@ -12,6 +12,8 @@ var _next_spawn_at: float
 var _next_id: int = 1
 ## Cambios del clima para los pedidos nuevos (HU-24).
 var _conditions: OrderConditions = OrderConditions.new()
+## Quién va por cada pedido (HU-47): id del pedido -> empresas ("player", "rival"...).
+var _claims: Dictionary[int, Array] = {}
 
 
 func _init(generator: OrderGenerator, rules: OrderRules, start_time: float) -> void:
@@ -53,20 +55,62 @@ func set_conditions(conditions: OrderConditions) -> void:
 	_conditions = conditions if conditions != null else OrderConditions.new()
 
 
-## Quita los pedidos vencidos y los devuelve.
+## Quita los pedidos vencidos y los devuelve. Un pedido por el que alguien va (HU-47) dura
+## además su tiempo límite, para que no desaparezca a mitad de camino.
 func expire(now: float) -> Array[Order]:
 	var expired: Array[Order] = []
 	for order: Order in _orders.all():
-		if order.is_expired(now):
+		var grace: float = order.time_limit_s if _claims.has(order.id) else 0.0
+		if order.is_expired(now - grace):
 			expired.append(order)
 	for order: Order in expired:
-		_orders.remove(order.id)
+		remove(order.id)
 	return expired
 
 
-## Quita un pedido (por ejemplo, al aceptarlo o rechazarlo). false si no estaba.
+## Quita un pedido (por ejemplo, al recogerlo o rechazarlo). false si no estaba.
 func remove(order_id: int) -> bool:
+	_claims.erase(order_id)
 	return _orders.remove(order_id)
+
+
+## Anota que company va por el pedido (HU-47); el pedido sigue en el tablero hasta que
+## alguien lo recoja. false si el pedido no está.
+func claim(order_id: int, company: String) -> bool:
+	if _orders.find(order_id) == null:
+		return false
+	var list: Array = _claims.get(order_id, [])
+	if not list.has(company):
+		list.append(company)
+	_claims[order_id] = list
+	return true
+
+
+## Deja de ir por el pedido (por ejemplo, el viaje falló).
+func release(order_id: int, company: String) -> void:
+	if not _claims.has(order_id):
+		return
+	_claims[order_id].erase(company)
+	if _claims[order_id].is_empty():
+		_claims.erase(order_id)
+
+
+## true si company ya va por ese pedido.
+func is_claimed_by(order_id: int, company: String) -> bool:
+	return _claims.has(order_id) and _claims[order_id].has(company)
+
+
+## Empresas que van por el pedido.
+func claimants(order_id: int) -> Array[String]:
+	var result: Array[String] = []
+	for company: Variant in _claims.get(order_id, []):
+		result.append(str(company))
+	return result
+
+
+## true si van por el pedido dos empresas o más: está en disputa.
+func is_contested(order_id: int) -> bool:
+	return claimants(order_id).size() >= 2
 
 
 ## Busca un pedido visible por id; null si no está.

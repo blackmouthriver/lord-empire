@@ -142,3 +142,37 @@ func test_dispatched_agent_waits_for_the_central() -> void:
 	# Ya no está en el tablero ni puede tomar otro mientras trabaja.
 	assert_bool(agent.take(pick, board)).is_false()
 	assert_bool(agent.take(null, board)).is_false()
+
+
+func test_race_mode_claims_and_first_to_arrive_picks_up() -> void:
+	var board: OrderBoard = _board()
+	var order: Order = board.visible_orders()[0]
+	var winner: DriverAgent = _agent()
+	winner.race_mode = true
+	winner.company = "player"
+	var loser: DriverAgent = _agent()
+	loser.race_mode = true
+	loser.company = "rival"
+	loser.place(0)
+	winner.place(1)
+	assert_bool(winner.try_take(board, _graph())).is_true()
+	assert_bool(loser.try_take(board, _graph())).is_true()
+	# Los dos van por el mismo pedido: sigue en el tablero, en disputa.
+	assert_int(board.visible_count()).is_equal(1)
+	assert_bool(board.is_contested(order.id)).is_true()
+	# Ninguno del mismo equipo lo vuelve a pedir.
+	var mate: DriverAgent = _agent()
+	mate.race_mode = true
+	mate.company = "player"
+	assert_bool(mate.try_take(board, _graph())).is_false()
+	var picked: Array[bool] = []
+	winner.picked_up.connect(func(_o: Order, contested: bool) -> void: picked.append(contested))
+	var lost: Array[Order] = []
+	loser.lost_race.connect(func(o: Order) -> void: lost.append(o))
+	winner.advance(0.5, board, _graph())
+	assert_array(picked).contains_exactly([true])
+	assert_int(board.visible_count()).is_equal(0)
+	loser.advance(1.5, board, _graph())
+	assert_int(lost.size()).is_equal(1)
+	assert_object(loser.job).is_null()
+	assert_int(loser.node).is_equal(order.origin)

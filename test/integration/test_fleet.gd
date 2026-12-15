@@ -120,10 +120,12 @@ func test_driver_takes_an_order_and_earns() -> void:
 	var before_orders: int = GameState.order_board.visible_orders().size()
 	Fleet.advance(0.1)
 	assert_bool(Fleet.is_driver_busy(0)).is_true()
-	assert_int(GameState.order_board.visible_orders().size()).is_equal(before_orders - 1)
+	# Carrera (HU-47): el pedido sigue marcado hasta que el conductor recoge al pasajero.
 	var job: DriverJob = GameState.drivers[0].agent.job
+	assert_bool(GameState.order_board.is_claimed_by(job.order.id, Fleet.COMPANY)).is_true()
 	var money_before: float = GameState.money.to_float()
 	Fleet.advance(job.drive_s)
+	assert_int(GameState.order_board.visible_orders().size()).is_less(before_orders)
 	assert_float(GameState.money.to_float()).is_greater(money_before)
 	assert_bool(Fleet.is_driver_busy(0)).is_false()
 	Fleet.advance(job.rest_s + 0.1)

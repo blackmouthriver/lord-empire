@@ -128,7 +128,14 @@ signal home_upgraded(track_id: String, level: int)
 ## Se terminó o se saltó el prólogo por primera vez (HU-09).
 @warning_ignore("unused_signal")
 signal prologue_seen
-## Un taxi del rival se llevó un pedido del tablero (HU-23).
+## Alguien recogió al pasajero de un pedido y lo quitó del tablero (HU-47). company es
+## "player" (el jugador o su flotilla) o "rival"; contested si otra empresa también iba por él.
+@warning_ignore("unused_signal")
+signal order_taken(order: Order, company: String, contested: bool)
+## El jugador llegó a recoger y otra empresa ya se había llevado al pasajero (HU-47).
+@warning_ignore("unused_signal")
+signal race_lost(order: Order)
+## Un taxi del rival va por un pedido del tablero (HU-23; desde HU-47 solo lo marca).
 @warning_ignore("unused_signal")
 signal rival_took_order(order: Order)
 ## Cambió el marcador del día entre la empresa del jugador y el rival.
