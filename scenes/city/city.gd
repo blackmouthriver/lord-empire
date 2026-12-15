@@ -1,9 +1,10 @@
 extends Node2D
 ## Vista del barrio: dibuja el mapa, prepara la cámara y convierte un toque corto
-## sobre una esquina en el comando "ir a" del gestor Driving.
+## sobre una esquina en un comando: abrir el pedido que hay ahí o mover el taxi libre.
 
 ## Un toque que se mueve más que esto (píxeles de pantalla) es arrastre, no toque.
 const TAP_MAX_MOVE: float = 24.0
+const NO_ORDER: int = -1
 
 var _press_position: Vector2 = Vector2.ZERO
 var _pressed_fingers: int = 0
@@ -39,5 +40,18 @@ func _on_tap(screen_position: Vector2) -> void:
 	var world_position: Vector2 = get_canvas_transform().affine_inverse() * screen_position
 	var cell: Vector2i = World.city_layout.world_to_grid(world_position)
 	var node_id: int = World.city_graph.node_at(cell)
-	if node_id != CityGraph.NO_NODE:
-		Driving.request_drive_to(node_id)
+	if node_id == CityGraph.NO_NODE:
+		return
+	var order_id: int = _order_at(node_id)
+	if order_id != NO_ORDER:
+		EventBus.order_tapped.emit(order_id)
+	else:
+		Trips.request_free_drive(node_id)
+
+
+## Pedido visible con origen en esa esquina; NO_ORDER si no hay.
+func _order_at(node_id: int) -> int:
+	for order: Order in GameState.order_board.visible_orders():
+		if order.origin == node_id:
+			return order.id
+	return NO_ORDER

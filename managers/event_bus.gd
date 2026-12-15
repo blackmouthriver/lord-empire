@@ -27,3 +27,21 @@ signal order_spawned(order: Order)
 ## Un pedido sin aceptar venció y salió del mapa.
 @warning_ignore("unused_signal")
 signal order_expired(order: Order)
+## El jugador tocó un pedido en el mapa (para abrir su detalle).
+@warning_ignore("unused_signal")
+signal order_tapped(order_id: int)
+## Se aceptó un pedido; empieza el viaje.
+@warning_ignore("unused_signal")
+signal order_accepted(order: Order)
+## Se rechazó un pedido.
+@warning_ignore("unused_signal")
+signal order_rejected(order: Order)
+## El pasajero subió al taxi.
+@warning_ignore("unused_signal")
+signal trip_picked_up(trip: Trip)
+## El pasajero llegó a su destino. on_time es false si se pasó del tiempo límite.
+@warning_ignore("unused_signal")
+signal trip_completed(trip: Trip, on_time: bool)
+## La reputación cambió.
+@warning_ignore("unused_signal")
+signal reputation_changed(new_value: int)

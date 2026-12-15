@@ -13,7 +13,8 @@
   "fuel": {
     "per_unit": 0.12,
     "price_per_liter": 4,
-    "tow_cost": 80
+    "tow_cost": 80,
+    "tank_liters": 6
   },
   "wear": {
     "per_trip": 0.02,
@@ -67,5 +68,13 @@
   },
   "taxi": {
     "seconds_per_unit": 1.5
+  },
+  "reputation": {
+    "start": 50,
+    "min": 0,
+    "max": 100,
+    "reject_penalty": 1,
+    "on_time_bonus": 1,
+    "late_penalty": 1
   }
 }

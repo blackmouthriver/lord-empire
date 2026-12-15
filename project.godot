@@ -25,6 +25,7 @@ GameState="*res://managers/game_state.gd"
 World="*res://managers/world.gd"
 Driving="*res://managers/driving.gd"
 Orders="*res://managers/orders.gd"
+Trips="*res://managers/trips.gd"
 
 [debug]
 

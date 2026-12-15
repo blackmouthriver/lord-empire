@@ -1,0 +1,88 @@
+extends Node
+## Gestor de viajes: aceptar o rechazar pedidos, recoger al pasajero y llevarlo al destino.
+##
+## Flujo: escena -> accept()/reject() -> reglas de core -> Driving -> EventBus -> escenas.
+
+
+func _ready() -> void:
+	EventBus.taxi_arrived.connect(_on_taxi_arrived)
+	start()
+
+
+## Partida nueva: sin viaje, reputación inicial y tanque lleno.
+func start() -> void:
+	GameState.active_trip = null
+	GameState.reputation = int(Config.get_float("reputation", "start"))
+	GameState.fuel = Config.get_float("fuel", "tank_liters")
+	EventBus.reputation_changed.emit(GameState.reputation)
+
+
+## true si hay un viaje en curso.
+func has_active_trip() -> bool:
+	return GameState.active_trip != null
+
+
+## Datos para el detalle de un pedido visible; null si ya no está.
+func preview(order_id: int) -> TripPreview:
+	var order: Order = GameState.order_board.find(order_id)
+	if order == null:
+		return null
+	var pickup: Route = Dijkstra.find_route(World.city_graph, GameState.taxi_node, order.origin)
+	var check: TripRules.AcceptCheck = TripRules.check_accept(has_active_trip(), pickup.is_found())
+	var pickup_distance: int = pickup.nodes.size() - 1 if pickup.is_found() else 0
+	var per_unit: float = Config.get_float("fuel", "per_unit")
+	var enough: bool = TripRules.is_fuel_enough(
+		GameState.fuel, pickup_distance, order.distance, per_unit
+	)
+	return TripPreview.new(order, pickup_distance, check, enough)
+
+
+## Comando: aceptar un pedido. false si no se puede (taxi ocupado, sin ruta o ya no existe).
+func accept(order_id: int) -> bool:
+	var info: TripPreview = preview(order_id)
+	if info == null or not info.can_accept():
+		return false
+	GameState.order_board.remove(order_id)
+	GameState.active_trip = Trip.new(info.order, Services.clock.now_unix())
+	EventBus.order_accepted.emit(info.order)
+	Driving.request_drive_to(info.order.origin)
+	return true
+
+
+## Comando: rechazar un pedido visible. Baja la reputación. false si ya no existe.
+func reject(order_id: int) -> bool:
+	var order: Order = GameState.order_board.find(order_id)
+	if order == null:
+		return false
+	GameState.order_board.remove(order_id)
+	_change_reputation(-int(Config.get_float("reputation", "reject_penalty")))
+	EventBus.order_rejected.emit(order)
+	return true
+
+
+## Comando: mover el taxi libre a una esquina. false si hay viaje en curso o no hay ruta.
+func request_free_drive(node_id: int) -> bool:
+	if has_active_trip():
+		return false
+	return Driving.request_drive_to(node_id)
+
+
+func _on_taxi_arrived(node_id: int) -> void:
+	var trip: Trip = GameState.active_trip
+	if trip == null or node_id != trip.current_target():
+		return
+	if trip.phase == Trip.Phase.TO_PICKUP:
+		trip.pick_up()
+		EventBus.trip_picked_up.emit(trip)
+		Driving.request_drive_to(trip.order.destination)
+		return
+	var on_time: bool = not trip.is_late(Services.clock.now_unix())
+	GameState.active_trip = null
+	EventBus.trip_completed.emit(trip, on_time)
+
+
+func _change_reputation(delta: int) -> void:
+	var minimum: int = int(Config.get_float("reputation", "min"))
+	var maximum: int = int(Config.get_float("reputation", "max"))
+	GameState.reputation = Reputation.apply(GameState.reputation, delta, minimum, maximum)
+	EventBus.reputation_changed.emit(GameState.reputation)
