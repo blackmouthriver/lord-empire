@@ -653,7 +653,7 @@ Como jugador quiero ver cuándo recojo y cuándo dejo al pasajero, para que el v
 2. Al llegar al destino aparece "Dejar a [pasajero]" con el pago y la calificación del viaje.
 3. Los pasajeros recurrentes y los duelos usan el mismo diálogo.
 
-#### HU-60 Noticias de la ciudad · B · 10 h · Sprint 19 · Issue #147
+#### HU-60 Noticias de la ciudad · B · 10 h · Sprint 19 · Issue #147 · Hecha (PR 160)
 
 Como jugador quiero noticias de tráfico, orden público y la bolsa, para que la ciudad se sienta viva y las noticias me ayuden a decidir.
 

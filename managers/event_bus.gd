@@ -316,3 +316,6 @@ signal trip_at_pickup(trip: Trip)
 ## Se calificó el viaje del jugador: stars de 1 a 5 y la clave del comentario (HU-58).
 @warning_ignore("unused_signal")
 signal trip_rated(stars: int, comment_key: String)
+## Empezó una noticia de la ciudad: tráfico, cierre, marcha o bolsa (HU-60).
+@warning_ignore("unused_signal")
+signal city_event_started(event: CityEvent)
