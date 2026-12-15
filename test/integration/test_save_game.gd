@@ -116,6 +116,19 @@ func test_prologue_mark_is_restored() -> void:
 	assert_bool(Story.should_show_prologue()).is_false()
 
 
+func test_prologue_mark_is_loaded_before_the_name() -> void:
+	Profile.confirm_name("Mateo Rivas")
+	Story.mark_prologue_seen()
+	_save_and_reset()
+	var shown_at_name: Array[bool] = []
+	var listener: Callable = func(_name: String) -> void:
+		shown_at_name.append(Story.should_show_prologue())
+	EventBus.player_named.connect(listener)
+	SaveGame.load_game()
+	EventBus.player_named.disconnect(listener)
+	assert_array(shown_at_name).contains_exactly([false])
+
+
 func test_fleet_and_driver_are_restored() -> void:
 	Profile.confirm_name("Mateo Rivas")
 	Garage.restore("own", true, 0.0, 0.0, false)
