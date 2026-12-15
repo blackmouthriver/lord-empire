@@ -11,6 +11,12 @@ const DETAIL_COLOR: Color = Color(0.75, 0.78, 0.85)
 const HEADER_COLOR: Color = Color(1.0, 0.85, 0.4)
 const BUTTON_SIZE: Vector2 = Vector2(0, 72)
 const BUTTON_FONT_SIZE: int = 24
+## Texto del efecto de cada mejora de la casa.
+const HOME_EFFECT_KEYS: Dictionary[UpgradeTrack.Stat, String] = {
+	UpgradeTrack.Stat.XP: "HOME_EFFECT_XP",
+	UpgradeTrack.Stat.REPAIR: "HOME_EFFECT_REPAIR",
+	UpgradeTrack.Stat.DISPATCH: "HOME_EFFECT_OFFICE",
+}
 ## Con el panel abierto, los cambios de dinero se reflejan a lo más una vez por segundo.
 const REFRESH_INTERVAL_S: float = 1.0
 
@@ -66,7 +72,25 @@ func _info_text() -> String:
 		text += " · " + tr("HOUSING_RENT") % _money(Housing.rent_per_day())
 	if GameState.home_rent_debt > 0.0:
 		text += " · " + tr("HOUSING_DEBT") % _money(GameState.home_rent_debt)
-	return text + " · " + tr("HOUSING_DAY") % roundi(Config.get_float("housing", "day_minutes"))
+	text += " · " + tr("HOUSING_DAY") % roundi(Config.get_float("housing", "day_minutes"))
+	return text + "\n" + _effects_text()
+
+
+## Efectos del barrio y del cuidado de la casa (HU-57).
+func _effects_text() -> String:
+	var home: HomeEffects = HomeLife.effects()
+	var parts: Array[String] = []
+	if home.near_hq:
+		parts.append(tr("HOME_NEAR_HQ") % roundi(home.fleet_bonus() * PERCENT))
+	if home.area == HomeEffects.Area.MINE:
+		parts.append(tr("HOME_AREA_MINE"))
+	elif home.area == HomeEffects.Area.RIVAL:
+		parts.append(tr("HOME_AREA_RIVAL"))
+	if home.neglected:
+		parts.append(tr("HOME_NEGLECTED") % roundi(home.xp_penalty() * PERCENT))
+	if parts.is_empty():
+		return tr("HOME_NO_EFFECTS")
+	return " · ".join(parts)
 
 
 func _home_row(home: HomeSpec) -> VBoxContainer:
@@ -115,9 +139,7 @@ func _upgrade_row(track: UpgradeTrack) -> VBoxContainer:
 	var title: String = tr("UPGRADE_LEVEL") % [tr(track.name_key), level, track.max_level]
 	row.add_child(_label(title, NAME_FONT_SIZE, Color.WHITE))
 	var percent: int = roundi(track.step * maxi(level, 1) * PERCENT)
-	var key: String = (
-		"HOME_EFFECT_XP" if track.stat == UpgradeTrack.Stat.XP else "HOME_EFFECT_REPAIR"
-	)
+	var key: String = HOME_EFFECT_KEYS.get(track.stat, "HOME_EFFECT_REPAIR")
 	var effect: String = tr(key) % percent
 	if level == 0:
 		effect = tr("UPGRADE_NEXT") % effect

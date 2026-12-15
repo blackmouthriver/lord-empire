@@ -395,8 +395,25 @@
         "max_level": 3,
         "base_cost": 2000,
         "requires": "bed"
+      },
+      {
+        "id": "office",
+        "name_key": "HOME_UPGRADE_OFFICE",
+        "stat": "dispatch",
+        "step": 0.03,
+        "max_level": 3,
+        "base_cost": 5000,
+        "requires": "workshop"
       }
-    ]
+    ],
+    "effects": {
+      "near_hq_blocks": 4,
+      "near_hq_fleet_bonus": 0.05,
+      "own_district_reputation": 1,
+      "rival_district_reputation": -1,
+      "neglect_reputation": -1,
+      "neglect_xp_penalty": 0.1
+    }
   },
   "story": {
     "prologue_max_panels": 8,
@@ -876,5 +893,8 @@
       }
     ],
     "max_effect": 0.9
+  },
+  "stocks": {
+    "cities_needed": 2
   }
 }

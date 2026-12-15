@@ -585,7 +585,7 @@ Como jugador quiero que las empresas rivales también compren los negocios del m
 2. Un negocio de un rival se ve en el mapa con el color de esa empresa y el jugador no lo puede comprar al precio normal: puede quitárselo pagando `[rival.shop_takeover_factor]` veces el precio.
 3. Al comprar una empresa rival (HU-56) sus negocios pasan al jugador; el noticiero avisa cuando un rival compra un negocio.
 
-#### HU-57 Vivienda con efectos y bolsa bloqueada · B · 10 h · Sprint 16
+#### HU-57 Vivienda con efectos y bolsa bloqueada · B · 10 h · Sprint 16 · Hecha (PR 152)
 
 Como jugador quiero que donde vivo y lo que tengo en casa me ayude o me perjudique, y ver la bolsa como meta futura.
 

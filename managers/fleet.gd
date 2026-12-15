@@ -362,8 +362,8 @@ func _default_profile() -> DriverProfile:
 
 
 func _efficiency() -> float:
-	# La central (HU-36) y el centro logístico (HU-51) hacen rendir más a los conductores.
-	var bonus: float = Company.central_bonus() + Shops.effect("dispatch")
+	# La central (HU-36), el centro logístico (HU-51) y la vivienda (HU-57) los hacen rendir más.
+	var bonus: float = Company.central_bonus() + Shops.effect("dispatch") + HomeLife.fleet_bonus()
 	return minf(Config.get_float("driver", "efficiency") + bonus, 1.0)
 
 
