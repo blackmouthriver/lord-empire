@@ -6,15 +6,19 @@
 anchors_preset = 10
 anchor_right = 1.0
 offset_top = 88.0
-offset_bottom = 156.0
+offset_bottom = 222.0
 grow_horizontal = 2
 script = ExtResource("1_bar")
 
-[node name="Row" type="HBoxContainer" parent="."]
+[node name="Column" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Row" type="HBoxContainer" parent="Column"]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="LevelLabel" type="Label" parent="Row"]
+[node name="LevelLabel" type="Label" parent="Column/Row"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(90, 0)
 layout_mode = 2
@@ -22,7 +26,7 @@ theme_override_font_sizes/font_size = 28
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="XpBar" type="ProgressBar" parent="Row"]
+[node name="XpBar" type="ProgressBar" parent="Column/Row"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 28)
 layout_mode = 2
@@ -32,26 +36,34 @@ max_value = 1.0
 step = 0.001
 show_percentage = false
 
-[node name="TaxiButton" type="Button" parent="Row"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 64)
+[node name="Buttons" type="HBoxContainer" parent="Column"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
+theme_override_constants/separation = 8
 
-[node name="FleetButton" type="Button" parent="Row"]
+[node name="TaxiButton" type="Button" parent="Column/Buttons"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 26
 
-[node name="ProfileButton" type="Button" parent="Row"]
+[node name="FleetButton" type="Button" parent="Column/Buttons"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 26
 
-[node name="SettingsButton" type="Button" parent="Row"]
+[node name="ProfileButton" type="Button" parent="Column/Buttons"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 64)
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 26
+
+[node name="SettingsButton" type="Button" parent="Column/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 26

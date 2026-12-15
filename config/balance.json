@@ -39,7 +39,7 @@
     ]
   },
   "fleet": {
-    "second_car_cost": 1300
+    "second_car_cost": 2500
   },
   "driver": {
     "salary_per_hour": 2400,
@@ -60,8 +60,8 @@
   },
   "balance_targets": {
     "first_hire_minutes": [
-      10,
-      25
+      25,
+      40
     ]
   },
   "camera": {
@@ -159,7 +159,7 @@
     ]
   },
   "own_taxi": {
-    "cost": 1200,
+    "cost": 2000,
     "car": {
       "id": "own",
       "name_key": "CAR_OWN",

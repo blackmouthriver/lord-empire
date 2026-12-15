@@ -6,11 +6,17 @@ Bitácora del proyecto. Al empezar una sesión se lee "Estado actual"; al termin
 
 - **Fase:** 0, fundación (15 dic 2026 a 3 ene 2027).
 - **Hecho:** repositorio con estructura, CI en verde, backlog del MVP, documentos de memoria, skills de Claude, prueba de rendimiento lista, modelo económico v1 (`docs/balance/modelo-economico.xlsx`) con todas las metas en OK.
-- **En curso:** sprints 1, 2 y 3 terminados (PR 47 a 63) y sus pruebas manuales pasadas en el motorola edge 30 neo, salvo PM-06 sin dinero (cubierto por pruebas automáticas). Falta repetir todo en el Moto G22. Sprint 4 propuesto: ropa por título, HU-17 Pausa, HU-12 Ganancias offline, HU-07 Desgaste y HU-09 Prólogo. Hecho: ropa por título (PR 64). HU-12 Ganancias offline (PR 65). HU-17 Pausa (PR 70). HU-07 Desgaste (PR 71). HU-18 Alquilar el primer taxi (PR 72). En curso: HU-19 Comprar el taxi propio (en PR).
-- **Siguiente:** HU-07 Desgaste, HU-18 Alquilar el primer taxi y HU-19 Comprar el taxi propio (nuevas, issues 66 y 67). Sprint 5: HU-20 Mejoras del taxi (68), HU-21 Vivienda en el mapa (69) y HU-09 Prólogo. Revisar con la simulación (HU-15) si la distancia de los pedidos al azar necesita un tope. F0-05 y F0-06 siguen pendientes.
+- **En curso:** sprints 1 a 4 terminados (PR 47 a 73) y sus pruebas manuales pasadas en el motorola edge 30 neo (la agencia de alquiler no se vio en el celular porque la partida ya tenía taxi). Falta repetir todo en el Moto G22. Sprint 5: precios nuevos y barra de nivel en dos filas (en PR), luego HU-22 Flotilla, HU-20 Mejoras del taxi y HU-21 Vivienda.
+- **Siguiente:** HU-22 Flotilla (varios carros y conductores). HU-09 Prólogo pasa al sprint 6. F0-05 y F0-06 siguen pendientes.
 - **Bloqueos:** ninguno.
 
 ## Bitácora
+
+### 15 dic 2026 (pruebas del sprint 4 y precios nuevos)
+
+- Al instalar el sprint 4 el juego quedó en pantalla oscura: en el PC, `project.godot` había perdido los autoloads nuevos (Garage, Offline, Lifecycle) antes de exportar. Se restauró con git y se reinstaló; ahora se revisa `git diff project.godot` antes de cada exportación.
+- jhonnatan corrió las pruebas del sprint 4: comprar taxi propio, desgaste y reparación, celebración, pausa con viaje, "Mientras no estabas" y vertical pasan.
+- Pidió subir los precios y poder tener varios carros y conductores. Decidió: taxi propio $2.000, segundo carro $2.500, meta de primera contratación 25 a 40 min (la simulación da 35,4, en el día 2) y HU-22 Flotilla en el sprint 5; el prólogo pasa al sprint 6. La barra de nivel pasa a dos filas para que la experiencia no quede angosta.
 
 ### 15 dic 2026 (HU-19 Comprar el taxi propio)
 
