@@ -1,16 +1,16 @@
 extends Node
-## Gestor de la flotilla: segundo carro, contratar y despedir al conductor, su trabajo y su
-## salario. Avanza con los ticks de la simulación.
+## Gestor de la flotilla (HU-22): comprar carros, contratar y despedir conductores, su trabajo y
+## su salario. Avanza con los ticks de la simulación.
 ##
-## Flujo: escena -> buy_second_car()/hire_driver()/fire_driver() -> core/fleet -> EventBus.
-## El conductor toma pedidos del mismo tablero que el jugador con DriverBrain.
+## Flujo: escena -> buy_car()/hire_driver()/fire_driver() -> core/fleet -> EventBus.
+## Cada conductor toma pedidos del mismo tablero que el jugador con DriverAgent.
 
 const HOUR_S: float = 3600.0
 
-var _walker: RouteWalker = null
-var _rest_position: Vector2 = Vector2.ZERO
-## Mientras se calculan ganancias offline no se avisa de cada viaje del conductor.
+## Mientras se calculan ganancias offline no se avisa de cada viaje.
 var _quiet: bool = false
+## Rutas ya calculadas, compartidas por todos los conductores.
+var _routes: RouteCache = null
 
 
 func _ready() -> void:
@@ -18,89 +18,105 @@ func _ready() -> void:
 	start()
 
 
-## Partida nueva: un solo carro y sin conductor.
+## Partida nueva: solo el taxi del jugador y sin conductores.
 func start() -> void:
-	GameState.has_second_car = false
+	GameState.fleet_cars = 0
 	GameState.has_hired_before = false
-	_clear_driver()
+	GameState.drivers.clear()
+	_routes = RouteCache.new(World.city_graph)
 
 
-## Precio del segundo carro.
-func second_car_cost() -> BigNumber:
-	return BigNumber.from_float(Config.get_float("fleet", "second_car_cost"))
+## Carros de la flotilla que se pueden tener como máximo (sin contar el del jugador).
+func max_cars() -> int:
+	return int(Config.get_float("fleet", "max_cars"))
 
 
-## true si se puede comprar el segundo carro ahora: hace falta tener el taxi propio (HU-19).
-func can_buy_second_car() -> bool:
-	return (
-		GameState.car_owned
-		and not GameState.has_second_car
-		and GameState.money.is_greater_or_equal(second_car_cost())
+## Precio del próximo carro: sube con cada carro comprado.
+func car_cost() -> BigNumber:
+	return FleetRules.next_car_cost(
+		GameState.fleet_cars,
+		Config.get_float("fleet", "second_car_cost"),
+		Config.get_float("fleet", "car_cost_growth")
 	)
 
 
-## Comando: comprar el segundo carro. false si ya existe o no alcanza el dinero.
-func buy_second_car() -> bool:
-	if not can_buy_second_car() or not GameState.try_spend(second_car_cost()):
+## true si se puede comprar otro carro ahora: hace falta el taxi propio (HU-19), no pasar del
+## máximo y tener el dinero.
+func can_buy_car() -> bool:
+	return (
+		GameState.car_owned
+		and FleetRules.can_add_car(GameState.fleet_cars, max_cars())
+		and GameState.money.is_greater_or_equal(car_cost())
+	)
+
+
+## Comando: comprar un carro para la flotilla.
+func buy_car() -> bool:
+	if not can_buy_car() or not GameState.try_spend(car_cost()):
 		return false
-	GameState.has_second_car = true
-	EventBus.second_car_bought.emit()
+	GameState.fleet_cars += 1
+	EventBus.fleet_car_bought.emit(GameState.fleet_cars)
 	return true
 
 
-## true si hay conductor contratado.
+## Cuántos conductores hay contratados.
+func driver_count() -> int:
+	return GameState.drivers.size()
+
+
+## true si hay al menos un conductor contratado.
 func has_driver() -> bool:
-	return GameState.driver_contract != null
+	return not GameState.drivers.is_empty()
 
 
-## true si se puede contratar: hay segundo carro y nadie lo maneja.
+## true si se puede contratar: hay un carro sin conductor.
 func can_hire() -> bool:
-	return GameState.has_second_car and not has_driver()
+	return FleetRules.has_free_car(GameState.fleet_cars, driver_count())
 
 
-## Comando: contratar al conductor. Empieza en la salida del taxi.
+## Comando: contratar un conductor. Empieza en la salida del taxi.
 func hire_driver() -> bool:
 	if not can_hire():
 		return false
-	var grace_s: float = Config.get_float("driver", "grace_hours") * HOUR_S
-	GameState.driver_contract = DriverContract.new(salary_per_hour(), grace_s)
-	_start_agent(World.taxi_start_node)
+	_add_driver(_new_contract(), World.taxi_start_node)
 	var first_time: bool = not GameState.has_hired_before
 	GameState.has_hired_before = true
 	EventBus.driver_hired.emit(first_time)
 	return true
 
 
-## Comando: despedir al conductor. Deja de trabajar y de cobrar.
-func fire_driver() -> bool:
-	if not has_driver():
+## Comando: despedir al conductor index. Deja de trabajar y de cobrar.
+func fire_driver(index: int) -> bool:
+	if index < 0 or index >= driver_count():
 		return false
-	_clear_driver()
+	GameState.drivers.remove_at(index)
 	EventBus.driver_left.emit(true)
 	return true
 
 
-## Salario por hora de juego.
+## Salario por hora de juego de cada conductor.
 func salary_per_hour() -> float:
 	return Config.get_float("driver", "salary_per_hour")
 
 
-## true si el conductor tiene salario sin pagar.
-func is_driver_unpaid() -> bool:
-	return has_driver() and GameState.driver_contract.is_behind()
+## true si el conductor index tiene salario sin pagar.
+func is_driver_unpaid(index: int) -> bool:
+	return _driver(index) != null and _driver(index).contract.is_behind()
 
 
-## true si el conductor va manejando con un pasajero.
-func is_driver_busy() -> bool:
-	return GameState.driver_agent != null and GameState.driver_agent.is_busy()
+## true si el conductor index va manejando con un pasajero.
+func is_driver_busy(index: int) -> bool:
+	return _driver(index) != null and _driver(index).agent.is_busy()
 
 
-## Posición del conductor en el mapa.
-func driver_position() -> Vector2:
-	var agent: DriverAgent = GameState.driver_agent
-	if agent == null or agent.job == null or _walker == null:
-		return _rest_position
-	return _walker.position_at(agent.job.driven_seconds() / _seconds_per_unit())
+## Posición del conductor index en el mapa.
+func driver_position(index: int) -> Vector2:
+	var driver: FleetDriver = _driver(index)
+	if driver == null:
+		return _node_position(World.taxi_start_node)
+	if driver.agent.job == null or driver.walker == null:
+		return driver.rest_position
+	return driver.walker.position_at(driver.agent.job.driven_seconds() / _seconds_per_unit())
 
 
 ## Ajustes del conductor para DriverAgent, desde config/balance.json.
@@ -114,29 +130,22 @@ func driver_settings() -> Dictionary:
 	}
 
 
-## Avanza seconds de juego: cobra el salario y mueve el trabajo del conductor. board es el
-## tablero de pedidos que usa (por omisión el del juego).
+## Avanza seconds de juego: cobra los salarios y mueve el trabajo de cada conductor. board es
+## el tablero de pedidos que usan (por omisión el del juego).
 func advance(seconds: float, board: OrderBoard = null) -> void:
-	if not has_driver():
-		return
-	var payroll: PayrollResult = GameState.driver_contract.charge(
-		GameState.money.to_float(), seconds
-	)
-	if payroll.paid > 0.0:
-		GameState.try_spend(BigNumber.from_float(payroll.paid))
-	if payroll.event == PayrollResult.Event.WARNED:
-		EventBus.driver_unpaid.emit()
-	elif payroll.event == PayrollResult.Event.QUIT:
-		_clear_driver()
-		EventBus.driver_left.emit(false)
-		return
 	var orders: OrderBoard = board if board != null else GameState.order_board
-	GameState.driver_agent.advance(seconds, orders, World.city_graph)
+	for index: int in range(driver_count() - 1, -1, -1):
+		var driver: FleetDriver = GameState.drivers[index]
+		if not _pay(driver, seconds):
+			GameState.drivers.remove_at(index)
+			EventBus.driver_left.emit(false)
+			continue
+		driver.agent.advance(seconds, orders, World.city_graph)
 
 
-## Trabajo del conductor mientras no se jugaba (HU-12): avanza seconds en pasos de step_s desde
-## start_time, con su propio tablero de pedidos, sin avisar viaje por viaje. Usa las mismas
-## reglas que el juego activo.
+## Trabajo de los conductores mientras no se jugaba (HU-12): avanza seconds en pasos de step_s
+## desde start_time, con su propio tablero de pedidos, sin avisar viaje por viaje. Usa las
+## mismas reglas que el juego activo.
 func work_offline(start_time: float, seconds: float, step_s: float, board: OrderBoard) -> void:
 	_quiet = true
 	var elapsed: float = 0.0
@@ -147,55 +156,83 @@ func work_offline(start_time: float, seconds: float, step_s: float, board: Order
 		board.try_spawn(start_time + elapsed)
 		advance(step, board)
 	_quiet = false
-	if GameState.driver_agent != null:
-		_walker = null
-		_rest_position = _node_position(GameState.driver_agent.node)
+	for driver: FleetDriver in GameState.drivers:
+		driver.walker = null
+		driver.rest_position = _node_position(driver.agent.node)
 
 
-## Carga la flotilla de una partida guardada (lo usa SaveGame). contract null = sin conductor.
-func restore(
-	has_second_car: bool, has_hired_before: bool, contract: DriverContract, driver_node: int
-) -> void:
-	GameState.has_second_car = has_second_car
-	GameState.has_hired_before = has_hired_before
-	_clear_driver()
-	if contract != null and has_second_car:
-		GameState.driver_contract = contract
-		_start_agent(driver_node)
+## Conductores para guardar (lo usa SaveGame).
+func records() -> Array[DriverRecord]:
+	var result: Array[DriverRecord] = []
+	for driver: FleetDriver in GameState.drivers:
+		var contract: DriverContract = driver.contract
+		result.append(
+			DriverRecord.new(driver.agent.node, contract.debt, contract.unpaid_s, contract.warned)
+		)
+	return result
 
 
-func _start_agent(node_id: int) -> void:
+## Carga la flotilla de una partida guardada (lo usa SaveGame).
+func restore(cars: int, hired_before: bool, saved: Array[DriverRecord]) -> void:
+	start()
+	GameState.fleet_cars = cars
+	GameState.has_hired_before = hired_before
+	for record: DriverRecord in saved:
+		if not can_hire():
+			break
+		var contract: DriverContract = _new_contract()
+		contract.debt = record.debt
+		contract.unpaid_s = record.unpaid_s
+		contract.warned = record.warned
+		_add_driver(contract, record.node)
+
+
+## Paga el salario de seconds. false si el conductor renunció por no cobrar.
+func _pay(driver: FleetDriver, seconds: float) -> bool:
+	var payroll: PayrollResult = driver.contract.charge(GameState.money.to_float(), seconds)
+	if payroll.paid > 0.0:
+		GameState.try_spend(BigNumber.from_float(payroll.paid))
+	if payroll.event == PayrollResult.Event.WARNED:
+		EventBus.driver_unpaid.emit()
+	return payroll.event != PayrollResult.Event.QUIT
+
+
+func _new_contract() -> DriverContract:
+	var grace_s: float = Config.get_float("driver", "grace_hours") * HOUR_S
+	return DriverContract.new(salary_per_hour(), grace_s)
+
+
+func _add_driver(contract: DriverContract, node_id: int) -> void:
 	var agent: DriverAgent = DriverAgent.new(node_id, driver_settings())
-	agent.took_order.connect(_on_agent_took_order)
-	agent.delivered.connect(_on_agent_delivered)
-	GameState.driver_agent = agent
-	_walker = null
-	_rest_position = _node_position(node_id)
+	agent.router = _routes.find
+	var driver: FleetDriver = FleetDriver.new(contract, agent)
+	driver.rest_position = _node_position(node_id)
+	agent.took_order.connect(_on_agent_took_order.bind(driver))
+	agent.delivered.connect(_on_agent_delivered.bind(driver))
+	GameState.drivers.append(driver)
 
 
-func _on_agent_took_order(order: Order, path: Array[int]) -> void:
+func _driver(index: int) -> FleetDriver:
+	if index < 0 or index >= driver_count():
+		return null
+	return GameState.drivers[index]
+
+
+func _on_agent_took_order(order: Order, path: Array[int], driver: FleetDriver) -> void:
 	if _quiet:
 		return
-	_walker = _build_walker(path)
+	driver.walker = _build_walker(path)
 	EventBus.driver_took_order.emit(order)
 
 
-func _on_agent_delivered(net: float) -> void:
+func _on_agent_delivered(net: float, driver: FleetDriver) -> void:
 	var amount: BigNumber = BigNumber.from_float(net)
 	GameState.add_money(amount)
 	if _quiet:
 		return
-	_rest_position = (
-		_walker.position_at(_walker.total_cost()) if _walker != null else _rest_position
-	)
-	EventBus.driver_delivered.emit(amount, _rest_position)
-
-
-func _clear_driver() -> void:
-	GameState.driver_contract = null
-	GameState.driver_agent = null
-	_walker = null
-	_rest_position = _node_position(World.taxi_start_node)
+	if driver.walker != null:
+		driver.rest_position = driver.walker.position_at(driver.walker.total_cost())
+	EventBus.driver_delivered.emit(amount, driver.rest_position)
 
 
 func _build_walker(path: Array[int]) -> RouteWalker:

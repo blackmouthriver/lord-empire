@@ -58,8 +58,8 @@ func test_reference_v1_loads_as_current_snapshot() -> void:
 	assert_object(snapshot).is_not_null()
 	assert_int(snapshot.level).is_equal(3)
 	assert_object(snapshot.trip).is_not_null()
-	assert_bool(snapshot.has_second_car).is_false()
-	assert_bool(snapshot.driver_hired).is_false()
+	assert_int(snapshot.fleet_cars).is_equal(0)
+	assert_array(snapshot.drivers).is_empty()
 
 
 func test_newer_or_unknown_versions_fail() -> void:

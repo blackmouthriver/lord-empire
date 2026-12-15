@@ -33,3 +33,24 @@ func test_v3_to_v4_gives_old_games_the_cheapest_rental() -> void:
 	assert_bool(migrated["car"]["owned"]).is_false()
 	assert_float(migrated["car"]["wear"]).is_equal(0.3)
 	assert_bool(original["car"].has("model")).is_false()
+
+
+func test_v4_to_v5_moves_the_single_driver_into_the_list() -> void:
+	var driver: Dictionary = {"node": 4, "debt": 0.0, "unpaid_s": 0.0, "warned": false}
+	var original: Dictionary = {
+		"version": 4, "fleet": {"second_car": true, "hired_before": true, "driver": driver}
+	}
+	var migrated: Dictionary = SaveMigrations.v4_to_v5(original)
+	assert_int(migrated["fleet"]["cars"]).is_equal(1)
+	assert_bool(migrated["fleet"]["hired_before"]).is_true()
+	assert_array(migrated["fleet"]["drivers"]).contains_exactly([driver])
+	assert_bool(original["fleet"].has("cars")).is_false()
+
+
+func test_v4_to_v5_without_second_car_has_no_cars() -> void:
+	var original: Dictionary = {
+		"version": 4, "fleet": {"second_car": false, "hired_before": false, "driver": null}
+	}
+	var migrated: Dictionary = SaveMigrations.v4_to_v5(original)
+	assert_int(migrated["fleet"]["cars"]).is_equal(0)
+	assert_array(migrated["fleet"]["drivers"]).is_empty()

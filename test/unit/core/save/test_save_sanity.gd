@@ -19,6 +19,7 @@ func _limits() -> SaveLimits:
 	limits.name_max_length = 20
 	limits.max_money_growth = 1000.0
 	limits.money_growth_floor = 1000.0
+	limits.max_cars = 2
 	return limits
 
 
@@ -66,17 +67,26 @@ func test_trip_to_unknown_place_is_rejected() -> void:
 	assert_bool(SaveSanity.is_plausible(shot, _limits())).is_true()
 
 
-func test_driver_needs_second_car_and_known_corner() -> void:
+func test_drivers_need_cars_and_known_corners() -> void:
 	var shot: GameSnapshot = _snapshot()
-	shot.driver_hired = true
-	shot.driver_node = 0
+	shot.drivers = [DriverRecord.new(0)]
 	assert_bool(SaveSanity.is_plausible(shot, _limits())).is_false()
-	shot.has_second_car = true
+	shot.fleet_cars = 1
 	assert_bool(SaveSanity.is_plausible(shot, _limits())).is_true()
-	shot.driver_node = 50
+	shot.drivers[0].node = 50
 	assert_bool(SaveSanity.is_plausible(shot, _limits())).is_false()
-	shot.driver_node = 0
-	shot.driver_debt = -1.0
+	shot.drivers[0].node = 0
+	shot.drivers[0].debt = -1.0
+	assert_bool(SaveSanity.is_plausible(shot, _limits())).is_false()
+
+
+func test_fleet_cars_stay_within_the_maximum() -> void:
+	var shot: GameSnapshot = _snapshot()
+	shot.fleet_cars = 2
+	assert_bool(SaveSanity.is_plausible(shot, _limits())).is_true()
+	shot.fleet_cars = 3
+	assert_bool(SaveSanity.is_plausible(shot, _limits())).is_false()
+	shot.fleet_cars = -1
 	assert_bool(SaveSanity.is_plausible(shot, _limits())).is_false()
 
 

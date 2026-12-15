@@ -16,7 +16,7 @@ static func is_plausible(
 		return false
 	if snapshot.trip != null and not _is_trip_ok(snapshot.trip, limits):
 		return false
-	if snapshot.driver_hired and not _is_driver_ok(snapshot, limits):
+	if not _is_fleet_ok(snapshot, limits):
 		return false
 	return previous == null or is_money_growth_ok(previous.money, snapshot.money, limits)
 
@@ -60,7 +60,16 @@ static func _is_trip_ok(trip: Trip, limits: SaveLimits) -> bool:
 	return order.distance >= 0 and order.time_limit_s > 0.0 and not order.pay.is_negative()
 
 
-static func _is_driver_ok(snapshot: GameSnapshot, limits: SaveLimits) -> bool:
-	if not snapshot.has_second_car or not limits.graph.has_node(snapshot.driver_node):
+## La flotilla: no más carros que el tope, no más conductores que carros, y cada conductor en
+## una esquina que existe y sin deudas negativas.
+static func _is_fleet_ok(snapshot: GameSnapshot, limits: SaveLimits) -> bool:
+	if snapshot.fleet_cars < 0 or snapshot.fleet_cars > limits.max_cars:
 		return false
-	return snapshot.driver_debt >= 0.0 and snapshot.driver_unpaid_s >= 0.0
+	if snapshot.drivers.size() > snapshot.fleet_cars:
+		return false
+	for record: DriverRecord in snapshot.drivers:
+		if not limits.graph.has_node(record.node):
+			return false
+		if record.debt < 0.0 or record.unpaid_s < 0.0:
+			return false
+	return true

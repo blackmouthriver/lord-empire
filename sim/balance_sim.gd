@@ -28,8 +28,9 @@ var _fuel: float = 0.0
 var _refuel_left: float = 0.0
 var _fuel_blocked: bool = false
 var _player: DriverAgent
-var _driver: DriverAgent = null
-var _contract: DriverContract = null
+var _drivers: Array[DriverAgent] = []
+var _contracts: Array[DriverContract] = []
+var _fleet_cars: int = 0
 var _day: int = 0
 var _rental: CarSpec = null
 var _owns_taxi: bool = false
@@ -87,10 +88,10 @@ func _play(end_time: float) -> void:
 
 ## Juego cerrado hasta end_time: solo el conductor trabaja, con tope de horas offline.
 func _away_until(end_time: float) -> void:
-	if _driver != null:
+	if not _drivers.is_empty():
 		var step_s: float = _value("balance_sim", "step_s")
 		var stop: float = minf(end_time, _now + _value("economy", "offline_max_hours") * HOUR_S)
-		while _now < stop and _driver != null:
+		while _now < stop and not _drivers.is_empty():
 			_step(minf(step_s, stop - _now), false)
 	_now = maxf(_now, end_time)
 
@@ -102,8 +103,8 @@ func _step(seconds: float, active: bool) -> void:
 	if active:
 		report.active_minutes += seconds / 60.0
 		_advance_player(seconds)
-	if _driver != null:
-		_advance_driver(seconds)
+	for index: int in range(_drivers.size() - 1, -1, -1):
+		_advance_driver(index, seconds)
 	report.max_money = maxf(report.max_money, _money)
 
 
@@ -126,18 +127,19 @@ func _advance_player(seconds: float) -> void:
 		_refuel()
 
 
-func _advance_driver(seconds: float) -> void:
-	var payroll: PayrollResult = _contract.charge(_money, seconds)
+func _advance_driver(index: int, seconds: float) -> void:
+	var payroll: PayrollResult = _contracts[index].charge(_money, seconds)
 	_money -= payroll.paid
 	if payroll.event == PayrollResult.Event.QUIT:
 		report.driver_quits += 1
-		_driver = null
-		_contract = null
+		_drivers.remove_at(index)
+		_contracts.remove_at(index)
 		return
-	_money += _driver.advance(seconds, _board, _graph)
+	_money += _drivers[index].advance(seconds, _board, _graph)
 
 
-## Compra el taxi propio y después el segundo carro y contrata, en cuanto alcanza el dinero.
+## Compra el taxi propio y después carros con conductor, en cuanto alcanza el dinero. Desde el
+## segundo carro guarda una hora de salario de todos los conductores como reserva.
 func _maybe_buy() -> void:
 	if not _owns_taxi:
 		var own_cost: float = _value("own_taxi", "cost")
@@ -146,18 +148,33 @@ func _maybe_buy() -> void:
 			_owns_taxi = true
 			report.own_taxi_minutes = report.active_minutes
 		return
-	if _driver != null or report.first_hire_day > 0:
+	if not FleetRules.can_add_car(_fleet_cars, int(_value("fleet", "max_cars"))):
 		return
-	var cost: float = _value("fleet", "second_car_cost")
-	if _money < cost:
+	var cost: float = _next_car_cost()
+	var reserve: float = _value("driver", "salary_per_hour") * _drivers.size()
+	if _money < cost + reserve:
 		return
 	_money -= cost
+	_fleet_cars += 1
+	_hire()
+
+
+func _next_car_cost() -> float:
+	var base: float = _value("fleet", "second_car_cost")
+	var growth: float = _value("fleet", "car_cost_growth")
+	return FleetRules.next_car_cost(_fleet_cars, base, growth).to_float()
+
+
+func _hire() -> void:
 	var grace_s: float = _value("driver", "grace_hours") * HOUR_S
-	_contract = DriverContract.new(_value("driver", "salary_per_hour"), grace_s)
-	_driver = _new_agent(_start_node, _value("driver", "efficiency"))
-	_driver.delivered.connect(func(_net: float) -> void: report.driver_trips += 1)
-	report.first_hire_minutes = report.active_minutes
-	report.first_hire_day = _day
+	_contracts.append(DriverContract.new(_value("driver", "salary_per_hour"), grace_s))
+	var agent: DriverAgent = _new_agent(_start_node, _value("driver", "efficiency"))
+	agent.delivered.connect(func(_net: float) -> void: report.driver_trips += 1)
+	_drivers.append(agent)
+	report.max_drivers = maxi(report.max_drivers, _drivers.size())
+	if report.first_hire_day == 0:
+		report.first_hire_minutes = report.active_minutes
+		report.first_hire_day = _day
 
 
 func _on_player_delivered() -> void:

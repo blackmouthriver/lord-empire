@@ -6,7 +6,7 @@ extends RefCounted
 ## Los límites (dinero creíble, gasolina dentro del tanque...) los revisa SaveSanity.
 
 ## Versión actual del formato. Si cambia, se agrega un paso en SaveMigrator.
-const VERSION: int = 4
+const VERSION: int = 5
 
 var saved_at: float = 0.0
 var money: BigNumber = BigNumber.zero()
@@ -21,14 +21,11 @@ var stranded: bool = false
 var last_free_tow_at: float = -INF
 ## Viaje en curso; null si no hay.
 var trip: Trip = null
-var has_second_car: bool = false
+## Carros para conductores (HU-22) y si alguna vez se contrató.
+var fleet_cars: int = 0
 var has_hired_before: bool = false
-var driver_hired: bool = false
-var driver_node: int = 0
-## Salario pendiente y segundos sin cobrar del conductor.
-var driver_debt: float = 0.0
-var driver_unpaid_s: float = 0.0
-var driver_warned: bool = false
+## Conductores contratados.
+var drivers: Array[DriverRecord] = []
 ## Desgaste del taxi (0 a 1) y si está averiado (HU-07).
 var wear: float = 0.0
 var broken: bool = false
@@ -162,42 +159,31 @@ func _read_trip(stored_trip: Variant, now: float) -> bool:
 
 
 func _fleet_to_dict() -> Dictionary:
-	var driver: Variant = null
-	if driver_hired:
-		driver = {
-			"node": driver_node,
-			"debt": driver_debt,
-			"unpaid_s": driver_unpaid_s,
-			"warned": driver_warned,
-		}
-	return {"second_car": has_second_car, "hired_before": has_hired_before, "driver": driver}
+	var list: Array[Dictionary] = []
+	for record: DriverRecord in drivers:
+		list.append(record.to_dict())
+	return {"cars": fleet_cars, "hired_before": has_hired_before, "drivers": list}
 
 
 ## Lee la flotilla; false si está mal formada.
 func _read_fleet(fleet: Dictionary) -> bool:
-	var second_car: Variant = fleet.get("second_car")
+	var cars: Variant = fleet.get("cars")
 	var hired_before: Variant = fleet.get("hired_before")
-	if not second_car is bool or not hired_before is bool:
+	var list: Variant = fleet.get("drivers")
+	if not _is_number(cars) or not hired_before is bool or not list is Array:
 		return false
-	has_second_car = second_car
+	var cars_value: float = cars
+	fleet_cars = int(cars_value)
 	has_hired_before = hired_before
-	var driver: Variant = fleet.get("driver")
-	if driver == null:
-		return true
-	if not driver is Dictionary:
-		return false
-	var driver_data: Dictionary = driver
-	var numbers: Dictionary[String, float] = _read_numbers(
-		driver_data, ["node", "debt", "unpaid_s"]
-	)
-	var warned: Variant = driver_data.get("warned")
-	if numbers.is_empty() or not warned is bool:
-		return false
-	driver_hired = true
-	driver_node = int(numbers["node"])
-	driver_debt = numbers["debt"]
-	driver_unpaid_s = numbers["unpaid_s"]
-	driver_warned = warned
+	var stored: Array = list
+	for item: Variant in stored:
+		if not item is Dictionary:
+			return false
+		var item_data: Dictionary = item
+		var record: DriverRecord = DriverRecord.from_dict(item_data)
+		if record == null:
+			return false
+		drivers.append(record)
 	return true
 
 

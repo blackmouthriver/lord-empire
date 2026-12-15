@@ -10,6 +10,8 @@ var name_min_length: int
 var name_max_length: int
 ## Cuántas veces puede crecer el dinero entre un guardado y el anterior.
 var max_money_growth: float
+## Máximo de carros para conductores (HU-22).
+var max_cars: int = 0
 ## Por debajo de este dinero no se revisa el crecimiento (de $0 a $500 es normal).
 var money_growth_floor: float
 

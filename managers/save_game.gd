@@ -103,21 +103,15 @@ func snapshot() -> GameSnapshot:
 	shot.stranded = GameState.stranded
 	shot.last_free_tow_at = GameState.last_free_tow_at
 	shot.trip = GameState.active_trip
-	shot.has_second_car = GameState.has_second_car
+	shot.fleet_cars = GameState.fleet_cars
 	shot.has_hired_before = GameState.has_hired_before
 	shot.wear = GameState.wear
 	shot.broken = GameState.broken
 	shot.car_id = GameState.car_id
 	shot.car_owned = GameState.car_owned
 	shot.rent_debt = GameState.rent_debt
-	var contract: DriverContract = GameState.driver_contract
-	shot.driver_hired = contract != null
-	if contract != null:
-		# Un trabajo a medias se pierde: el conductor vuelve a donde lo empezó.
-		shot.driver_node = GameState.driver_agent.node
-		shot.driver_debt = contract.debt
-		shot.driver_unpaid_s = contract.unpaid_s
-		shot.driver_warned = contract.warned
+	# Un trabajo a medias se pierde: cada conductor vuelve a donde lo empezó.
+	shot.drivers = Fleet.records()
 	return shot
 
 
@@ -128,19 +122,8 @@ func apply(shot: GameSnapshot) -> void:
 	Garage.restore(shot.car_id, shot.car_owned, shot.rent_debt, shot.wear, shot.broken)
 	Economy.restore(shot.money, shot.fuel, shot.stranded, shot.last_free_tow_at)
 	Trips.restore(shot.trip, shot.reputation)
-	Fleet.restore(shot.has_second_car, shot.has_hired_before, _contract_of(shot), shot.driver_node)
+	Fleet.restore(shot.fleet_cars, shot.has_hired_before, shot.drivers)
 	Profile.restore_name(shot.player_name)
-
-
-func _contract_of(shot: GameSnapshot) -> DriverContract:
-	if not shot.driver_hired:
-		return null
-	var grace_s: float = Config.get_float("driver", "grace_hours") * Fleet.HOUR_S
-	var contract: DriverContract = DriverContract.new(Fleet.salary_per_hour(), grace_s)
-	contract.debt = shot.driver_debt
-	contract.unpaid_s = shot.driver_unpaid_s
-	contract.warned = shot.driver_warned
-	return contract
 
 
 ## El tanque más grande de la agencia: el guardado no puede tener más gasolina que eso.
@@ -160,6 +143,7 @@ func limits() -> SaveLimits:
 	result.name_max_length = Profile.max_length()
 	result.max_money_growth = Config.get_float("save", "max_money_growth")
 	result.money_growth_floor = Config.get_float("save", "money_growth_floor")
+	result.max_cars = Fleet.max_cars()
 	return result
 
 

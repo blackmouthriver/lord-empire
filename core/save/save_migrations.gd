@@ -8,7 +8,7 @@ const FIRST_RENTAL: String = "compact"
 
 ## Pasos para SaveMigrator: versión de origen -> función que lleva a la siguiente.
 static func steps() -> Dictionary:
-	return {1: v1_to_v2, 2: v2_to_v3, 3: v3_to_v4}
+	return {1: v1_to_v2, 2: v2_to_v3, 3: v3_to_v4, 4: v4_to_v5}
 
 
 ## Versión 2 (HU-11): agrega la flotilla, vacía en partidas viejas.
@@ -37,4 +37,21 @@ static func v3_to_v4(payload: Dictionary) -> Dictionary:
 	car["owned"] = false
 	car["rent_debt"] = 0.0
 	result["car"] = car
+	return result
+
+
+## Versión 5 (HU-22): la flotilla pasa a tener varios carros y conductores.
+static func v4_to_v5(payload: Dictionary) -> Dictionary:
+	var result: Dictionary = payload.duplicate(true)
+	var old: Dictionary = {}
+	var stored: Variant = result.get("fleet")
+	if stored is Dictionary:
+		old = stored
+	var drivers: Array = []
+	if old.get("driver") is Dictionary:
+		drivers.append(old["driver"])
+	var cars: int = 1 if old.get("second_car", false) == true else 0
+	result["fleet"] = {
+		"cars": cars, "hired_before": old.get("hired_before", false), "drivers": drivers
+	}
 	return result

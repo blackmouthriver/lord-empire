@@ -65,37 +65,36 @@ func test_free_tow_time_and_stranded_are_kept() -> void:
 
 func test_fleet_round_trip() -> void:
 	var shot: GameSnapshot = _snapshot()
-	shot.has_second_car = true
+	shot.fleet_cars = 3
 	shot.has_hired_before = true
-	shot.driver_hired = true
-	shot.driver_node = 30
-	shot.driver_debt = 4.5
-	shot.driver_unpaid_s = 60.0
-	shot.driver_warned = true
+	shot.drivers = [DriverRecord.new(30, 4.5, 60.0, true), DriverRecord.new(12)]
 	var loaded: GameSnapshot = GameSnapshot.from_dict(_through_json(shot.to_dict(1000.0)), 0.0)
-	assert_bool(loaded.has_second_car).is_true()
+	assert_int(loaded.fleet_cars).is_equal(3)
 	assert_bool(loaded.has_hired_before).is_true()
-	assert_bool(loaded.driver_hired).is_true()
-	assert_int(loaded.driver_node).is_equal(30)
-	assert_float(loaded.driver_debt).is_equal(4.5)
-	assert_float(loaded.driver_unpaid_s).is_equal(60.0)
-	assert_bool(loaded.driver_warned).is_true()
+	assert_int(loaded.drivers.size()).is_equal(2)
+	assert_int(loaded.drivers[0].node).is_equal(30)
+	assert_float(loaded.drivers[0].debt).is_equal(4.5)
+	assert_float(loaded.drivers[0].unpaid_s).is_equal(60.0)
+	assert_bool(loaded.drivers[0].warned).is_true()
+	assert_int(loaded.drivers[1].node).is_equal(12)
 
 
 func test_no_driver_round_trip() -> void:
 	var loaded: GameSnapshot = GameSnapshot.from_dict(
 		_through_json(_snapshot().to_dict(1000.0)), 0.0
 	)
-	assert_bool(loaded.driver_hired).is_false()
-	assert_bool(loaded.has_second_car).is_false()
+	assert_array(loaded.drivers).is_empty()
+	assert_int(loaded.fleet_cars).is_equal(0)
 
 
 func test_bad_fleet_gives_null() -> void:
 	var data: Dictionary = _through_json(_snapshot().to_dict(1000.0))
-	data["fleet"]["second_car"] = "sí"
+	data["fleet"]["cars"] = "dos"
 	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()
-	data["fleet"]["second_car"] = true
-	data["fleet"]["driver"] = {"node": 3, "debt": "mucho", "unpaid_s": 0, "warned": false}
+	data["fleet"]["cars"] = 1
+	data["fleet"]["drivers"] = [{"node": 3, "debt": "mucho", "unpaid_s": 0, "warned": false}]
+	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()
+	data["fleet"]["drivers"] = "nadie"
 	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()
 
 

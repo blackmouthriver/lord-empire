@@ -39,9 +39,8 @@ func _reset() -> void:
 
 func _hire() -> void:
 	GameState.money = BigNumber.from_float(RICH)
-	var grace_s: float = Config.get_float("driver", "grace_hours") * Fleet.HOUR_S
-	var contract: DriverContract = DriverContract.new(Fleet.salary_per_hour(), grace_s)
-	Fleet.restore(true, true, contract, World.taxi_start_node)
+	var saved: Array[DriverRecord] = [DriverRecord.new(World.taxi_start_node)]
+	Fleet.restore(1, true, saved)
 
 
 func test_coming_back_pays_the_driver_work() -> void:

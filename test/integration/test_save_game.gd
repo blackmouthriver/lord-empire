@@ -84,17 +84,17 @@ func test_fleet_and_driver_are_restored() -> void:
 	Profile.confirm_name("Mateo Rivas")
 	Garage.restore("own", true, 0.0, 0.0, false)
 	GameState.money = BigNumber.from_float(Config.get_float("fleet", "second_car_cost") + 100.0)
-	assert_bool(Fleet.buy_second_car()).is_true()
+	assert_bool(Fleet.buy_car()).is_true()
 	Fleet.hire_driver()
-	GameState.driver_contract.debt = 12.5
+	GameState.drivers[0].contract.debt = 12.5
 	_save_and_reset()
 	assert_bool(Fleet.has_driver()).is_false()
 	SaveGame.load_game()
-	assert_bool(GameState.has_second_car).is_true()
+	assert_int(GameState.fleet_cars).is_equal(1)
 	assert_bool(GameState.has_hired_before).is_true()
 	assert_bool(Fleet.has_driver()).is_true()
-	assert_float(GameState.driver_contract.debt).is_equal(12.5)
-	assert_int(GameState.driver_agent.node).is_equal(World.taxi_start_node)
+	assert_float(GameState.drivers[0].contract.debt).is_equal(12.5)
+	assert_int(GameState.drivers[0].agent.node).is_equal(World.taxi_start_node)
 
 
 func test_save_rotates_two_backups() -> void:
