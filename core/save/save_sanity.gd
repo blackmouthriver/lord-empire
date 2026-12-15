@@ -16,6 +16,8 @@ static func is_plausible(
 		return false
 	if snapshot.trip != null and not _is_trip_ok(snapshot.trip, limits):
 		return false
+	if snapshot.driver_hired and not _is_driver_ok(snapshot, limits):
+		return false
 	return previous == null or is_money_growth_ok(previous.money, snapshot.money, limits)
 
 
@@ -54,3 +56,9 @@ static func _is_trip_ok(trip: Trip, limits: SaveLimits) -> bool:
 	if not limits.graph.has_node(order.origin) or not limits.graph.has_node(order.destination):
 		return false
 	return order.distance >= 0 and order.time_limit_s > 0.0 and not order.pay.is_negative()
+
+
+static func _is_driver_ok(snapshot: GameSnapshot, limits: SaveLimits) -> bool:
+	if not snapshot.has_second_car or not limits.graph.has_node(snapshot.driver_node):
+		return false
+	return snapshot.driver_debt >= 0.0 and snapshot.driver_unpaid_s >= 0.0

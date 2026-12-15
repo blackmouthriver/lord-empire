@@ -63,6 +63,42 @@ func test_free_tow_time_and_stranded_are_kept() -> void:
 	assert_object(loaded.trip).is_null()
 
 
+func test_fleet_round_trip() -> void:
+	var shot: GameSnapshot = _snapshot()
+	shot.has_second_car = true
+	shot.has_hired_before = true
+	shot.driver_hired = true
+	shot.driver_node = 30
+	shot.driver_debt = 4.5
+	shot.driver_unpaid_s = 60.0
+	shot.driver_warned = true
+	var loaded: GameSnapshot = GameSnapshot.from_dict(_through_json(shot.to_dict(1000.0)), 0.0)
+	assert_bool(loaded.has_second_car).is_true()
+	assert_bool(loaded.has_hired_before).is_true()
+	assert_bool(loaded.driver_hired).is_true()
+	assert_int(loaded.driver_node).is_equal(30)
+	assert_float(loaded.driver_debt).is_equal(4.5)
+	assert_float(loaded.driver_unpaid_s).is_equal(60.0)
+	assert_bool(loaded.driver_warned).is_true()
+
+
+func test_no_driver_round_trip() -> void:
+	var loaded: GameSnapshot = GameSnapshot.from_dict(
+		_through_json(_snapshot().to_dict(1000.0)), 0.0
+	)
+	assert_bool(loaded.driver_hired).is_false()
+	assert_bool(loaded.has_second_car).is_false()
+
+
+func test_bad_fleet_gives_null() -> void:
+	var data: Dictionary = _through_json(_snapshot().to_dict(1000.0))
+	data["fleet"]["second_car"] = "sí"
+	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()
+	data["fleet"]["second_car"] = true
+	data["fleet"]["driver"] = {"node": 3, "debt": "mucho", "unpaid_s": 0, "warned": false}
+	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()
+
+
 func test_missing_or_wrong_types_give_null() -> void:
 	var data: Dictionary = _through_json(_snapshot().to_dict(1000.0))
 	var no_money: Dictionary = data.duplicate(true)

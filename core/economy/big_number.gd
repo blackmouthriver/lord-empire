@@ -9,6 +9,8 @@ const _SUFFIXES: Array[String] = ["", "K", "M", "B", "T"]
 const _LETTERS: String = "abcdefghijklmnopqrstuvwxyz"
 ## Diferencia de exponentes a partir de la cual el número menor no cambia la suma.
 const _PRECISION_DIGITS: int = 17
+## Margen para mostrar enteros que quedaron apenas por debajo por redondeo.
+const _DISPLAY_EPSILON: float = 0.000001
 
 var mantissa: float
 var exponent: int
@@ -92,7 +94,8 @@ func to_short_string() -> String:
 	var sign_text: String = "-" if is_negative() else ""
 	var abs_mantissa: float = absf(mantissa)
 	if exponent < 3:
-		return sign_text + str(floori(abs_mantissa * pow(10.0, exponent)))
+		# El margen evita que 149.99999 (error de redondeo de una resta) se muestre como 149.
+		return sign_text + str(floori(abs_mantissa * pow(10.0, exponent) + _DISPLAY_EPSILON))
 	var tier: int = floori(exponent / 3.0)
 	var scaled: float = abs_mantissa * pow(10.0, exponent % 3)
 	var decimals: int = 1 if scaled < 100.0 else 0

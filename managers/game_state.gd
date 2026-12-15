@@ -24,6 +24,16 @@ var fuel: float = 0.0
 var stranded: bool = false
 ## Hora (reloj del juego) de la última grúa gratis; -INF si nunca se usó.
 var last_free_tow_at: float = -INF
+## Flotilla. Solo la cambia el gestor Fleet.
+var has_second_car: bool = false
+## Contrato del conductor; null si no hay conductor.
+var driver_contract: DriverContract = null
+## Intersección donde está (o desde donde salió) el conductor.
+var driver_node: int = 0
+## Trabajo en curso del conductor; null si está esperando pedido.
+var driver_job: DriverJob = null
+## true si alguna vez se contrató un conductor (la primera vez se celebra).
+var has_hired_before: bool = false
 
 
 func add_money(amount: BigNumber) -> void:
