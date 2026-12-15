@@ -17,7 +17,7 @@ Fuente única de las historias de usuario. Cada historia tiene su issue en GitHu
 | Fase 1: MVP | Fase 1 - MVP | HU-01 a HU-21 | 204 |
 | Fase 2: Rival | Fase 2 - Rival | HU-23 a HU-33 (sprints 7 a 10) | 118 |
 | Fase 3: Empresa | Fase 3 - Empresa | HU-34 a HU-57 (sprints 11 a 18) | 264 |
-| Fase 4: Monetización | Fase 4 - Monetizar | Épicas E4-x (se refinan en julio) | — |
+| Fase 4: Prestigio y monetización | Fase 4 - Monetizar | HU-62 a HU-73 (sprints 20 a 24) | 134 |
 
 ---
 
@@ -662,13 +662,118 @@ Como jugador quiero noticias de tráfico, orden público y la bolsa, para que la
 3. Noticias de la bolsa (subidas y bajadas de empresas ficticias) como adelanto de la bolsa bloqueada de HU-57; sin efecto en el juego hasta que se abra.
 4. Frecuencias y duraciones en `[news]`; textos en es y en.
 
-### Fase 4: Monetización (agosto y septiembre)
+### Fase 4: Prestigio y monetización
 
-| Épica | Historias candidatas |
+Refinada el 15 dic 2026, con la fase 3 instalada y sus pruebas manuales pasadas. jhonnatan pidió seguir de una vez con los sprints. Las integraciones reales (Google Play Billing, AdMob, Play Games, Supabase, Sentry) necesitan cuentas de jhonnatan; mientras tanto cada una se programa detrás de una interfaz de `services/` con su versión falsa, y la real se conecta cuando exista la cuenta. Nada de lo que se compra da ventaja contra los rivales.
+
+| Épica | Historias |
 | --- | --- |
-| E4-1 Prestigio | Vender o delegar la ciudad; Influencia y bonos permanentes |
-| E4-2 Tienda | Google Play Billing; lingotes; paquete sin anuncios; pase de temporada |
-| E4-3 Anuncios | AdMob recompensados con límite diario; consentimiento UMP |
-| E4-4 Servidor | Supabase: validar compras y hora confiable |
-| E4-5 Ranking y analítica | Play Games Services; eventos de analítica; Sentry |
-| E4-6 Publicación | Pipeline de AAB firmado; checklist de Play Console; política de privacidad; créditos y licencias |
+| E4-1 Prestigio | HU-62, HU-63, HU-64 |
+| E4-2 Tienda y recompensas | HU-65, HU-66, HU-67 |
+| E4-3 Anuncios | HU-68, HU-69 |
+| E4-4 Servidor | HU-70 |
+| E4-5 Ranking y analítica | HU-71, HU-72 |
+| E4-6 Publicación | HU-73 |
+
+| Sprint | Historias | Horas |
+| --- | --- | --- |
+| 20 | HU-62 Vender o delegar la ciudad, HU-63 Bonos de Influencia, HU-64 Usos de los lingotes | 34 |
+| 21 | HU-65 Tienda, HU-66 Pase de temporada, HU-67 Logros y cofres de etapa | 34 |
+| 22 | HU-68 Anuncios recompensados, HU-69 Consentimiento y privacidad | 24 |
+| 23 | HU-70 Hora confiable y compras validadas, HU-71 Ranking, HU-72 Analítica y errores | 30 |
+| 24 | HU-73 Publicación en Play Store | 12 |
+
+#### HU-62 Vender o delegar la ciudad · A · 12 h · Sprint 20 · Issue #162
+
+Como jugador quiero, al ganar la ciudad, venderla o dejarla a un CEO, para ganar Influencia y empezar de nuevo más fuerte.
+
+1. Con la ciudad ganada (HU-56) aparece la opción en la sede: vender o delegar, con lo que da cada una antes de elegir.
+2. Vender da más Influencia (según el valor de la empresa, en `[prestige]`) y reinicia la ciudad: dinero, flotilla, negocios, barrios y rivales vuelven al inicio.
+3. Delegar da menos Influencia y deja un ingreso pasivo pequeño por minuto que sigue en la partida nueva.
+4. Se conservan nivel, título, ropa, colección, familia, lingotes e Influencia. La historia no se repite.
+5. Pide confirmación y se guarda (sección nueva opcional del guardado).
+
+#### HU-63 Bonos de Influencia · A · 12 h · Sprint 20 · Issue #163
+
+Como jugador quiero gastar Influencia en bonos permanentes, para que cada ciudad nueva vaya más rápido.
+
+1. Pantalla de Influencia con bonos por niveles: más pago por viaje, gerentes y conductores más baratos, más horas offline, taxi inicial mejor.
+2. Cada nivel cuesta más Influencia (curva en `[prestige.bonuses]`) y el efecto se ve antes de comprar.
+3. Los bonos duran para siempre (sobreviven a vender la ciudad) y se guardan.
+
+#### HU-64 Usos de los lingotes · A · 10 h · Sprint 20 · Issue #164
+
+Como jugador quiero gastar lingotes en comodidad, para que valga la pena ganarlos.
+
+1. Reparar el taxi al instante, llenar el tanque donde esté y terminar ya una mejora de la sede o de la casa.
+2. Ampliar las horas offline (hasta el tope del diseño) y pintura de carros (solo cosmético).
+3. Precios en `[gold]`; nada da ventaja directa contra los rivales.
+
+#### HU-65 Tienda · A · 12 h · Sprint 21 · Issue #165
+
+Como jugador quiero una tienda para comprar lingotes, el paquete de inicio y quitar los anuncios.
+
+1. Interfaz `StoreService` con versión falsa (pruebas y desarrollo) y real (Google Play Billing vía plugin en `addons.lock.json`, cuando exista la cuenta de Play Console).
+2. Paquetes de lingotes, paquete de inicio (una vez, se ofrece en la etapa 2) y "Sin anuncios" (compra única).
+3. Una compra se entrega una sola vez aunque se cierre la app a mitad (compras pendientes y reintento).
+
+#### HU-66 Pase de temporada · B · 12 h · Sprint 21 · Issue #166
+
+Como jugador quiero un pase mensual con camino gratis y premium, para tener metas cada mes.
+
+1. Puntos del pase por retos diarios y logros; niveles con premio en el camino gratis y en el premium.
+2. El premium se compra en la tienda; la temporada dura un mes de calendario y se reinicia.
+3. Premios de dinero, lingotes y cosméticos; nada da ventaja contra los rivales.
+
+#### HU-67 Logros y cofres de etapa · B · 10 h · Sprint 21 · Issue #167
+
+Como jugador quiero logros permanentes y un cofre al subir de etapa, para que cada hito se note.
+
+1. Logros (primer millón, 100 viajes con lluvia, primer barrio dominado, etc.) con dinero, lingotes y puntos del pase.
+2. Al pasar de etapa se entrega un cofre con premios fijos y visibles (nunca al azar).
+
+#### HU-68 Anuncios recompensados · A · 14 h · Sprint 22 · Issue #168
+
+Como jugador quiero ver un video opcional a cambio de un premio, para avanzar sin pagar.
+
+1. Interfaz `AdService` con versión falsa y real (AdMob vía plugin, cuando exista la cuenta).
+2. Cofre publicitario cada pocas horas; duplicar ganancias offline; duplicar un reto; reparar al instante.
+3. Límite diario en `[ads]`; con "Sin anuncios" los premios se dan sin video.
+
+#### HU-69 Consentimiento y privacidad · A · 10 h · Sprint 22 · Issue #169
+
+Como jugador quiero decidir qué datos comparto, como exige la ley y la tienda.
+
+1. Pantalla de consentimiento (UMP de Google en la versión real) antes de cargar anuncios o analítica.
+2. Política de privacidad enlazada desde Ajustes, y opción para cambiar el consentimiento.
+3. Menores de edad: anuncios no personalizados (público 13+).
+
+#### HU-70 Hora confiable y compras validadas · A · 12 h · Sprint 23 · Issue #170
+
+Como dueño del juego quiero validar las compras y la hora en un servidor, para frenar trampas con el reloj y compras falsas.
+
+1. Proyecto Supabase con una función que valida el recibo de Google Play y entrega la compra.
+2. Hora del servidor para la recompensa diaria y las ganancias offline; sin red se usa la hora local con los topes actuales.
+3. Claves fuera del repositorio.
+
+#### HU-71 Ranking · B · 8 h · Sprint 23 · Issue #171
+
+Como jugador quiero compararme con otros jugadores, para tener una meta más allá de la IA.
+
+1. Interfaz `RankingService` con versión falsa y real (Google Play Games).
+2. Tablas de valor de la empresa e Influencia total; se envía al guardar.
+
+#### HU-72 Analítica y errores · B · 10 h · Sprint 23 · Issue #172
+
+Como equipo queremos saber dónde se traban los jugadores y qué falla, para mejorar el juego.
+
+1. Eventos de analítica (retención, etapa, compras, anuncios vistos) solo con consentimiento.
+2. Reporte de errores (Sentry) en las versiones de prueba y de tienda.
+
+#### HU-73 Publicación en Play Store · A · 12 h · Sprint 24 · Issue #173
+
+Como equipo queremos publicar el juego, para la prueba cerrada y el lanzamiento.
+
+1. Pipeline que arma el AAB firmado en el CI (la clave fuera del repositorio).
+2. Checklist de Play Console: ficha, clasificación de contenido, seguridad de datos, política de privacidad.
+3. Pantalla de créditos y licencias de terceros.
