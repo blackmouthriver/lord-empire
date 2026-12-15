@@ -4,6 +4,7 @@ Todas las decisiones del proyecto, la más nueva arriba. Las de arquitectura tie
 
 | Fecha | Decisión | Detalle |
 | --- | --- | --- |
+| 15 dic 2026 | Más rivales (HU-55): Transportes Halcón (conservador, base 118, taxis 0/1/1/2/2/3) y Taxis del Valle (equilibrado, nueva personalidad: decide cada 4,5 s, rinde 0,55, viajes de 3+ cuadras; base 79, taxis 0/0/1/2/2/3). El marcador del día compara al jugador contra el rival que más lleva. Mejoras de jhonnatan HU-58 a HU-60 van en un sprint 19 al final de la fase 3. | Propuesto por Claude, sin confirmar. |
 | 15 dic 2026 | Conductor para mi taxi (HU-54): se abre en la etapa 3 (Dueño de flotilla, nivel 15) con 3 conductores; al volver a manejar sin carro libre, el conductor espera sin cobrar. | Propuesto por Claude, sin confirmar. |
 | 15 dic 2026 | Mantenimiento por taxi (HU-53): motor 0,5 %/viaje ($800), llantas 0,8 % ($300), frenos 0,6 % ($400); reparar $500; offline no hay daños (solo desgaste). | Propuesto por Claude, sin confirmar. |
 | 15 dic 2026 | Candidatos a conductor (HU-52): 4 por día de juego; novato (60 % del salario, rinde −15, −10 % velocidad), con experiencia (como antes), experto (160 %, +15, +15 %); suben con 30 y 80 viajes. | Propuesto por Claude, sin confirmar. |

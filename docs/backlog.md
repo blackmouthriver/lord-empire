@@ -561,7 +561,7 @@ Como jugador quiero poner un conductor en mi propio taxi después de crecer, par
 2. Un conductor contratado maneja el taxi del jugador y busca pedidos solo.
 3. El jugador puede volver a manejar cuando quiera.
 
-#### HU-55 Más rivales · A · 12 h · Sprint 16
+#### HU-55 Más rivales · A · 12 h · Sprint 16 · Hecha (PR 148)
 
 Como jugador quiero competir contra varias empresas además de Grupo Salgado, para que la ciudad sea una lucha de verdad.
 

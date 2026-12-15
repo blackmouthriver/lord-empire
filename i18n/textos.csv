@@ -171,7 +171,7 @@ RIVALS_TITLE,Empresas rivales,Rival companies
 RIVALS_INFO,"Víctor Salgado se quedó con las mejores rutas, y otras empresas quieren su parte de la ciudad.","Víctor Salgado took the best routes, and other companies want their share of the city."
 RIVAL_HALCON,Transportes Halcón,Halcón Transport
 RIVAL_VALLE,Taxis del Valle,Valle Taxis
-RIVAL_COMPANY_ROW,%s (%s): %d taxis · %d viajes hoy · %d barrios,%s (%s): %d taxis · %d trips today · %d districts
+RIVAL_COMPANY_ROW,%s · %s · %d taxis · %d viajes hoy · %d barrios,%s · %s · %d taxis · %d trips today · %d districts
 RIVAL_COMPANY_SOON,%s: todavía no llega a la ciudad.,%s: not in the city yet.
 RIVAL_STYLE_BALANCED,equilibrado (viajes medianos y largos),balanced (medium and long trips)
 RIVAL_STYLE_AGGRESSIVE,agresivo (toma cualquier viaje),aggressive (takes any trip)
