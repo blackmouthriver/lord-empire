@@ -592,3 +592,17 @@ SERVICE_COMMENT_STARS_2,"""Podría ser mucho mejor.""","""It could be a lot bett
 SERVICE_COMMENT_STARS_3,"""Normal, nada especial.""","""Okay, nothing special."""
 SERVICE_COMMENT_STARS_4,"""Buen viaje, gracias.""","""Good ride, thanks."""
 SERVICE_COMMENT_STARS_5,"""¡Excelente servicio! Rápido y cómodo.""","""Excellent service! Fast and comfortable."""
+NEWS_PLACE_CITY,la ciudad,the city
+NEWS_TRAFFIC_START,"Tráfico: choque en una calle de %s, vaya con paciencia.","Traffic: a crash on a street in %s, expect delays."
+NEWS_TRAFFIC_END,Tráfico: ya fluye la calle de %s.,Traffic: the street in %s is moving again.
+NEWS_CLOSURE_START,Cierre: obras cierran una calle de %s por un rato.,Closure: roadworks close a street in %s for a while.
+NEWS_CLOSURE_END,Ya reabrieron la calle cerrada de %s.,The closed street in %s has reopened.
+NEWS_PROTEST_START,Orden público: marcha en %s. Pocos pedidos en la zona.,Public order: a march in %s. Few orders in the area.
+NEWS_PROTEST_END,Orden público: terminó la marcha en %s.,Public order: the march in %s is over.
+NEWS_STOCK_UP,Bolsa: %s sube %d %%.,Stocks: %s rises %d%%.
+NEWS_STOCK_DOWN,Bolsa: %s cae %d %%.,Stocks: %s falls %d%%.
+STOCK_TECNOVA,Tecnova,Tecnova
+STOCK_ANDES_FOODS,Alimentos Andes,Andes Foods
+STOCK_RADIO_SOL,Radio Sol,Radio Sol
+STOCK_LOGIMEX,Logimex,Logimex
+STOCK_SALGADO,Grupo Salgado,Grupo Salgado

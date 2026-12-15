@@ -101,6 +101,11 @@ func test_short_absence_pays_nothing() -> void:
 ## del 5 % (con los efectos de la vivienda, HU-57, llegó a 5,7 %; en 3 horas queda en 0,5 %).
 func test_offline_matches_active_play_within_five_percent() -> void:
 	var tick_s: float = 1.0 / Config.get_float("sim", "ticks_per_second")
+	# Las noticias de la ciudad (HU-60) son al azar y no existen offline: se apagan para comparar.
+	var news: Dictionary = Config.get_section("city_news")
+	var chance: float = news["chance_per_hour"]
+	news["chance_per_hour"] = 0.0
+	CityNews.start()
 	_hire_with_money(RICH)
 	var active: float = Offline.simulate(START, 3.0 * HOUR_S, tick_s)
 	_reset()
@@ -108,6 +113,7 @@ func test_offline_matches_active_play_within_five_percent() -> void:
 	var offline: float = Offline.simulate(
 		START, 3.0 * HOUR_S, Config.get_float("economy", "offline_step_s")
 	)
+	news["chance_per_hour"] = chance
 	assert_float(active).is_greater(0.0)
 	assert_float(absf(offline - active) / active).is_less_equal(0.05)
 

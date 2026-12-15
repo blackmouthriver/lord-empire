@@ -92,8 +92,16 @@ func _refresh() -> void:
 	EventBus.weather_changed.emit(_state.raining, _state.rush)
 
 
+## Vuelve a calcular el peso de las calles (lo usa CityNews cuando cambia el tráfico, HU-60).
+func refresh_streets() -> void:
+	if _state != null and _rules != null:
+		World.city_graph.apply_street_factors(_factor_for)
+
+
 func _factor_for(street: Street) -> float:
 	var graph: CityGraph = World.city_graph
-	return _state.street_factor(
+	var weather: float = _state.street_factor(
 		graph.node_grid_position(street.from_id), graph.node_grid_position(street.to_id), _rules
 	)
+	# Tráfico y cierres de las noticias de la ciudad (HU-60).
+	return weather * CityNews.street_factor(street)

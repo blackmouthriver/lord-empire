@@ -1080,5 +1080,32 @@
     "own_upgrades_per_comfort": 3,
     "fleet_comfort": 1,
     "novice_stars": 1
+  },
+  "city_news": {
+    "chance_per_hour": 0.5,
+    "max_active": 2,
+    "weights": {
+      "traffic": 3,
+      "closure": 1,
+      "protest": 2,
+      "stock": 3
+    },
+    "durations_minutes": {
+      "traffic": 3,
+      "closure": 2,
+      "protest": 4,
+      "stock": 1
+    },
+    "traffic_factor": 3.0,
+    "closure_factor": 50.0,
+    "protest_drop_chance": 0.7,
+    "max_stock_pct": 12,
+    "stocks": [
+      "STOCK_TECNOVA",
+      "STOCK_ANDES_FOODS",
+      "STOCK_RADIO_SOL",
+      "STOCK_LOGIMEX",
+      "STOCK_SALGADO"
+    ]
   }
 }
