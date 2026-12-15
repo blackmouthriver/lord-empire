@@ -6,9 +6,11 @@ extends RefCounted
 ## is_valid() devuelve false y errors() explica cada uno.
 
 const NO_POSITION: Vector2i = Vector2i(-1, -1)
+const NO_NODE: int = -1
 
 var _positions: Dictionary = {}
 var _adjacency: Dictionary = {}
+var _by_position: Dictionary = {}
 var _streets: Array[Street] = []
 var _errors: Array[String] = []
 
@@ -61,6 +63,21 @@ func node_grid_position(node_id: int) -> Vector2i:
 	return _positions.get(node_id, NO_POSITION)
 
 
+## Intersección en (columna, fila); NO_NODE si no hay.
+func node_at(cell: Vector2i) -> int:
+	return _by_position.get(cell, NO_NODE)
+
+
+## Cambia el peso de una calle existente (en ambos sentidos si es de doble sentido).
+## Sirve para lluvia, tráfico u obras. No crea calles nuevas.
+func set_edge_weight(from_id: int, to_id: int, weight: float) -> void:
+	for street: Street in _streets:
+		if _street_joins(street, from_id, to_id):
+			street.weight = weight
+			_set_adjacency(street)
+			return
+
+
 ## Intersecciones a las que se puede ir directamente desde node_id, respetando el sentido.
 func neighbors(node_id: int) -> Array[int]:
 	var result: Array[int] = []
@@ -98,6 +115,7 @@ func _add_node(node_data: Dictionary) -> void:
 	var x: int = node_data.get("x", 0)
 	var y: int = node_data.get("y", 0)
 	_positions[node_id] = Vector2i(x, y)
+	_by_position[Vector2i(x, y)] = node_id
 	_adjacency[node_id] = {}
 
 
@@ -112,9 +130,20 @@ func _add_street(edge_data: Dictionary) -> void:
 	if weight <= 0.0:
 		_errors.append("calle con peso no positivo: %d -> %d" % [from_id, to_id])
 		return
-	_streets.append(Street.new(from_id, to_id, weight, one_way))
-	var forward: Dictionary = _adjacency[from_id]
-	forward[to_id] = weight
-	if not one_way:
-		var backward: Dictionary = _adjacency[to_id]
-		backward[from_id] = weight
+	var street: Street = Street.new(from_id, to_id, weight, one_way)
+	_streets.append(street)
+	_set_adjacency(street)
+
+
+func _street_joins(street: Street, from_id: int, to_id: int) -> bool:
+	if street.from_id == from_id and street.to_id == to_id:
+		return true
+	return not street.one_way and street.from_id == to_id and street.to_id == from_id
+
+
+func _set_adjacency(street: Street) -> void:
+	var forward: Dictionary = _adjacency[street.from_id]
+	forward[street.to_id] = street.weight
+	if not street.one_way:
+		var backward: Dictionary = _adjacency[street.to_id]
+		backward[street.from_id] = street.weight

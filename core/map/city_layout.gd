@@ -49,6 +49,14 @@ func grid_to_world(cell: Vector2i) -> Vector2:
 	return Vector2(margin + cell.x * cell_size, margin + cell.y * cell_size)
 
 
+## Intersección (columna, fila) más cercana a un punto del mundo, dentro de la cuadrícula.
+func world_to_grid(world_position: Vector2) -> Vector2i:
+	var relative: Vector2 = (world_position - Vector2(margin, margin)) / cell_size
+	var column: int = clampi(roundi(relative.x), 0, columns - 1)
+	var row: int = clampi(roundi(relative.y), 0, rows - 1)
+	return Vector2i(column, row)
+
+
 ## true si (columna, fila) está dentro de la cuadrícula.
 func contains(cell: Vector2i) -> bool:
 	return cell.x >= 0 and cell.y >= 0 and cell.x < columns and cell.y < rows

@@ -38,3 +38,11 @@ func test_from_dict_reads_layout_values() -> void:
 	var layout: CityLayout = CityLayout.from_dict(data)
 	assert_int(layout.columns).is_equal(3)
 	assert_that(layout.map_size()).is_equal(Vector2(300.0, 200.0))
+
+
+func test_world_to_grid_returns_nearest_intersection() -> void:
+	var layout: CityLayout = _layout()
+	assert_that(layout.world_to_grid(Vector2(55.0, 40.0))).is_equal(Vector2i(0, 0))
+	assert_that(layout.world_to_grid(Vector2(240.0, 160.0))).is_equal(Vector2i(2, 1))
+	# Fuera del mapa se queda en el borde de la cuadrícula.
+	assert_that(layout.world_to_grid(Vector2(-500.0, 900.0))).is_equal(Vector2i(0, 1))

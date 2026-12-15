@@ -1,9 +1,11 @@
 extends Node
 ## Estado único de la partida. Solo los gestores lo cambian, mediante comandos.
 ##
-## En la Fase 0 solo guarda el dinero; cada historia de usuario del MVP le agrega lo suyo.
+## Guarda el dinero y la intersección del taxi; cada historia de usuario del MVP le agrega lo suyo.
 
 var money: BigNumber = BigNumber.zero()
+## Última intersección donde quedó el taxi. Solo la cambia el gestor Driving.
+var taxi_node: int = 0
 
 
 func add_money(amount: BigNumber) -> void:
