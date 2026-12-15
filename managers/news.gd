@@ -28,6 +28,11 @@ func _ready() -> void:
 	EventBus.home_bought.connect(func(_id: String) -> void: push(Headline.new("NEWS_HOME_BOUGHT")))
 	EventBus.zone_owner_changed.connect(_on_zone_owner_changed)
 	EventBus.order_taken.connect(_on_order_taken)
+	EventBus.driver_promoted.connect(
+		func(_driver_name: String, tier: int) -> void:
+			var tier_name: String = tr(Recruiting.tiers().name_key(tier))
+			push(Headline.new("NEWS_DRIVER_PROMOTED", [tier_name]))
+	)
 	EventBus.hq_upgraded.connect(
 		func(level: int) -> void:
 			push(Headline.new("NEWS_HQ_UPGRADED", [tr(Headquarters.rules().name_key(level))]))

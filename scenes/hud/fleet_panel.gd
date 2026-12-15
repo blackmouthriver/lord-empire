@@ -2,7 +2,7 @@ class_name FleetPanel
 extends PanelContainer
 ## Panel de la flotilla (HU-22): comprar carros, contratar conductores, ver cómo va cada uno y
 ## despedirlos. Solo envía comandos al gestor Fleet. Desde aquí se abren las mejoras de la
-## empresa (HU-31).
+## empresa (HU-31). Al contratar se elige entre los candidatos del día (HU-52).
 
 ## Se tocó "Mejoras de la empresa".
 signal company_requested
@@ -12,6 +12,8 @@ const FIRE_FONT_COLOR: Color = Color(1, 0.55, 0.5)
 const FIRE_BUTTON_SIZE: Vector2 = Vector2(180, 72)
 
 var _row_labels: Array[Label] = []
+## true mientras se muestran los candidatos en lugar de los conductores.
+var _choosing: bool = false
 
 @onready var _status: Label = %FleetStatus
 @onready var _detail: Label = %FleetDetail
@@ -33,16 +35,18 @@ func _ready() -> void:
 	EventBus.money_changed.connect(func(_total: BigNumber) -> void: _refresh_buttons_if_open())
 	EventBus.driver_left.connect(func(_fired: bool) -> void: _refresh_if_open())
 	EventBus.driver_unpaid.connect(_refresh_if_open)
+	EventBus.driver_promoted.connect(func(_name: String, _tier: int) -> void: _refresh_if_open())
 
 
 ## Abre el panel con los datos actuales.
 func open() -> void:
+	_choosing = false
 	_refresh()
 	show()
 
 
 func _process(_delta: float) -> void:
-	if not visible:
+	if not visible or _choosing:
 		return
 	for index: int in mini(_row_labels.size(), Fleet.driver_count()):
 		_row_labels[index].text = _driver_row(index)
@@ -72,11 +76,10 @@ func _refresh() -> void:
 func _refresh_buttons() -> void:
 	var cars: int = GameState.fleet_cars
 	var free_cars: int = cars - Fleet.driver_count()
-	var salary: String = BigNumber.from_float(Fleet.salary_per_hour()).to_short_string()
 	if not GameState.car_owned:
 		_detail.text = tr("FLEET_NEEDS_OWN")
 	elif free_cars > 0:
-		_detail.text = tr("FLEET_NO_DRIVER") % free_cars + " · " + tr("FLEET_SALARY") % salary
+		_detail.text = tr("FLEET_NO_DRIVER") % free_cars
 	elif cars >= Fleet.max_cars():
 		_detail.text = tr("FLEET_MAX_CARS")
 	else:
@@ -85,14 +88,49 @@ func _refresh_buttons() -> void:
 	_buy.text = tr("FLEET_BUY_CAR") % Fleet.car_cost().to_short_string()
 	_buy.disabled = not Fleet.can_buy_car()
 	_hire.visible = free_cars > 0
+	_hire.text = tr("FLEET_BACK") if _choosing else tr("FLEET_HIRE")
 
 
 func _rebuild_rows() -> void:
 	for child: Node in _list.get_children():
 		child.queue_free()
 	_row_labels.clear()
+	if _choosing:
+		var candidates: Array[DriverProfile] = Recruiting.candidates()
+		for index: int in candidates.size():
+			_list.add_child(_candidate_row(index, candidates[index]))
+		return
 	for index: int in Fleet.driver_count():
 		_list.add_child(_new_row(index))
+
+
+## Candidato del día (HU-52): nombre, nivel, rendimiento, velocidad, salario y "Contratar".
+func _candidate_row(index: int, candidate: DriverProfile) -> HBoxContainer:
+	var tiers: DriverTiers = Recruiting.tiers()
+	var row: HBoxContainer = HBoxContainer.new()
+	var label: Label = Label.new()
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.add_theme_font_size_override("font_size", ROW_FONT_SIZE)
+	var efficiency: float = Fleet.driver_settings()["efficiency"] + tiers.efficiency(candidate.tier)
+	label.text = (
+		tr("FLEET_CANDIDATE")
+		% [
+			candidate.name,
+			tr(tiers.name_key(candidate.tier)),
+			roundi(clampf(efficiency, 0.0, 1.0) * 100.0),
+			roundi(tiers.speed(candidate.tier) * 100.0),
+			BigNumber.from_float(Recruiting.salary_for(candidate.tier)).to_short_string(),
+		]
+	)
+	var hire: Button = Button.new()
+	hire.text = tr("FLEET_HIRE_ONE")
+	hire.custom_minimum_size = FIRE_BUTTON_SIZE
+	hire.add_theme_font_size_override("font_size", ROW_FONT_SIZE)
+	hire.pressed.connect(_on_candidate_pressed.bind(index))
+	row.add_child(label)
+	row.add_child(hire)
+	return row
 
 
 func _new_row(index: int) -> HBoxContainer:
@@ -115,7 +153,12 @@ func _new_row(index: int) -> HBoxContainer:
 
 
 func _driver_row(index: int) -> String:
-	return tr("FLEET_DRIVER_ROW") % [index + 1, _driver_status(index)]
+	var profile: DriverProfile = GameState.drivers[index].profile
+	var who: String = profile.name
+	if who.is_empty():
+		who = tr("FLEET_DRIVER_N") % (index + 1)
+	var tier: String = tr(Recruiting.tiers().name_key(profile.tier))
+	return tr("FLEET_DRIVER_ROW") % [who, tier, _driver_status(index)]
 
 
 func _driver_status(index: int) -> String:
@@ -132,7 +175,13 @@ func _on_buy_pressed() -> void:
 
 
 func _on_hire_pressed() -> void:
-	Fleet.hire_driver()
+	_choosing = not _choosing
+	_refresh()
+
+
+func _on_candidate_pressed(index: int) -> void:
+	Recruiting.hire(index)
+	_choosing = false
 	_refresh()
 
 

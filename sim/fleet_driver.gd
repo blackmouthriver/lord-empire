@@ -9,6 +9,8 @@ var agent: DriverAgent
 var walker: RouteWalker = null
 ## Dónde está quieto cuando no tiene viaje.
 var rest_position: Vector2 = Vector2.ZERO
+## Nombre, nivel y viajes del conductor (HU-52).
+var profile: DriverProfile = DriverProfile.new()
 
 
 func _init(p_contract: DriverContract, p_agent: DriverAgent) -> void:

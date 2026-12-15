@@ -85,6 +85,9 @@ signal driver_left(fired: bool)
 ## El conductor tomó un pedido del mapa.
 @warning_ignore("unused_signal")
 signal driver_took_order(order: Order)
+## Un conductor subió de nivel (HU-52) y ahora pide más salario.
+@warning_ignore("unused_signal")
+signal driver_promoted(driver_name: String, tier: int)
 ## El conductor entregó un pasajero y dejó amount (pago menos gasolina).
 @warning_ignore("unused_signal")
 signal driver_delivered(amount: BigNumber, world_position: Vector2)
