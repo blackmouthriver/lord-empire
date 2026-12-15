@@ -31,6 +31,9 @@ func after_test() -> void:
 	Zones.start()
 	Rivals.start()
 	Hegemony.start()
+	# Comprar un rival trae sus negocios (HU-61): que no queden para otras suites.
+	RivalShops.start()
+	Shops.start()
 	Simulation.set_process(true)
 
 

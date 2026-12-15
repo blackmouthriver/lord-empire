@@ -14,6 +14,7 @@ func before_test() -> void:
 	_clock = FakeClock.new(START)
 	Services.set_clock(_clock)
 	_reset()
+	Shops.start()
 	_rented.clear()
 	EventBus.car_rented.connect(_on_rented)
 	# Sin renta de vivienda (HU-21): la prueba mide solo su propio dinero.
