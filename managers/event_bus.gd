@@ -164,3 +164,8 @@ signal passenger_waiting(order: Order)
 ## Se terminó el viaje especial step (desde 0) del pasajero id y dejó reward.
 @warning_ignore("unused_signal")
 signal passenger_trip_done(id: String, step: int, reward: Reward)
+
+## Llegó un momento de un capítulo de la historia (HU-29): lost es el dinero que quitó la caída
+## y reward el premio (puede estar vacío).
+@warning_ignore("unused_signal")
+signal chapter_beat_reached(chapter_index: int, beat_index: int, lost: float, reward: Reward)

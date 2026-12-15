@@ -278,7 +278,9 @@
     ]
   },
   "story": {
-    "prologue_max_panels": 8
+    "prologue_max_panels": 8,
+    "chapter_max_panels": 4,
+    "max_loss_fraction": 0.3
   },
   "rival": {
     "company_key": "RIVAL_SALGADO",

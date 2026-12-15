@@ -7,10 +7,14 @@ Bitácora del proyecto. Al empezar una sesión se lee "Estado actual"; al termin
 - **Fase:** 0, fundación (15 dic 2026 a 3 ene 2027).
 - **Hecho:** repositorio con estructura, CI en verde, backlog del MVP, documentos de memoria, skills de Claude, prueba de rendimiento lista, modelo económico v1 (`docs/balance/modelo-economico.xlsx`) con todas las metas en OK.
 - **En curso:** sprints 1 a 4 terminados (PR 47 a 73) y sus pruebas manuales pasadas en el motorola edge 30 neo (la agencia de alquiler no se vio en el celular porque la partida ya tenía taxi). Falta repetir todo en el Moto G22. Sprint 5: precios nuevos y barra de nivel en dos filas (PR 75 fusionado), HU-22 Flotilla (PR 76), HU-20 Mejoras del taxi (PR 77) fusionadas; HU-21 Vivienda (PR 78) fusionadas y probadas en el celular.
-- **Siguiente:** fase 2 (Rival), sprints 7 y 8 hechos (HU-23 a HU-27) y HU-28 hecha; sigue HU-29 y HU-30 (sprint 9). jhonnatan pidió encadenar los sprints y hacer las pruebas manuales al final de la fase; deja sus sugerencias para el final de todas las fases. F0-05 y F0-06 siguen pendientes.
+- **Siguiente:** fase 2 (Rival), sprints 7 y 8 hechos (HU-23 a HU-27) HU-28 y HU-29 hechas; sigue HU-30 (sprint 9). jhonnatan pidió encadenar los sprints y hacer las pruebas manuales al final de la fase; deja sus sugerencias para el final de todas las fases. F0-05 y F0-06 siguen pendientes.
 - **Bloqueos:** ninguno.
 
 ## Bitácora
+
+### 15 dic 2026 (HU-29 Capítulo 1)
+
+- `ChapterBeat`, `Chapter` y `ChapterBook` en `core/story/` leen `data/story/chapters.json`. Capítulo 1 "El taxi alquilado" desde el nivel 3: presentación (los hombres de Salgado), la caída a los 5 viajes (le roban el taxi; pierde el 20 % del dinero, nunca más de `[story.max_loss_fraction]` 30 %) y cómo se levanta a los 4 viajes más (un cliente agradecido encuentra el taxi: $600 + 5 lingotes). Autoload `Chapters`; la pantalla del prólogo ahora también muestra los momentos de los capítulos con su título. Guardado v14. Textos propuestos por Claude. 538 pruebas.
 
 ### 15 dic 2026 (HU-28 Pasajeros recurrentes)
 

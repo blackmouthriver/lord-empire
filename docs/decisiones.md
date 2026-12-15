@@ -4,6 +4,7 @@ Todas las decisiones del proyecto, la más nueva arriba. Las de arquitectura tie
 
 | Fecha | Decisión | Detalle |
 | --- | --- | --- |
+| 15 dic 2026 | Capítulo 1 "El taxi alquilado" desde el nivel 3 en `data/story/chapters.json`: presentación, robo del taxi a los 5 viajes (pierde 20 % del dinero, tope `[story.max_loss_fraction]` 30 %) y recuperación a los 4 viajes con $600 + 5 lingotes. Guardado versión 14. | Textos propuestos por Claude, sin confirmar. |
 | 15 dic 2026 | Pasajeros recurrentes: Aurelio (nivel 2: $150, $300, $800 + 3 lingotes) y Camila (nivel 4: $200, $400, $1.000 + 3 lingotes) en `data/story/passengers.json`; un viaje especial cada `[passengers.trips_between]` 6 viajes, paga × 1,5 y dura × 2; solo el jugador lo toma. Guardado versión 13. | Textos y nombres propuestos por Claude, sin confirmar. |
 | 15 dic 2026 | Noticiero: cinta abajo de la pantalla con hasta `[news.max_queued]` 5 noticias en cola y 6 titulares de relleno; corre a 140 px/s. Textos de los titulares propuestos por Claude, sin confirmar | HU-27 |
 | 15 dic 2026 | Retos diarios: 3 por día de calendario de 6 tipos en `[challenges]` (8-15 viajes $300; 2-4 con lluvia $400; 5-10 a tiempo $300; ganar $500-1.500 $250 + 1 lingote; 3-6 viajes de ventaja sobre Salgado $500 + 1 lingote; 10-30 viajes de conductores $400), elegidos con semilla del día; premios y meta de dinero +100 % por etapa. Guardado versión 12. Valores propuestos, sin confirmar | HU-26 |

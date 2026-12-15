@@ -7,6 +7,9 @@ func test_write_and_read() -> void:
 	extra.passenger_progress = {"aurelio": 2}
 	extra.trips_since_special = 4
 	extra.gold_bars = 7
+	extra.chapter_index = 1
+	extra.chapter_beat = 2
+	extra.chapter_trips = 3
 	var data: Dictionary = {}
 	extra.write(data)
 	data = JSON.parse_string(JSON.stringify(data))
@@ -15,6 +18,9 @@ func test_write_and_read() -> void:
 	assert_int(int(loaded.passenger_progress["aurelio"])).is_equal(2)
 	assert_int(loaded.trips_since_special).is_equal(4)
 	assert_int(loaded.gold_bars).is_equal(7)
+	assert_int(loaded.chapter_index).is_equal(1)
+	assert_int(loaded.chapter_beat).is_equal(2)
+	assert_int(loaded.chapter_trips).is_equal(3)
 
 
 func test_missing_sections_fail() -> void:
@@ -25,4 +31,8 @@ func test_missing_sections_fail() -> void:
 	data = {}
 	ProgressionSnapshot.new().write(data)
 	data["passengers"]["progress"] = []
+	assert_bool(ProgressionSnapshot.new().read(data)).is_false()
+	data = {}
+	ProgressionSnapshot.new().write(data)
+	data.erase("chapters")
 	assert_bool(ProgressionSnapshot.new().read(data)).is_false()

@@ -139,7 +139,7 @@ func apply(shot: GameSnapshot) -> void:
 	Profile.restore_name(shot.player_name)
 
 
-## Parte de la fase 2: rival, hora, premios, retos y pasajeros.
+## Parte de la fase 2: rival, hora, premios, retos, pasajeros y capítulos.
 func _progression() -> ProgressionSnapshot:
 	var extra: ProgressionSnapshot = ProgressionSnapshot.new()
 	extra.rival_elapsed_s = GameState.rival_score.elapsed_s
@@ -154,6 +154,9 @@ func _progression() -> ProgressionSnapshot:
 		extra.challenges.append(challenge.to_dict())
 	extra.passenger_progress = GameState.passenger_progress.duplicate()
 	extra.trips_since_special = GameState.trips_since_special
+	extra.chapter_index = GameState.chapter_index
+	extra.chapter_beat = GameState.chapter_beat
+	extra.chapter_trips = GameState.chapter_trips
 	return extra
 
 
@@ -163,6 +166,7 @@ func _apply_progression(extra: ProgressionSnapshot) -> void:
 	Rewards.restore(extra.daily_last_day, extra.daily_streak, extra.gold_bars)
 	Challenges.restore(extra.challenges_day, extra.challenges)
 	Passengers.restore(extra.passenger_progress, extra.trips_since_special)
+	Chapters.restore(extra.chapter_index, extra.chapter_beat, extra.chapter_trips)
 
 
 ## El tanque más grande (agencia o taxi propio con todas las mejoras): el guardado no puede

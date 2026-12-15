@@ -114,3 +114,11 @@ func test_v12_to_v13_adds_passengers() -> void:
 	var migrated: Dictionary = SaveMigrations.v12_to_v13(original)
 	assert_dict(migrated["passengers"]["progress"]).is_empty()
 	assert_bool(original.has("passengers")).is_false()
+
+
+func test_v13_to_v14_starts_chapter_one() -> void:
+	var original: Dictionary = {"version": 13}
+	var migrated: Dictionary = SaveMigrations.v13_to_v14(original)
+	assert_int(migrated["chapters"]["chapter"]).is_equal(0)
+	assert_int(migrated["chapters"]["beat"]).is_equal(0)
+	assert_bool(original.has("chapters")).is_false()

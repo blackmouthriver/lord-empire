@@ -387,7 +387,7 @@ Cinta de titulares abajo de la pantalla: lluvia que viene, hora pico, rumores de
 
 Don Aurelio y Camila aparecen como pedidos con estrella; cada uno tiene 3 viajes especiales con diálogo y una recompensa al terminar su historia.
 
-#### HU-29 Capítulo 1 "El taxi alquilado" · A · 10 h · Sprint 9
+#### HU-29 Capítulo 1 "El taxi alquilado" · A · 10 h · Sprint 9 · Hecha (PR 100)
 
 Escenas del capítulo 1 con su caída (le roban el taxi en una carrera) y cómo se levanta (un cliente agradecido lo ayuda). La caída nunca quita más de una parte de lo que tiene el jugador.
 
