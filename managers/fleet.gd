@@ -9,6 +9,8 @@ const HOUR_S: float = 3600.0
 
 var _walker: RouteWalker = null
 var _rest_position: Vector2 = Vector2.ZERO
+## Mientras se calculan ganancias offline no se avisa de cada viaje del conductor.
+var _quiet: bool = false
 
 
 func _ready() -> void:
@@ -108,8 +110,9 @@ func driver_settings() -> Dictionary:
 	}
 
 
-## Avanza seconds de juego: cobra el salario y mueve el trabajo del conductor.
-func advance(seconds: float) -> void:
+## Avanza seconds de juego: cobra el salario y mueve el trabajo del conductor. board es el
+## tablero de pedidos que usa (por omisión el del juego).
+func advance(seconds: float, board: OrderBoard = null) -> void:
 	if not has_driver():
 		return
 	var payroll: PayrollResult = GameState.driver_contract.charge(
@@ -123,7 +126,26 @@ func advance(seconds: float) -> void:
 		_clear_driver()
 		EventBus.driver_left.emit(false)
 		return
-	GameState.driver_agent.advance(seconds, GameState.order_board, World.city_graph)
+	var orders: OrderBoard = board if board != null else GameState.order_board
+	GameState.driver_agent.advance(seconds, orders, World.city_graph)
+
+
+## Trabajo del conductor mientras no se jugaba (HU-12): avanza seconds en pasos de step_s desde
+## start_time, con su propio tablero de pedidos, sin avisar viaje por viaje. Usa las mismas
+## reglas que el juego activo.
+func work_offline(start_time: float, seconds: float, step_s: float, board: OrderBoard) -> void:
+	_quiet = true
+	var elapsed: float = 0.0
+	while elapsed < seconds and has_driver():
+		var step: float = minf(step_s, seconds - elapsed)
+		elapsed += step
+		board.expire(start_time + elapsed)
+		board.try_spawn(start_time + elapsed)
+		advance(step, board)
+	_quiet = false
+	if GameState.driver_agent != null:
+		_walker = null
+		_rest_position = _node_position(GameState.driver_agent.node)
 
 
 ## Carga la flotilla de una partida guardada (lo usa SaveGame). contract null = sin conductor.
@@ -148,6 +170,8 @@ func _start_agent(node_id: int) -> void:
 
 
 func _on_agent_took_order(order: Order, path: Array[int]) -> void:
+	if _quiet:
+		return
 	_walker = _build_walker(path)
 	EventBus.driver_took_order.emit(order)
 
@@ -155,6 +179,8 @@ func _on_agent_took_order(order: Order, path: Array[int]) -> void:
 func _on_agent_delivered(net: float) -> void:
 	var amount: BigNumber = BigNumber.from_float(net)
 	GameState.add_money(amount)
+	if _quiet:
+		return
 	_rest_position = (
 		_walker.position_at(_walker.total_cost()) if _walker != null else _rest_position
 	)

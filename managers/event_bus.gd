@@ -94,3 +94,7 @@ signal driver_unpaid
 ## El jugador cambió el idioma en Ajustes.
 @warning_ignore("unused_signal")
 signal language_changed(code: String)
+## Se pagaron ganancias offline: net es lo que dejó el conductor menos su salario (puede ser
+## negativo) y seconds el tiempo pagado.
+@warning_ignore("unused_signal")
+signal offline_earned(net: float, seconds: float)

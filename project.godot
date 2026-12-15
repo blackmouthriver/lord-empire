@@ -32,6 +32,7 @@ Trips="*res://managers/trips.gd"
 Simulation="*res://managers/simulation.gd"
 Progress="*res://managers/progress.gd"
 Fleet="*res://managers/fleet.gd"
+Offline="*res://managers/offline.gd"
 SaveGame="*res://managers/save_game.gd"
 
 [debug]

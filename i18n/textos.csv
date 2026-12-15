@@ -81,3 +81,8 @@ SETTINGS,Ajustes,Settings
 SETTINGS_LANGUAGE,Idioma,Language
 LANGUAGE_ES,Español,Español
 LANGUAGE_EN,English,English
+OFFLINE_TITLE,Mientras no estabas,While you were away
+OFFLINE_EARNED,Tu conductor dejó $%s en %s (ya con su salario pagado).,Your driver made $%s in %s (salary already paid).
+OFFLINE_LOST,Tu conductor trabajó %s pero su salario costó $%s más de lo que ganó.,Your driver worked %s but their salary cost $%s more than they earned.
+DURATION_MINUTES,%d min,%d min
+DURATION_HOURS,%d h %d min,%d h %d min
