@@ -38,7 +38,8 @@ func test_drive_publishes_route_and_arrives() -> void:
 	assert_int(GameState.taxi_node).is_equal(target)
 	assert_that(Driving.taxi_position()).is_equal(_world_of(target))
 	# Al llegar, la ruta dibujada se borra.
-	assert_int(_routes.back().size()).is_equal(0)
+	var last_route: PackedVector2Array = _routes.back()
+	assert_int(last_route.size()).is_equal(0)
 
 
 func test_travel_time_follows_seconds_per_block() -> void:
@@ -73,7 +74,8 @@ func test_new_target_while_driving_reroutes_without_jumping() -> void:
 	Driving.advance(0.3)
 	var position_before: Vector2 = Driving.taxi_position()
 	assert_bool(Driving.request_drive_to(start)).is_true()
-	assert_that(_routes.back()[0]).is_equal(position_before)
+	var new_route: PackedVector2Array = _routes.back()
+	assert_that(new_route[0]).is_equal(position_before)
 	assert_that(Driving.taxi_position()).is_equal(position_before)
 	_advance_until_stopped()
 	assert_int(GameState.taxi_node).is_equal(start)

@@ -47,7 +47,7 @@ func pop() -> Variant:
 func _sift_up(index: int) -> void:
 	var child: int = index
 	while child > 0:
-		var parent: int = (child - 1) / 2
+		var parent: int = (child - 1) >> 1
 		if _priorities[parent] <= _priorities[child]:
 			return
 		_swap(parent, child)
