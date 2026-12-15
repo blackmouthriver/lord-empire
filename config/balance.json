@@ -3,7 +3,12 @@
   "orders": {
     "base_pay": 20,
     "pay_per_unit": 8,
-    "late_pay_ratio": 0.5
+    "late_pay_ratio": 0.5,
+    "spawn_interval_s": 8,
+    "max_visible": 4,
+    "expire_s": 30,
+    "time_limit_base_s": 10,
+    "time_limit_per_unit_s": 2.5
   },
   "fuel": {
     "per_unit": 0.12,

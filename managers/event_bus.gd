@@ -21,3 +21,9 @@ signal taxi_arrived(node_id: int)
 ## No hay camino posible hasta node_id.
 @warning_ignore("unused_signal")
 signal route_not_found(node_id: int)
+## Apareció un pedido nuevo en el mapa.
+@warning_ignore("unused_signal")
+signal order_spawned(order: Order)
+## Un pedido sin aceptar venció y salió del mapa.
+@warning_ignore("unused_signal")
+signal order_expired(order: Order)

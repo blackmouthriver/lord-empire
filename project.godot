@@ -24,6 +24,7 @@ Services="*res://managers/services.gd"
 GameState="*res://managers/game_state.gd"
 World="*res://managers/world.gd"
 Driving="*res://managers/driving.gd"
+Orders="*res://managers/orders.gd"
 
 [debug]
 
