@@ -6,7 +6,7 @@ extends RefCounted
 ## Los límites (dinero creíble, gasolina dentro del tanque...) los revisa SaveSanity.
 
 ## Versión actual del formato. Si cambia, se agrega un paso en SaveMigrator.
-const VERSION: int = 8
+const VERSION: int = 9
 
 var saved_at: float = 0.0
 var money: BigNumber = BigNumber.zero()
@@ -42,6 +42,10 @@ var home_rent_debt: float = 0.0
 var home_upgrades: Dictionary = {}
 ## Historia (HU-09).
 var prologue_seen: bool = false
+## Marcador del día contra el rival (HU-23): segundos del día y viajes de cada empresa.
+var rival_elapsed_s: float = 0.0
+var rival_player_trips: int = 0
+var rival_trips: int = 0
 
 
 ## Diccionario para guardar. now sirve para guardar cuánto lleva el viaje en curso.
@@ -61,6 +65,12 @@ func to_dict(now: float) -> Dictionary:
 		"trip": _trip_or_null(now),
 		"fleet": _fleet_to_dict(),
 		"story": {"prologue_seen": prologue_seen},
+		"rival":
+		{
+			"elapsed_s": rival_elapsed_s,
+			"player_trips": rival_player_trips,
+			"rival_trips": rival_trips,
+		},
 		"home":
 		{
 			"id": home_id,
@@ -107,8 +117,23 @@ static func from_dict(data: Dictionary, now: float) -> GameSnapshot:
 		return null
 	if not snapshot._read_home(home) or not seen is bool:
 		return null
+	if not snapshot._read_rival(_section(data, "rival")):
+		return null
 	snapshot.prologue_seen = seen
 	return snapshot
+
+
+## Lee el marcador del rival (HU-23); false si está mal formado.
+func _read_rival(rival: Dictionary) -> bool:
+	var numbers: Dictionary[String, float] = _read_numbers(
+		rival, ["elapsed_s", "player_trips", "rival_trips"]
+	)
+	if numbers.is_empty():
+		return false
+	rival_elapsed_s = numbers["elapsed_s"]
+	rival_player_trips = int(numbers["player_trips"])
+	rival_trips = int(numbers["rival_trips"])
+	return true
 
 
 ## Sección data[key] como diccionario; vacío si falta o no es un diccionario.

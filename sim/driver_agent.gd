@@ -29,6 +29,9 @@ var charge_fuel_per_trip: bool = true
 var accept_filter: Callable = Callable()
 ## Opcional: Callable(desde, hasta) -> Route en lugar de Dijkstra.
 var router: Callable = Callable()
+## Opcional: Callable(Order) -> bool para no mirar un pedido (por ejemplo, el rival solo mira
+## los que llevan un rato en el tablero).
+var order_filter: Callable = Callable()
 
 
 func _init(start_node: int, settings: Dictionary) -> void:
@@ -64,9 +67,11 @@ func advance(seconds: float, board: OrderBoard, graph: CityGraph) -> float:
 func try_take(board: OrderBoard, graph: CityGraph) -> bool:
 	if board == null:
 		return false
-	var pick: DriverPick = DriverBrain.choose(
-		board.visible_orders(), node, graph, fuel_cost_per_block, router
-	)
+	var orders: Array[Order] = []
+	for order: Order in board.visible_orders():
+		if not order_filter.is_valid() or order_filter.call(order):
+			orders.append(order)
+	var pick: DriverPick = DriverBrain.choose(orders, node, graph, fuel_cost_per_block, router)
 	if pick == null or (accept_filter.is_valid() and not accept_filter.call(pick)):
 		return false
 	board.remove(pick.order.id)

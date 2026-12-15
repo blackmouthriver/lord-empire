@@ -22,6 +22,9 @@ var refuels: int = 0
 var driver_quits: int = 0
 ## Más conductores trabajando a la vez (HU-22).
 var max_drivers: int = 0
+## Viajes de Grupo Salgado y más taxis del rival a la vez (HU-23).
+var rival_trips: int = 0
+var max_rival_taxis: int = 0
 var active_minutes: float = 0.0
 
 
@@ -49,6 +52,8 @@ func to_markdown() -> String:
 		"| Conductores a la vez (máximo) | %d |" % max_drivers,
 		"| Viajes de conductores | %d |" % driver_trips,
 		"| Renuncias de conductores | %d |" % driver_quits,
+		"| Viajes de Grupo Salgado | %d |" % rival_trips,
+		"| Taxis del rival (máximo) | %d |" % max_rival_taxis,
 		"",
 		"| Día | Dinero al final |",
 		"| --- | --- |",

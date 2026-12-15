@@ -165,3 +165,15 @@ PROLOGUE_SKIP,Saltar,Skip
 PROLOGUE_NEXT,Toca para seguir,Tap to continue
 PROLOGUE_START,¡A trabajar!,Let's go!
 PROFILE_STORY,Ver la historia,Watch the story
+RIVAL,Rival,Rival
+RIVAL_SALGADO,Grupo Salgado,Salgado Group
+RIVAL_INFO,"La empresa de Víctor Salgado se quedó con las mejores rutas. Su estilo: %s. Taxis en la calle: %d.","Víctor Salgado's company took the best routes. His style: %s. Taxis on the street: %d."
+RIVAL_STYLE_AGGRESSIVE,agresivo (toma cualquier viaje),aggressive (takes any trip)
+RIVAL_STYLE_CONSERVATIVE,conservador (solo viajes largos),conservative (long trips only)
+RIVAL_SCORE_TITLE,Viajes de hoy,Trips today
+RIVAL_SCORE_PLAYER,Tú y tus conductores: %d,You and your drivers: %d
+RIVAL_SCORE_RIVAL,Grupo Salgado: %d,Salgado Group: %d
+RIVAL_LEADER_TIED,Van empatados.,It's a tie.
+RIVAL_LEADER_PLAYER,¡Le vas ganando a Salgado!,You're beating Salgado!
+RIVAL_LEADER_RIVAL,Salgado va adelante. ¡Apúrate!,Salgado is ahead. Hurry up!
+RIVAL_TOOK_ORDER,Grupo Salgado se llevó un pedido,Salgado Group took an order

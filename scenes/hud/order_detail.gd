@@ -31,6 +31,7 @@ func _ready() -> void:
 	EventBus.order_tapped.connect(_on_order_tapped)
 	EventBus.order_expired.connect(_on_order_gone)
 	EventBus.driver_took_order.connect(_on_order_gone)
+	EventBus.rival_took_order.connect(_on_order_gone)
 
 
 func _on_order_tapped(order_id: int) -> void:

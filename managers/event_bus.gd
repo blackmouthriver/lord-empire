@@ -128,3 +128,12 @@ signal home_upgraded(track_id: String, level: int)
 ## Se terminó o se saltó el prólogo por primera vez (HU-09).
 @warning_ignore("unused_signal")
 signal prologue_seen
+## Un taxi del rival se llevó un pedido del tablero (HU-23).
+@warning_ignore("unused_signal")
+signal rival_took_order(order: Order)
+## Cambió el marcador del día entre la empresa del jugador y el rival.
+@warning_ignore("unused_signal")
+signal rival_score_changed(player_trips: int, rival_trips: int)
+## Cambió cuántos taxis tiene el rival en la calle.
+@warning_ignore("unused_signal")
+signal rival_taxis_changed(count: int)

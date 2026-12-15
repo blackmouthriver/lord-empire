@@ -236,13 +236,7 @@ func _on_agent_delivered(net: float, driver: FleetDriver) -> void:
 
 
 func _build_walker(path: Array[int]) -> RouteWalker:
-	var points: PackedVector2Array = []
-	var costs: Array[float] = []
-	for i: int in path.size():
-		points.append(_node_position(path[i]))
-		if i > 0:
-			costs.append(World.city_graph.edge_weight(path[i - 1], path[i]))
-	return RouteWalker.new(points, costs)
+	return MapPaths.build_walker(World.city_graph, World.city_layout, path)
 
 
 func _fuel_cost_per_block() -> float:
@@ -254,4 +248,4 @@ func _seconds_per_unit() -> float:
 
 
 func _node_position(node_id: int) -> Vector2:
-	return World.city_layout.grid_to_world(World.city_graph.node_grid_position(node_id))
+	return MapPaths.node_position(World.city_graph, World.city_layout, node_id)

@@ -9,7 +9,9 @@ extends RefCounted
 ## con DriverBrain y rinde player_efficiency; tanquea cuando no le alcanza; repara al pasar el
 ## umbral de desgaste; compra su taxi propio y luego el segundo carro y contrata en cuanto
 ## tiene el dinero. Fuera de las sesiones el conductor trabaja como máximo
-## [economy.offline_max_hours] horas (como las ganancias offline).
+## [economy.offline_max_hours] horas (como las ganancias offline). Durante las sesiones también
+## juegan los taxis de Grupo Salgado (HU-23) en el mismo tablero, más a medida que el bot sube
+## de nivel; con el juego cerrado el rival no existe.
 
 const DAY_S: float = 86400.0
 const HOUR_S: float = 3600.0
@@ -39,6 +41,11 @@ var _wear: float = 0.0
 ## Renta de la vivienda inicial (HU-21): el bot se queda en el cuarto.
 var _home_rent_per_day: float = 0.0
 var _home_debt: float = 0.0
+## Nivel y experiencia del bot, para saber cuántos taxis tiene el rival.
+var _level: int = 1
+var _xp: float = 0.0
+var _rival_personality: RivalPersonality = null
+var _rivals: Array[DriverAgent] = []
 
 
 func _init(config: Dictionary, graph: CityGraph, start_node: int, stations: Array[int]) -> void:
@@ -69,6 +76,7 @@ func _init(config: Dictionary, graph: CityGraph, start_node: int, stations: Arra
 	_player.charge_fuel_per_trip = false
 	_player.accept_filter = _has_fuel_for
 	_player.delivered.connect(func(_net: float) -> void: _on_player_delivered())
+	_rival_personality = _load_rival_personality()
 
 
 ## Juega days días y devuelve el resumen.
@@ -110,6 +118,7 @@ func _step(seconds: float, active: bool) -> void:
 	if active:
 		report.active_minutes += seconds / 60.0
 		_advance_player(seconds)
+		_advance_rivals(seconds)
 	for index: int in range(_drivers.size() - 1, -1, -1):
 		_advance_driver(index, seconds)
 	report.max_money = maxf(report.max_money, _money)
@@ -197,6 +206,12 @@ func _pay_home_rent(seconds: float) -> void:
 
 func _on_player_delivered() -> void:
 	report.player_trips += 1
+	var xp: Dictionary = _config.get("xp", {})
+	var gained: LevelResult = Leveling.add_xp(
+		_level, _xp, xp.get("per_trip", 0.0), xp.get("level_base", 1.0), xp.get("level_growth", 1.0)
+	)
+	_level = gained.level
+	_xp = gained.xp
 	_wear = WearRules.add(_wear, _rental.wear_per_trip)
 	if WearRules.is_risky(_wear, _value("wear", "risk_threshold")):
 		_money -= WearRules.repair_cost(_wear, _value("wear", "repair_cost")).to_float()
@@ -237,6 +252,51 @@ func _refuel() -> void:
 	_player.place(best.nodes.back())
 	_refuel_left = best.cost * _value("taxi", "seconds_per_unit")
 	report.refuels += 1
+
+
+## Taxis del rival según la etapa del bot; cada uno toma pedidos con su personalidad.
+func _advance_rivals(seconds: float) -> void:
+	if _rival_personality == null:
+		return
+	var rival: Dictionary = _config.get("rival", {})
+	var career: Dictionary = _config.get("career", {})
+	var stage: int = Career.stage_for(_level, _int_array(career.get("stage_levels", [])))
+	var wanted: int = RivalRules.taxis_for_stage(stage, _int_array(rival.get("taxis_by_stage", [])))
+	while _rivals.size() < wanted:
+		_rivals.append(_new_rival(int(rival.get("base_node", _start_node))))
+	report.max_rival_taxis = maxi(report.max_rival_taxis, _rivals.size())
+	for agent: DriverAgent in _rivals:
+		agent.advance(seconds, _board, _graph)
+
+
+func _new_rival(base_node: int) -> DriverAgent:
+	var fuel_cost: float = _value("fuel", "per_unit") * _value("fuel", "price_per_liter")
+	var settings: Dictionary = _rival_personality.agent_settings(
+		_value("taxi", "seconds_per_unit"), fuel_cost
+	)
+	var agent: DriverAgent = DriverAgent.new(base_node, settings)
+	agent.router = _routes.find
+	var min_age: float = _value("rival", "min_order_age_s")
+	agent.order_filter = func(order: Order) -> bool:
+		return _rival_personality.wants(order, _now, min_age)
+	agent.delivered.connect(func(_net: float) -> void: report.rival_trips += 1)
+	return agent
+
+
+func _load_rival_personality() -> RivalPersonality:
+	var rival: Dictionary = _config.get("rival", {})
+	var all: Dictionary = rival.get("personalities", {})
+	var id: String = rival.get("personality", "")
+	var data: Variant = all.get(id)
+	return RivalPersonality.from_dict(id, data) if data is Dictionary else null
+
+
+static func _int_array(values: Array) -> Array[int]:
+	var result: Array[int] = []
+	for value: Variant in values:
+		if value is int or value is float:
+			result.append(int(value))
+	return result
 
 
 func _new_agent(start_node: int, efficiency: float) -> DriverAgent:

@@ -2,6 +2,8 @@ class_name DriverTaxiView
 extends Node2D
 ## Taxis de los conductores contratados (HU-22): se dibujan igual que el del jugador pero de
 ## otro color, y siguen las posiciones que calcula el gestor Fleet. Arte de relleno.
+##
+## RivalTaxiView usa el mismo dibujo con los taxis del rival.
 
 const BODY_COLOR: Color = Color(0.2, 0.75, 0.95)
 ## Distancia mínima para cambiar hacia dónde mira (evita temblores cuando está quieto).
@@ -18,12 +20,12 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	if _positions.size() != Fleet.driver_count():
+	if _positions.size() != _count():
 		_sync()
 	if _positions.is_empty():
 		return
 	for index: int in _positions.size():
-		var target: Vector2 = Fleet.driver_position(index)
+		var target: Vector2 = _position_of(index)
 		var step: Vector2 = target - _positions[index]
 		if step.length() > MIN_TURN_DISTANCE:
 			# El dibujo mira hacia arriba; se gira para mirar hacia donde avanza.
@@ -32,11 +34,26 @@ func _process(_delta: float) -> void:
 	queue_redraw()
 
 
+## Cuántos taxis se dibujan.
+func _count() -> int:
+	return Fleet.driver_count()
+
+
+## Dónde está el taxi index.
+func _position_of(index: int) -> Vector2:
+	return Fleet.driver_position(index)
+
+
+## Color de la carrocería.
+func _body_color() -> Color:
+	return BODY_COLOR
+
+
 func _sync() -> void:
 	_positions.clear()
 	_angles.clear()
-	for index: int in Fleet.driver_count():
-		_positions.append(Fleet.driver_position(index))
+	for index: int in _count():
+		_positions.append(_position_of(index))
 		_angles.append(0.0)
 	queue_redraw()
 
@@ -51,7 +68,7 @@ func _draw() -> void:
 func _draw_taxi() -> void:
 	var body: Vector2 = TaxiView.BODY_SIZE
 	var front: Vector2 = TaxiView.FRONT_SIZE
-	draw_rect(Rect2(-body / 2.0, body), BODY_COLOR)
+	draw_rect(Rect2(-body / 2.0, body), _body_color())
 	draw_rect(Rect2(Vector2(-front.x / 2.0, -body.y / 2.0), front), TaxiView.FRONT_COLOR)
 	draw_rect(Rect2(-TaxiView.ROOF_SIZE / 2.0, TaxiView.ROOF_SIZE), TaxiView.ROOF_COLOR)
 	draw_rect(Rect2(-TaxiView.SIGN_SIZE / 2.0, TaxiView.SIGN_SIZE), TaxiView.SIGN_COLOR)

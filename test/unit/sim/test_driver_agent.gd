@@ -83,6 +83,16 @@ func test_filter_can_reject() -> void:
 	assert_int(board.visible_count()).is_equal(1)
 
 
+func test_order_filter_hides_orders_before_choosing() -> void:
+	var agent: DriverAgent = _agent()
+	agent.order_filter = func(_order: Order) -> bool: return false
+	var board: OrderBoard = _board()
+	assert_bool(agent.try_take(board, _graph())).is_false()
+	assert_int(board.visible_count()).is_equal(1)
+	agent.order_filter = func(order: Order) -> bool: return order.distance >= 2
+	assert_bool(agent.try_take(board, _graph())).is_true()
+
+
 func test_player_pays_fuel_apart() -> void:
 	var agent: DriverAgent = _agent()
 	agent.charge_fuel_per_trip = false

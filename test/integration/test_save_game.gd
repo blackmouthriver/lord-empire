@@ -37,6 +37,7 @@ func _reset_game() -> void:
 	Garage.start()
 	Housing.start()
 	Story.start()
+	Rivals.start()
 
 
 ## Deja una partida con datos distintos a los de inicio.
