@@ -1,4 +1,4 @@
-[gd_scene load_steps=31 format=3]
+[gd_scene load_steps=32 format=3]
 
 [ext_resource type="Script" path="res://scenes/main/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/city/city.tscn" id="2_city"]
@@ -30,6 +30,7 @@
 [ext_resource type="Script" path="res://scenes/hud/maintenance_panel.gd" id="28_maintenance"]
 [ext_resource type="Script" path="res://scenes/hud/rentals_panel.gd" id="29_rentals"]
 [ext_resource type="Script" path="res://scenes/hud/family_panel.gd" id="30_family"]
+[ext_resource type="Script" path="res://scenes/hud/collection_panel.gd" id="31_collection"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
@@ -226,6 +227,10 @@ script = ExtResource("29_rentals")
 [node name="FamilyPanel" type="PanelContainer" parent="Hud"]
 unique_name_in_owner = true
 script = ExtResource("30_family")
+
+[node name="CollectionPanel" type="PanelContainer" parent="Hud"]
+unique_name_in_owner = true
+script = ExtResource("31_collection")
 
 [node name="TodayPanel" parent="Hud" instance=ExtResource("20_today")]
 unique_name_in_owner = true

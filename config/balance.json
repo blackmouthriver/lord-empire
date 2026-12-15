@@ -966,5 +966,94 @@
     "district": 5.0,
     "reputation": 0.2,
     "rival_reputation": 60
+  },
+  "collection": {
+    "challenges_needed": 5,
+    "sets": [
+      {
+        "id": "work",
+        "money": 2000,
+        "gold": 10
+      },
+      {
+        "id": "classics",
+        "money": 10000,
+        "gold": 40
+      }
+    ],
+    "cars": [
+      {
+        "id": "compact",
+        "set": "work",
+        "unlock": "rent:compact",
+        "year": 2012
+      },
+      {
+        "id": "sedan",
+        "set": "work",
+        "unlock": "rent:sedan",
+        "year": 2015
+      },
+      {
+        "id": "wagon",
+        "set": "work",
+        "unlock": "rent:wagon",
+        "year": 2017
+      },
+      {
+        "id": "executive",
+        "set": "work",
+        "unlock": "rent:executive",
+        "year": 2020
+      },
+      {
+        "id": "own_taxi",
+        "set": "work",
+        "unlock": "own_taxi",
+        "year": 2018
+      },
+      {
+        "id": "fleet_van",
+        "set": "work",
+        "unlock": "fleet_car",
+        "year": 2019
+      },
+      {
+        "id": "bubble",
+        "set": "classics",
+        "unlock": "duel:0",
+        "year": 1972
+      },
+      {
+        "id": "bolt",
+        "set": "classics",
+        "unlock": "duel:1",
+        "year": 1968
+      },
+      {
+        "id": "cruiser",
+        "set": "classics",
+        "unlock": "duel:2",
+        "year": 1979
+      },
+      {
+        "id": "limo",
+        "set": "classics",
+        "unlock": "duel:3",
+        "year": 1985
+      },
+      {
+        "id": "comet",
+        "set": "classics",
+        "unlock": "challenges",
+        "year": 1965
+      },
+      {
+        "id": "golden_cab",
+        "set": "classics",
+        "unlock": "city_won",
+        "year": 1959
+      }
+    ]
   }
 }

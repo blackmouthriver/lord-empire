@@ -628,7 +628,7 @@ Escenas del capítulo 3: contrata a sus primeros conductores, Salgado le roba a 
 
 Escenas del capítulo 4: funda Rivas Movilidad y pelea barrios; Salgado lo acusa ante la alcaldía y le congelan una sede; un abogado y su reputación lo absuelven. Duelo: licitación de la alcaldía por el transporte del aeropuerto.
 
-#### HU-45 Garaje de colección · B · 10 h · Sprint 18
+#### HU-45 Garaje de colección · B · 10 h · Sprint 18 · Hecha (PR 157)
 
 Como jugador quiero un garaje con todos los carros que he tenido y los clásicos que gano, para ver cómo creció mi personaje.
 

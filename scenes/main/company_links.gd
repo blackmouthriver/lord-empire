@@ -104,6 +104,18 @@ static func _wire_family(main: Node, close_panels: Callable, toast: Callable) ->
 	var family: FamilyPanel = main.get_node("%FamilyPanel")
 	var profile: ProfilePanel = main.get_node("%ProfilePanel")
 	profile.family_requested.connect(_opener(close_panels, family.open))
+	var collection: CollectionPanel = main.get_node("%CollectionPanel")
+	profile.collection_requested.connect(_opener(close_panels, collection.open))
+	EventBus.collection_car_added.connect(
+		func(id: String) -> void:
+			var car: String = _tr("COLLECTION_NAME_" + id.to_upper())
+			toast.call(_tr("COLLECTION_TOAST_CAR") % car, TOAST_SECONDS)
+	)
+	EventBus.collection_set_completed.connect(
+		func(set_id: String) -> void:
+			var set_name: String = _tr("COLLECTION_SET_" + set_id.to_upper())
+			toast.call(_tr("COLLECTION_TOAST_SET") % set_name, LONG_TOAST_SECONDS)
+	)
 	EventBus.rosa_visited.connect(
 		func() -> void: toast.call(_tr("FAMILY_ROSA_TOAST"), TOAST_SECONDS)
 	)

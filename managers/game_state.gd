@@ -78,6 +78,11 @@ var company_upgrades: Dictionary = {}
 var hq_level: int = 0
 ## La alcaldía congeló la sede en el capítulo 4 (HU-44). Solo lo cambia Headquarters.
 var hq_frozen: bool = false
+## Garaje de colección (HU-45): carros ganados, colecciones ya premiadas y retos cumplidos.
+## Solo los cambia Collection.
+var collection_cars: Array[String] = []
+var collection_sets: Array[String] = []
+var collection_challenges: int = 0
 ## Panadería (HU-32): estado (BakeryRules.State), deuda del préstamo y segundos sin pagar. Solo
 ## los cambia Business.
 var bakery_state: int = 0

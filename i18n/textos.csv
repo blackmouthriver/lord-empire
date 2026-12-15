@@ -534,3 +534,43 @@ TENDER_LOST,La alcaldía eligió a Salgado. Habrá otra licitación en unos viaj
 HQ_FROZEN,Sede congelada por la alcaldía,Headquarters frozen by city hall
 HQ_FROZEN_TOAST,La alcaldía congeló tu sede: no se puede mejorar por ahora.,City hall froze your headquarters: it can't be upgraded for now.
 HQ_UNFROZEN_TOAST,¡La sede quedó libre! Ya puedes mejorarla.,Your headquarters is free! You can upgrade it again.
+COLLECTION_OPEN,Garaje de colección,Collection garage
+COLLECTION_TITLE,Garaje de colección,Collection garage
+COLLECTION_SET,%s: %d de %d · premio $%s + %d lingotes,%s: %d of %d · prize $%s + %d gold bars
+COLLECTION_SET_DONE,¡completa!,complete!
+COLLECTION_SET_WORK,Taxis de trabajo,Work taxis
+COLLECTION_SET_CLASSICS,Clásicos,Classics
+COLLECTION_CAR,🚕 %s (%d): %s,🚕 %s (%d): %s
+COLLECTION_LOCKED,🔒 ???: %s,🔒 ???: %s
+COLLECTION_HINT_RENT,se alquila en la agencia,rent it at the agency
+COLLECTION_HINT_OWN_TAXI,compra tu propio taxi,buy your own taxi
+COLLECTION_HINT_FLEET_CAR,compra un carro para la flotilla,buy a car for the fleet
+COLLECTION_HINT_DUEL,gana el duelo de un capítulo,win a chapter duel
+COLLECTION_HINT_CHALLENGES,cumple retos del día,complete daily challenges
+COLLECTION_HINT_CITY_WON,gana la ciudad,win the city
+COLLECTION_NAME_COMPACT,Compacto,Compact
+COLLECTION_NAME_SEDAN,Sedán,Sedan
+COLLECTION_NAME_WAGON,Camioneta,Wagon
+COLLECTION_NAME_EXECUTIVE,Ejecutivo,Executive
+COLLECTION_NAME_OWN_TAXI,Taxi Rivas,Rivas taxi
+COLLECTION_NAME_FLEET_VAN,Van de la flotilla,Fleet van
+COLLECTION_NAME_BUBBLE,Burbuja,Bubble
+COLLECTION_NAME_BOLT,Rayo,Bolt
+COLLECTION_NAME_CRUISER,Lancha,Cruiser
+COLLECTION_NAME_LIMO,Limusina de la alcaldía,City hall limo
+COLLECTION_NAME_COMET,Cometa,Comet
+COLLECTION_NAME_GOLDEN_CAB,Taxi dorado,Golden cab
+COLLECTION_INFO_COMPACT,El primer taxi de la agencia. Pequeño y gastador.,The agency's first taxi. Small and thirsty.
+COLLECTION_INFO_SEDAN,Cómodo para las familias del barrio.,Comfortable for the neighborhood's families.
+COLLECTION_INFO_WAGON,Cabe todo: maletas y hasta la abuela.,Fits everything: suitcases and even grandma.
+COLLECTION_INFO_EXECUTIVE,Para los clientes que pagan bien.,For the clients who pay well.
+COLLECTION_INFO_OWN_TAXI,El primer carro propio de la familia Rivas.,The Rivas family's first own car.
+COLLECTION_INFO_FLEET_VAN,Con este empezó la flotilla.,The fleet started with this one.
+COLLECTION_INFO_BUBBLE,Ganado en el duelo del VIP. Redondo y valiente.,Won in the VIP duel. Round and brave.
+COLLECTION_INFO_BOLT,Ganado en la guerra de precios. Rápido como su nombre.,Won in the price war. As fast as its name.
+COLLECTION_INFO_CRUISER,Ganado al retener al equipo. Largo como un barco.,Won by keeping the team. As long as a boat.
+COLLECTION_INFO_LIMO,Regalo de la alcaldía al ganar la licitación.,A gift from city hall for winning the tender.
+COLLECTION_INFO_COMET,Premio por cumplir retos. Brilla de noche.,A prize for completing challenges. It shines at night.
+COLLECTION_INFO_GOLDEN_CAB,El taxi del dueño de la ciudad.,The taxi of the city's owner.
+COLLECTION_TOAST_CAR,Nuevo en tu garaje de colección: %s,New in your collection garage: %s
+COLLECTION_TOAST_SET,¡Colección completa: %s! Cobraste su premio.,Collection complete: %s! You got its prize.
