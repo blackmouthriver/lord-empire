@@ -6,11 +6,15 @@ Bitácora del proyecto. Al empezar una sesión se lee "Estado actual"; al termin
 
 - **Fase:** 0, fundación (15 dic 2026 a 3 ene 2027).
 - **Hecho:** repositorio con estructura, CI en verde, backlog del MVP, documentos de memoria, skills de Claude, prueba de rendimiento lista, modelo económico v1 (`docs/balance/modelo-economico.xlsx`) con todas las metas en OK.
-- **En curso:** sprint 1 adelantado. HU-01 fusionada (PR 47, falta PM-03 en el celular). HU-04 fusionada (PR 48, falta PM-04). HU-02 Recibir pedidos en PR (falta parte de PM-04). F0-01 y F0-02 (jhonnatan), repetir la prueba de rendimiento en el Moto G22.
+- **En curso:** sprint 1 terminado: HU-01, HU-04 y HU-02 fusionadas (PR 47, 48, 49) y PM-03 y PM-04 pasadas en el motorola edge 30 neo. Falta repetirlas en el Moto G22. Sprint 2 en espera de la confirmación de jhonnatan. F0-01 y F0-02 (jhonnatan), repetir la prueba de rendimiento en el Moto G22.
 - **Siguiente:** sprint 2: HU-03 Aceptar o rechazar, HU-05 Cobrar, HU-06 Gasolina, HU-08 Nombre, HU-16 Ticks. Revisar con la simulación (HU-15) si la distancia de los pedidos al azar (promedio mayor que las 6 cuadras del modelo) necesita un tope. F0-05 y F0-06 siguen pendientes.
 - **Bloqueos:** ninguno.
 
 ## Bitácora
+
+### 15 dic 2026 (pruebas manuales del sprint 1)
+
+- jhonnatan corrió PM-03 y PM-04 en el motorola edge 30 neo y todo pasa: carga en menos de 3 s; se ven calles, manzanas y el taxi centrado; arrastrar con un dedo y pellizcar con dos funciona sin zonas vacías; el zoom tiene tope mínimo y máximo; al tocar una esquina se dibuja la ruta y el taxi se mueve suave; el taxi respeta los sentidos; aparecen los pedidos con su bandera de destino; el anillo de tiempo se vacía y el pedido desaparece. No midió los FPS con un número (se vio fluido); queda repetir en el Moto G22.
 
 ### 15 dic 2026 (sprint 1)
 
