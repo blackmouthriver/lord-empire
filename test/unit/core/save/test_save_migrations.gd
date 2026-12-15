@@ -61,3 +61,11 @@ func test_v5_to_v6_gives_old_taxis_no_upgrades() -> void:
 	var migrated: Dictionary = SaveMigrations.v5_to_v6(original)
 	assert_dict(migrated["car"]["upgrades"]).is_empty()
 	assert_bool(original["car"].has("upgrades")).is_false()
+
+
+func test_v6_to_v7_starts_old_games_in_the_first_home() -> void:
+	var original: Dictionary = {"version": 6, "level": 4}
+	var migrated: Dictionary = SaveMigrations.v6_to_v7(original)
+	assert_str(migrated["home"]["id"]).is_equal(SaveMigrations.FIRST_HOME)
+	assert_array(migrated["home"]["owned"]).is_empty()
+	assert_bool(original.has("home")).is_false()

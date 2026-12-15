@@ -116,3 +116,12 @@ signal own_taxi_bought
 ## Se compró un nivel de mejora del taxi propio (HU-20).
 @warning_ignore("unused_signal")
 signal taxi_upgraded(track_id: String, level: int)
+## Cambió la vivienda donde vive (HU-21): al empezar, cargar, mudarse o comprar.
+@warning_ignore("unused_signal")
+signal home_changed(home_id: String)
+## Se compró una vivienda.
+@warning_ignore("unused_signal")
+signal home_bought(home_id: String)
+## Se compró un nivel de mejora de la vivienda.
+@warning_ignore("unused_signal")
+signal home_upgraded(track_id: String, level: int)

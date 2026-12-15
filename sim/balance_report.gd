@@ -13,6 +13,8 @@ var own_taxi_minutes: float = -1.0
 ## Lo que se pagó de renta del taxi alquilado y de reparaciones.
 var rent_paid: float = 0.0
 var repairs: int = 0
+## Renta pagada por la vivienda (HU-21).
+var home_rent_paid: float = 0.0
 var max_money: float = 0.0
 var player_trips: int = 0
 var driver_trips: int = 0
@@ -39,6 +41,7 @@ func to_markdown() -> String:
 		"| Primera contratación | %s |" % _hire_text(),
 		"| Renta pagada | $%s |" % _money(rent_paid),
 		"| Reparaciones | %d |" % repairs,
+		"| Renta de vivienda pagada | $%s |" % _money(home_rent_paid),
 		"| Dinero máximo | $%s |" % _money(max_money),
 		"| Minutos de juego activo | %.0f |" % active_minutes,
 		"| Viajes del jugador | %d |" % player_trips,

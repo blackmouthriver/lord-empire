@@ -100,3 +100,33 @@ func test_maxed_levels_and_is_valid_levels() -> void:
 	assert_bool(tree.is_valid_levels({"wings": 1})).is_false()
 	assert_bool(tree.is_valid_levels({"engine": -1})).is_false()
 	assert_bool(tree.is_valid_levels({"engine": "dos"})).is_false()
+
+
+func test_bonus_adds_the_steps_of_one_stat() -> void:
+	var tree: UpgradeTree = (
+		UpgradeTree
+		. from_list(
+			[
+				{
+					"id": "bed",
+					"name_key": "B",
+					"stat": "xp",
+					"step": 0.05,
+					"max_level": 3,
+					"base_cost": 1
+				},
+				{
+					"id": "shop",
+					"name_key": "S",
+					"stat": "repair",
+					"step": 0.1,
+					"max_level": 3,
+					"base_cost": 1
+				},
+			]
+		)
+	)
+	var levels: Dictionary = {"bed": 2, "shop": 1}
+	assert_float(tree.bonus(UpgradeTrack.Stat.XP, levels)).is_equal_approx(0.1, 0.0001)
+	assert_float(tree.bonus(UpgradeTrack.Stat.REPAIR, levels)).is_equal_approx(0.1, 0.0001)
+	assert_float(tree.bonus(UpgradeTrack.Stat.SPEED, levels)).is_equal(0.0)

@@ -27,5 +27,7 @@ func _refresh() -> void:
 	_avatar.look = Progress.look()
 	_name.text = GameState.player_name
 	_level.text = tr("PROFILE_LEVEL") % [GameState.level, Progress.stage_text("TITLE")]
-	_home.text = tr("PROFILE_HOME") % Progress.stage_text("HOME")
+	var home: HomeSpec = Housing.current_home()
+	var home_name: String = tr(home.name_key) if home != null else Progress.stage_text("HOME")
+	_home.text = tr("PROFILE_HOME") % home_name
 	_car.text = tr("PROFILE_CAR") % Progress.stage_text("CAR")

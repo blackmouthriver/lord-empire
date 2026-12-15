@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=10 format=3]
 
 [ext_resource type="Script" path="res://scenes/city/city.gd" id="1_city"]
 [ext_resource type="Script" path="res://scenes/city/city_map.gd" id="2_map"]
@@ -8,12 +8,16 @@
 [ext_resource type="Script" path="res://scenes/city/orders_layer.gd" id="6_orders"]
 [ext_resource type="Script" path="res://scenes/city/money_popup.gd" id="7_popup"]
 [ext_resource type="Script" path="res://scenes/city/driver_taxi.gd" id="8_driver"]
+[ext_resource type="Script" path="res://scenes/city/homes_layer.gd" id="9_homes"]
 
 [node name="City" type="Node2D"]
 script = ExtResource("1_city")
 
 [node name="CityMap" type="Node2D" parent="."]
 script = ExtResource("2_map")
+
+[node name="HomesLayer" type="Node2D" parent="."]
+script = ExtResource("9_homes")
 
 [node name="RouteLine" type="Line2D" parent="."]
 script = ExtResource("5_route")

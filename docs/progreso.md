@@ -6,11 +6,15 @@ Bitácora del proyecto. Al empezar una sesión se lee "Estado actual"; al termin
 
 - **Fase:** 0, fundación (15 dic 2026 a 3 ene 2027).
 - **Hecho:** repositorio con estructura, CI en verde, backlog del MVP, documentos de memoria, skills de Claude, prueba de rendimiento lista, modelo económico v1 (`docs/balance/modelo-economico.xlsx`) con todas las metas en OK.
-- **En curso:** sprints 1 a 4 terminados (PR 47 a 73) y sus pruebas manuales pasadas en el motorola edge 30 neo (la agencia de alquiler no se vio en el celular porque la partida ya tenía taxi). Falta repetir todo en el Moto G22. Sprint 5: precios nuevos y barra de nivel en dos filas (PR 75 fusionado), HU-22 Flotilla (PR 76 fusionado), HU-20 Mejoras del taxi en PR; falta HU-21 Vivienda.
-- **Siguiente:** HU-21 Vivienda en el mapa; luego instalar el sprint 5 y sus pruebas manuales. HU-09 Prólogo pasa al sprint 6. F0-05 y F0-06 siguen pendientes.
+- **En curso:** sprints 1 a 4 terminados (PR 47 a 73) y sus pruebas manuales pasadas en el motorola edge 30 neo (la agencia de alquiler no se vio en el celular porque la partida ya tenía taxi). Falta repetir todo en el Moto G22. Sprint 5: precios nuevos y barra de nivel en dos filas (PR 75 fusionado), HU-22 Flotilla (PR 76), HU-20 Mejoras del taxi (PR 77) fusionadas; HU-21 Vivienda en PR.
+- **Siguiente:** instalar el sprint 5 en el celular y correr sus pruebas manuales; después el sprint 6 (prólogo HU-09). HU-09 Prólogo pasa al sprint 6. F0-05 y F0-06 siguen pendientes.
 - **Bloqueos:** ninguno.
 
 ## Bitácora
+
+### 15 dic 2026 (HU-21 Vivienda en el mapa)
+
+- `HomeSpec` y `HomeCatalog` en `core/housing/`: viviendas con renta por día y precio, reglas para mudarse y comprar, y cobro de renta con deuda. `UpgradeTrack` suma los bonos XP y REPAIR para las mejoras de la casa. Autoload `Housing` (después de Garage): renta con los ticks de juego activo, mudarse, comprar, mejoras y bonos (Progress da más experiencia, Garage cobra menos por reparar). Casitas en el mapa (`HomesLayer`): dorada con marca donde vive, azul las propias, gris las demás. Panel "Tu vivienda" con el botón Casa en la barra. El perfil muestra la vivienda real. Guardado versión 7. La simulación paga la renta del cuarto: taxi propio min 17,4 y primera contratación min 36,4 (día 2), dentro de la meta. 396 pruebas.
 
 ### 15 dic 2026 (HU-20 Mejoras del taxi propio)
 

@@ -135,3 +135,21 @@ UPGRADE_BUY,Mejorar ($%s),Upgrade ($%s)
 UPGRADE_MAXED,Al máximo,Maxed out
 UPGRADE_LOCKED,Primero mejora %s,Upgrade %s first
 UPGRADE_NEXT,Primer nivel: %s,First level: %s
+HOME,Casa,Home
+HOUSING_TITLE,Tu vivienda,Your home
+HOUSING_LIVES_IN,Vives en: %s,You live in: %s
+HOUSING_OWNED,Es tuya,It's yours
+HOUSING_RENT,Renta $%s por día,Rent $%s per day
+HOUSING_PRICE,Venta $%s,For sale $%s
+HOUSING_DEBT,Debes $%s de renta,You owe $%s in rent
+HOUSING_DAY,Un día de juego son %d minutos jugando,A game day is %d minutes of play
+HOUSING_HOMES,Viviendas del barrio,Homes in the neighborhood
+HOUSING_HERE,Vives aquí,You live here
+HOUSING_MOVE,Mudarme (primer día $%s),Move in (first day $%s)
+HOUSING_MOVE_FREE,Mudarme (es mía),Move in (it's mine)
+HOUSING_BUY,Comprar ($%s),Buy ($%s)
+HOUSING_UPGRADES,Mejoras de la casa,Home upgrades
+HOME_UPGRADE_BED,Cama cómoda,Comfy bed
+HOME_UPGRADE_WORKSHOP,Taller en casa,Home workshop
+HOME_EFFECT_XP,Experiencia por viaje: +%d %%,Experience per ride: +%d%%
+HOME_EFFECT_REPAIR,Reparaciones: -%d %%,Repairs: -%d%%

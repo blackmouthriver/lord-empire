@@ -16,7 +16,7 @@ static func is_plausible(
 		return false
 	if snapshot.trip != null and not _is_trip_ok(snapshot.trip, limits):
 		return false
-	if not _is_fleet_ok(snapshot, limits) or not _are_upgrades_ok(snapshot, limits):
+	if not _are_owned_things_ok(snapshot, limits):
 		return false
 	return previous == null or is_money_growth_ok(previous.money, snapshot.money, limits)
 
@@ -75,6 +75,25 @@ static func _is_fleet_ok(snapshot: GameSnapshot, limits: SaveLimits) -> bool:
 	return true
 
 
-## Las mejoras del taxi: ramas conocidas y niveles dentro de su máximo.
+## Flotilla, mejoras y vivienda.
+static func _are_owned_things_ok(snapshot: GameSnapshot, limits: SaveLimits) -> bool:
+	return (
+		_is_fleet_ok(snapshot, limits)
+		and _are_upgrades_ok(snapshot, limits)
+		and _is_home_ok(snapshot, limits)
+	)
+
+
+## Las mejoras del taxi y de la vivienda: ramas conocidas y niveles dentro de su máximo.
 static func _are_upgrades_ok(snapshot: GameSnapshot, limits: SaveLimits) -> bool:
-	return limits.upgrades == null or limits.upgrades.is_valid_levels(snapshot.taxi_upgrades)
+	if limits.upgrades != null and not limits.upgrades.is_valid_levels(snapshot.taxi_upgrades):
+		return false
+	var home_tree: UpgradeTree = limits.home_upgrades
+	return home_tree == null or home_tree.is_valid_levels(snapshot.home_upgrades)
+
+
+## La vivienda: existe, las propias existen y la deuda no es negativa.
+static func _is_home_ok(snapshot: GameSnapshot, limits: SaveLimits) -> bool:
+	if snapshot.home_rent_debt < 0.0:
+		return false
+	return limits.homes == null or limits.homes.knows_all(snapshot.home_id, snapshot.owned_homes)

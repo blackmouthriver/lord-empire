@@ -210,5 +210,71 @@
         "requires": "economy"
       }
     ]
+  },
+  "housing": {
+    "day_minutes": 10,
+    "homes": [
+      {
+        "id": "room",
+        "name_key": "STAGE_HOME_1",
+        "node": 66,
+        "rent_per_day": 40,
+        "buy_cost": 0
+      },
+      {
+        "id": "small_apartment",
+        "name_key": "STAGE_HOME_2",
+        "node": 40,
+        "rent_per_day": 150,
+        "buy_cost": 12000
+      },
+      {
+        "id": "view_apartment",
+        "name_key": "STAGE_HOME_3",
+        "node": 96,
+        "rent_per_day": 400,
+        "buy_cost": 35000
+      },
+      {
+        "id": "house",
+        "name_key": "STAGE_HOME_4",
+        "node": 19,
+        "rent_per_day": 900,
+        "buy_cost": 90000
+      },
+      {
+        "id": "penthouse",
+        "name_key": "STAGE_HOME_5",
+        "node": 123,
+        "rent_per_day": 0,
+        "buy_cost": 300000
+      },
+      {
+        "id": "mansion",
+        "name_key": "STAGE_HOME_6",
+        "node": 133,
+        "rent_per_day": 0,
+        "buy_cost": 1000000
+      }
+    ],
+    "upgrades": [
+      {
+        "id": "bed",
+        "name_key": "HOME_UPGRADE_BED",
+        "stat": "xp",
+        "step": 0.05,
+        "max_level": 3,
+        "base_cost": 1500
+      },
+      {
+        "id": "workshop",
+        "name_key": "HOME_UPGRADE_WORKSHOP",
+        "stat": "repair",
+        "step": 0.1,
+        "max_level": 3,
+        "base_cost": 2000,
+        "requires": "bed"
+      }
+    ]
   }
 }

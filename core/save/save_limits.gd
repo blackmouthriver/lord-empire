@@ -14,6 +14,9 @@ var max_money_growth: float
 var max_cars: int = 0
 ## Árbol de mejoras del taxi (HU-20); null = no se revisan.
 var upgrades: UpgradeTree = null
+## Viviendas y mejoras de la vivienda (HU-21); null = no se revisan.
+var homes: HomeCatalog = null
+var home_upgrades: UpgradeTree = null
 ## Por debajo de este dinero no se revisa el crecimiento (de $0 a $500 es normal).
 var money_growth_floor: float
 

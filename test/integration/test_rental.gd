@@ -16,9 +16,14 @@ func before_test() -> void:
 	_reset()
 	_rented.clear()
 	EventBus.car_rented.connect(_on_rented)
+	# Sin renta de vivienda (HU-21): la prueba mide solo su propio dinero.
+	var first: String = Housing.catalog().first().id
+	var owned: Array[String] = [first]
+	Housing.restore(first, owned, 0.0, {})
 
 
 func after_test() -> void:
+	Housing.start()
 	EventBus.car_rented.disconnect(_on_rented)
 	Services.set_clock(SystemClock.new())
 	_reset()

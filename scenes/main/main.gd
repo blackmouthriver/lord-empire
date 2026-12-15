@@ -62,6 +62,12 @@ func _ready() -> void:
 			_close_panels()
 			fleet.open()
 	)
+	var housing: HousingPanel = %HousingPanel
+	level_bar.home_requested.connect(
+		func() -> void:
+			_close_panels()
+			housing.open()
+	)
 	var settings: SettingsPanel = %SettingsPanel
 	level_bar.settings_requested.connect(
 		func() -> void:
