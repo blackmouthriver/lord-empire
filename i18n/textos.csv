@@ -13,9 +13,9 @@ CLOSE,Cerrar,Close
 ORDER_BUSY,Termina el viaje en curso antes de aceptar otro,Finish your current ride before accepting another
 ORDER_NO_ROUTE_TO_ORIGIN,No hay ruta hasta el pasajero,There is no route to the passenger
 FUEL_WARNING,Cuidado: la gasolina no alcanza para este viaje,Careful: you don't have enough fuel for this ride
-REPUTATION_LABEL,Rep. %d,Rep. %d
+REPUTATION_LABEL,%d,%d
 MONEY_GAIN,+$%s,+$%s
-FUEL_LABEL,Gas %.1f L,Fuel %.1f L
+FUEL_LABEL,%.1f L,%.1f L
 GAS_STATION,Estás en la gasolinera,You are at the gas station
 FUEL_NO_MONEY,No te alcanza el dinero para llenar el tanque,You don't have enough money to fill the tank
 FUEL_BUY,Llenar tanque ($%s),Fill tank ($%s)
@@ -189,7 +189,6 @@ WEATHER_RAIN,Lluvia,Rain
 WEATHER_RUSH,Hora pico,Rush hour
 RAIN_WARNING,"Va a llover pronto: más pedidos y mejor pagados, pero las calles van lentas.","Rain is coming: more and better-paid orders, but slower streets."
 TODAY,Hoy,Today
-TODAY_ALERT,Hoy (!),Today (!)
 DAILY_TITLE,Recompensa diaria: día %d de la racha,Daily reward: streak day %d
 DAILY_DAY,Día %d,Day %d
 DAILY_CLAIM,Reclamar,Claim
@@ -626,3 +625,15 @@ PRESTIGE_CONFIRM,¿Seguro? La ciudad vuelve a empezar. Toca otra vez.,Sure? The 
 PRESTIGE_SOLD,Vendiste la empresa: +%d Influencia. ¡Una ciudad nueva te espera!,You sold the company: +%d Influence. A new city awaits!
 PRESTIGE_DELEGATED,Tu CEO manejará la empresa: +%d Influencia. ¡A empezar de nuevo!,Your CEO will run the company: +%d Influence. Time to start over!
 FLEET_HIRE_NEED_CAR,Contratar (primero compra un carro libre),Hire (buy a free car first)
+NAV_MAP,Mapa,Map
+NAV_COMPANY,Empresa,Company
+NAV_LIFE,Vida,Life
+NAV_LAYERS,Capas:,Layers:
+NAV_CAR,Mi taxi,My taxi
+NAV_UPGRADES,Mejoras,Upgrades
+NAV_AGENCY,Agencia,Agency
+NAV_HQ,Sede,HQ
+NAV_FAMILY,Familia,Family
+NAV_REWARDS,Premios,Rewards
+NAV_ALERT,%s (!),%s (!)
+SETTINGS_DEV,Desarrollador (solo pruebas),Developer (test builds only)

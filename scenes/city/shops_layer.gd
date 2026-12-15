@@ -35,6 +35,7 @@ const LABEL_OUTLINE: int = 6
 
 
 func _ready() -> void:
+	EventBus.shops_view_toggled.connect(func(show_it: bool) -> void: visible = show_it)
 	EventBus.shop_bought.connect(func(_id: String) -> void: queue_redraw())
 	EventBus.shop_changed.connect(func(_id: String) -> void: queue_redraw())
 	EventBus.leveled_up.connect(func(_level: int, _stage: bool) -> void: queue_redraw())

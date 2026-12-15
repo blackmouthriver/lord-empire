@@ -12,6 +12,7 @@ var _pressed_fingers: int = 0
 var _multi_touch: bool = false
 
 @onready var _camera: CityCamera = %CityCamera
+@onready var _shops: ShopsLayer = $ShopsLayer
 
 
 func _ready() -> void:
@@ -46,7 +47,8 @@ func _on_tap(screen_position: Vector2) -> void:
 	if not property_id.is_empty():
 		EventBus.property_tapped.emit(property_id)
 		return
-	var shop_id: String = ShopsLayer.shop_at(world_position)
+	# Con la capa Negocios apagada, el toque va a la esquina de abajo.
+	var shop_id: String = ShopsLayer.shop_at(world_position) if _shops.visible else ""
 	if not shop_id.is_empty():
 		EventBus.shop_tapped.emit(shop_id)
 		return

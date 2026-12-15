@@ -1,8 +1,7 @@
 extends Node
-## Pantalla principal: el barrio, la barra superior (dinero, reputación y gasolina), el detalle
-## de pedidos y los avisos cortos.
+## Pantalla principal: el barrio, las barras fijas, el detalle de pedidos y los avisos cortos.
+## Las pestañas de abajo se conectan en NavLinks y la empresa en CompanyLinks.
 
-const DEBUG_BUTTON_MIN_SIZE: Vector2 = Vector2(0.0, 72.0)
 ## Segundos que se ve un aviso corto.
 const TOAST_SECONDS: float = 2.0
 ## Los avisos importantes (respaldo, salario) duran más: son más largos de leer.
@@ -10,39 +9,16 @@ const LONG_TOAST_SECONDS: float = 5.0
 
 ## Cuenta los avisos para que el temporizador de uno viejo no oculte uno nuevo.
 var _toast_serial: int = 0
-## true mientras los barrios están pintados en el mapa (HU-34).
-var _districts_shown: bool = false
 
-@onready var _money_label: Label = %MoneyLabel
 @onready var _toast: Label = %Toast
-@onready var _reputation_label: Label = %ReputationLabel
-@onready var _fuel_label: Label = %FuelLabel
-@onready var _today_button: Button = %TodayButton
 
 
 func _ready() -> void:
-	$Hud/TopBar.add_theme_stylebox_override("panel", HudLayout.bar_style())
 	HudLayout.apply_scroll_deadzone($Hud)
-	EventBus.money_changed.connect(_on_money_changed)
-	_on_money_changed(GameState.money)
 	EventBus.route_not_found.connect(_on_route_not_found)
-	EventBus.reputation_changed.connect(_on_reputation_changed)
-	_on_reputation_changed(GameState.reputation)
-	EventBus.fuel_changed.connect(_on_fuel_changed)
 	EventBus.player_named.connect(_on_player_named)
-	var nav: NavBar = %NavBar
 	var profile: ProfilePanel = %ProfilePanel
-	nav.profile_requested.connect(
-		func() -> void:
-			_close_panels()
-			profile.open()
-	)
 	var car: CarPanel = %CarPanel
-	nav.taxi_requested.connect(
-		func() -> void:
-			_close_panels()
-			car.open()
-	)
 	var rental: RentalPanel = %RentalPanel
 	car.agency_requested.connect(
 		func() -> void:
@@ -67,29 +43,13 @@ func _ready() -> void:
 			upgrades.open_for(Company, "COMPANY_TITLE", "COMPANY_HINT")
 	)
 	CompanyLinks.wire(self, _close_panels, _show_toast)
-	nav.fleet_requested.connect(
-		func() -> void:
-			_close_panels()
-			fleet.open()
-	)
+	NavLinks.wire(self, _close_panels, _show_toast)
 	var prologue: PrologueScreen = %PrologueScreen
 	prologue.finished.connect(_open_agency_if_no_car)
 	profile.story_requested.connect(
 		func() -> void:
 			_close_panels()
 			prologue.open()
-	)
-	var housing: HousingPanel = %HousingPanel
-	nav.home_requested.connect(
-		func() -> void:
-			_close_panels()
-			housing.open()
-	)
-	var rival: RivalPanel = %RivalPanel
-	nav.rival_requested.connect(
-		func() -> void:
-			_close_panels()
-			rival.open()
 	)
 	EventBus.rival_took_order.connect(
 		func(_order: Order, company: int) -> void:
@@ -101,7 +61,6 @@ func _ready() -> void:
 	EventBus.rain_warning.connect(
 		func() -> void: _show_toast(tr("RAIN_WARNING"), LONG_TOAST_SECONDS)
 	)
-	_connect_today()
 	_connect_districts()
 	EventBus.chapter_beat_reached.connect(_on_chapter_beat)
 	EventBus.duel_started.connect(
@@ -119,20 +78,11 @@ func _ready() -> void:
 				tr("PASSENGER_WAITING") % Passengers.passenger_name(order), LONG_TOAST_SECONDS
 			)
 	)
-	var settings: SettingsPanel = %SettingsPanel
-	nav.settings_requested.connect(
-		func() -> void:
-			_close_panels()
-			settings.open()
-	)
 	EventBus.language_changed.connect(_on_language_changed)
 	EventBus.driver_unpaid.connect(
 		func() -> void: _show_toast(tr("DRIVER_UNPAID"), LONG_TOAST_SECONDS)
 	)
 	EventBus.driver_left.connect(_on_driver_left)
-	_on_fuel_changed(GameState.fuel)
-	if OS.is_debug_build():
-		_add_benchmark_button()
 	if not SaveGame.has_loaded():
 		_load_saved_game()
 	elif not SaveGame.is_autosave_enabled():
@@ -159,18 +109,6 @@ func _load_saved_game() -> void:
 	SaveGame.set_autosave(true)
 	if outcome == SaveGame.LoadOutcome.LOADED_BACKUP:
 		_show_toast(tr("SAVE_RESTORED_BACKUP"), LONG_TOAST_SECONDS)
-
-
-func _on_money_changed(new_total: BigNumber) -> void:
-	_money_label.text = tr("MONEY_LABEL") % new_total.to_short_string()
-
-
-func _on_reputation_changed(new_value: int) -> void:
-	_reputation_label.text = tr("REPUTATION_LABEL") % new_value
-
-
-func _on_fuel_changed(liters: float) -> void:
-	_fuel_label.text = tr("FUEL_LABEL") % liters
 
 
 ## Solo un panel a la vez: al abrir uno se cierran los demás.
@@ -220,7 +158,7 @@ func _after_name() -> void:
 
 
 ## Sin taxi no se puede trabajar: la agencia se abre hasta que se alquile uno (HU-18). Con taxi,
-## si hay recompensa diaria sin reclamar se muestra el panel "Hoy" (HU-25). Antes que todo, si
+## si hay recompensa diaria sin reclamar se muestran los premios (HU-25). Antes que todo, si
 ## la panadería se quemó, la elección de seguro o préstamo (HU-32).
 func _open_agency_if_no_car() -> void:
 	if not Profile.has_name():
@@ -237,54 +175,10 @@ func _open_agency_if_no_car() -> void:
 		today.open()
 
 
-## Botón "Hoy" de la barra superior: avisa con (!) si hay algo que reclamar.
-func _connect_today() -> void:
-	var today: TodayPanel = %TodayPanel
-	_today_button.pressed.connect(
-		func() -> void:
-			_close_panels()
-			today.open()
-	)
-	EventBus.daily_claimed.connect(
-		func(day: int) -> void:
-			_update_today_button()
-			_show_toast(tr("DAILY_CLAIMED") % day)
-	)
-	EventBus.challenges_changed.connect(_update_today_button)
-	EventBus.challenge_completed.connect(
-		func(challenge: Challenge) -> void:
-			_show_toast(tr("CHALLENGE_DONE") % (tr(challenge.spec.text_key) % challenge.target))
-	)
-	_update_today_button()
-
-
-## Botones Barrios (HU-34, HU-35) y Negocios (HU-37). Barrios abre su panel; con los barrios
-## pintados, los oculta.
+## Avisos de los barrios y negocios, y tocar un negocio del mapa abre su panel (HU-37, HU-48).
 func _connect_districts() -> void:
-	var nav: NavBar = %NavBar
-	var button: Button = nav.districts_button
-	var panel: DistrictsPanel = %DistrictsPanel
-	button.pressed.connect(
-		func() -> void:
-			if _districts_shown:
-				_show_districts(false)
-			else:
-				_close_panels()
-				panel.open()
-	)
-	panel.map_requested.connect(
-		func() -> void:
-			panel.hide()
-			_show_districts(true)
-	)
 	EventBus.zones_paid.connect(
 		func(amount: float) -> void: _show_toast(tr("ZONES_PAID") % roundi(amount))
-	)
-	nav.routes_button.toggled.connect(func(on: bool) -> void: EventBus.routes_view_toggled.emit(on))
-	nav.shops_button.pressed.connect(
-		func() -> void:
-			_close_panels()
-			%BusinessPanel.open()
 	)
 	EventBus.shop_tapped.connect(
 		func(shop_id: String) -> void:
@@ -298,18 +192,6 @@ func _connect_districts() -> void:
 	)
 
 
-func _show_districts(shown: bool) -> void:
-	_districts_shown = shown
-	var nav: NavBar = %NavBar
-	nav.districts_button.text = tr("DISTRICTS_HIDE") if shown else tr("DISTRICTS")
-	EventBus.districts_view_toggled.emit(shown)
-
-
-func _update_today_button() -> void:
-	var alert: bool = Rewards.can_claim_daily() or Challenges.has_unclaimed()
-	_today_button.text = tr("TODAY_ALERT") if alert else tr("TODAY")
-
-
 func _show_toast(text: String, seconds: float = TOAST_SECONDS) -> void:
 	_toast.text = text
 	_toast.show()
@@ -320,18 +202,6 @@ func _show_toast(text: String, seconds: float = TOAST_SECONDS) -> void:
 			if serial == _toast_serial:
 				_toast.hide()
 	)
-
-
-## Solo en compilaciones de depuración: abre la prueba de rendimiento del Moto G22.
-func _add_benchmark_button() -> void:
-	var button: Button = Button.new()
-	button.text = tr("DEBUG_BENCHMARK")
-	button.custom_minimum_size = DEBUG_BUTTON_MIN_SIZE
-	button.pressed.connect(
-		func() -> void: get_tree().change_scene_to_file("res://spikes/rendimiento/benchmark.tscn")
-	)
-	var nav: NavBar = %NavBar
-	nav.add_map_button(button)
 
 
 ## Un momento del capítulo (HU-29): sus viñetas y, abajo, lo que costó la caída o el premio.

@@ -1,4 +1,4 @@
-[gd_scene load_steps=34 format=3]
+[gd_scene load_steps=35 format=3]
 
 [ext_resource type="Script" path="res://scenes/main/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/city/city.tscn" id="2_city"]
@@ -33,6 +33,7 @@
 [ext_resource type="Script" path="res://scenes/hud/collection_panel.gd" id="31_collection"]
 [ext_resource type="Script" path="res://scenes/hud/trip_dialog.gd" id="32_trip_dialog"]
 [ext_resource type="Script" path="res://scenes/hud/nav_bar.gd" id="33_nav"]
+[ext_resource type="Script" path="res://scenes/hud/top_bar.gd" id="34_top"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
@@ -71,48 +72,7 @@ unique_name_in_owner = true
 script = ExtResource("32_trip_dialog")
 
 [node name="TopBar" type="PanelContainer" parent="Hud"]
-anchors_preset = 10
-anchor_right = 1.0
-offset_bottom = 88.0
-grow_horizontal = 2
-mouse_filter = 2
-
-[node name="Row" type="HBoxContainer" parent="Hud/TopBar"]
-unique_name_in_owner = true
-layout_mode = 2
-mouse_filter = 2
-alignment = 1
-
-[node name="MoneyLabel" type="Label" parent="Hud/TopBar/Row"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 28
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="ReputationLabel" type="Label" parent="Hud/TopBar/Row"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 24
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="FuelLabel" type="Label" parent="Hud/TopBar/Row"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-theme_override_font_sizes/font_size = 24
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="TodayButton" type="Button" parent="Hud/TopBar/Row"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(110, 64)
-layout_mode = 2
-size_flags_vertical = 4
-theme_override_font_sizes/font_size = 24
+script = ExtResource("34_top")
 
 [node name="Toast" type="Label" parent="Hud"]
 unique_name_in_owner = true

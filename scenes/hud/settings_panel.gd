@@ -1,11 +1,13 @@
 class_name SettingsPanel
 extends PanelContainer
 ## Ajustes: el idioma y la partida (pausar, salir y empezar de nuevo). Cada botón envía un
-## comando a Settings, Lifecycle o SaveGame; borrar la partida pide confirmación.
+## comando a Settings, Lifecycle o SaveGame; borrar la partida pide confirmación. En las
+## compilaciones de depuración hay además una sección "Desarrollador" con la prueba de FPS.
 
 const GAME_FONT_SIZE: int = 28
 const GAME_BUTTON_HEIGHT: float = 80.0
 const DANGER_COLOR: Color = Color(1.0, 0.55, 0.5)
+const BENCHMARK_SCENE: String = "res://spikes/rendimiento/benchmark.tscn"
 
 var _reset: Button
 var _cancel_reset: Button
@@ -24,6 +26,8 @@ func _ready() -> void:
 	%EnglishButton.pressed.connect(func() -> void: Settings.set_language("en"))
 	%SettingsClose.pressed.connect(hide)
 	_add_game_buttons()
+	if OS.is_debug_build():
+		_add_dev_section()
 
 
 ## Abre los ajustes marcando el idioma actual.
@@ -57,6 +61,21 @@ func _add_game_buttons() -> void:
 		column.add_child(added[index])
 		column.move_child(added[index], close_index + index)
 	_set_confirming(false)
+
+
+## Solo en depuración: la prueba de rendimiento del Moto G22, arriba de "Cerrar".
+func _add_dev_section() -> void:
+	var column: VBoxContainer = %SettingsClose.get_parent()
+	var label: Label = Label.new()
+	label.text = tr("SETTINGS_DEV")
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.add_theme_font_size_override("font_size", GAME_FONT_SIZE)
+	var benchmark: Button = _button(
+		tr("DEBUG_BENCHMARK"), func() -> void: get_tree().change_scene_to_file(BENCHMARK_SCENE)
+	)
+	for node: Control in [label, benchmark]:
+		column.add_child(node)
+		column.move_child(node, %SettingsClose.get_index())
 
 
 func _button(text: String, action: Callable) -> Button:
