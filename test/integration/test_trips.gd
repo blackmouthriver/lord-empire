@@ -43,7 +43,8 @@ func test_accept_starts_trip_to_origin() -> void:
 	assert_bool(Trips.accept(order.id)).is_true()
 	assert_bool(Trips.has_active_trip()).is_true()
 	assert_int(GameState.active_trip.current_target()).is_equal(order.origin)
-	assert_object(GameState.order_board.find(order.id)).is_null()
+	# Carrera (HU-47): el pedido sigue en el tablero, marcado a nombre del jugador.
+	assert_bool(GameState.order_board.is_claimed_by(order.id, Fleet.COMPANY)).is_true()
 	assert_bool(Driving.is_driving() or GameState.taxi_node == order.origin).is_true()
 
 

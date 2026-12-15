@@ -24,6 +24,19 @@ func start(rng: RandomNumberGenerator) -> void:
 	Weather.apply_to_board(GameState.order_board)
 
 
+## Comando: company recoge al pasajero del pedido (HU-47). Lo quita del tablero y avisa con
+## order_taken. false si ya no estaba (otra empresa llegó primero).
+func take(order_id: int, company: String) -> bool:
+	var board: OrderBoard = GameState.order_board
+	var order: Order = board.find(order_id)
+	if order == null:
+		return false
+	var contested: bool = board.is_contested(order_id)
+	board.remove(order_id)
+	EventBus.order_taken.emit(order, company, contested)
+	return true
+
+
 ## Vence los pedidos viejos y crea uno nuevo si ya toca.
 func update(now: float) -> void:
 	var board: OrderBoard = GameState.order_board

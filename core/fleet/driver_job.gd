@@ -11,6 +11,10 @@ var path: Array[int]
 var drive_s: float
 var rest_s: float
 var elapsed: float = 0.0
+## Segundos de manejo hasta recoger al pasajero (HU-47); 0 si ya lo tiene desde el inicio.
+var pickup_s: float = 0.0
+## true cuando ya recogió al pasajero.
+var picked: bool = true
 var _delivered: bool = false
 
 
@@ -35,6 +39,17 @@ func advance(seconds: float) -> bool:
 		_delivered = true
 		return true
 	return false
+
+
+## Marca que todavía falta recoger al pasajero, a pickup_seconds de manejo (HU-47).
+func wait_pickup(pickup_seconds: float) -> void:
+	pickup_s = clampf(pickup_seconds, 0.0, drive_s)
+	picked = false
+
+
+## true si ya llegó a recoger y falta confirmar que el pasajero sigue ahí.
+func needs_pickup() -> bool:
+	return not picked and elapsed >= pickup_s
 
 
 ## true mientras va manejando (antes de entregar).

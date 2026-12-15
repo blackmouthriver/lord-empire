@@ -8,6 +8,7 @@ func _ready() -> void:
 	EventBus.taxi_arrived.connect(_on_taxi_arrived)
 	EventBus.taxi_out_of_fuel.connect(_fail_active_trip)
 	EventBus.taxi_broke_down.connect(_fail_active_trip)
+	EventBus.order_taken.connect(_on_order_taken)
 	start()
 
 
@@ -53,9 +54,15 @@ func preview(order_id: int) -> TripPreview:
 ## Comando: aceptar un pedido. false si no se puede (taxi ocupado, sin ruta o ya no existe).
 func accept(order_id: int) -> bool:
 	var info: TripPreview = preview(order_id)
-	if info == null or not info.can_accept():
+	var board: OrderBoard = GameState.order_board
+	if info == null or not info.can_accept() or board.is_claimed_by(order_id, Fleet.COMPANY):
 		return false
-	GameState.order_board.remove(order_id)
+	# Carrera (HU-47): el pedido queda marcado y lo recoge quien llegue primero. Los pasajeros
+	# especiales solo viajan con el jugador, así que salen del tablero de una vez.
+	if info.order.is_special():
+		board.remove(order_id)
+	else:
+		board.claim(order_id, Fleet.COMPANY)
 	GameState.active_trip = Trip.new(info.order, Services.clock.now_unix())
 	EventBus.order_accepted.emit(info.order)
 	Driving.request_drive_to(info.order.origin)
@@ -85,6 +92,7 @@ func _on_taxi_arrived(node_id: int) -> void:
 	if trip == null or node_id != trip.current_target():
 		return
 	if trip.phase == Trip.Phase.TO_PICKUP:
+		Orders.take(trip.order.id, Fleet.COMPANY)
 		trip.pick_up()
 		EventBus.trip_picked_up.emit(trip)
 		if GameState.active_trip == trip:
@@ -117,8 +125,21 @@ func _fail_active_trip() -> void:
 	var trip: Trip = GameState.active_trip
 	if trip == null:
 		return
+	GameState.order_board.release(trip.order.id, Fleet.COMPANY)
 	GameState.active_trip = null
 	EventBus.trip_failed.emit(trip)
+
+
+## Otra empresa recogió al pasajero que el jugador iba a buscar (HU-47): el viaje se pierde
+## sin bajar la reputación; el taxi termina el tramo hasta la esquina y queda libre.
+func _on_order_taken(order: Order, company: String, _contested: bool) -> void:
+	var trip: Trip = GameState.active_trip
+	if trip == null or company == Fleet.COMPANY or trip.order.id != order.id:
+		return
+	if trip.phase != Trip.Phase.TO_PICKUP:
+		return
+	GameState.active_trip = null
+	EventBus.race_lost.emit(order)
 
 
 ## Cambia la reputación en delta dentro de sus límites (también la usan los negocios, HU-37).

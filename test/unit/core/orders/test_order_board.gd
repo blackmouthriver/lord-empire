@@ -152,3 +152,35 @@ func test_spawn_extra_ignores_turn_and_cap() -> void:
 	assert_bool(order.is_special()).is_false()
 	order.passenger_id = "aurelio"
 	assert_bool(order.is_special()).is_true()
+
+
+func test_claims_mark_who_goes_for_an_order() -> void:
+	var clock: FakeClock = FakeClock.new(START)
+	var board: OrderBoard = _board(clock)
+	clock.advance(8.0)
+	var order: Order = board.try_spawn(clock.now_unix())
+	assert_bool(board.claim(order.id, "player")).is_true()
+	assert_bool(board.claim(order.id, "player")).is_true()
+	assert_bool(board.is_contested(order.id)).is_false()
+	assert_bool(board.claim(order.id, "rival")).is_true()
+	assert_bool(board.is_contested(order.id)).is_true()
+	assert_array(board.claimants(order.id)).contains_exactly(["player", "rival"])
+	assert_bool(board.is_claimed_by(order.id, "rival")).is_true()
+	board.release(order.id, "rival")
+	assert_bool(board.is_claimed_by(order.id, "rival")).is_false()
+	assert_int(board.visible_count()).is_equal(1)
+	assert_bool(board.remove(order.id)).is_true()
+	assert_array(board.claimants(order.id)).is_empty()
+	assert_bool(board.claim(order.id, "player")).is_false()
+
+
+func test_claimed_order_lasts_its_time_limit_more() -> void:
+	var clock: FakeClock = FakeClock.new(START)
+	var board: OrderBoard = _board(clock)
+	clock.advance(8.0)
+	var order: Order = board.try_spawn(clock.now_unix())
+	board.claim(order.id, "player")
+	clock.advance(30.0)
+	assert_array(board.expire(clock.now_unix())).is_empty()
+	clock.advance(order.time_limit_s)
+	assert_int(board.expire(clock.now_unix()).size()).is_equal(1)

@@ -1,7 +1,8 @@
 class_name OrdersLayer
 extends Node2D
 ## Dibuja los pedidos visibles: el pasajero en el origen con un anillo de tiempo que se acaba,
-## el pago estimado y una bandera del mismo color en el destino. También el viaje aceptado.
+## el pago estimado y una bandera del mismo color en el destino. También el viaje aceptado y,
+## con un anillo rojo que late, los pasajeros en disputa entre dos empresas (HU-47).
 ## Arte de relleno.
 
 const PALETTE: Array[Color] = [
@@ -20,6 +21,13 @@ const PIN_RADIUS: float = 20.0
 const RING_RADIUS: float = 28.0
 const RING_WIDTH: float = 6.0
 const RING_POINTS: int = 32
+const CONTEST_COLOR: Color = Color(1.0, 0.2, 0.2)
+const CONTEST_RADIUS: float = 40.0
+const CONTEST_WIDTH: float = 5.0
+const CONTEST_PULSE_HZ: float = 2.0
+const CONTEST_PULSE: float = 6.0
+const CONTEST_LABEL_OFFSET: Vector2 = Vector2(-60.0, 70.0)
+const CONTEST_LABEL_WIDTH: float = 120.0
 const FLAG_SIZE: Vector2 = Vector2(22.0, 16.0)
 const FLAG_POLE: float = 34.0
 const FLAG_POLE_WIDTH: float = 4.0
@@ -38,8 +46,9 @@ func _ready() -> void:
 	EventBus.order_expired.connect(_on_order_removed)
 	EventBus.order_accepted.connect(_on_order_removed)
 	EventBus.order_rejected.connect(_on_order_removed)
-	EventBus.driver_took_order.connect(_on_order_removed)
-	EventBus.rival_took_order.connect(_on_order_removed)
+	EventBus.order_taken.connect(
+		func(order: Order, _company: String, _contested: bool) -> void: _on_order_removed(order)
+	)
 	EventBus.trip_picked_up.connect(_on_trip_changed)
 	EventBus.trip_completed.connect(_on_trip_changed)
 	for order: Order in GameState.order_board.visible_orders():
@@ -47,8 +56,18 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	if not _orders.is_empty() or GameState.active_trip != null:
+	if not _orders.is_empty() or GameState.active_trip != null or _has_contest():
 		queue_redraw()
+
+
+func _has_contest() -> bool:
+	var board: OrderBoard = GameState.order_board
+	if board == null:
+		return false
+	for order: Order in board.visible_orders():
+		if board.is_contested(order.id):
+			return true
+	return false
 
 
 func _on_order_spawned(order: Order) -> void:
@@ -68,7 +87,11 @@ func _on_trip_changed(_trip: Trip, _on_time: bool = true) -> void:
 func _draw() -> void:
 	_draw_active_trip()
 	var now: float = Services.clock.now_unix()
+	var board: OrderBoard = GameState.order_board
 	for order: Order in _orders.values():
+		# Si un conductor de la flotilla ya va por él, no se ofrece al jugador.
+		if board != null and board.is_claimed_by(order.id, Fleet.COMPANY):
+			continue
 		var color: Color = PALETTE[order.id % PALETTE.size()]
 		if order.is_special():
 			color = SPECIAL_COLOR
@@ -77,6 +100,36 @@ func _draw() -> void:
 		_draw_pay(_node_position(order.origin), order.pay)
 		if order.is_special():
 			_draw_star(_node_position(order.origin) + STAR_OFFSET)
+	_draw_contested(board, now)
+
+
+## Pasajeros por los que van dos empresas: anillo rojo que late y la palabra "En disputa".
+func _draw_contested(board: OrderBoard, now: float) -> void:
+	if board == null:
+		return
+	var pulse: float = (sin(now * TAU * CONTEST_PULSE_HZ) + 1.0) / 2.0 * CONTEST_PULSE
+	var font: Font = ThemeDB.fallback_font
+	var align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_CENTER
+	for order: Order in board.visible_orders():
+		if not board.is_contested(order.id):
+			continue
+		var center: Vector2 = _node_position(order.origin)
+		draw_arc(
+			center, CONTEST_RADIUS + pulse, 0.0, TAU, RING_POINTS, CONTEST_COLOR, CONTEST_WIDTH
+		)
+		var at: Vector2 = center + CONTEST_LABEL_OFFSET
+		var text: String = tr("ORDER_CONTESTED")
+		draw_string_outline(
+			font,
+			at,
+			text,
+			align,
+			CONTEST_LABEL_WIDTH,
+			LABEL_FONT_SIZE,
+			LABEL_OUTLINE,
+			LABEL_OUTLINE_COLOR
+		)
+		draw_string(font, at, text, align, CONTEST_LABEL_WIDTH, LABEL_FONT_SIZE, CONTEST_COLOR)
 
 
 ## Viaje aceptado: pasajero esperando (sin anillo) y bandera del destino, en color de viaje.

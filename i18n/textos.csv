@@ -176,7 +176,7 @@ RIVAL_SCORE_RIVAL,Grupo Salgado: %d,Salgado Group: %d
 RIVAL_LEADER_TIED,Van empatados.,It's a tie.
 RIVAL_LEADER_PLAYER,¡Le vas ganando a Salgado!,You're beating Salgado!
 RIVAL_LEADER_RIVAL,Salgado va adelante. ¡Apúrate!,Salgado is ahead. Hurry up!
-RIVAL_TOOK_ORDER,Grupo Salgado se llevó un pedido,Salgado Group took an order
+RIVAL_TOOK_ORDER,Un taxi de Grupo Salgado va por un pasajero,A Salgado Group taxi is going for a passenger
 WEATHER_CLOCK,%s · %s,%s · %s
 WEATHER_RAIN,Lluvia,Rain
 WEATHER_RUSH,Hora pico,Rush hour
@@ -338,3 +338,7 @@ MANAGER_RAMON,Don Ramón,Don Ramón
 SHOP_EFFECT_REPAIR,Reparaciones y desgaste −%d %%,Repairs and wear −%d %%
 SHOP_EFFECT_FUEL,Gasolina −%d %% para ti y tus conductores,Fuel −%d %% for you and your drivers
 ROUTES,Rutas,Routes
+ORDER_CONTESTED,¡En disputa!,Contested!
+RACE_LOST,"Otra empresa llegó primero por tu pasajero. Busca otro pedido.","Another company got to your passenger first. Find another order."
+NEWS_RACE_WON,{name} le gana un pasajero a la competencia,{name} beats the competition to a passenger
+NEWS_RACE_LOST,Grupo Salgado le roba un pasajero a {name},Salgado Group snatches a passenger from {name}

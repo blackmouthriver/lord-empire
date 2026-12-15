@@ -5,6 +5,9 @@ extends Node
 ## Flujo: Simulation (sim_ticked) -> advance() -> DriverAgent -> EventBus -> escenas.
 ## Los rivales solo existen con el juego abierto: las ganancias offline no los incluyen.
 
+## Nombre del rival en la carrera por los pasajeros (HU-47).
+const COMPANY: String = "rival"
+
 ## Rutas ya calculadas, compartidas por todos los taxis del rival.
 var _routes: RouteCache = null
 var _personality: RivalPersonality = null
@@ -133,12 +136,19 @@ func _add_taxi() -> void:
 	var agent: DriverAgent = DriverAgent.new(_base_node(), settings)
 	agent.router = _routes.find
 	agent.order_filter = _wants
+	agent.race_mode = true
+	agent.company = COMPANY
 	# Cada taxi nuevo espera un poco distinto para que no decidan todos a la vez.
 	agent.decide_in = _personality.decision_s * (taxi_count() + 1)
 	var taxi: RivalTaxi = RivalTaxi.new(agent)
 	taxi.rest_position = _node_position(_base_node())
 	agent.took_order.connect(_on_took_order.bind(taxi))
 	agent.delivered.connect(_on_delivered.bind(taxi))
+	agent.picked_up.connect(
+		func(order: Order, contested: bool) -> void:
+			EventBus.order_taken.emit(order, COMPANY, contested)
+	)
+	agent.lost_race.connect(_on_lost_race.bind(taxi))
 	GameState.rival_taxis.append(taxi)
 
 
@@ -150,6 +160,12 @@ func _wants(order: Order) -> bool:
 func _on_took_order(order: Order, path: Array[int], taxi: RivalTaxi) -> void:
 	taxi.walker = MapPaths.build_walker(World.city_graph, World.city_layout, path)
 	EventBus.rival_took_order.emit(order)
+
+
+## El jugador o su flotilla llegaron primero (HU-47): el taxi queda libre en esa esquina.
+func _on_lost_race(order: Order, taxi: RivalTaxi) -> void:
+	taxi.walker = null
+	taxi.rest_position = _node_position(order.origin)
 
 
 func _on_delivered(_net: float, taxi: RivalTaxi) -> void:
