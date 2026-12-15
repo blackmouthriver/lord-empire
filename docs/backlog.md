@@ -395,7 +395,7 @@ Escenas del capítulo 1 con su caída (le roban el taxi en una carrera) y cómo 
 
 Carrera por el pasajero VIP: llevarlo antes que el taxi de Salgado, con tiempo límite y recompensa grande.
 
-#### HU-31 Mejoras de la empresa · A · 12 h · Sprint 10
+#### HU-31 Mejoras de la empresa · A · 12 h · Sprint 10 · Hecha (PR 102)
 
 Árbol de mejoras de la empresa con requisito padre (despacho más rápido, conductores más rápidos, salarios más bajos), con el mismo `UpgradeTree` del taxi.
 

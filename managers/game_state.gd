@@ -71,6 +71,8 @@ var trips_since_special: int = 0
 var chapter_index: int = 0
 var chapter_beat: int = 0
 var chapter_trips: int = 0
+## Mejoras de la empresa (HU-31): id de rama -> nivel. Solo las cambia Company.
+var company_upgrades: Dictionary = {}
 
 
 func add_money(amount: BigNumber) -> void:

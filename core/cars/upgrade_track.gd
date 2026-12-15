@@ -4,9 +4,10 @@ extends RefCounted
 ## la vivienda (HU-21: cama, taller). Cada nivel pide el anterior; la rama puede pedir otra
 ## rama en nivel 1 o más.
 
-## Qué cambia cada nivel: datos del taxi, o bonos de la vivienda (más experiencia por viaje y
-## reparaciones más baratas).
-enum Stat { SPEED, TANK, FUEL, WEAR, XP, REPAIR }
+## Qué cambia cada nivel: datos del taxi, bonos de la vivienda (más experiencia por viaje y
+## reparaciones más baratas) o de la empresa (HU-31: pedidos más seguidos, conductores más
+## rápidos y salarios más bajos).
+enum Stat { SPEED, TANK, FUEL, WEAR, XP, REPAIR, DISPATCH, DRIVER_SPEED, SALARY }
 
 const STAT_NAMES: Dictionary[String, Stat] = {
 	"speed": Stat.SPEED,
@@ -15,6 +16,9 @@ const STAT_NAMES: Dictionary[String, Stat] = {
 	"wear": Stat.WEAR,
 	"xp": Stat.XP,
 	"repair": Stat.REPAIR,
+	"dispatch": Stat.DISPATCH,
+	"driver_speed": Stat.DRIVER_SPEED,
+	"salary": Stat.SALARY,
 }
 
 var id: String = ""
@@ -53,11 +57,12 @@ static func from_dict(data: Dictionary) -> UpgradeTrack:
 	return track if track.is_valid() else null
 
 
-## true si los números tienen sentido. Ahorro y desgaste no pueden llegar a 100 %.
+## true si los números tienen sentido. Los descuentos (ahorro, desgaste, reparación, espera de
+## pedidos y salarios) no pueden llegar a 100 %.
 func is_valid() -> bool:
 	if id.is_empty() or step <= 0.0 or max_level < 1 or base_cost < 0.0:
 		return false
-	if stat == Stat.FUEL or stat == Stat.WEAR or stat == Stat.REPAIR:
+	if stat in [Stat.FUEL, Stat.WEAR, Stat.REPAIR, Stat.DISPATCH, Stat.SALARY]:
 		return step * max_level < 1.0
 	return true
 

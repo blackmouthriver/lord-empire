@@ -58,6 +58,11 @@ func _ready() -> void:
 			car.open()
 	)
 	var fleet: FleetPanel = %FleetPanel
+	fleet.company_requested.connect(
+		func() -> void:
+			_close_panels()
+			upgrades.open_for(Company, "COMPANY_TITLE", "COMPANY_HINT")
+	)
 	level_bar.fleet_requested.connect(
 		func() -> void:
 			_close_panels()

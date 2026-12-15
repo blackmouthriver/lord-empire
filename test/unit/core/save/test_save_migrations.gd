@@ -122,3 +122,10 @@ func test_v13_to_v14_starts_chapter_one() -> void:
 	assert_int(migrated["chapters"]["chapter"]).is_equal(0)
 	assert_int(migrated["chapters"]["beat"]).is_equal(0)
 	assert_bool(original.has("chapters")).is_false()
+
+
+func test_v14_to_v15_starts_company_without_upgrades() -> void:
+	var original: Dictionary = {"version": 14}
+	var migrated: Dictionary = SaveMigrations.v14_to_v15(original)
+	assert_dict(migrated["company"]["upgrades"]).is_empty()
+	assert_bool(original.has("company")).is_false()

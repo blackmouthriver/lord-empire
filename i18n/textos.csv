@@ -252,3 +252,12 @@ DUEL_LOST,Salgado se llevó al VIP. Habrá revancha en unos viajes.,Salgado got 
 DUEL_VIP,Pasajero VIP,VIP passenger
 CH1_D1,{name} deja al VIP en la puerta justo a tiempo. El taxi morado llega tarde.,{name} drops the VIP at the door just in time. The purple taxi arrives late.
 CH1_D2,"«Usted es de fiar», dice el VIP, y le deja una propina enorme. Salgado ya no se ríe.","""You're reliable,"" says the VIP, leaving a huge tip. Salgado isn't laughing anymore."
+COMPANY_TITLE,Mejoras de la empresa,Company upgrades
+COMPANY_HINT,Mejoran a toda la flotilla. Se abren al contratar tu primer conductor.,They improve your whole fleet. They unlock when you hire your first driver.
+COMPANY_BUTTON,Mejoras de la empresa,Company upgrades
+COMPANY_DISPATCH,Central de radio,Radio dispatch
+COMPANY_TRAINING,Capacitación de conductores,Driver training
+COMPANY_PAYROLL,Convenio de salarios,Payroll agreement
+UPGRADE_EFFECT_DISPATCH,Los pedidos salen %d %% más seguido,Orders come %d %% more often
+UPGRADE_EFFECT_DRIVER_SPEED,Conductores %d %% más rápidos,Drivers %d %% faster
+UPGRADE_EFFECT_SALARY,Salarios %d %% más bajos,Salaries %d %% lower
