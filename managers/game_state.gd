@@ -97,6 +97,10 @@ var city_won: bool = false
 ## Negocios de las empresas rivales (HU-61): id del negocio -> índice de la empresa. Solo los
 ## cambia RivalShops.
 var rival_shops: Dictionary[String, int] = {}
+## Propiedades para arrendar (HU-40): id -> RentalProperty, y segundos del día en curso. Solo
+## los cambia Rentals.
+var rentals: Dictionary[String, RentalProperty] = {}
+var rentals_elapsed_s: float = 0.0
 
 
 func add_money(amount: BigNumber) -> void:

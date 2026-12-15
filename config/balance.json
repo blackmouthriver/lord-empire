@@ -896,5 +896,45 @@
   },
   "stocks": {
     "cities_needed": 2
+  },
+  "properties": {
+    "list": [
+      {
+        "id": "loft_juarez",
+        "name_key": "PROPERTY_LOFT",
+        "node": 44,
+        "cost": 25000,
+        "rent_per_day": 600,
+        "services_per_day": 120
+      },
+      {
+        "id": "house_condesa",
+        "name_key": "PROPERTY_HOUSE",
+        "node": 86,
+        "cost": 60000,
+        "rent_per_day": 1400,
+        "services_per_day": 250
+      },
+      {
+        "id": "building_roma",
+        "name_key": "PROPERTY_BUILDING",
+        "node": 113,
+        "cost": 200000,
+        "rent_per_day": 4500,
+        "services_per_day": 800
+      }
+    ],
+    "admin_fee_ratio": 0.1,
+    "max_unpaid_days": 2,
+    "value_loss_per_unpaid_day": 0.03,
+    "event_chance": 0.25,
+    "keep_not_paying_chance": 0.5,
+    "evict_days": 1,
+    "repair_ratio": 0.05,
+    "damage_value_loss": 0.08,
+    "renew_raise": 0.1,
+    "leave_on_raise_chance": 0.5,
+    "sell_ratio": 0.8,
+    "dominated_bonus": 0.25
   }
 }

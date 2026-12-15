@@ -593,7 +593,7 @@ Como jugador quiero que donde vivo y lo que tengo en casa me ayude o me perjudiq
 2. Los objetos de la casa (cama, taller, oficina en casa) dan bonos; una casa descuidada da efectos negativos.
 3. Botón "Bolsa" con candado: "Domina 2 ciudades para salir a bolsa y comprar acciones".
 
-#### HU-40 Propiedades para arrendar · B · 12 h · Sprint 17
+#### HU-40 Propiedades para arrendar · B · 12 h · Sprint 17 · Hecha (PR 153)
 
 Como jugador quiero comprar apartamentos, casas y edificios para arrendarlos, para tener otra fuente de ingreso pasivo.
 

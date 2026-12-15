@@ -48,6 +48,9 @@ var hegemony_elapsed_s: float = 0.0
 var city_won: bool = false
 ## Negocios de los rivales (HU-61): id del negocio -> empresa; que calcen lo revisa RivalShops.
 var rival_shops: Dictionary = {}
+## Propiedades para arrendar (HU-40) y segundos del día en curso.
+var rentals: Dictionary[String, RentalProperty] = {}
+var rentals_elapsed_s: float = 0.0
 
 
 ## Agrega sus secciones al diccionario del guardado.
@@ -85,6 +88,10 @@ func write(into: Dictionary) -> void:
 		"city_won": city_won,
 		"shops": rival_shops.duplicate(),
 	}
+	var owned_rentals: Dictionary = {}
+	for id: String in rentals:
+		owned_rentals[id] = rentals[id].to_dict()
+	into["rentals"] = {"owned": owned_rentals, "elapsed_s": rentals_elapsed_s}
 
 
 ## Lee sus secciones del guardado; false si alguna falta o está mal formada.
@@ -100,7 +107,30 @@ func read(data: Dictionary) -> bool:
 		and _read_zones(GameSnapshot.section(data, "zones"))
 		and _read_shops(GameSnapshot.section(data, "shops"))
 		and _read_hegemony(data.get("hegemony"))
+		and _read_rentals(data.get("rentals"))
 	)
+
+
+## Lee las propiedades para arrendar (HU-40); los guardados de antes no las traen.
+func _read_rentals(raw: Variant) -> bool:
+	if raw == null:
+		return true
+	if not raw is Dictionary:
+		return false
+	var section: Dictionary = raw
+	var owned: Variant = section.get("owned")
+	if not owned is Dictionary or not SaveFields.is_number(section.get("elapsed_s")):
+		return false
+	for key: Variant in owned:
+		var entry: Variant = (owned as Dictionary)[key]
+		var property: RentalProperty = (
+			RentalProperty.from_dict(entry) if entry is Dictionary else null
+		)
+		if property == null:
+			return false
+		rentals[str(key)] = property
+	rentals_elapsed_s = maxf(float(section["elapsed_s"]), 0.0)
+	return true
 
 
 ## Lee la hegemonía (HU-56); los guardados de antes no la traen y empiezan de cero.

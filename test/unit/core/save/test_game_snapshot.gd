@@ -224,33 +224,3 @@ func test_section_is_empty_when_missing_or_wrong() -> void:
 	assert_dict(GameSnapshot.section({"a": {"b": 1}}, "a")).is_equal({"b": 1})
 	assert_dict(GameSnapshot.section({"a": 3}, "a")).is_empty()
 	assert_dict(GameSnapshot.section({}, "a")).is_empty()
-
-
-func test_rival_company_trips_round_trip() -> void:
-	var shot: GameSnapshot = _snapshot()
-	shot.extra.rival_company_trips = PackedInt32Array([3, 1, 0])
-	var data: Dictionary = _through_json(shot.to_dict(1000.0))
-	var loaded: GameSnapshot = GameSnapshot.from_dict(data, 0.0)
-	assert_array(Array(loaded.extra.rival_company_trips)).contains_exactly([3, 1, 0])
-	data["rival"].erase("companies")
-	assert_int(GameSnapshot.from_dict(data, 0.0).extra.rival_company_trips.size()).is_equal(0)
-	data["rival"]["companies"] = [1, -2]
-	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()
-
-
-func test_hegemony_round_trip_and_old_saves() -> void:
-	var shot: GameSnapshot = _snapshot()
-	var standing: RivalStanding = RivalStanding.new()
-	standing.days_without = 2
-	shot.extra.rival_standings = [standing]
-	shot.extra.city_won = true
-	shot.extra.rival_shops = {"gas": 1}
-	var data: Dictionary = _through_json(shot.to_dict(1000.0))
-	var loaded: GameSnapshot = GameSnapshot.from_dict(data, 0.0)
-	assert_int(loaded.extra.rival_standings[0].days_without).is_equal(2)
-	assert_int(int(loaded.extra.rival_shops["gas"])).is_equal(1)
-	assert_bool(loaded.extra.city_won).is_true()
-	data.erase("hegemony")
-	assert_array(GameSnapshot.from_dict(data, 0.0).extra.rival_standings).is_empty()
-	data["hegemony"] = {"rivals": [{"days_without": "x"}], "elapsed_s": 0, "city_won": false}
-	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()

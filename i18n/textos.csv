@@ -437,3 +437,29 @@ HOME_REPUTATION_UP,Tu barrio te quiere: +%d de reputación.,Your district likes 
 HOME_REPUTATION_DOWN,Tu vivienda te resta reputación: %d.,Your home costs you reputation: %d.
 STOCKS_BUTTON,Bolsa 🔒,Stock market 🔒
 STOCKS_LOCKED,Domina %d ciudades para salir a bolsa y comprar acciones.,Rule %d cities to go public and buy shares.
+PROPERTY_LOFT,Loft en Juárez,Loft in Juárez
+PROPERTY_HOUSE,Casa en Condesa,House in Condesa
+PROPERTY_BUILDING,Edificio en Roma,Building in Roma
+RENTALS_OPEN,Propiedades para arrendar,Properties to rent out
+RENTALS_TITLE,Propiedades para arrendar,Properties to rent out
+RENTALS_HINT,"El arriendo entra cada día de juego. Sin administrador pagas los servicios a mano; si los dejas sin pagar, la propiedad pierde valor. En un barrio tuyo vale más al venderla.","Rent comes in every game day. Without a manager you pay the utilities yourself; leave them unpaid and the property loses value. In one of your districts it sells for more."
+RENTAL_FOR_SALE,%s · arriendo %s al día · precio %s,%s · rent %s a day · price %s
+RENTAL_BUY,Comprar %s,Buy %s
+RENTAL_OWNED,%s · arriendo %s al día · vale %s,%s · rent %s a day · worth %s
+RENTAL_VACANT,sin inquilino,no tenant
+RENTAL_ADMIN_ON,con administrador,with a manager
+RENTAL_SERVICES_DUE,servicios sin pagar: %s,unpaid utilities: %s
+RENTAL_HIRE_ADMIN,Poner administrador,Hire a manager
+RENTAL_FIRE_ADMIN,Quitar administrador,Let the manager go
+RENTAL_PAY,Pagar %s,Pay %s
+RENTAL_SELL,Vender por %s,Sell for %s
+RENTAL_EVENT_NO_PAY,El inquilino no pagó este día.,The tenant didn't pay today.
+RENTAL_EVENT_DAMAGE,El inquilino dañó la propiedad.,The tenant damaged the property.
+RENTAL_EVENT_RENEW,El inquilino quiere renovar el contrato.,The tenant wants to renew the lease.
+RENTAL_CHOICE_WAIT,Esperar,Wait
+RENTAL_CHOICE_EVICT,Buscar otro inquilino,Find a new tenant
+RENTAL_CHOICE_REPAIR,Reparar (%s),Repair (%s)
+RENTAL_CHOICE_IGNORE,Dejarlo así (pierde valor),Leave it (loses value)
+RENTAL_CHOICE_ACCEPT,Renovar igual,Renew as is
+RENTAL_CHOICE_RAISE,Subir el arriendo,Raise the rent
+RENTAL_EVENT_TOAST,Un inquilino de %s pide una decisión.,A tenant at %s needs a decision.

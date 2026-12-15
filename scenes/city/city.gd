@@ -42,6 +42,10 @@ func _on_tap(screen_position: Vector2) -> void:
 	if HeadquartersLayer.contains(world_position):
 		EventBus.hq_tapped.emit()
 		return
+	var property_id: String = PropertiesLayer.property_at(world_position)
+	if not property_id.is_empty():
+		EventBus.property_tapped.emit(property_id)
+		return
 	var shop_id: String = ShopsLayer.shop_at(world_position)
 	if not shop_id.is_empty():
 		EventBus.shop_tapped.emit(shop_id)

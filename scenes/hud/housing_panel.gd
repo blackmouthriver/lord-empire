@@ -3,6 +3,9 @@ extends PanelContainer
 ## Panel de vivienda (HU-21): dónde vive y su renta, las viviendas del barrio para alquilar o
 ## comprar, y las mejoras de la casa. Solo envía comandos a Housing.
 
+## Se tocó "Propiedades para arrendar" (HU-40).
+signal rentals_requested
+
 const PERCENT: float = 100.0
 const HEADER_FONT_SIZE: int = 32
 const NAME_FONT_SIZE: int = 28
@@ -56,6 +59,7 @@ func _refresh() -> void:
 	list.add_child(_label(tr("HOUSING_HOMES"), HEADER_FONT_SIZE, HEADER_COLOR))
 	for home: HomeSpec in Housing.catalog().homes():
 		list.add_child(_home_row(home))
+	list.add_child(_button(tr("RENTALS_OPEN"), func() -> void: rentals_requested.emit()))
 	list.add_child(_label(tr("HOUSING_UPGRADES"), HEADER_FONT_SIZE, HEADER_COLOR))
 	for track: UpgradeTrack in Housing.upgrade_tree().tracks():
 		list.add_child(_upgrade_row(track))
