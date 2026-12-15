@@ -15,6 +15,8 @@ var profile: DriverProfile = DriverProfile.new("", DEFAULT_TIER)
 ## Piezas de su taxi y si está dañado (HU-53); vacío en guardados viejos (taxi nuevo).
 var wears: Dictionary[String, float] = {}
 var broken: bool = false
+## Dónde va (HU-54, ChauffeurRules.Seat); los guardados viejos lo traen en la flotilla.
+var seat: int = ChauffeurRules.Seat.FLEET
 
 
 func _init(
@@ -35,6 +37,7 @@ func to_dict() -> Dictionary:
 		"warned": warned,
 		"profile": profile.to_dict(),
 		"car": {"wears": wears.duplicate(), "broken": broken},
+		"seat": seat,
 	}
 
 
@@ -58,7 +61,9 @@ static func from_dict(data: Dictionary) -> DriverRecord:
 		record.profile = DriverProfile.from_dict(stored)
 		if record.profile == null:
 			return null
-	return record if record._read_car(data.get("car")) else null
+	if not record._read_car(data.get("car")) or not record._read_seat(data.get("seat")):
+		return null
+	return record
 
 
 ## Lee el taxi guardado (HU-53); sin datos es un taxi nuevo. false si está mal formado.
@@ -76,4 +81,14 @@ func _read_car(stored: Variant) -> bool:
 			return false
 		wears[str(key)] = float((saved_wears as Dictionary)[key])
 	broken = car["broken"]
+	return true
+
+
+## Lee dónde va el conductor (HU-54); sin dato va en la flotilla. false si está mal formado.
+func _read_seat(stored: Variant) -> bool:
+	if stored == null:
+		return true
+	if not SaveFields.is_number(stored) or not ChauffeurRules.is_valid_seat(int(stored)):
+		return false
+	seat = int(stored)
 	return true

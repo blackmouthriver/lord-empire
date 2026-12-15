@@ -15,8 +15,15 @@ var profile: DriverProfile = DriverProfile.new()
 var wears: Dictionary[String, float] = {}
 ## true si su taxi está dañado: no trabaja hasta repararlo.
 var broken: bool = false
+## Dónde va (HU-54): en un carro de la flotilla, en el taxi del jugador o esperando en el garaje.
+var seat: ChauffeurRules.Seat = ChauffeurRules.Seat.FLEET
 
 
 func _init(p_contract: DriverContract, p_agent: DriverAgent) -> void:
 	contract = p_contract
 	agent = p_agent
+
+
+## true si sale a trabajar: su taxi no está dañado y no está esperando en el garaje.
+func works() -> bool:
+	return not broken and seat != ChauffeurRules.Seat.RESTING

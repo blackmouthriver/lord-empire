@@ -44,3 +44,15 @@ func test_record_keeps_the_taxi_parts() -> void:
 	var data: Dictionary = record.to_dict()
 	data["car"] = {"wears": {}, "broken": "si"}
 	assert_object(DriverRecord.from_dict(data)).is_null()
+
+
+func test_record_keeps_where_the_driver_sits() -> void:
+	var record: DriverRecord = DriverRecord.new(3, 0.0, 0.0, false)
+	record.seat = ChauffeurRules.Seat.OWN_TAXI
+	var back: DriverRecord = DriverRecord.from_dict(record.to_dict())
+	assert_int(back.seat).is_equal(ChauffeurRules.Seat.OWN_TAXI)
+	var old: Dictionary = record.to_dict()
+	old.erase("seat")
+	assert_int(DriverRecord.from_dict(old).seat).is_equal(ChauffeurRules.Seat.FLEET)
+	old["seat"] = 7
+	assert_object(DriverRecord.from_dict(old)).is_null()

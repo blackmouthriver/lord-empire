@@ -49,7 +49,7 @@ func try_start() -> Order:
 	var board: OrderBoard = GameState.order_board
 	if spec == null or spec.kind != DuelSpec.Kind.VIP_RACE:
 		return null
-	if _race != null or board == null or Trips.has_active_trip():
+	if _race != null or board == null or Trips.has_active_trip() or Chauffeur.has_driver():
 		return null
 	var order: Order = board.spawn_extra(Services.clock.now_unix())
 	if order == null:

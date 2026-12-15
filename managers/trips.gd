@@ -41,7 +41,7 @@ func preview(order_id: int) -> TripPreview:
 		return null
 	var pickup: Route = Dijkstra.find_route(World.city_graph, GameState.taxi_node, order.origin)
 	var check: TripRules.AcceptCheck = TripRules.check_accept(
-		has_active_trip(), pickup.is_found(), GameState.broken
+		has_active_trip(), pickup.is_found(), GameState.broken, Chauffeur.has_driver()
 	)
 	var pickup_distance: int = pickup.nodes.size() - 1 if pickup.is_found() else 0
 	var per_unit: float = Garage.current_spec().fuel_per_unit

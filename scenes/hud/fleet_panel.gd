@@ -2,7 +2,8 @@ class_name FleetPanel
 extends PanelContainer
 ## Panel de la flotilla (HU-22): comprar carros, contratar conductores, ver cómo va cada uno y
 ## despedirlos. Solo envía comandos al gestor Fleet. Desde aquí se abren las mejoras de la
-## empresa (HU-31). Al contratar se elige entre los candidatos del día (HU-52).
+## empresa (HU-31). Al contratar se elige entre los candidatos del día (HU-52). Desde aquí se le
+## da el taxi del jugador a un conductor o se vuelve a manejar (HU-54).
 
 ## Se tocó "Mejoras de la empresa".
 signal company_requested
@@ -19,6 +20,7 @@ var _choosing: bool = false
 @onready var _detail: Label = %FleetDetail
 @onready var _buy: Button = %FleetAction
 @onready var _hire: Button = %FleetHire
+@onready var _chauffeur: Button = %FleetChauffeur
 @onready var _list: VBoxContainer = %DriverList
 
 
@@ -32,6 +34,8 @@ func _ready() -> void:
 	%FleetCompany.pressed.connect(func() -> void: company_requested.emit())
 	_buy.pressed.connect(_on_buy_pressed)
 	_hire.pressed.connect(_on_hire_pressed)
+	_chauffeur.pressed.connect(_on_chauffeur_pressed)
+	EventBus.chauffeur_changed.connect(func(_active: bool) -> void: _refresh_if_open())
 	EventBus.money_changed.connect(func(_total: BigNumber) -> void: _refresh_buttons_if_open())
 	EventBus.driver_left.connect(func(_fired: bool) -> void: _refresh_if_open())
 	EventBus.driver_unpaid.connect(_refresh_if_open)
@@ -75,7 +79,7 @@ func _refresh() -> void:
 
 func _refresh_buttons() -> void:
 	var cars: int = GameState.fleet_cars
-	var free_cars: int = cars - Fleet.driver_count()
+	var free_cars: int = cars - Chauffeur.fleet_drivers()
 	if not GameState.car_owned:
 		_detail.text = tr("FLEET_NEEDS_OWN")
 	elif free_cars > 0:
@@ -89,6 +93,23 @@ func _refresh_buttons() -> void:
 	_buy.disabled = not Fleet.can_buy_car()
 	_hire.visible = free_cars > 0
 	_hire.text = tr("FLEET_BACK") if _choosing else tr("FLEET_HIRE")
+	_refresh_chauffeur()
+
+
+## Botón del taxi del jugador (HU-54): darlo a un conductor, volver a manejar o qué falta.
+func _refresh_chauffeur() -> void:
+	_chauffeur.visible = GameState.car_owned and not _choosing
+	_chauffeur.disabled = false
+	if Chauffeur.has_driver():
+		_chauffeur.text = tr("CHAUFFEUR_TAKE_WHEEL")
+	elif not Chauffeur.is_unlocked():
+		var rules: ChauffeurRules = Chauffeur.rules()
+		var stage: String = tr("STAGE_TITLE_%d" % (rules.min_stage + 1))
+		_chauffeur.text = tr("CHAUFFEUR_LOCKED") % [stage, rules.min_drivers]
+		_chauffeur.disabled = true
+	else:
+		_chauffeur.text = tr("CHAUFFEUR_ASSIGN")
+		_chauffeur.disabled = not Chauffeur.can_assign()
 
 
 func _rebuild_rows() -> void:
@@ -162,6 +183,15 @@ func _driver_row(index: int) -> String:
 
 
 func _driver_status(index: int) -> String:
+	var seat: ChauffeurRules.Seat = GameState.drivers[index].seat
+	if seat == ChauffeurRules.Seat.RESTING:
+		return tr("CHAUFFEUR_RESTING")
+	if seat == ChauffeurRules.Seat.OWN_TAXI:
+		return tr("CHAUFFEUR_IN_YOUR_TAXI") % _work_status(index)
+	return _work_status(index)
+
+
+func _work_status(index: int) -> String:
 	if Fleet.is_driver_unpaid(index):
 		return tr("FLEET_DRIVER_UNPAID")
 	if Fleet.is_driver_busy(index):
@@ -182,6 +212,14 @@ func _on_hire_pressed() -> void:
 func _on_candidate_pressed(index: int) -> void:
 	Recruiting.hire(index)
 	_choosing = false
+	_refresh()
+
+
+func _on_chauffeur_pressed() -> void:
+	if Chauffeur.has_driver():
+		Chauffeur.take_wheel()
+	else:
+		Chauffeur.assign()
 	_refresh()
 
 
