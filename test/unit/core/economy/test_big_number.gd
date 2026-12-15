@@ -78,3 +78,9 @@ func test_dict_round_trip() -> void:
 	var original: BigNumber = BigNumber.new(4.56, 42)
 	var copy: BigNumber = BigNumber.from_dict(original.to_dict())
 	assert_int(copy.compare(original)).is_equal(0)
+
+
+func test_short_string_after_subtract_has_no_rounding_error() -> void:
+	var left: BigNumber = BigNumber.from_float(2650.0).subtract(BigNumber.from_float(2500.0))
+	assert_str(left.to_short_string()).is_equal("150")
+	assert_str(BigNumber.from_float(99.9).to_short_string()).is_equal("99")

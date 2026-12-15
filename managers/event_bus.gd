@@ -72,3 +72,22 @@ signal xp_changed(level: int, progress: float)
 ## Subió de nivel. new_stage es true si además cambió de etapa (título, vivienda, carro).
 @warning_ignore("unused_signal")
 signal leveled_up(new_level: int, new_stage: bool)
+
+## Se compró el segundo carro (desbloquea contratar).
+@warning_ignore("unused_signal")
+signal second_car_bought
+## Se contrató un conductor. first_time es true la primera vez en la partida.
+@warning_ignore("unused_signal")
+signal driver_hired(first_time: bool)
+## El conductor dejó de trabajar: fired true si lo despidió el jugador, false si renunció.
+@warning_ignore("unused_signal")
+signal driver_left(fired: bool)
+## El conductor tomó un pedido del mapa.
+@warning_ignore("unused_signal")
+signal driver_took_order(order: Order)
+## El conductor entregó un pasajero y dejó amount (pago menos gasolina).
+@warning_ignore("unused_signal")
+signal driver_delivered(amount: BigNumber, world_position: Vector2)
+## Primera vez que no alcanza el dinero para el salario del conductor.
+@warning_ignore("unused_signal")
+signal driver_unpaid

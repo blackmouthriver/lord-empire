@@ -43,7 +43,9 @@
   },
   "driver": {
     "salary_per_hour": 2400,
-    "efficiency": 0.6
+    "efficiency": 0.6,
+    "grace_hours": 1,
+    "decision_s": 5
   },
   "xp": {
     "per_trip": 10,

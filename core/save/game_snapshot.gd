@@ -6,7 +6,7 @@ extends RefCounted
 ## Los límites (dinero creíble, gasolina dentro del tanque...) los revisa SaveSanity.
 
 ## Versión actual del formato. Si cambia, se agrega un paso en SaveMigrator.
-const VERSION: int = 1
+const VERSION: int = 2
 
 var saved_at: float = 0.0
 var money: BigNumber = BigNumber.zero()
@@ -21,6 +21,14 @@ var stranded: bool = false
 var last_free_tow_at: float = -INF
 ## Viaje en curso; null si no hay.
 var trip: Trip = null
+var has_second_car: bool = false
+var has_hired_before: bool = false
+var driver_hired: bool = false
+var driver_node: int = 0
+## Salario pendiente y segundos sin cobrar del conductor.
+var driver_debt: float = 0.0
+var driver_unpaid_s: float = 0.0
+var driver_warned: bool = false
 
 
 ## Diccionario para guardar. now sirve para guardar cuánto lleva el viaje en curso.
@@ -38,12 +46,24 @@ func to_dict(now: float) -> Dictionary:
 		"stranded": stranded,
 		"last_free_tow_at": null if is_inf(last_free_tow_at) else last_free_tow_at,
 		"trip": null if trip == null else _trip_to_dict(trip, now),
+		"fleet": _fleet_to_dict(),
 	}
 
 
 ## Arma la foto desde un diccionario guardado; null si está incompleto o mal formado.
 ## El viaje en curso sigue con el tiempo que llevaba: el tiempo con el juego cerrado no cuenta.
 static func from_dict(data: Dictionary, now: float) -> GameSnapshot:
+	var snapshot: GameSnapshot = GameSnapshot.new()
+	if not snapshot._read_player(data) or not snapshot._read_trip(data.get("trip"), now):
+		return null
+	var fleet: Variant = data.get("fleet")
+	if not fleet is Dictionary or not snapshot._read_fleet(fleet):
+		return null
+	return snapshot
+
+
+## Lee dinero, nombre, nivel, taxi, reputación y gasolina; false si algo está mal formado.
+func _read_player(data: Dictionary) -> bool:
 	var numbers: Dictionary = _read_numbers(
 		data, ["saved_at", "level", "xp", "taxi_node", "reputation", "fuel"]
 	)
@@ -52,31 +72,70 @@ static func from_dict(data: Dictionary, now: float) -> GameSnapshot:
 	var stored_stranded: Variant = data.get("stranded")
 	var tow_at: Variant = data.get("last_free_tow_at")
 	if numbers.is_empty() or not money_data is Dictionary or not stored_name is String:
-		return null
+		return false
 	if not stored_stranded is bool or not (tow_at == null or _is_number(tow_at)):
-		return null
+		return false
 	var money_value: BigNumber = _read_money(money_data)
 	if money_value == null:
-		return null
-	var snapshot: GameSnapshot = GameSnapshot.new()
-	snapshot.saved_at = numbers["saved_at"]
-	snapshot.money = money_value
-	snapshot.player_name = stored_name
-	snapshot.level = int(numbers["level"])
-	snapshot.xp = numbers["xp"]
-	snapshot.taxi_node = int(numbers["taxi_node"])
-	snapshot.reputation = int(numbers["reputation"])
-	snapshot.fuel = numbers["fuel"]
-	snapshot.stranded = stored_stranded
-	snapshot.last_free_tow_at = -INF if tow_at == null else float(tow_at)
-	var stored_trip: Variant = data.get("trip")
-	if stored_trip != null:
-		if not stored_trip is Dictionary:
-			return null
-		snapshot.trip = _trip_from_dict(stored_trip, now)
-		if snapshot.trip == null:
-			return null
-	return snapshot
+		return false
+	saved_at = numbers["saved_at"]
+	money = money_value
+	player_name = stored_name
+	level = int(numbers["level"])
+	xp = numbers["xp"]
+	taxi_node = int(numbers["taxi_node"])
+	reputation = int(numbers["reputation"])
+	fuel = numbers["fuel"]
+	stranded = stored_stranded
+	last_free_tow_at = -INF if tow_at == null else float(tow_at)
+	return true
+
+
+## Lee el viaje en curso (null = sin viaje); false si está mal formado.
+func _read_trip(stored_trip: Variant, now: float) -> bool:
+	if stored_trip == null:
+		return true
+	if not stored_trip is Dictionary:
+		return false
+	trip = _trip_from_dict(stored_trip, now)
+	return trip != null
+
+
+func _fleet_to_dict() -> Dictionary:
+	var driver: Variant = null
+	if driver_hired:
+		driver = {
+			"node": driver_node,
+			"debt": driver_debt,
+			"unpaid_s": driver_unpaid_s,
+			"warned": driver_warned,
+		}
+	return {"second_car": has_second_car, "hired_before": has_hired_before, "driver": driver}
+
+
+## Lee la flotilla; false si está mal formada.
+func _read_fleet(fleet: Dictionary) -> bool:
+	var second_car: Variant = fleet.get("second_car")
+	var hired_before: Variant = fleet.get("hired_before")
+	if not second_car is bool or not hired_before is bool:
+		return false
+	has_second_car = second_car
+	has_hired_before = hired_before
+	var driver: Variant = fleet.get("driver")
+	if driver == null:
+		return true
+	if not driver is Dictionary:
+		return false
+	var numbers: Dictionary = _read_numbers(driver, ["node", "debt", "unpaid_s"])
+	var warned: Variant = driver.get("warned")
+	if numbers.is_empty() or not warned is bool:
+		return false
+	driver_hired = true
+	driver_node = int(numbers["node"])
+	driver_debt = numbers["debt"]
+	driver_unpaid_s = numbers["unpaid_s"]
+	driver_warned = warned
+	return true
 
 
 static func _trip_to_dict(active: Trip, now: float) -> Dictionary:

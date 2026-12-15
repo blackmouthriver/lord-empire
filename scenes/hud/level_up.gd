@@ -1,6 +1,7 @@
 class_name LevelUpCelebration
 extends Control
-## Celebración al subir de nivel: texto grande que aparece con rebote y lluvia de papelitos.
+## Celebración al subir de nivel o al contratar al primer conductor: texto grande que aparece
+## con rebote y lluvia de papelitos.
 
 const POP_SCALE: Vector2 = Vector2(1.3, 1.3)
 const POP_S: float = 0.25
@@ -15,12 +16,24 @@ const FADE_S: float = 0.5
 func _ready() -> void:
 	hide()
 	EventBus.leveled_up.connect(_on_leveled_up)
+	EventBus.driver_hired.connect(_on_driver_hired)
 
 
 func _on_leveled_up(new_level: int, new_stage: bool) -> void:
-	_title.text = tr("LEVEL_UP") % new_level
-	_subtitle.text = tr("NEW_TITLE") % Progress.stage_text("TITLE") if new_stage else ""
-	_subtitle.visible = new_stage
+	var subtitle: String = tr("NEW_TITLE") % Progress.stage_text("TITLE") if new_stage else ""
+	celebrate(tr("LEVEL_UP") % new_level, subtitle)
+
+
+func _on_driver_hired(first_time: bool) -> void:
+	if first_time:
+		celebrate(tr("FIRST_DRIVER_TITLE"), tr("FIRST_DRIVER_SUBTITLE"))
+
+
+## Muestra la celebración con un título y un subtítulo (vacío = sin subtítulo).
+func celebrate(title: String, subtitle: String) -> void:
+	_title.text = title
+	_subtitle.text = subtitle
+	_subtitle.visible = not subtitle.is_empty()
 	modulate.a = 1.0
 	pivot_offset = size / 2.0
 	scale = Vector2.ONE

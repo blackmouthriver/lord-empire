@@ -66,6 +66,20 @@ func test_trip_to_unknown_place_is_rejected() -> void:
 	assert_bool(SaveSanity.is_plausible(shot, _limits())).is_true()
 
 
+func test_driver_needs_second_car_and_known_corner() -> void:
+	var shot: GameSnapshot = _snapshot()
+	shot.driver_hired = true
+	shot.driver_node = 0
+	assert_bool(SaveSanity.is_plausible(shot, _limits())).is_false()
+	shot.has_second_car = true
+	assert_bool(SaveSanity.is_plausible(shot, _limits())).is_true()
+	shot.driver_node = 50
+	assert_bool(SaveSanity.is_plausible(shot, _limits())).is_false()
+	shot.driver_node = 0
+	shot.driver_debt = -1.0
+	assert_bool(SaveSanity.is_plausible(shot, _limits())).is_false()
+
+
 func test_money_jump_against_previous_is_rejected() -> void:
 	var previous: GameSnapshot = _snapshot(50.0)
 	assert_bool(SaveSanity.is_plausible(_snapshot(900.0), _limits(), previous)).is_true()

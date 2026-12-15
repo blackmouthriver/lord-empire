@@ -5,8 +5,8 @@ extends Node
 const DEBUG_BUTTON_MIN_SIZE: Vector2 = Vector2(0.0, 72.0)
 ## Segundos que se ve un aviso corto.
 const TOAST_SECONDS: float = 2.0
-## El aviso de respaldo dura más: es importante y más largo de leer.
-const BACKUP_TOAST_SECONDS: float = 5.0
+## Los avisos importantes (respaldo, salario) duran más: son más largos de leer.
+const LONG_TOAST_SECONDS: float = 5.0
 
 ## Cuenta los avisos para que el temporizador de uno viejo no oculte uno nuevo.
 var _toast_serial: int = 0
@@ -29,6 +29,12 @@ func _ready() -> void:
 	var level_bar: LevelBar = %LevelBar
 	var profile: ProfilePanel = %ProfilePanel
 	level_bar.profile_requested.connect(profile.open)
+	var fleet: FleetPanel = %FleetPanel
+	level_bar.fleet_requested.connect(fleet.open)
+	EventBus.driver_unpaid.connect(
+		func() -> void: _show_toast(tr("DRIVER_UNPAID"), LONG_TOAST_SECONDS)
+	)
+	EventBus.driver_left.connect(_on_driver_left)
 	_on_fuel_changed(GameState.fuel)
 	if OS.is_debug_build():
 		_add_benchmark_button()
@@ -45,7 +51,7 @@ func _load_saved_game() -> void:
 		return
 	SaveGame.set_autosave(true)
 	if outcome == SaveGame.LoadOutcome.LOADED_BACKUP:
-		_show_toast(tr("SAVE_RESTORED_BACKUP"), BACKUP_TOAST_SECONDS)
+		_show_toast(tr("SAVE_RESTORED_BACKUP"), LONG_TOAST_SECONDS)
 
 
 func _on_money_changed(new_total: BigNumber) -> void:
@@ -58,6 +64,11 @@ func _on_reputation_changed(new_value: int) -> void:
 
 func _on_fuel_changed(liters: float) -> void:
 	_fuel_label.text = tr("FUEL_LABEL") % liters
+
+
+func _on_driver_left(fired: bool) -> void:
+	if not fired:
+		_show_toast(tr("DRIVER_QUIT"), LONG_TOAST_SECONDS)
 
 
 func _on_route_not_found(_node_id: int) -> void:

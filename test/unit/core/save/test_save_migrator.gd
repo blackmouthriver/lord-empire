@@ -46,12 +46,20 @@ func test_current_version_passes_unchanged() -> void:
 	assert_dict(SaveMigrator.new().migrate(payload, 1)).is_equal(payload)
 
 
+func test_v1_without_fleet_is_not_a_current_snapshot() -> void:
+	# Sin migrar, a un guardado v1 le falta la flotilla y no se acepta.
+	assert_object(GameSnapshot.from_dict(_fixture_payload(), 1000.0)).is_null()
+
+
 func test_reference_v1_loads_as_current_snapshot() -> void:
-	var payload: Dictionary = SaveMigrator.new().migrate(_fixture_payload(), GameSnapshot.VERSION)
+	var migrator: SaveMigrator = SaveMigrator.new(SaveMigrations.steps())
+	var payload: Dictionary = migrator.migrate(_fixture_payload(), GameSnapshot.VERSION)
 	var snapshot: GameSnapshot = GameSnapshot.from_dict(payload, 1000.0)
 	assert_object(snapshot).is_not_null()
 	assert_int(snapshot.level).is_equal(3)
 	assert_object(snapshot.trip).is_not_null()
+	assert_bool(snapshot.has_second_car).is_false()
+	assert_bool(snapshot.driver_hired).is_false()
 
 
 func test_newer_or_unknown_versions_fail() -> void:

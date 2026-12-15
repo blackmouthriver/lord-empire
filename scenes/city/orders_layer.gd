@@ -33,6 +33,7 @@ func _ready() -> void:
 	EventBus.order_expired.connect(_on_order_removed)
 	EventBus.order_accepted.connect(_on_order_removed)
 	EventBus.order_rejected.connect(_on_order_removed)
+	EventBus.driver_took_order.connect(_on_order_removed)
 	EventBus.trip_picked_up.connect(_on_trip_changed)
 	EventBus.trip_completed.connect(_on_trip_changed)
 	for order: Order in GameState.order_board.visible_orders():

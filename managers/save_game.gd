@@ -19,7 +19,7 @@ var storage: SaveStorage = FileSaveStorage.new()
 var last_outcome: LoadOutcome = LoadOutcome.NEW_GAME
 var _autosave_enabled: bool = false
 var _since_save: float = 0.0
-var _migrator: SaveMigrator = SaveMigrator.new()
+var _migrator: SaveMigrator = SaveMigrator.new(SaveMigrations.steps())
 
 
 func _process(delta: float) -> void:
@@ -96,6 +96,17 @@ func snapshot() -> GameSnapshot:
 	shot.stranded = GameState.stranded
 	shot.last_free_tow_at = GameState.last_free_tow_at
 	shot.trip = GameState.active_trip
+	shot.has_second_car = GameState.has_second_car
+	shot.has_hired_before = GameState.has_hired_before
+	var contract: DriverContract = GameState.driver_contract
+	shot.driver_hired = contract != null
+	if contract != null:
+		var job: DriverJob = GameState.driver_job
+		# Un trabajo a medias se pierde: el conductor vuelve a donde lo empezó.
+		shot.driver_node = job.path[0] if job != null else GameState.driver_node
+		shot.driver_debt = contract.debt
+		shot.driver_unpaid_s = contract.unpaid_s
+		shot.driver_warned = contract.warned
 	return shot
 
 
@@ -105,7 +116,19 @@ func apply(shot: GameSnapshot) -> void:
 	Progress.restore(shot.level, shot.xp)
 	Economy.restore(shot.money, shot.fuel, shot.stranded, shot.last_free_tow_at)
 	Trips.restore(shot.trip, shot.reputation)
+	Fleet.restore(shot.has_second_car, shot.has_hired_before, _contract_of(shot), shot.driver_node)
 	Profile.restore_name(shot.player_name)
+
+
+func _contract_of(shot: GameSnapshot) -> DriverContract:
+	if not shot.driver_hired:
+		return null
+	var grace_s: float = Config.get_float("driver", "grace_hours") * Fleet.HOUR_S
+	var contract: DriverContract = DriverContract.new(Fleet.salary_per_hour(), grace_s)
+	contract.debt = shot.driver_debt
+	contract.unpaid_s = shot.driver_unpaid_s
+	contract.warned = shot.driver_warned
+	return contract
 
 
 ## Límites de cordura según la configuración y el mapa.

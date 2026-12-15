@@ -1,6 +1,6 @@
 class_name MoneyPopupLayer
 extends Node2D
-## Al cobrar un viaje, muestra "+$68" que sube y se desvanece sobre el taxi.
+## Al cobrar un viaje (del jugador o del conductor), muestra "+$68" que sube y se desvanece sobre el taxi.
 
 const RISE: Vector2 = Vector2(0.0, -90.0)
 const DURATION_S: float = 1.2
@@ -14,6 +14,7 @@ const LABEL_WIDTH: float = 120.0
 
 func _ready() -> void:
 	EventBus.trip_paid.connect(_on_trip_paid)
+	EventBus.driver_delivered.connect(_on_trip_paid)
 
 
 func _on_trip_paid(amount: BigNumber, world_position: Vector2) -> void:
