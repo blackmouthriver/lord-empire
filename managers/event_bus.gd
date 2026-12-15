@@ -268,3 +268,15 @@ signal rival_bought_shop(shop_id: String, company: int)
 ## Al cerrar el día la vivienda subió (delta > 0) o bajó la reputación (HU-57).
 @warning_ignore("unused_signal")
 signal home_reputation(delta: int)
+## Se compró, cambió o vendió la propiedad para arrendar id (HU-40).
+@warning_ignore("unused_signal")
+signal rental_changed(id: String)
+## Un inquilino de la propiedad id pide una decisión (event es RentalProperty.Event).
+@warning_ignore("unused_signal")
+signal rental_event(id: String, event: int)
+## Al cerrar el día entró (o salió, si es negativo) el neto de las propiedades.
+@warning_ignore("unused_signal")
+signal rentals_paid(net: float)
+## Se tocó en el mapa la propiedad para arrendar id (HU-40).
+@warning_ignore("unused_signal")
+signal property_tapped(id: String)

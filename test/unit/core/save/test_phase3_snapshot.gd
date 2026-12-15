@@ -1,0 +1,73 @@
+extends GdUnitTestSuite
+## Pruebas del guardado de la fase 3 en adelante (HU-55, HU-56, HU-61, HU-40): marcador por
+## empresa rival, hegemonía y propiedades para arrendar. Aparte de test_game_snapshot.gd por el
+## tope de funciones de gdlint.
+
+
+func _snapshot() -> GameSnapshot:
+	var order: Order = Order.new(7, 10, 20, 6)
+	order.pay = BigNumber.from_float(68.0)
+	order.time_limit_s = 25.0
+	var trip: Trip = Trip.new(order, 900.0)
+	trip.pick_up()
+	var shot: GameSnapshot = GameSnapshot.new()
+	shot.money = BigNumber.from_float(1234.5)
+	shot.player_name = "José Ñúñez"
+	shot.level = 4
+	shot.xp = 12.5
+	shot.taxi_node = 76
+	shot.reputation = 55
+	shot.fuel = 3.25
+	shot.trip = trip
+	return shot
+
+
+## Simula escribir y leer el JSON (los enteros vuelven como float).
+func _through_json(data: Dictionary) -> Dictionary:
+	return JSON.parse_string(JSON.stringify(data))
+
+
+func test_rival_company_trips_round_trip() -> void:
+	var shot: GameSnapshot = _snapshot()
+	shot.extra.rival_company_trips = PackedInt32Array([3, 1, 0])
+	var data: Dictionary = _through_json(shot.to_dict(1000.0))
+	var loaded: GameSnapshot = GameSnapshot.from_dict(data, 0.0)
+	assert_array(Array(loaded.extra.rival_company_trips)).contains_exactly([3, 1, 0])
+	data["rival"].erase("companies")
+	assert_int(GameSnapshot.from_dict(data, 0.0).extra.rival_company_trips.size()).is_equal(0)
+	data["rival"]["companies"] = [1, -2]
+	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()
+
+
+func test_hegemony_round_trip_and_old_saves() -> void:
+	var shot: GameSnapshot = _snapshot()
+	var standing: RivalStanding = RivalStanding.new()
+	standing.days_without = 2
+	shot.extra.rival_standings = [standing]
+	shot.extra.city_won = true
+	shot.extra.rival_shops = {"gas": 1}
+	var data: Dictionary = _through_json(shot.to_dict(1000.0))
+	var loaded: GameSnapshot = GameSnapshot.from_dict(data, 0.0)
+	assert_int(loaded.extra.rival_standings[0].days_without).is_equal(2)
+	assert_int(int(loaded.extra.rival_shops["gas"])).is_equal(1)
+	assert_bool(loaded.extra.city_won).is_true()
+	data.erase("hegemony")
+	assert_array(GameSnapshot.from_dict(data, 0.0).extra.rival_standings).is_empty()
+	data["hegemony"] = {"rivals": [{"days_without": "x"}], "elapsed_s": 0, "city_won": false}
+	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()
+
+
+func test_rentals_round_trip_and_old_saves() -> void:
+	var shot: GameSnapshot = _snapshot()
+	var property: RentalProperty = RentalProperty.new(500.0)
+	property.vacant_days = 1
+	shot.extra.rentals = {"loft": property}
+	shot.extra.rentals_elapsed_s = 30.0
+	var data: Dictionary = _through_json(shot.to_dict(1000.0))
+	var loaded: GameSnapshot = GameSnapshot.from_dict(data, 0.0)
+	assert_float(loaded.extra.rentals["loft"].value).is_equal(500.0)
+	assert_float(loaded.extra.rentals_elapsed_s).is_equal(30.0)
+	data.erase("rentals")
+	assert_int(GameSnapshot.from_dict(data, 0.0).extra.rentals.size()).is_equal(0)
+	data["rentals"] = {"owned": {"loft": {"value": -1}}, "elapsed_s": 0}
+	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()

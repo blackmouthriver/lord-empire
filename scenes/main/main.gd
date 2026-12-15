@@ -187,6 +187,7 @@ func _close_panels() -> void:
 		"BusinessPanel",
 		"HeadquartersPanel",
 		"MaintenancePanel",
+		"RentalsPanel",
 	]:
 		var panel: Control = get_node("%" + panel_name)
 		panel.hide()
