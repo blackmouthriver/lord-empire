@@ -5,6 +5,9 @@ extends Node
 ## Cada historia de usuario del MVP le agrega lo suyo.
 
 var money: BigNumber = BigNumber.zero()
+## Nivel y experiencia dentro del nivel. Solo los cambia el gestor Progress.
+var level: int = 1
+var xp: float = 0.0
 ## Nombre del personaje; vacío hasta que el jugador lo elige. Solo lo cambia el gestor Profile.
 var player_name: String = ""
 ## Última intersección donde quedó el taxi. Solo la cambia el gestor Driving.

@@ -32,3 +32,28 @@ NAME_TOO_SHORT,El nombre debe tener al menos %d letras,The name needs at least %
 NAME_TOO_LONG,El nombre puede tener máximo %d caracteres,The name can have at most %d characters
 NAME_INVALID,"Usa solo letras, espacios, guion y apóstrofo","Use only letters, spaces, hyphens and apostrophes"
 WELCOME,"¡A trabajar, %s!","Time to work, %s!"
+STAGE_TITLE_1,Taxista novato,Rookie cab driver
+STAGE_TITLE_2,Taxista de confianza,Trusted cab driver
+STAGE_TITLE_3,Dueño de flotilla,Fleet owner
+STAGE_TITLE_4,Empresario,Entrepreneur
+STAGE_TITLE_5,Magnate,Tycoon
+STAGE_TITLE_6,Lord,Lord
+STAGE_HOME_1,Cuarto alquilado,Rented room
+STAGE_HOME_2,Apartamento pequeño,Small apartment
+STAGE_HOME_3,Apartamento con vista,Apartment with a view
+STAGE_HOME_4,Casa,House
+STAGE_HOME_5,Penthouse,Penthouse
+STAGE_HOME_6,Mansión,Mansion
+STAGE_CAR_1,Taxi alquilado,Rented taxi
+STAGE_CAR_2,Su primer carro,First car of their own
+STAGE_CAR_3,Sedán nuevo,New sedan
+STAGE_CAR_4,Camioneta de lujo,Luxury SUV
+STAGE_CAR_5,Deportivo,Sports car
+STAGE_CAR_6,Colección de clásicos,Classic car collection
+LEVEL_SHORT,Nv %d,Lv %d
+PROFILE,Perfil,Profile
+PROFILE_LEVEL,Nivel %d · %s,Level %d · %s
+PROFILE_HOME,Vivienda: %s,Home: %s
+PROFILE_CAR,Carro: %s,Car: %s
+LEVEL_UP,¡Nivel %d!,Level %d!
+NEW_TITLE,Ahora eres: %s,You are now: %s

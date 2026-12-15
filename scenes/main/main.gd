@@ -21,6 +21,9 @@ func _ready() -> void:
 	_on_reputation_changed(GameState.reputation)
 	EventBus.fuel_changed.connect(_on_fuel_changed)
 	EventBus.player_named.connect(_on_player_named)
+	var level_bar: LevelBar = %LevelBar
+	var profile: ProfilePanel = %ProfilePanel
+	level_bar.profile_requested.connect(profile.open)
 	_on_fuel_changed(GameState.fuel)
 	if OS.is_debug_build():
 		_add_benchmark_button()

@@ -6,14 +6,15 @@ Bitácora del proyecto. Al empezar una sesión se lee "Estado actual"; al termin
 
 - **Fase:** 0, fundación (15 dic 2026 a 3 ene 2027).
 - **Hecho:** repositorio con estructura, CI en verde, backlog del MVP, documentos de memoria, skills de Claude, prueba de rendimiento lista, modelo económico v1 (`docs/balance/modelo-economico.xlsx`) con todas las metas en OK.
-- **En curso:** sprints 1 y 2 terminados (PR 47 a 55) y sus pruebas manuales pasadas en el motorola edge 30 neo, salvo el caso del botón de gasolina sin dinero (PM-06), que falta confirmar. Falta repetir todo en el Moto G22. Sprint 3 en curso (jhonnatan confirmó): la cámara sigue al taxi, en PR.
-- **Siguiente:** sprint 2: HU-03 Aceptar o rechazar, HU-05 Cobrar, HU-06 Gasolina, HU-08 Nombre, HU-16 Ticks. Revisar con la simulación (HU-15) si la distancia de los pedidos al azar (promedio mayor que las 6 cuadras del modelo) necesita un tope. F0-05 y F0-06 siguen pendientes.
+- **En curso:** sprints 1 y 2 terminados (PR 47 a 55) y sus pruebas manuales pasadas en el motorola edge 30 neo, salvo el caso del botón de gasolina sin dinero (PM-06), que falta confirmar. Falta repetir todo en el Moto G22. Sprint 3 en curso: cámara que sigue al taxi (PR 57) y HU-10 Evolución del personaje (en PR).
+- **Siguiente:** resto del sprint 3: HU-13 Guardar y cargar, HU-11 Primer conductor, HU-14 Idiomas, HU-15 Simulación de balance. Revisar con la simulación (HU-15) si la distancia de los pedidos al azar (promedio mayor que las 6 cuadras del modelo) necesita un tope. F0-05 y F0-06 siguen pendientes.
 - **Bloqueos:** ninguno.
 
 ## Bitácora
 
 ### 15 dic 2026 (sprint 3)
 
+- HU-10 Evolución del personaje: `Leveling`, `LevelResult` y `Career` en `core/progress/`, gestor `Progress` (XP por viaje, nivel, etapa), barra de nivel arriba, panel de perfil (nombre, título, vivienda, carro y un avatar que cambia de ropa en la etapa 2) y celebración con confeti al subir de nivel. Valores nuevos propuestos: `career.stage_levels` [1, 5, 15, 30, 50, 80] y `xp.second_look_level` 5.
 - Cámara que sigue al taxi mientras va en camino (`CameraLimits.follow_step`, suave e igual a cualquier FPS); si el jugador arrastra, deja de seguirlo `[camera.follow_pause_after_drag_s]` 3 s. La pantalla de nombre ahora se oculta también cuando el nombre llega por otro camino.
 
 ### 15 dic 2026 (pruebas manuales del sprint 2)
