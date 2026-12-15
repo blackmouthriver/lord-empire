@@ -167,16 +167,22 @@ PROLOGUE_START,¡A trabajar!,Let's go!
 PROFILE_STORY,Ver la historia,Watch the story
 RIVAL,Rival,Rival
 RIVAL_SALGADO,Grupo Salgado,Salgado Group
-RIVAL_INFO,"La empresa de Víctor Salgado se quedó con las mejores rutas. Su estilo: %s. Taxis en la calle: %d.","Víctor Salgado's company took the best routes. His style: %s. Taxis on the street: %d."
+RIVALS_TITLE,Empresas rivales,Rival companies
+RIVALS_INFO,"Víctor Salgado se quedó con las mejores rutas, y otras empresas quieren su parte de la ciudad.","Víctor Salgado took the best routes, and other companies want their share of the city."
+RIVAL_HALCON,Transportes Halcón,Halcón Transport
+RIVAL_VALLE,Taxis del Valle,Valle Taxis
+RIVAL_COMPANY_ROW,%s (%s): %d taxis · %d viajes hoy · %d barrios,%s (%s): %d taxis · %d trips today · %d districts
+RIVAL_COMPANY_SOON,%s: todavía no llega a la ciudad.,%s: not in the city yet.
+RIVAL_STYLE_BALANCED,equilibrado (viajes medianos y largos),balanced (medium and long trips)
 RIVAL_STYLE_AGGRESSIVE,agresivo (toma cualquier viaje),aggressive (takes any trip)
 RIVAL_STYLE_CONSERVATIVE,conservador (solo viajes largos),conservative (long trips only)
 RIVAL_SCORE_TITLE,Viajes de hoy,Trips today
 RIVAL_SCORE_PLAYER,Tú y tus conductores: %d,You and your drivers: %d
-RIVAL_SCORE_RIVAL,Grupo Salgado: %d,Salgado Group: %d
+RIVAL_SCORE_RIVAL,El rival que más lleva (%s): %d,Leading rival (%s): %d
 RIVAL_LEADER_TIED,Van empatados.,It's a tie.
-RIVAL_LEADER_PLAYER,¡Le vas ganando a Salgado!,You're beating Salgado!
-RIVAL_LEADER_RIVAL,Salgado va adelante. ¡Apúrate!,Salgado is ahead. Hurry up!
-RIVAL_TOOK_ORDER,Un taxi de Grupo Salgado va por un pasajero,A Salgado Group taxi is going for a passenger
+RIVAL_LEADER_PLAYER,¡Le vas ganando a todos!,You're beating them all!
+RIVAL_LEADER_RIVAL,%s va adelante. ¡Apúrate!,%s is ahead. Hurry up!
+RIVAL_TOOK_ORDER,Un taxi de %s va por un pasajero,A %s taxi is going for a passenger
 WEATHER_CLOCK,%s · %s,%s · %s
 WEATHER_RAIN,Lluvia,Rain
 WEATHER_RUSH,Hora pico,Rush hour
@@ -197,7 +203,7 @@ CHALLENGE_TRIPS,Completa %d viajes,Complete %d trips
 CHALLENGE_RAIN,Haz %d viajes con lluvia,Make %d trips in the rain
 CHALLENGE_ON_TIME,Llega a tiempo en %d viajes,Arrive on time on %d trips
 CHALLENGE_EARN,Gana $%d en viajes,Earn $%d from trips
-CHALLENGE_BEAT_RIVAL,Sácale %d viajes de ventaja a Salgado,Get %d trips ahead of Salgado
+CHALLENGE_BEAT_RIVAL,Sácale %d viajes de ventaja al rival que más lleva,Get %d trips ahead of the leading rival
 CHALLENGE_DRIVERS,Tus conductores hacen %d viajes,Your drivers make %d trips
 CHALLENGE_PROGRESS,%d / %d,%d / %d
 CHALLENGE_CLAIM,Cobrar %s,Claim %s
@@ -205,8 +211,8 @@ CHALLENGE_CLAIMED,Cobrado,Claimed
 CHALLENGE_DONE,"¡Reto cumplido: %s!","Challenge done: %s!"
 NEWS_RAIN_SOON,"Clima: se viene un aguacero sobre la ciudad. Los taxistas esperan más pedidos.","Weather: a downpour is coming. Cab drivers expect more orders."
 NEWS_RUSH,"Tráfico: empieza la hora pico y las avenidas están llenas.","Traffic: rush hour starts and the avenues are packed."
-NEWS_PLAYER_AHEAD,"Hoy {name} le gana a Grupo Salgado en número de viajes.","Today {name} beats Salgado Group in number of trips."
-NEWS_RIVAL_AHEAD,"Grupo Salgado presume que hoy domina las calles.","Salgado Group brags that it rules the streets today."
+NEWS_PLAYER_AHEAD,"Hoy {name} le gana a todas las empresas rivales en número de viajes.","Today {name} beats every rival company in number of trips."
+NEWS_RIVAL_AHEAD,"%s presume que hoy domina las calles.","%s brags that it rules the streets today."
 NEWS_NEW_TITLE,"Gente de la ciudad: {name} ya es %s.","City people: {name} is now %s."
 NEWS_OWN_TAXI,"{name} compró su propio taxi. ¿El inicio de una empresa?","{name} bought their own cab. The start of a company?"
 NEWS_FLEET_CAR,"La flotilla de {name} ya tiene %d carros.","{name}'s fleet now has %d cars."
@@ -291,11 +297,12 @@ DISTRICT_DOCTORES,Doctores,Doctores
 DISTRICT_CENTRO,Centro,Downtown
 ORDER_CORNER_DISTRICT,%s (%s),%s (%s)
 NEWS_ZONE_WON,{name} ahora domina %s,{name} now rules %s
-NEWS_ZONE_LOST,Grupo Salgado le quitó %s a {name},Grupo Salgado took %s from {name}
+NEWS_ZONE_LOST,%s le quitó %s a {name},%s took %s from {name}
+NEWS_ZONE_FADED,{name} perdió el control de %s,{name} lost control of %s
 ZONES_TITLE,Barrios,Areas
 ZONES_HINT,Quien hace más viajes en los últimos %d días domina el barrio. Cada barrio tuyo deja $%d por minuto.,Whoever makes the most trips in the last %d days rules the area. Each of your areas pays $%d per minute.
 ZONE_MINE,Tuyo · %d contra %d,Yours · %d vs %d
-ZONE_RIVAL,De Salgado · %d contra %d · te faltan %d,Salgado's · %d vs %d · you need %d
+ZONE_RIVAL,De %s · %d contra %d · te faltan %d,%s's · %d vs %d · you need %d
 ZONE_FREE,Libre · %d contra %d · te faltan %d,Free · %d vs %d · you need %d
 ZONES_PAID,Tus barrios dejaron $%d,Your areas paid $%d
 SHOW_ON_MAP,Ver en el mapa,Show on map

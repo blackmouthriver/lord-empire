@@ -14,7 +14,8 @@ const BUTTON_HEIGHT: float = 72.0
 const SWATCH_SIZE: Vector2 = Vector2(28.0, 28.0)
 const MARGIN: int = 24
 const MINE_COLOR: Color = Color(0.5, 1.0, 0.55)
-const RIVAL_COLOR: Color = Color(1.0, 0.55, 0.5)
+## Cuánto se aclara el color de la empresa rival para el texto.
+const RIVAL_TINT: float = 0.45
 const FREE_COLOR: Color = Color(0.85, 0.85, 0.9)
 
 var _rows: VBoxContainer
@@ -81,15 +82,18 @@ func _row(district: District, index: int, board: ZoneBoard) -> HBoxContainer:
 	var theirs: int = board.rival_trips(index)
 	var text: String = tr(district.name_key) + "  ·  "
 	var color: Color = FREE_COLOR
-	match board.owner(index):
-		ZoneBoard.Owner.PLAYER:
-			text += tr("ZONE_MINE") % [mine, theirs]
-			color = MINE_COLOR
-		ZoneBoard.Owner.RIVAL:
-			text += tr("ZONE_RIVAL") % [mine, theirs, board.trips_to_win(index)]
-			color = RIVAL_COLOR
-		_:
-			text += tr("ZONE_FREE") % [mine, theirs, board.trips_to_win(index)]
+	var owner: int = board.owner(index)
+	var rival: RivalCompany = Rivals.company(ZoneBoard.rival_of(owner))
+	if owner == ZoneBoard.Owner.PLAYER:
+		text += tr("ZONE_MINE") % [mine, theirs]
+		color = MINE_COLOR
+	elif rival != null:
+		# Cada empresa rival (HU-55) con su nombre y su color, aclarado para que se lea.
+		var who: String = tr(rival.name_key)
+		text += tr("ZONE_RIVAL") % [who, mine, theirs, board.trips_to_win(index)]
+		color = rival.color.lerp(Color.WHITE, RIVAL_TINT)
+	else:
+		text += tr("ZONE_FREE") % [mine, theirs, board.trips_to_win(index)]
 	var label: Label = _label(text, TEXT_SIZE, color)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	label.autowrap_mode = TextServer.AUTOWRAP_OFF

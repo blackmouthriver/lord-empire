@@ -146,9 +146,10 @@ signal order_taken(order: Order, company: String, contested: bool)
 ## El jugador llegó a recoger y otra empresa ya se había llevado al pasajero (HU-47).
 @warning_ignore("unused_signal")
 signal race_lost(order: Order)
-## Un taxi del rival va por un pedido del tablero (HU-23; desde HU-47 solo lo marca).
+## Un taxi rival va por un pedido del tablero (HU-23; desde HU-47 solo lo marca). company es
+## el índice de la empresa rival (HU-55).
 @warning_ignore("unused_signal")
-signal rival_took_order(order: Order)
+signal rival_took_order(order: Order, company: int)
 ## Cambió el marcador del día entre la empresa del jugador y el rival.
 @warning_ignore("unused_signal")
 signal rival_score_changed(player_trips: int, rival_trips: int)
@@ -218,9 +219,10 @@ signal price_war_started(seconds: float)
 ## Se pidió mostrar u ocultar los barrios pintados en el mapa (HU-34). Solo es vista.
 @warning_ignore("unused_signal")
 signal districts_view_toggled(visible: bool)
-## Un taxi del rival dejó a su pasajero en ese punto del mapa (HU-35).
+## Un taxi rival dejó a su pasajero en ese punto del mapa (HU-35); company es el índice de su
+## empresa (HU-55).
 @warning_ignore("unused_signal")
-signal rival_delivered(world_position: Vector2)
+signal rival_delivered(world_position: Vector2, company: int)
 ## Un barrio cambió de dueño (HU-35): owner y previous son ZoneBoard.Owner.
 @warning_ignore("unused_signal")
 signal zone_owner_changed(district: int, owner: int, previous: int)

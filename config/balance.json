@@ -404,18 +404,54 @@
     "max_loss_fraction": 0.3
   },
   "rival": {
-    "company_key": "RIVAL_SALGADO",
-    "personality": "aggressive",
-    "base_node": 53,
-    "taxis_by_stage": [
-      1,
-      1,
-      2,
-      2,
-      3,
-      3
-    ],
     "min_order_age_s": 8,
+    "companies": [
+      {
+        "id": "salgado",
+        "name_key": "RIVAL_SALGADO",
+        "color": "#8c33bf",
+        "base_node": 53,
+        "personality": "aggressive",
+        "taxis_by_stage": [
+          1,
+          1,
+          2,
+          2,
+          3,
+          3
+        ]
+      },
+      {
+        "id": "halcon",
+        "name_key": "RIVAL_HALCON",
+        "color": "#e08a1e",
+        "base_node": 118,
+        "personality": "conservative",
+        "taxis_by_stage": [
+          0,
+          1,
+          1,
+          2,
+          2,
+          3
+        ]
+      },
+      {
+        "id": "valle",
+        "name_key": "RIVAL_VALLE",
+        "color": "#2a9d8f",
+        "base_node": 79,
+        "personality": "balanced",
+        "taxis_by_stage": [
+          0,
+          0,
+          1,
+          2,
+          2,
+          3
+        ]
+      }
+    ],
     "personalities": {
       "aggressive": {
         "decision_s": 3,
@@ -426,6 +462,11 @@
         "decision_s": 6,
         "efficiency": 0.6,
         "min_distance": 6
+      },
+      "balanced": {
+        "decision_s": 4.5,
+        "efficiency": 0.55,
+        "min_distance": 3
       }
     }
   },

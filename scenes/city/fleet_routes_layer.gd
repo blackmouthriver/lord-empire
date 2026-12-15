@@ -24,8 +24,9 @@ func _process(_delta: float) -> void:
 func _draw() -> void:
 	for driver: FleetDriver in GameState.drivers:
 		_draw_job(driver.agent, driver.walker, DriverTaxiView.BODY_COLOR)
-	for taxi: RivalTaxi in GameState.rival_taxis:
-		_draw_job(taxi.agent, taxi.walker, RivalTaxiView.RIVAL_COLOR)
+	for index: int in GameState.rival_taxis.size():
+		var taxi: RivalTaxi = GameState.rival_taxis[index]
+		_draw_job(taxi.agent, taxi.walker, Rivals.taxi_color(index))
 
 
 func _draw_job(agent: DriverAgent, walker: RouteWalker, color: Color) -> void:

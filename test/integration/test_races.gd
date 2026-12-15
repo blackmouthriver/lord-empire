@@ -65,7 +65,7 @@ func test_rival_first_to_pickup_wins_and_player_loses_without_penalty() -> void:
 	assert_bool(Trips.has_active_trip()).is_false()
 	assert_int(_lost.size()).is_equal(1)
 	assert_int(GameState.reputation).is_equal(reputation)
-	assert_array(_taken).contains_exactly(["rival:true"])
+	assert_array(_taken).contains_exactly([Rivals.COMPANY + ":true"])
 
 
 func test_player_first_to_pickup_takes_the_passenger() -> void:

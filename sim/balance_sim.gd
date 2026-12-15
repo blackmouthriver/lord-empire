@@ -44,8 +44,10 @@ var _home_debt: float = 0.0
 ## Nivel y experiencia del bot, para saber cuántos taxis tiene el rival.
 var _level: int = 1
 var _xp: float = 0.0
-var _rival_personality: RivalPersonality = null
+var _rival_companies: Array[RivalCompany] = []
+## Taxis rivales y la empresa (índice) de cada uno.
 var _rivals: Array[DriverAgent] = []
+var _rival_owner: Array[int] = []
 ## Clima (HU-24): avanza con el juego activo y cambia calles y pedidos como en el juego.
 var _weather_rules: WeatherRules = null
 var _weather: WeatherState = null
@@ -80,7 +82,7 @@ func _init(config: Dictionary, graph: CityGraph, start_node: int, stations: Arra
 	_player.charge_fuel_per_trip = false
 	_player.accept_filter = _has_fuel_for
 	_player.delivered.connect(func(_net: float) -> void: _on_player_delivered())
-	_rival_personality = _load_rival_personality()
+	_rival_companies = RivalCompany.list_from(_config.get("rival", {}))
 	_weather_rules = WeatherRules.from_dict(config.get("weather", {}))
 	_game_time = _value("weather", "start_hour") / WeatherRules.HOURS_PER_DAY * _day_s()
 	_update_weather()
@@ -290,41 +292,33 @@ func _refuel() -> void:
 	report.refuels += 1
 
 
-## Taxis del rival según la etapa del bot; cada uno toma pedidos con su personalidad.
+## Taxis de cada empresa rival según la etapa del bot; cada uno toma pedidos con la
+## personalidad de su empresa (HU-55).
 func _advance_rivals(seconds: float) -> void:
-	if _rival_personality == null:
-		return
-	var rival: Dictionary = _config.get("rival", {})
 	var career: Dictionary = _config.get("career", {})
 	var stage: int = Career.stage_for(_level, _int_array(career.get("stage_levels", [])))
-	var wanted: int = RivalRules.taxis_for_stage(stage, _int_array(rival.get("taxis_by_stage", [])))
-	while _rivals.size() < wanted:
-		_rivals.append(_new_rival(int(rival.get("base_node", _start_node))))
+	for index: int in _rival_companies.size():
+		var company: RivalCompany = _rival_companies[index]
+		while _rival_owner.count(index) < company.taxis_for_stage(stage):
+			_rivals.append(_new_rival(company))
+			_rival_owner.append(index)
 	report.max_rival_taxis = maxi(report.max_rival_taxis, _rivals.size())
 	for agent: DriverAgent in _rivals:
 		agent.advance(seconds, _board, _graph)
 
 
-func _new_rival(base_node: int) -> DriverAgent:
+func _new_rival(company: RivalCompany) -> DriverAgent:
 	var fuel_cost: float = _value("fuel", "per_unit") * _value("fuel", "price_per_liter")
-	var settings: Dictionary = _rival_personality.agent_settings(
+	var settings: Dictionary = company.personality.agent_settings(
 		_value("taxi", "seconds_per_unit"), fuel_cost
 	)
-	var agent: DriverAgent = DriverAgent.new(base_node, settings)
+	var agent: DriverAgent = DriverAgent.new(company.base_node, settings)
 	agent.router = _routes.find
 	var min_age: float = _value("rival", "min_order_age_s")
 	agent.order_filter = func(order: Order) -> bool:
-		return _rival_personality.wants(order, _now, min_age)
+		return company.personality.wants(order, _now, min_age)
 	agent.delivered.connect(func(_net: float) -> void: report.rival_trips += 1)
 	return agent
-
-
-func _load_rival_personality() -> RivalPersonality:
-	var rival: Dictionary = _config.get("rival", {})
-	var all: Dictionary = rival.get("personalities", {})
-	var id: String = rival.get("personality", "")
-	var data: Variant = all.get(id)
-	return RivalPersonality.from_dict(id, data) if data is Dictionary else null
 
 
 static func _int_array(values: Array) -> Array[int]:

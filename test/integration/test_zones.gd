@@ -35,11 +35,20 @@ func test_player_trip_wins_the_district_and_makes_news() -> void:
 
 func test_rival_takes_a_district_with_more_trips() -> void:
 	EventBus.driver_delivered.emit(BigNumber.from_float(10.0), _at(Vector2i(8, 15)))
-	EventBus.rival_delivered.emit(_at(Vector2i(7, 14)))
-	EventBus.rival_delivered.emit(_at(Vector2i(6, 12)))
+	EventBus.rival_delivered.emit(_at(Vector2i(7, 14)), 0)
+	EventBus.rival_delivered.emit(_at(Vector2i(6, 12)), 0)
 	var centro: int = _index("centro")
 	assert_int(Zones.board().owner(centro)).is_equal(ZoneBoard.Owner.RIVAL)
 	assert_int(Zones.board().trips_to_win(centro)).is_equal(2)
+
+
+func test_each_rival_company_counts_on_its_own() -> void:
+	EventBus.rival_delivered.emit(_at(Vector2i(0, 0)), 1)
+	EventBus.rival_delivered.emit(_at(Vector2i(1, 1)), 1)
+	EventBus.rival_delivered.emit(_at(Vector2i(1, 0)), 2)
+	var polanco: int = _index("polanco")
+	assert_int(Zones.board().owner(polanco)).is_equal(ZoneBoard.rival_owner(1))
+	assert_int(Zones.board().rival_trips(polanco, 2)).is_equal(1)
 
 
 func test_owned_districts_pay_every_minute() -> void:

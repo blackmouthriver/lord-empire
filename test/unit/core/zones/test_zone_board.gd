@@ -72,3 +72,57 @@ func test_bad_save_starts_over() -> void:
 	data["slot"] = 5
 	assert_bool(copy.restore(data)).is_false()
 	assert_bool(copy.restore({})).is_false()
+
+
+func test_several_rivals_compete() -> void:
+	var board: ZoneBoard = ZoneBoard.new(2, 100.0, 2, 3)
+	board.add_rival(0, 1)
+	assert_int(board.owner(0)).is_equal(ZoneBoard.rival_owner(1))
+	board.add_rival(0, 2)
+	# Empate entre dos rivales: se queda el primero que lo tenía.
+	assert_int(board.owner(0)).is_equal(ZoneBoard.rival_owner(1))
+	board.add_rival(0, 2)
+	assert_int(board.owner(0)).is_equal(ZoneBoard.rival_owner(2))
+	assert_int(board.rival_trips(0)).is_equal(2)
+	assert_int(board.rival_trips(0, 1)).is_equal(1)
+	assert_int(board.rival_trips(0, 9)).is_equal(0)
+	assert_int(board.trips_to_win(0)).is_equal(3)
+	assert_int(board.count_of(ZoneBoard.rival_owner(2))).is_equal(1)
+	assert_bool(board.add_rival(1, 5)).is_false()
+
+
+func test_rival_owner_and_back() -> void:
+	assert_int(ZoneBoard.rival_owner(0)).is_equal(ZoneBoard.Owner.RIVAL)
+	assert_int(ZoneBoard.rival_of(ZoneBoard.rival_owner(2))).is_equal(2)
+	assert_int(ZoneBoard.rival_of(ZoneBoard.Owner.PLAYER)).is_equal(-1)
+	assert_int(ZoneBoard.rival_of(ZoneBoard.Owner.NONE)).is_equal(-1)
+
+
+func test_transfer_gives_the_rival_to_the_player() -> void:
+	var board: ZoneBoard = ZoneBoard.new(2, 100.0, 2, 2)
+	board.add_rival(0, 1)
+	board.add_rival(0, 1)
+	board.add_rival(1, 0)
+	board.transfer_rival(1)
+	assert_int(board.owner(0)).is_equal(ZoneBoard.Owner.PLAYER)
+	assert_int(board.player_trips(0)).is_equal(2)
+	assert_int(board.rival_trips(0, 1)).is_equal(0)
+	assert_int(board.owner(1)).is_equal(ZoneBoard.Owner.RIVAL)
+	board.transfer_rival(7)
+	assert_int(board.player_count()).is_equal(1)
+
+
+func test_more_rivals_are_saved_and_old_saves_load() -> void:
+	var board: ZoneBoard = ZoneBoard.new(3, 100.0, 2, 3)
+	board.add_rival(1, 2)
+	var data: Dictionary = board.to_dict()
+	var copy: ZoneBoard = ZoneBoard.new(3, 100.0, 2, 3)
+	assert_bool(copy.restore(data)).is_true()
+	assert_int(copy.owner(1)).is_equal(ZoneBoard.rival_owner(2))
+	assert_int(copy.rival_trips(1, 2)).is_equal(1)
+	data.erase("more_rivals")
+	data["owners"] = [0, 2, 0]
+	assert_bool(copy.restore(data)).is_true()
+	assert_int(copy.rival_trips(1, 2)).is_equal(0)
+	data["owners"] = [0, 9, 0]
+	assert_bool(copy.restore(data)).is_false()

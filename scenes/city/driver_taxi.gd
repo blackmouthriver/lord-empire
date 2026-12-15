@@ -3,7 +3,7 @@ extends Node2D
 ## Taxis de los conductores contratados (HU-22): se dibujan igual que el del jugador pero de
 ## otro color, y siguen las posiciones que calcula el gestor Fleet. Arte de relleno.
 ##
-## RivalTaxiView usa el mismo dibujo con los taxis del rival.
+## RivalTaxiView usa el mismo dibujo con los taxis rivales, cada uno del color de su empresa.
 
 const BODY_COLOR: Color = Color(0.2, 0.75, 0.95)
 ## Distancia mínima para cambiar hacia dónde mira (evita temblores cuando está quieto).
@@ -44,8 +44,8 @@ func _position_of(index: int) -> Vector2:
 	return Fleet.driver_position(index)
 
 
-## Color de la carrocería.
-func _body_color() -> Color:
+## Color de la carrocería del taxi index.
+func _body_color(_index: int) -> Color:
 	return BODY_COLOR
 
 
@@ -61,14 +61,14 @@ func _sync() -> void:
 func _draw() -> void:
 	for index: int in _positions.size():
 		draw_set_transform(_positions[index], _angles[index])
-		_draw_taxi()
+		_draw_taxi(_body_color(index))
 	draw_set_transform(Vector2.ZERO)
 
 
-func _draw_taxi() -> void:
+func _draw_taxi(body_color: Color) -> void:
 	var body: Vector2 = TaxiView.BODY_SIZE
 	var front: Vector2 = TaxiView.FRONT_SIZE
-	draw_rect(Rect2(-body / 2.0, body), _body_color())
+	draw_rect(Rect2(-body / 2.0, body), body_color)
 	draw_rect(Rect2(Vector2(-front.x / 2.0, -body.y / 2.0), front), TaxiView.FRONT_COLOR)
 	draw_rect(Rect2(-TaxiView.ROOF_SIZE / 2.0, TaxiView.ROOF_SIZE), TaxiView.ROOF_COLOR)
 	draw_rect(Rect2(-TaxiView.SIGN_SIZE / 2.0, TaxiView.SIGN_SIZE), TaxiView.SIGN_COLOR)

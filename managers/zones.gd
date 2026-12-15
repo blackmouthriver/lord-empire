@@ -1,6 +1,6 @@
 extends Node
 ## Gestor del dominio por zonas (HU-35): cuenta los viajes del jugador, sus conductores y el
-## rival en el barrio donde terminan, decide quién controla cada barrio y paga el ingreso
+## las empresas rivales (HU-55) en el barrio donde terminan, decide quién controla cada barrio y paga el ingreso
 ## pasivo de los barrios propios.
 ##
 ## Flujo: trip_completed / driver_delivered / rival_delivered / sim_ticked -> Zones ->
@@ -22,7 +22,7 @@ func _ready() -> void:
 ## Partida nueva: nadie controla ningún barrio.
 func start() -> void:
 	GameState.zone_board = ZoneBoard.new(
-		World.district_map.size(), Housing.day_seconds(), _window_days()
+		World.district_map.size(), Housing.day_seconds(), _window_days(), Rivals.company_count()
 	)
 	GameState.zone_pending_s = 0.0
 
@@ -73,20 +73,23 @@ func advance(seconds: float) -> void:
 
 
 func _on_player_trip(node_id: int) -> void:
-	_count(node_id, true)
+	_count(node_id, -1)
 
 
-func _on_rival_trip(at: Vector2) -> void:
-	_count(_node_at(at), false)
+func _on_rival_trip(at: Vector2, company: int) -> void:
+	_count(_node_at(at), company)
 
 
-func _count(node_id: int, player: bool) -> void:
+## Suma un viaje en el barrio de node_id: del jugador si rival es -1, si no de esa empresa.
+func _count(node_id: int, rival: int) -> void:
 	var district: int = _district_of(node_id)
 	if district == DistrictMap.NO_DISTRICT:
 		return
 	var board_now: ZoneBoard = GameState.zone_board
-	var previous: ZoneBoard.Owner = board_now.owner(district)
-	var changed: bool = board_now.add_player(district) if player else board_now.add_rival(district)
+	var previous: int = board_now.owner(district)
+	var changed: bool = (
+		board_now.add_player(district) if rival < 0 else board_now.add_rival(district, rival)
+	)
 	if changed:
 		EventBus.zone_owner_changed.emit(district, board_now.owner(district), previous)
 
