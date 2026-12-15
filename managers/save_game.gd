@@ -107,6 +107,9 @@ func snapshot() -> GameSnapshot:
 	shot.has_hired_before = GameState.has_hired_before
 	shot.wear = GameState.wear
 	shot.broken = GameState.broken
+	shot.car_id = GameState.car_id
+	shot.car_owned = GameState.car_owned
+	shot.rent_debt = GameState.rent_debt
 	var contract: DriverContract = GameState.driver_contract
 	shot.driver_hired = contract != null
 	if contract != null:
@@ -122,8 +125,8 @@ func snapshot() -> GameSnapshot:
 func apply(shot: GameSnapshot) -> void:
 	Driving.place_taxi(shot.taxi_node)
 	Progress.restore(shot.level, shot.xp)
+	Garage.restore(shot.car_id, shot.car_owned, shot.rent_debt, shot.wear, shot.broken)
 	Economy.restore(shot.money, shot.fuel, shot.stranded, shot.last_free_tow_at)
-	Garage.restore(shot.wear, shot.broken)
 	Trips.restore(shot.trip, shot.reputation)
 	Fleet.restore(shot.has_second_car, shot.has_hired_before, _contract_of(shot), shot.driver_node)
 	Profile.restore_name(shot.player_name)
@@ -140,11 +143,17 @@ func _contract_of(shot: GameSnapshot) -> DriverContract:
 	return contract
 
 
+## El tanque más grande de la agencia: el guardado no puede tener más gasolina que eso.
+func _largest_tank() -> float:
+	var largest: float = 0.0
+	for spec: CarSpec in Garage.catalog().cars():
+		largest = maxf(largest, spec.tank_liters)
+	return largest
+
+
 ## Límites de cordura según la configuración y el mapa.
 func limits() -> SaveLimits:
-	var result: SaveLimits = SaveLimits.new(
-		World.city_graph, Config.get_float("fuel", "tank_liters")
-	)
+	var result: SaveLimits = SaveLimits.new(World.city_graph, _largest_tank())
 	result.reputation_min = int(Config.get_float("reputation", "min"))
 	result.reputation_max = int(Config.get_float("reputation", "max"))
 	result.name_min_length = Profile.min_length()

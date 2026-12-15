@@ -1,4 +1,4 @@
-[gd_scene load_steps=14 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://scenes/main/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/city/city.tscn" id="2_city"]
@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" path="res://scenes/hud/settings_panel.tscn" id="11_settings"]
 [ext_resource type="PackedScene" path="res://scenes/hud/offline_panel.tscn" id="12_offline"]
 [ext_resource type="PackedScene" path="res://scenes/hud/car_panel.tscn" id="13_car"]
+[ext_resource type="PackedScene" path="res://scenes/hud/rental_panel.tscn" id="14_rental"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
@@ -100,6 +101,9 @@ unique_name_in_owner = true
 [node name="OfflinePanel" parent="Hud" instance=ExtResource("12_offline")]
 
 [node name="LevelUp" parent="Hud" instance=ExtResource("8_levelup")]
+
+[node name="RentalPanel" parent="Hud" instance=ExtResource("14_rental")]
+unique_name_in_owner = true
 
 [node name="NameScreen" parent="Hud" instance=ExtResource("5_name")]
 

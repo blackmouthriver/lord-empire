@@ -120,9 +120,14 @@ func test_car_wear_round_trip() -> void:
 	var shot: GameSnapshot = _snapshot()
 	shot.wear = 0.74
 	shot.broken = true
+	shot.car_id = "sedan"
+	shot.rent_debt = 12.5
 	var loaded: GameSnapshot = GameSnapshot.from_dict(_through_json(shot.to_dict(1000.0)), 0.0)
 	assert_float(loaded.wear).is_equal(0.74)
 	assert_bool(loaded.broken).is_true()
+	assert_str(loaded.car_id).is_equal("sedan")
+	assert_bool(loaded.car_owned).is_false()
+	assert_float(loaded.rent_debt).is_equal(12.5)
 
 
 func test_bad_car_gives_null() -> void:

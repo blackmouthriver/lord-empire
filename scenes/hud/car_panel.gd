@@ -1,10 +1,13 @@
 class_name CarPanel
 extends PanelContainer
-## Panel del taxi: desgaste y reparación (HU-07). Si el taxi se averió, ofrece repararlo o, sin
-## dinero, la reparación de emergencia. Solo envía comandos al gestor Garage.
+## Panel del taxi: modelo y renta (HU-18), desgaste y reparación (HU-07). Si el taxi se averió,
+## ofrece repararlo o, sin dinero, la reparación de emergencia. Solo envía comandos a Garage.
+
+signal agency_requested
 
 const PERCENT: float = 100.0
 
+@onready var _info: Label = %CarInfo
 @onready var _status: Label = %CarStatus
 @onready var _detail: Label = %CarDetail
 @onready var _action: Button = %CarAction
@@ -16,6 +19,8 @@ func _ready() -> void:
 	%CarClose.text = tr("CLOSE")
 	%CarClose.pressed.connect(hide)
 	_action.pressed.connect(_on_action_pressed)
+	%CarAgency.text = tr("CAR_AGENCY")
+	%CarAgency.pressed.connect(func() -> void: agency_requested.emit())
 	EventBus.money_changed.connect(func(_total: BigNumber) -> void: _refresh_if_open())
 	EventBus.wear_changed.connect(func(_wear: float) -> void: _refresh_if_open())
 
@@ -32,6 +37,13 @@ func _refresh_if_open() -> void:
 
 
 func _refresh() -> void:
+	var spec: CarSpec = Garage.current_spec()
+	var rent: String = BigNumber.from_float(spec.rent_per_minute).to_short_string()
+	_info.text = tr("CAR_INFO") % [tr(spec.name_key), rent]
+	if GameState.rent_debt > 0.0:
+		_info.text += (
+			"\n" + tr("CAR_DEBT") % BigNumber.from_float(GameState.rent_debt).to_short_string()
+		)
 	var percent: int = roundi(GameState.wear * PERCENT)
 	_status.text = tr("WEAR_BROKEN_TITLE") if GameState.broken else tr("WEAR_LEVEL") % percent
 	if GameState.broken:
