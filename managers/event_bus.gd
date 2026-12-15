@@ -181,3 +181,7 @@ signal duel_picked_up
 ## Terminó el duelo: won dice si ganó; chapter_index es el capítulo que cerró.
 @warning_ignore("unused_signal")
 signal duel_finished(won: bool, chapter_index: int)
+
+## Se compró el nivel level de la mejora de empresa track_id (HU-31).
+@warning_ignore("unused_signal")
+signal company_upgraded(track_id: String, level: int)

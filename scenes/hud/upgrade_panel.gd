@@ -1,7 +1,7 @@
 class_name UpgradePanel
 extends PanelContainer
-## Panel de mejoras del taxi propio (HU-20): cada rama con su nivel, lo que cambia y el botón
-## para mejorar. Solo envía comandos a Garage.
+## Panel de mejoras (del taxi propio en HU-20, de la empresa en HU-31): cada rama con su nivel,
+## lo que cambia y el botón para mejorar. Solo envía comandos al gestor que vende (UpgradeShop).
 
 const PERCENT: float = 100.0
 const NAME_FONT_SIZE: int = 30
@@ -9,21 +9,37 @@ const EFFECT_FONT_SIZE: int = 24
 const EFFECT_COLOR: Color = Color(0.75, 0.78, 0.85)
 const BUTTON_SIZE: Vector2 = Vector2(0, 80)
 const BUTTON_FONT_SIZE: int = 26
+## Texto del efecto de cada tipo de rama (el tanque va aparte: muestra litros).
+const EFFECT_KEYS: Dictionary[UpgradeTrack.Stat, String] = {
+	UpgradeTrack.Stat.SPEED: "UPGRADE_EFFECT_SPEED",
+	UpgradeTrack.Stat.FUEL: "UPGRADE_EFFECT_FUEL",
+	UpgradeTrack.Stat.WEAR: "UPGRADE_EFFECT_WEAR",
+	UpgradeTrack.Stat.DISPATCH: "UPGRADE_EFFECT_DISPATCH",
+	UpgradeTrack.Stat.DRIVER_SPEED: "UPGRADE_EFFECT_DRIVER_SPEED",
+	UpgradeTrack.Stat.SALARY: "UPGRADE_EFFECT_SALARY",
+}
 
 var _buttons: Dictionary[String, Button] = {}
+var _shop: UpgradeShop = null
 
 
 func _ready() -> void:
 	hide()
-	%UpgradeTitle.text = tr("UPGRADE_TITLE")
-	%UpgradeHint.text = tr("UPGRADE_HINT")
 	%UpgradeClose.text = tr("CLOSE")
 	%UpgradeClose.pressed.connect(hide)
 	EventBus.money_changed.connect(func(_total: BigNumber) -> void: _refresh_buttons_if_open())
 
 
-## Abre el panel con los datos actuales.
+## Abre las mejoras del taxi propio.
 func open() -> void:
+	open_for(Workshop, "UPGRADE_TITLE", "UPGRADE_HINT")
+
+
+## Abre las mejoras de shop con el título y la ayuda de esas claves de texto.
+func open_for(shop: UpgradeShop, title_key: String, hint_key: String) -> void:
+	_shop = shop
+	%UpgradeTitle.text = tr(title_key)
+	%UpgradeHint.text = tr(hint_key)
 	_rebuild()
 	show()
 
@@ -38,14 +54,14 @@ func _rebuild() -> void:
 	for child: Node in list.get_children():
 		child.queue_free()
 	_buttons.clear()
-	for track: UpgradeTrack in Workshop.tree().tracks():
+	for track: UpgradeTrack in _shop.tree().tracks():
 		list.add_child(_new_row(track))
 	_refresh_buttons()
 
 
 func _new_row(track: UpgradeTrack) -> VBoxContainer:
 	var row: VBoxContainer = VBoxContainer.new()
-	var level: int = Workshop.upgrade_level(track.id)
+	var level: int = _shop.upgrade_level(track.id)
 	row.add_child(
 		_label(tr("UPGRADE_LEVEL") % [tr(track.name_key), level, track.max_level], NAME_FONT_SIZE)
 	)
@@ -73,21 +89,16 @@ func _label(text: String, font_size: int) -> Label:
 
 
 func _effect_text(track: UpgradeTrack, level: int) -> String:
-	var percent: int = roundi(track.step * level * PERCENT)
-	match track.stat:
-		UpgradeTrack.Stat.SPEED:
-			return tr("UPGRADE_EFFECT_SPEED") % percent
-		UpgradeTrack.Stat.TANK:
-			return tr("UPGRADE_EFFECT_TANK") % (track.step * level)
-		UpgradeTrack.Stat.FUEL:
-			return tr("UPGRADE_EFFECT_FUEL") % percent
-	return tr("UPGRADE_EFFECT_WEAR") % percent
+	if track.stat == UpgradeTrack.Stat.TANK:
+		return tr("UPGRADE_EFFECT_TANK") % (track.step * level)
+	var key: String = EFFECT_KEYS.get(track.stat, "UPGRADE_EFFECT_WEAR")
+	return tr(key) % roundi(track.step * level * PERCENT)
 
 
 func _refresh_buttons() -> void:
 	for track_id: String in _buttons:
 		var button: Button = _buttons[track_id]
-		var check: UpgradeTree.Check = Workshop.check_upgrade(track_id)
+		var check: UpgradeTree.Check = _shop.check_upgrade(track_id)
 		button.disabled = check != UpgradeTree.Check.OK
 		button.text = _button_text(track_id, check)
 
@@ -96,12 +107,12 @@ func _button_text(track_id: String, check: UpgradeTree.Check) -> String:
 	if check == UpgradeTree.Check.MAXED:
 		return tr("UPGRADE_MAXED")
 	if check == UpgradeTree.Check.LOCKED:
-		var required: UpgradeTrack = Workshop.tree().find(Workshop.tree().find(track_id).requires)
+		var required: UpgradeTrack = _shop.tree().find(_shop.tree().find(track_id).requires)
 		if required != null:
 			return tr("UPGRADE_LOCKED") % tr(required.name_key)
-	return tr("UPGRADE_BUY") % Workshop.upgrade_cost(track_id).to_short_string()
+	return tr("UPGRADE_BUY") % _shop.upgrade_cost(track_id).to_short_string()
 
 
 func _on_upgrade_pressed(track_id: String) -> void:
-	if Workshop.buy_upgrade(track_id):
+	if _shop.buy_upgrade(track_id):
 		_rebuild()

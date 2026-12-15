@@ -98,7 +98,7 @@ func fire_driver(index: int) -> bool:
 
 ## Salario por hora de juego de cada conductor.
 func salary_per_hour() -> float:
-	return Config.get_float("driver", "salary_per_hour")
+	return Config.get_float("driver", "salary_per_hour") * Company.salary_factor()
 
 
 ## true si el conductor index tiene salario sin pagar.
@@ -161,6 +161,14 @@ func work_offline(start_time: float, seconds: float, step_s: float, board: Order
 	for driver: FleetDriver in GameState.drivers:
 		driver.walker = null
 		driver.rest_position = _node_position(driver.agent.node)
+
+
+## Lleva las mejoras de la empresa (HU-31) a los conductores que ya trabajan: velocidad y
+## salario.
+func apply_company() -> void:
+	for driver: FleetDriver in GameState.drivers:
+		driver.agent.seconds_per_unit = _seconds_per_unit()
+		driver.contract.salary_per_hour = salary_per_hour()
 
 
 ## Conductores para guardar (lo usa SaveGame).
@@ -248,7 +256,7 @@ func _fuel_cost_per_block() -> float:
 
 
 func _seconds_per_unit() -> float:
-	return Config.get_float("taxi", "seconds_per_unit")
+	return Config.get_float("taxi", "seconds_per_unit") / (1.0 + Company.driver_speed_bonus())
 
 
 func _node_position(node_id: int) -> Vector2:

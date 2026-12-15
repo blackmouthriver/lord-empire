@@ -1,8 +1,8 @@
 class_name ProgressionSnapshot
 extends RefCounted
 ## Parte del guardado que agrega la fase 2 en adelante: marcador del rival (HU-23), tiempo de
-## juego (HU-24), recompensa diaria y lingotes (HU-25), retos (HU-26), pasajeros (HU-28) y
-## capítulos (HU-29).
+## juego (HU-24), recompensa diaria y lingotes (HU-25), retos (HU-26), pasajeros (HU-28),
+## capítulos (HU-29) y mejoras de la empresa (HU-31).
 ## GameSnapshot la escribe y la lee dentro del mismo diccionario.
 
 ## Marcador del día contra el rival: segundos del día y viajes de cada empresa.
@@ -25,6 +25,8 @@ var trips_since_special: int = 0
 var chapter_index: int = 0
 var chapter_beat: int = 0
 var chapter_trips: int = 0
+## Mejoras de la empresa (HU-31): id de rama -> nivel.
+var company_upgrades: Dictionary = {}
 
 
 ## Agrega sus secciones al diccionario del guardado.
@@ -46,6 +48,7 @@ func write(into: Dictionary) -> void:
 		"progress": passenger_progress.duplicate(), "trips_since": trips_since_special
 	}
 	into["chapters"] = {"chapter": chapter_index, "beat": chapter_beat, "trips": chapter_trips}
+	into["company"] = {"upgrades": company_upgrades.duplicate()}
 
 
 ## Lee sus secciones del guardado; false si alguna falta o está mal formada.
@@ -57,7 +60,14 @@ func read(data: Dictionary) -> bool:
 		return false
 	if not _read_passengers(GameSnapshot.section(data, "passengers")):
 		return false
-	return _read_chapters(GameSnapshot.section(data, "chapters"))
+	if not _read_chapters(GameSnapshot.section(data, "chapters")):
+		return false
+	var upgrades: Variant = GameSnapshot.section(data, "company").get("upgrades")
+	if not upgrades is Dictionary:
+		return false
+	var stored: Dictionary = upgrades
+	company_upgrades = stored.duplicate()
+	return true
 
 
 ## Lee el avance de los capítulos (HU-29); false si está mal formado. Que tenga sentido lo

@@ -1,7 +1,11 @@
 class_name FleetPanel
 extends PanelContainer
 ## Panel de la flotilla (HU-22): comprar carros, contratar conductores, ver cómo va cada uno y
-## despedirlos. Solo envía comandos al gestor Fleet.
+## despedirlos. Solo envía comandos al gestor Fleet. Desde aquí se abren las mejoras de la
+## empresa (HU-31).
+
+## Se tocó "Mejoras de la empresa".
+signal company_requested
 
 const ROW_FONT_SIZE: int = 26
 const FIRE_FONT_COLOR: Color = Color(1, 0.55, 0.5)
@@ -22,6 +26,8 @@ func _ready() -> void:
 	%FleetClose.text = tr("CLOSE")
 	%FleetClose.pressed.connect(hide)
 	_hire.text = tr("FLEET_HIRE")
+	%FleetCompany.text = tr("COMPANY_BUTTON")
+	%FleetCompany.pressed.connect(func() -> void: company_requested.emit())
 	_buy.pressed.connect(_on_buy_pressed)
 	_hire.pressed.connect(_on_hire_pressed)
 	EventBus.money_changed.connect(func(_total: BigNumber) -> void: _refresh_buttons_if_open())

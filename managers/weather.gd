@@ -64,7 +64,10 @@ func clock_text() -> String:
 ## Aplica al tablero de pedidos las condiciones del clima de ahora (lo usa Orders al empezar).
 func apply_to_board(board: OrderBoard) -> void:
 	if board != null and _state != null and _rules != null:
-		board.set_conditions(_state.order_conditions(_rules))
+		var conditions: OrderConditions = _state.order_conditions(_rules)
+		# La central de radio de la empresa (HU-31) acorta la espera entre pedidos.
+		conditions.spawn_factor *= Company.dispatch_factor()
+		board.set_conditions(conditions)
 
 
 func _refresh() -> void:

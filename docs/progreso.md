@@ -7,10 +7,14 @@ Bitácora del proyecto. Al empezar una sesión se lee "Estado actual"; al termin
 - **Fase:** 0, fundación (15 dic 2026 a 3 ene 2027).
 - **Hecho:** repositorio con estructura, CI en verde, backlog del MVP, documentos de memoria, skills de Claude, prueba de rendimiento lista, modelo económico v1 (`docs/balance/modelo-economico.xlsx`) con todas las metas en OK.
 - **En curso:** sprints 1 a 4 terminados (PR 47 a 73) y sus pruebas manuales pasadas en el motorola edge 30 neo (la agencia de alquiler no se vio en el celular porque la partida ya tenía taxi). Falta repetir todo en el Moto G22. Sprint 5: precios nuevos y barra de nivel en dos filas (PR 75 fusionado), HU-22 Flotilla (PR 76), HU-20 Mejoras del taxi (PR 77) fusionadas; HU-21 Vivienda (PR 78) fusionadas y probadas en el celular.
-- **Siguiente:** fase 2 (Rival), sprints 7 y 8 hechos (HU-23 a HU-27) sprint 9 hecho (HU-28 a HU-30); sigue el sprint 10 (HU-31 a HU-33). jhonnatan pidió encadenar los sprints y hacer las pruebas manuales al final de la fase; deja sus sugerencias para el final de todas las fases. F0-05 y F0-06 siguen pendientes.
+- **Siguiente:** fase 2 (Rival), sprints 7 y 8 hechos (HU-23 a HU-27) sprint 9 hecho (HU-28 a HU-30) y HU-31 hecha; sigue HU-32 y HU-33 (sprint 10). jhonnatan pidió encadenar los sprints y hacer las pruebas manuales al final de la fase; deja sus sugerencias para el final de todas las fases. F0-05 y F0-06 siguen pendientes.
 - **Bloqueos:** ninguno.
 
 ## Bitácora
+
+### 15 dic 2026 (HU-31 Mejoras de la empresa)
+
+- `UpgradeTrack` suma tres tipos: `dispatch`, `driver_speed` y `salary`. Árbol `[upgrades.company]` con requisito padre: central de radio ($1.500, pedidos 10 % más seguido por nivel) → capacitación de conductores ($2.000, 10 % más rápidos) → convenio de salarios ($2.500, 10 % menos); 3 niveles cada una. Se abre al contratar el primer conductor; botón en el panel de la flotilla. Base `UpgradeShop` (managers/) que usan `Workshop` y el autoload nuevo `Company`; `UpgradePanel` sirve para los dos. Weather suma la central a las condiciones del tablero y Fleet aplica velocidad y salario también a los conductores que ya trabajan. Guardado v15. 559 pruebas; la simulación no cambia (taxi propio min 16,5, 1ª contratación min 35).
 
 ### 15 dic 2026 (HU-30 Duelo del capítulo 1)
 
