@@ -618,3 +618,11 @@ SETTINGS_RESET_CONFIRM,"¿Seguro? Se borra toda la partida y el juego se cierra.
 SETTINGS_RESET_CANCEL,No borrar,Don't erase
 PAUSE_TITLE,Pausa,Paused
 PAUSE_RESUME,Continuar,Continue
+PRESTIGE_INFLUENCE,Influencia: %d,Influence: %d
+PRESTIGE_CITY_WON,"¡Ganaste la ciudad! Véndela para ganar más Influencia y empezar de nuevo, o déjala a un CEO para ganar menos pero cobrar cada minuto. Conservas nivel, título, casa, familia, colección y lingotes.","You won the city! Sell it for more Influence and start over, or leave it to a CEO for less Influence plus income every minute. You keep your level, title, home, family, collection and gold bars."
+PRESTIGE_SELL,Vender (+%d Influencia),Sell (+%d Influence)
+PRESTIGE_DELEGATE,Delegar (+%d Influencia y $%d/min),Delegate (+%d Influence and $%d/min)
+PRESTIGE_CONFIRM,¿Seguro? La ciudad vuelve a empezar. Toca otra vez.,Sure? The city starts over. Tap again.
+PRESTIGE_SOLD,Vendiste la empresa: +%d Influencia. ¡Una ciudad nueva te espera!,You sold the company: +%d Influence. A new city awaits!
+PRESTIGE_DELEGATED,Tu CEO manejará la empresa: +%d Influencia. ¡A empezar de nuevo!,Your CEO will run the company: +%d Influence. Time to start over!
+FLEET_HIRE_NEED_CAR,Contratar (primero compra un carro libre),Hire (buy a free car first)

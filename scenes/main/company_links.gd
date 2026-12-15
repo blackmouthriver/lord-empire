@@ -19,6 +19,7 @@ static func wire(main: Node, close_panels: Callable, toast: Callable) -> void:
 	var housing: HousingPanel = main.get_node("%HousingPanel")
 	housing.rentals_requested.connect(_opener(close_panels, rentals.open))
 	_wire_family(main, close_panels, toast)
+	_wire_prestige(main, close_panels, toast)
 	_wire_tricks(toast)
 	EventBus.retention_started.connect(
 		func(_seconds: float) -> void: toast.call(_tr("RETENTION_START"), LONG_TOAST_SECONDS)
@@ -132,6 +133,18 @@ static func _wire_tricks(toast: Callable) -> void:
 				"TRICK_TOAST_BLOCKED" if defended else "TRICK_TOAST_" + RivalTrick.Kind.keys()[kind]
 			)
 			toast.call(_tr(key), LONG_TOAST_SECONDS)
+	)
+
+
+## Prestigio (HU-62): al vender o delegar la ciudad, aviso y la agencia para el taxi nuevo.
+static func _wire_prestige(main: Node, close_panels: Callable, toast: Callable) -> void:
+	var rental: RentalPanel = main.get_node("%RentalPanel")
+	EventBus.city_left.connect(
+		func(sold: bool, gained: int) -> void:
+			close_panels.call()
+			var key: String = "PRESTIGE_SOLD" if sold else "PRESTIGE_DELEGATED"
+			toast.call(_tr(key) % gained, LONG_TOAST_SECONDS)
+			rental.open()
 	)
 
 

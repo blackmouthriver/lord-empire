@@ -22,6 +22,7 @@ var _districts_shown: bool = false
 
 func _ready() -> void:
 	$Hud/TopBar.add_theme_stylebox_override("panel", HudLayout.bar_style())
+	HudLayout.apply_scroll_deadzone($Hud)
 	EventBus.money_changed.connect(_on_money_changed)
 	_on_money_changed(GameState.money)
 	EventBus.route_not_found.connect(_on_route_not_found)

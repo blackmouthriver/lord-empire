@@ -1107,5 +1107,15 @@
       "STOCK_LOGIMEX",
       "STOCK_SALGADO"
     ]
+  },
+  "prestige": {
+    "car_value": 2000,
+    "shop_level_value": 1500,
+    "district_value": 3000,
+    "hq_level_value": 5000,
+    "value_unit": 1000,
+    "sale_factor": 10,
+    "delegate_share": 0.4,
+    "delegate_income_rate": 0.0005
   }
 }

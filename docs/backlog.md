@@ -683,7 +683,7 @@ Refinada el 15 dic 2026, con la fase 3 instalada y sus pruebas manuales pasadas.
 | 23 | HU-70 Hora confiable y compras validadas, HU-71 Ranking, HU-72 Analítica y errores | 30 |
 | 24 | HU-73 Publicación en Play Store | 12 |
 
-#### HU-62 Vender o delegar la ciudad · A · 12 h · Sprint 20 · Issue #162
+#### HU-62 Vender o delegar la ciudad · A · 12 h · Sprint 20 · Issue #162 · Hecha (PR 175)
 
 Como jugador quiero, al ganar la ciudad, venderla o dejarla a un CEO, para ganar Influencia y empezar de nuevo más fuerte.
 
