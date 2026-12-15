@@ -14,7 +14,9 @@
     "per_unit": 0.12,
     "price_per_liter": 4,
     "tow_cost": 80,
-    "tank_liters": 6
+    "tank_liters": 6,
+    "free_tow_cooldown_h": 24,
+    "tow_fuel_liters": 1.5
   },
   "wear": {
     "per_trip": 0.02,

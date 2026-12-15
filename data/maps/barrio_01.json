@@ -7,6 +7,10 @@
  "margin": 120,
  "street_width": 44,
  "taxi_start": 76,
+ "gas_stations": [
+  28,
+  115
+ ],
  "nodes": [
   {
    "id": 0,

@@ -1,5 +1,5 @@
 extends Node
-## Pantalla principal: el barrio, la barra superior (dinero y reputación), el detalle
+## Pantalla principal: el barrio, la barra superior (dinero, reputación y gasolina), el detalle
 ## de pedidos y los avisos cortos.
 
 const DEBUG_BUTTON_MIN_SIZE: Vector2 = Vector2(0.0, 72.0)
@@ -10,6 +10,7 @@ const TOAST_SECONDS: float = 2.0
 @onready var _top_row: HBoxContainer = %Row
 @onready var _toast: Label = %Toast
 @onready var _reputation_label: Label = %ReputationLabel
+@onready var _fuel_label: Label = %FuelLabel
 
 
 func _ready() -> void:
@@ -18,6 +19,8 @@ func _ready() -> void:
 	EventBus.route_not_found.connect(_on_route_not_found)
 	EventBus.reputation_changed.connect(_on_reputation_changed)
 	_on_reputation_changed(GameState.reputation)
+	EventBus.fuel_changed.connect(_on_fuel_changed)
+	_on_fuel_changed(GameState.fuel)
 	if OS.is_debug_build():
 		_add_benchmark_button()
 
@@ -28,6 +31,10 @@ func _on_money_changed(new_total: BigNumber) -> void:
 
 func _on_reputation_changed(new_value: int) -> void:
 	_reputation_label.text = tr("REPUTATION_LABEL") % new_value
+
+
+func _on_fuel_changed(liters: float) -> void:
+	_fuel_label.text = tr("FUEL_LABEL") % liters
 
 
 func _on_route_not_found(_node_id: int) -> void:

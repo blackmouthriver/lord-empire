@@ -6,14 +6,14 @@ extends Node
 
 func _ready() -> void:
 	EventBus.taxi_arrived.connect(_on_taxi_arrived)
+	EventBus.taxi_out_of_fuel.connect(_on_out_of_fuel)
 	start()
 
 
-## Partida nueva: sin viaje, reputación inicial y tanque lleno.
+## Partida nueva: sin viaje y reputación inicial.
 func start() -> void:
 	GameState.active_trip = null
 	GameState.reputation = int(Config.get_float("reputation", "start"))
-	GameState.fuel = Config.get_float("fuel", "tank_liters")
 	EventBus.reputation_changed.emit(GameState.reputation)
 
 
@@ -91,6 +91,15 @@ func _complete(trip: Trip) -> void:
 	_change_reputation(Fare.reputation_delta(on_time, bonus, penalty))
 	EventBus.trip_paid.emit(paid, Driving.taxi_position())
 	EventBus.trip_completed.emit(trip, on_time)
+
+
+## Sin gasolina, el viaje en curso se pierde.
+func _on_out_of_fuel() -> void:
+	var trip: Trip = GameState.active_trip
+	if trip == null:
+		return
+	GameState.active_trip = null
+	EventBus.trip_failed.emit(trip)
 
 
 func _change_reputation(delta: int) -> void:

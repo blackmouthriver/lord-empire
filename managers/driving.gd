@@ -2,6 +2,7 @@ extends Node
 ## Gestor del manejo del taxi: recibe el comando "ir a", calcula la ruta y mueve el taxi.
 ##
 ## Flujo: escena -> request_drive_to() -> Dijkstra (core) -> EventBus -> escenas.
+## Al avanzar le avisa a Economy cuántas cuadras recorrió para gastar gasolina.
 
 var _walker: RouteWalker = null
 var _route_nodes: Array[int] = []
@@ -40,8 +41,11 @@ func taxi_position() -> Vector2:
 	return _position
 
 
-## Comando: llevar el taxi a node_id por la ruta más corta. false si no hay ruta.
+## Comando: llevar el taxi a node_id por la ruta más corta.
+## false si no hay ruta o si el taxi está varado sin gasolina.
 func request_drive_to(node_id: int) -> bool:
+	if GameState.stranded:
+		return false
 	var start_node: int = GameState.taxi_node
 	var lead_cost: float = 0.0
 	if is_driving():
@@ -61,8 +65,13 @@ func advance(delta: float) -> void:
 	if not is_driving():
 		return
 	_progress += delta / _seconds_per_unit
+	var previous: Vector2 = _position
 	_position = _walker.position_at(_progress)
 	EventBus.taxi_moved.emit(_position, _walker.heading_at(_progress))
+	Economy.consume(previous.distance_to(_position) / World.city_layout.cell_size)
+	if GameState.stranded:
+		_stop_here()
+		return
 	if _walker.is_finished(_progress):
 		var arrived: int = _route_nodes.back()
 		place_taxi(arrived)
@@ -86,6 +95,14 @@ func _start_route(route: Route, lead_cost: float) -> void:
 	_walker = RouteWalker.new(points, costs)
 	_progress = 0.0
 	EventBus.taxi_route_changed.emit(points)
+
+
+## Sin gasolina: el taxi se queda donde está y se borra la ruta.
+func _stop_here() -> void:
+	_walker = null
+	_route_nodes.clear()
+	_progress = 0.0
+	EventBus.taxi_route_changed.emit(PackedVector2Array())
 
 
 func _node_position(node_id: int) -> Vector2:
