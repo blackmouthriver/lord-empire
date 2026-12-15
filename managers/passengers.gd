@@ -48,6 +48,8 @@ func done(id: String) -> int:
 
 ## Nombre del pasajero de un pedido especial (ya traducido); vacío si es normal.
 func passenger_name(order: Order) -> String:
+	if order.passenger_id == DuelRace.VIP_ID:
+		return tr("DUEL_VIP")
 	var story: PassengerStory = null if _book == null else _book.find(order.passenger_id)
 	return "" if story == null else tr(story.name_key)
 

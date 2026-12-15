@@ -8,6 +8,8 @@ var id: String = ""
 var title_key: String = ""
 var unlock_level: int = 1
 var beats: Array[ChapterBeat] = []
+## Duelo que cierra el capítulo después del último momento; null si no tiene.
+var duel: DuelSpec = null
 
 
 ## Arma el capítulo desde data/story/; null si falta algo o algún momento está mal.
@@ -32,6 +34,11 @@ static func from_dict(data: Dictionary, max_panels: int) -> Chapter:
 		if beat == null:
 			return null
 		chapter.beats.append(beat)
+	var duel_data: Variant = data.get("duel")
+	if duel_data is Dictionary:
+		chapter.duel = DuelSpec.from_dict(duel_data, max_panels)
+		if chapter.duel == null:
+			return null
 	return chapter
 
 
@@ -44,6 +51,11 @@ static func loss(money: float, fraction: float, max_fraction: float) -> float:
 ## Cuántos momentos tiene.
 func size() -> int:
 	return beats.size()
+
+
+## true si después de los momentos falta ganar el duelo (index es el que sigue al último).
+func is_duel_pending(index: int) -> bool:
+	return duel != null and index == beats.size()
 
 
 ## true si el momento index toca ya: existe, el nivel alcanza y pasaron sus viajes.

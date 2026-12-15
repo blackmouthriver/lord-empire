@@ -74,3 +74,28 @@ func _on_trip_completed(_trip: Trip, _on_time: bool) -> void:
 		return
 	GameState.chapter_trips += 1
 	check()
+
+
+## Duelo del capítulo en curso si toca jugarlo ya (faltan solo el duelo y pasaron sus viajes);
+## null si no.
+func due_duel() -> DuelSpec:
+	var chapter: Chapter = current()
+	if chapter == null or not chapter.is_duel_pending(GameState.chapter_beat):
+		return null
+	return chapter.duel if GameState.chapter_trips >= chapter.duel.after_trips else null
+
+
+## Comando de Duels: se ganó el duelo; la historia pasa al siguiente capítulo.
+func finish_duel() -> void:
+	var chapter: Chapter = current()
+	if chapter == null or not chapter.is_duel_pending(GameState.chapter_beat):
+		return
+	var next: Array[int] = _book.after_duel(GameState.chapter_index)
+	GameState.chapter_index = next[0]
+	GameState.chapter_beat = next[1]
+	GameState.chapter_trips = 0
+
+
+## Comando de Duels: se perdió el duelo; la revancha espera otra vez sus viajes.
+func restart_duel_wait() -> void:
+	GameState.chapter_trips = 0

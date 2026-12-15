@@ -437,5 +437,10 @@
     "trips_between": 6,
     "pay_factor": 1.5,
     "expire_factor": 2.0
+  },
+  "duel": {
+    "slack": 1.4,
+    "accept_s": 10,
+    "min_s": 20
   }
 }

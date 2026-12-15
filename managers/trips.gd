@@ -107,6 +107,11 @@ func _complete(trip: Trip) -> void:
 	EventBus.trip_completed.emit(trip, on_time)
 
 
+## Comando: el viaje en curso se pierde (por ejemplo, Salgado se llevó al VIP del duelo).
+func cancel_active_trip() -> void:
+	_fail_active_trip()
+
+
 ## Sin gasolina o con el taxi averiado, el viaje en curso se pierde.
 func _fail_active_trip() -> void:
 	var trip: Trip = GameState.active_trip

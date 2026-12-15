@@ -245,3 +245,10 @@ CH1_9,{name} sigue en pie. Ahora sabe quién es su rival.,{name} is still standi
 CHAPTER_LOSS,La caída te costó %s,The setback cost you %s
 CHAPTER_REWARD,El capítulo te dejó %s,The chapter left you %s
 CHAPTER_CONTINUE,Seguir,Continue
+DUEL_START,¡Duelo! Un pasajero VIP te espera. Llega antes que el taxi de Salgado.,Duel! A VIP passenger is waiting. Get there before Salgado's taxi.
+DUEL_COUNTDOWN,Duelo: Salgado llega en %d s,Duel: Salgado arrives in %d s
+DUEL_DELIVER,Duelo: ¡tienes al VIP! Llévalo a tiempo,Duel: you have the VIP! Get them there on time
+DUEL_LOST,Salgado se llevó al VIP. Habrá revancha en unos viajes.,Salgado got the VIP. You'll get a rematch in a few trips.
+DUEL_VIP,Pasajero VIP,VIP passenger
+CH1_D1,{name} deja al VIP en la puerta justo a tiempo. El taxi morado llega tarde.,{name} drops the VIP at the door just in time. The purple taxi arrives late.
+CH1_D2,"«Usted es de fiar», dice el VIP, y le deja una propina enorme. Salgado ya no se ríe.","""You're reliable,"" says the VIP, leaving a huge tip. Salgado isn't laughing anymore."
