@@ -49,9 +49,9 @@ func taxi_position() -> Vector2:
 
 
 ## Comando: llevar el taxi a node_id por la ruta más corta.
-## false si no hay ruta o si el taxi está varado sin gasolina.
+## false si no hay ruta, si el taxi está varado sin gasolina o si está averiado.
 func request_drive_to(node_id: int) -> bool:
-	if GameState.stranded:
+	if GameState.stranded or GameState.broken:
 		return false
 	var start_node: int = GameState.taxi_node
 	var lead_cost: float = 0.0

@@ -6,11 +6,15 @@ Bitácora del proyecto. Al empezar una sesión se lee "Estado actual"; al termin
 
 - **Fase:** 0, fundación (15 dic 2026 a 3 ene 2027).
 - **Hecho:** repositorio con estructura, CI en verde, backlog del MVP, documentos de memoria, skills de Claude, prueba de rendimiento lista, modelo económico v1 (`docs/balance/modelo-economico.xlsx`) con todas las metas en OK.
-- **En curso:** sprints 1, 2 y 3 terminados (PR 47 a 63) y sus pruebas manuales pasadas en el motorola edge 30 neo, salvo PM-06 sin dinero (cubierto por pruebas automáticas). Falta repetir todo en el Moto G22. Sprint 4 propuesto: ropa por título, HU-17 Pausa, HU-12 Ganancias offline, HU-07 Desgaste y HU-09 Prólogo. Hecho: ropa por título (PR 64). HU-12 Ganancias offline (PR 65). En curso: HU-17 Pausa (en PR).
+- **En curso:** sprints 1, 2 y 3 terminados (PR 47 a 63) y sus pruebas manuales pasadas en el motorola edge 30 neo, salvo PM-06 sin dinero (cubierto por pruebas automáticas). Falta repetir todo en el Moto G22. Sprint 4 propuesto: ropa por título, HU-17 Pausa, HU-12 Ganancias offline, HU-07 Desgaste y HU-09 Prólogo. Hecho: ropa por título (PR 64). HU-12 Ganancias offline (PR 65). HU-17 Pausa (PR 70). En curso: HU-07 Desgaste (en PR).
 - **Siguiente:** HU-07 Desgaste, HU-18 Alquilar el primer taxi y HU-19 Comprar el taxi propio (nuevas, issues 66 y 67). Sprint 5: HU-20 Mejoras del taxi (68), HU-21 Vivienda en el mapa (69) y HU-09 Prólogo. Revisar con la simulación (HU-15) si la distancia de los pedidos al azar necesita un tope. F0-05 y F0-06 siguen pendientes.
 - **Bloqueos:** ninguno.
 
 ## Bitácora
+
+### 15 dic 2026 (HU-07 Desgaste y reparación)
+
+- `WearRules` en `core/cars/`, gestor `Garage` y panel "Mi taxi" (botón Taxi en la barra de nivel). Cada viaje suma `[wear.per_trip]` 0,02; pasado `[wear.risk_threshold]` 0,7 hay `[wear.breakdown_chance]` 15 % de avería al aceptar, que ocurre al recoger al pasajero: el viaje se pierde y el taxi no anda hasta repararlo. Reparar cuesta `[wear.repair_cost]` 120 × desgaste (84 en el umbral). Sin dinero, reparación de emergencia gratis que deja el desgaste en el umbral. Aviso en el detalle del pedido. Guardado versión 3 con el desgaste. El conductor no gasta su carro todavía; la simulación de balance aún no cobra reparaciones (se ajusta en HU-19).
 
 ### 15 dic 2026 (HU-17 Pausa y ciclo de vida)
 

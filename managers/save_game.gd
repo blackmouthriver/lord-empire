@@ -105,6 +105,8 @@ func snapshot() -> GameSnapshot:
 	shot.trip = GameState.active_trip
 	shot.has_second_car = GameState.has_second_car
 	shot.has_hired_before = GameState.has_hired_before
+	shot.wear = GameState.wear
+	shot.broken = GameState.broken
 	var contract: DriverContract = GameState.driver_contract
 	shot.driver_hired = contract != null
 	if contract != null:
@@ -121,6 +123,7 @@ func apply(shot: GameSnapshot) -> void:
 	Driving.place_taxi(shot.taxi_node)
 	Progress.restore(shot.level, shot.xp)
 	Economy.restore(shot.money, shot.fuel, shot.stranded, shot.last_free_tow_at)
+	Garage.restore(shot.wear, shot.broken)
 	Trips.restore(shot.trip, shot.reputation)
 	Fleet.restore(shot.has_second_car, shot.has_hired_before, _contract_of(shot), shot.driver_node)
 	Profile.restore_name(shot.player_name)

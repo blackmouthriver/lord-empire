@@ -6,7 +6,8 @@ extends Node
 
 func _ready() -> void:
 	EventBus.taxi_arrived.connect(_on_taxi_arrived)
-	EventBus.taxi_out_of_fuel.connect(_on_out_of_fuel)
+	EventBus.taxi_out_of_fuel.connect(_fail_active_trip)
+	EventBus.taxi_broke_down.connect(_fail_active_trip)
 	start()
 
 
@@ -38,7 +39,9 @@ func preview(order_id: int) -> TripPreview:
 	if order == null:
 		return null
 	var pickup: Route = Dijkstra.find_route(World.city_graph, GameState.taxi_node, order.origin)
-	var check: TripRules.AcceptCheck = TripRules.check_accept(has_active_trip(), pickup.is_found())
+	var check: TripRules.AcceptCheck = TripRules.check_accept(
+		has_active_trip(), pickup.is_found(), GameState.broken
+	)
 	var pickup_distance: int = pickup.nodes.size() - 1 if pickup.is_found() else 0
 	var per_unit: float = Config.get_float("fuel", "per_unit")
 	var enough: bool = TripRules.is_fuel_enough(
@@ -84,7 +87,8 @@ func _on_taxi_arrived(node_id: int) -> void:
 	if trip.phase == Trip.Phase.TO_PICKUP:
 		trip.pick_up()
 		EventBus.trip_picked_up.emit(trip)
-		Driving.request_drive_to(trip.order.destination)
+		if GameState.active_trip == trip:
+			Driving.request_drive_to(trip.order.destination)
 		return
 	_complete(trip)
 
@@ -103,8 +107,8 @@ func _complete(trip: Trip) -> void:
 	EventBus.trip_completed.emit(trip, on_time)
 
 
-## Sin gasolina, el viaje en curso se pierde.
-func _on_out_of_fuel() -> void:
+## Sin gasolina o con el taxi averiado, el viaje en curso se pierde.
+func _fail_active_trip() -> void:
 	var trip: Trip = GameState.active_trip
 	if trip == null:
 		return

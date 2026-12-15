@@ -16,3 +16,11 @@ func test_v1_to_v2_adds_empty_fleet() -> void:
 	assert_object(migrated["fleet"]["driver"]).is_null()
 	assert_int(migrated["level"]).is_equal(3)
 	assert_bool(original.has("fleet")).is_false()
+
+
+func test_v2_to_v3_adds_new_car() -> void:
+	var original: Dictionary = {"version": 2, "money": {}}
+	var migrated: Dictionary = SaveMigrations.v2_to_v3(original)
+	assert_float(migrated["car"]["wear"]).is_equal(0.0)
+	assert_bool(migrated["car"]["broken"]).is_false()
+	assert_bool(original.has("car")).is_false()

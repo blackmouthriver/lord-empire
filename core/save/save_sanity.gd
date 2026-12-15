@@ -35,6 +35,8 @@ static func _are_values_in_range(snapshot: GameSnapshot, limits: SaveLimits) -> 
 		return false
 	if snapshot.fuel < 0.0 or snapshot.fuel > limits.tank_liters:
 		return false
+	if snapshot.wear < 0.0 or snapshot.wear > WearRules.MAX_WEAR:
+		return false
 	return (
 		snapshot.reputation >= limits.reputation_min
 		and snapshot.reputation <= limits.reputation_max

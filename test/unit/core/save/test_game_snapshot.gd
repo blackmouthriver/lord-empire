@@ -114,3 +114,20 @@ func test_missing_or_wrong_types_give_null() -> void:
 	trip_text["trip"] = "viaje"
 	assert_object(GameSnapshot.from_dict(trip_text, 0.0)).is_null()
 	assert_object(GameSnapshot.from_dict({}, 0.0)).is_null()
+
+
+func test_car_wear_round_trip() -> void:
+	var shot: GameSnapshot = _snapshot()
+	shot.wear = 0.74
+	shot.broken = true
+	var loaded: GameSnapshot = GameSnapshot.from_dict(_through_json(shot.to_dict(1000.0)), 0.0)
+	assert_float(loaded.wear).is_equal(0.74)
+	assert_bool(loaded.broken).is_true()
+
+
+func test_bad_car_gives_null() -> void:
+	var data: Dictionary = _through_json(_snapshot().to_dict(1000.0))
+	data["car"]["wear"] = "poco"
+	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()
+	data.erase("car")
+	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()

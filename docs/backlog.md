@@ -130,7 +130,8 @@ Depende de: HU-05.
 
 1. **Dado** un viaje terminado, **entonces** el desgaste sube `[wear.per_trip]` y se ve en el perfil del carro.
 2. **Dado** un desgaste mayor a `[wear.risk_threshold]` 70 %, **cuando** empieza un viaje, **entonces** hay probabilidad `[wear.breakdown_chance]` de falla a mitad de carrera.
-3. **Dado** el taller, **cuando** pago `[wear.repair_cost]`, **entonces** el desgaste vuelve a 0.
+3. **Dado** el panel "Mi taxi" (el mecánico llega donde esté), **cuando** pago la reparación (`[wear.repair_cost]` con el desgaste al máximo, proporcional al desgaste), **entonces** el desgaste vuelve a 0.
+5. **Dado** el taxi averiado y sin dinero para repararlo, **entonces** hay una reparación de emergencia gratis que lo deja en el umbral, para no quedar atrapado.
 4. **Dado** desgaste mayor al umbral, **entonces** se muestra un aviso antes de aceptar pedidos.
 
 Pruebas: subida del desgaste; reparación; probabilidad de falla con semilla fija (1.000 tiradas dentro del margen esperado).
