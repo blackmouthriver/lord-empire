@@ -55,3 +55,10 @@ func test_agent_settings() -> void:
 	assert_float(settings["efficiency"]).is_equal(0.5)
 	assert_float(settings["seconds_per_unit"]).is_equal(1.5)
 	assert_float(settings["fuel_cost_per_block"]).is_equal(0.48)
+
+
+func test_never_takes_a_recurring_passenger() -> void:
+	var personality: RivalPersonality = RivalPersonality.from_dict("a", _data())
+	var order: Order = _order(9, 0.0)
+	order.passenger_id = "aurelio"
+	assert_bool(personality.wants(order, 50.0, 8.0)).is_false()

@@ -36,9 +36,10 @@ func is_valid() -> bool:
 
 
 ## true si el rival tomaría order en el momento now. Juego limpio: el pedido debe llevar al
-## menos min_age_s segundos en el tablero, así el jugador siempre lo ve primero.
+## menos min_age_s segundos en el tablero, así el jugador siempre lo ve primero, y nunca toma
+## el viaje de un pasajero recurrente (HU-28).
 func wants(order: Order, now: float, min_age_s: float) -> bool:
-	if order == null or now - order.created_at < min_age_s:
+	if order == null or order.is_special() or now - order.created_at < min_age_s:
 		return false
 	return order.distance >= min_distance
 

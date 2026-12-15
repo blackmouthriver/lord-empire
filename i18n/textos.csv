@@ -219,3 +219,16 @@ NEWS_FILLER_4,"Consejo del día: llegar a tiempo sube la reputación.","Tip of t
 NEWS_FILLER_5,"Encuesta: los pasajeros prefieren taxistas que juegan limpio.","Poll: passengers prefer cab drivers who play fair."
 NEWS_FILLER_6,"Concierto el sábado en el centro: se esperan muchos viajes.","Concert on Saturday downtown: lots of trips expected."
 NEWS_TAG,NOTICIAS,NEWS
+PASSENGER_AURELIO,Don Aurelio,Don Aurelio
+PASSENGER_CAMILA,Camila,Camila
+PASSENGER_AURELIO_1,"Joven, usted maneja con cuidado. Hace años yo tenía una flotilla de camiones.","Young one, you drive carefully. Years ago I had a fleet of trucks."
+PASSENGER_AURELIO_2,"¿Sabe? Víctor Salgado me quitó la empresa con trampas. No deje que le haga lo mismo.","You know? Víctor Salgado took my company with tricks. Don't let him do the same to you."
+PASSENGER_AURELIO_3,"Tome mi tarjeta. Cuando quiera abrir un negocio, yo le presto el capital.","Take my card. When you want to open a business, I'll lend you the money."
+PASSENGER_CAMILA_1,"¡Voy tarde a mi clase de cocina! Gracias por correr.","I'm late for my cooking class! Thanks for hurrying."
+PASSENGER_CAMILA_2,"Sueño con abrir una panadería. Las conchas de mi abuela son las mejores de la ciudad.","I dream of opening a bakery. My grandma's conchas are the best in town."
+PASSENGER_CAMILA_3,"Si algún día abres un negocio, cuenta conmigo como chef.","If you ever open a business, count on me as your chef."
+ORDER_SPECIAL_TITLE,"★ %s te pide un viaje","★ %s asks you for a ride"
+PASSENGER_WAITING,"★ %s te está esperando en el mapa","★ %s is waiting for you on the map"
+PASSENGER_STEP,Viaje %d de %d,Trip %d of %d
+PASSENGER_QUOTE,“%s”,“%s”
+PASSENGER_REWARD,Te dejó %s,They left you %s

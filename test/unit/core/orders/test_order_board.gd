@@ -140,3 +140,15 @@ func test_conditions_change_rate_and_pay_of_new_orders() -> void:
 	assert_object(board.try_spawn(clock.now_unix())).is_not_null()
 	clock.advance(4.0)
 	assert_object(board.try_spawn(clock.now_unix())).is_null()
+
+
+func test_spawn_extra_ignores_turn_and_cap() -> void:
+	var clock: FakeClock = FakeClock.new(START)
+	var board: OrderBoard = _board(clock)
+	for i: int in 5:
+		assert_object(board.spawn_extra(clock.now_unix())).is_not_null()
+	assert_int(board.visible_count()).is_equal(5)
+	var order: Order = board.spawn_extra(clock.now_unix())
+	assert_bool(order.is_special()).is_false()
+	order.passenger_id = "aurelio"
+	assert_bool(order.is_special()).is_true()

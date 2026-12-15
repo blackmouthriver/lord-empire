@@ -116,16 +116,7 @@ func snapshot() -> GameSnapshot:
 	shot.home_rent_debt = GameState.home_rent_debt
 	shot.home_upgrades = GameState.home_upgrades.duplicate()
 	shot.prologue_seen = GameState.prologue_seen
-	shot.rival_elapsed_s = GameState.rival_score.elapsed_s
-	shot.rival_player_trips = GameState.rival_score.player_trips
-	shot.rival_trips = GameState.rival_score.rival_trips
-	shot.game_time_s = GameState.game_time_s
-	shot.daily_last_day = GameState.daily_streak.last_day
-	shot.daily_streak = GameState.daily_streak.streak
-	shot.gold_bars = GameState.gold_bars
-	shot.challenges_day = GameState.challenges_day
-	for challenge: Challenge in GameState.challenges:
-		shot.challenges.append(challenge.to_dict())
+	shot.extra = _progression()
 	# Un trabajo a medias se pierde: cada conductor vuelve a donde lo empezó.
 	shot.drivers = Fleet.records()
 	return shot
@@ -142,13 +133,36 @@ func apply(shot: GameSnapshot) -> void:
 	Trips.restore(shot.trip, shot.reputation)
 	Fleet.restore(shot.fleet_cars, shot.has_hired_before, shot.drivers)
 	Housing.restore(shot.home_id, shot.owned_homes, shot.home_rent_debt, shot.home_upgrades)
-	Rivals.restore(shot.rival_elapsed_s, shot.rival_player_trips, shot.rival_trips)
-	Weather.restore(shot.game_time_s)
-	Rewards.restore(shot.daily_last_day, shot.daily_streak, shot.gold_bars)
-	Challenges.restore(shot.challenges_day, shot.challenges)
+	_apply_progression(shot.extra)
 	# Antes del nombre: al cargar el nombre, la pantalla decide si muestra el prólogo.
 	Story.restore(shot.prologue_seen)
 	Profile.restore_name(shot.player_name)
+
+
+## Parte de la fase 2: rival, hora, premios, retos y pasajeros.
+func _progression() -> ProgressionSnapshot:
+	var extra: ProgressionSnapshot = ProgressionSnapshot.new()
+	extra.rival_elapsed_s = GameState.rival_score.elapsed_s
+	extra.rival_player_trips = GameState.rival_score.player_trips
+	extra.rival_trips = GameState.rival_score.rival_trips
+	extra.game_time_s = GameState.game_time_s
+	extra.daily_last_day = GameState.daily_streak.last_day
+	extra.daily_streak = GameState.daily_streak.streak
+	extra.gold_bars = GameState.gold_bars
+	extra.challenges_day = GameState.challenges_day
+	for challenge: Challenge in GameState.challenges:
+		extra.challenges.append(challenge.to_dict())
+	extra.passenger_progress = GameState.passenger_progress.duplicate()
+	extra.trips_since_special = GameState.trips_since_special
+	return extra
+
+
+func _apply_progression(extra: ProgressionSnapshot) -> void:
+	Rivals.restore(extra.rival_elapsed_s, extra.rival_player_trips, extra.rival_trips)
+	Weather.restore(extra.game_time_s)
+	Rewards.restore(extra.daily_last_day, extra.daily_streak, extra.gold_bars)
+	Challenges.restore(extra.challenges_day, extra.challenges)
+	Passengers.restore(extra.passenger_progress, extra.trips_since_special)
 
 
 ## El tanque más grande (agencia o taxi propio con todas las mejoras): el guardado no puede

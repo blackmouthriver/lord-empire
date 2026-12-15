@@ -383,7 +383,7 @@ Tres retos al día elegidos con semilla de la fecha (por ejemplo: 10 viajes con 
 
 Cinta de titulares abajo de la pantalla: lluvia que viene, hora pico, rumores de Salgado y logros del jugador. Textos en `i18n/textos.csv`.
 
-#### HU-28 Pasajeros recurrentes · A · 12 h · Sprint 9
+#### HU-28 Pasajeros recurrentes · A · 12 h · Sprint 9 · Hecha (PR 99)
 
 Don Aurelio y Camila aparecen como pedidos con estrella; cada uno tiene 3 viajes especiales con diálogo y una recompensa al terminar su historia.
 

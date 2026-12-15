@@ -62,6 +62,10 @@ var gold_bars: int = 0
 ## Challenges.
 var challenges_day: int = -1
 var challenges: Array[Challenge] = []
+## Pasajeros recurrentes (HU-28): id -> viajes especiales hechos, y viajes normales desde el
+## último especial. Solo los cambia Passengers.
+var passenger_progress: Dictionary = {}
+var trips_since_special: int = 0
 
 
 func add_money(amount: BigNumber) -> void:

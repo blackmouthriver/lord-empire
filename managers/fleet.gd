@@ -207,6 +207,8 @@ func _new_contract() -> DriverContract:
 func _add_driver(contract: DriverContract, node_id: int) -> void:
 	var agent: DriverAgent = DriverAgent.new(node_id, driver_settings())
 	agent.router = _routes.find
+	# Los pasajeros recurrentes (HU-28) solo viajan con el jugador.
+	agent.order_filter = func(order: Order) -> bool: return not order.is_special()
 	var driver: FleetDriver = FleetDriver.new(contract, agent)
 	driver.rest_position = _node_position(node_id)
 	agent.took_order.connect(_on_agent_took_order.bind(driver))

@@ -183,14 +183,14 @@ func test_prologue_mark_round_trip_and_bad_type() -> void:
 
 func test_rival_score_round_trip_and_bad_type() -> void:
 	var shot: GameSnapshot = _snapshot()
-	shot.rival_elapsed_s = 90.0
-	shot.rival_player_trips = 2
-	shot.rival_trips = 7
+	shot.extra.rival_elapsed_s = 90.0
+	shot.extra.rival_player_trips = 2
+	shot.extra.rival_trips = 7
 	var data: Dictionary = _through_json(shot.to_dict(1000.0))
 	var loaded: GameSnapshot = GameSnapshot.from_dict(data, 0.0)
-	assert_float(loaded.rival_elapsed_s).is_equal(90.0)
-	assert_int(loaded.rival_player_trips).is_equal(2)
-	assert_int(loaded.rival_trips).is_equal(7)
+	assert_float(loaded.extra.rival_elapsed_s).is_equal(90.0)
+	assert_int(loaded.extra.rival_player_trips).is_equal(2)
+	assert_int(loaded.extra.rival_trips).is_equal(7)
 	data["rival"]["rival_trips"] = "muchos"
 	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()
 	data.erase("rival")
@@ -199,22 +199,28 @@ func test_rival_score_round_trip_and_bad_type() -> void:
 
 func test_game_time_round_trip_and_bad_type() -> void:
 	var shot: GameSnapshot = _snapshot()
-	shot.game_time_s = 4321.0
+	shot.extra.game_time_s = 4321.0
 	var data: Dictionary = _through_json(shot.to_dict(1000.0))
-	assert_float(GameSnapshot.from_dict(data, 0.0).game_time_s).is_equal(4321.0)
+	assert_float(GameSnapshot.from_dict(data, 0.0).extra.game_time_s).is_equal(4321.0)
 	data["world"]["game_time_s"] = "tarde"
 	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()
 
 
 func test_rewards_round_trip_and_bad_type() -> void:
 	var shot: GameSnapshot = _snapshot()
-	shot.daily_last_day = 20437
-	shot.daily_streak = 3
-	shot.gold_bars = 12
+	shot.extra.daily_last_day = 20437
+	shot.extra.daily_streak = 3
+	shot.extra.gold_bars = 12
 	var data: Dictionary = _through_json(shot.to_dict(1000.0))
 	var loaded: GameSnapshot = GameSnapshot.from_dict(data, 0.0)
-	assert_int(loaded.daily_last_day).is_equal(20437)
-	assert_int(loaded.daily_streak).is_equal(3)
-	assert_int(loaded.gold_bars).is_equal(12)
+	assert_int(loaded.extra.daily_last_day).is_equal(20437)
+	assert_int(loaded.extra.daily_streak).is_equal(3)
+	assert_int(loaded.extra.gold_bars).is_equal(12)
 	data["rewards"]["gold"] = null
 	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()
+
+
+func test_section_is_empty_when_missing_or_wrong() -> void:
+	assert_dict(GameSnapshot.section({"a": {"b": 1}}, "a")).is_equal({"b": 1})
+	assert_dict(GameSnapshot.section({"a": 3}, "a")).is_empty()
+	assert_dict(GameSnapshot.section({}, "a")).is_empty()

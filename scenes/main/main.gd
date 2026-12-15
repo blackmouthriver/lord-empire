@@ -89,6 +89,12 @@ func _ready() -> void:
 		func() -> void: _show_toast(tr("RAIN_WARNING"), LONG_TOAST_SECONDS)
 	)
 	_connect_today()
+	EventBus.passenger_waiting.connect(
+		func(order: Order) -> void:
+			_show_toast(
+				tr("PASSENGER_WAITING") % Passengers.passenger_name(order), LONG_TOAST_SECONDS
+			)
+	)
 	var settings: SettingsPanel = %SettingsPanel
 	level_bar.settings_requested.connect(
 		func() -> void:

@@ -22,6 +22,7 @@ static func steps() -> Dictionary:
 		9: v9_to_v10,
 		10: v10_to_v11,
 		11: v11_to_v12,
+		12: v12_to_v13,
 	}
 
 
@@ -125,4 +126,11 @@ static func v11_to_v12(payload: Dictionary) -> Dictionary:
 		var rewards: Dictionary = stored
 		rewards["challenges_day"] = -1
 		rewards["challenges"] = []
+	return result
+
+
+## Versión 13 (HU-28): pasajeros recurrentes sin viajes todavía.
+static func v12_to_v13(payload: Dictionary) -> Dictionary:
+	var result: Dictionary = payload.duplicate(true)
+	result["passengers"] = {"progress": {}, "trips_since": 0}
 	return result

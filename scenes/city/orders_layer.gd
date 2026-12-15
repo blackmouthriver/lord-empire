@@ -11,6 +11,11 @@ const PALETTE: Array[Color] = [
 	Color(1.0, 0.55, 0.15),
 ]
 const ACTIVE_COLOR: Color = Color(0.2, 0.75, 1.0)
+## Pasajero recurrente (HU-28): dorado y con estrella.
+const SPECIAL_COLOR: Color = Color(1.0, 0.82, 0.1)
+const STAR_OUTER: float = 16.0
+const STAR_INNER: float = 7.0
+const STAR_OFFSET: Vector2 = Vector2(0.0, 44.0)
 const PIN_RADIUS: float = 20.0
 const RING_RADIUS: float = 28.0
 const RING_WIDTH: float = 6.0
@@ -65,9 +70,13 @@ func _draw() -> void:
 	var now: float = Services.clock.now_unix()
 	for order: Order in _orders.values():
 		var color: Color = PALETTE[order.id % PALETTE.size()]
+		if order.is_special():
+			color = SPECIAL_COLOR
 		_draw_flag(_node_position(order.destination), color)
 		_draw_pin(_node_position(order.origin), color, order.remaining_ratio(now))
 		_draw_pay(_node_position(order.origin), order.pay)
+		if order.is_special():
+			_draw_star(_node_position(order.origin) + STAR_OFFSET)
 
 
 ## Viaje aceptado: pasajero esperando (sin anillo) y bandera del destino, en color de viaje.
@@ -85,6 +94,17 @@ func _draw_pin(center: Vector2, color: Color, remaining: float) -> void:
 	draw_circle(center, PIN_RADIUS, color)
 	var end_angle: float = -PI / 2.0 + TAU * remaining
 	draw_arc(center, RING_RADIUS, -PI / 2.0, end_angle, RING_POINTS, color, RING_WIDTH)
+
+
+func _draw_star(center: Vector2) -> void:
+	var points: PackedVector2Array = []
+	for i: int in 10:
+		var radius: float = STAR_OUTER if i % 2 == 0 else STAR_INNER
+		var angle: float = -PI / 2.0 + i * PI / 5.0
+		points.append(center + Vector2(cos(angle), sin(angle)) * radius)
+	draw_colored_polygon(points, SPECIAL_COLOR)
+	points.append(points[0])
+	draw_polyline(points, OUTLINE_COLOR, 2.0)
 
 
 func _draw_flag(base: Vector2, color: Color) -> void:
