@@ -16,7 +16,7 @@ Fuente única de las historias de usuario. Cada historia tiene su issue en GitHu
 | Fase 0: Fundación | Fase 0 | F0-01 a F0-06 | 22 |
 | Fase 1: MVP | Fase 1 - MVP | HU-01 a HU-21 | 204 |
 | Fase 2: Rival | Fase 2 - Rival | HU-23 a HU-33 (sprints 7 a 10) | 118 |
-| Fase 3: Empresa | Fase 3 - Empresa | Épicas E3-x (se refinan en abril) | — |
+| Fase 3: Empresa | Fase 3 - Empresa | HU-34 a HU-45 (sprints 11 a 14) | 132 |
 | Fase 4: Monetización | Fase 4 - Monetizar | Épicas E4-x (se refinan en julio) | — |
 
 ---
@@ -409,13 +409,117 @@ Guerra de precios en tu barrio contra Salgado durante un fin de semana de juego.
 
 ### Fase 3: Empresa (mayo a julio)
 
-| Épica | Historias candidatas |
+Refinada el 15 dic 2026, con la fase 2 terminada y sus pruebas manuales pasadas. Las épicas E3-1 a E3-5 quedan en 12 historias y 4 sprints. El arte final en caricatura (E3-5) lo hace jhonnatan aparte; el código deja los lugares listos para cambiar las imágenes.
+
+| Épica | Historias |
 | --- | --- |
-| E3-1 Ciudad completa | Barrios de Ciudad de México; dominio por zonas; mapa de la ciudad |
-| E3-2 Flotilla | Varios conductores; central de despacho con heap de pedidos |
-| E3-3 Negocios y propiedades | Negocios de barrio y de ciudad con gerente; propiedades para vivir o arrendar |
-| E3-4 Familia y trampas | Madre, hermana y primo; trampas de Salgado con aviso |
-| E3-5 Historia y arte | Capítulos 3 y 4; jefes 2 a 4; noticiero; garaje; arte final en caricatura |
+| E3-1 Ciudad completa | HU-34, HU-35 |
+| E3-2 Flotilla | HU-36 |
+| E3-3 Negocios y propiedades | HU-37, HU-38, HU-39, HU-40 |
+| E3-4 Familia y trampas | HU-41, HU-42 |
+| E3-5 Historia y arte | HU-43, HU-44, HU-45 |
+
+| Sprint | Historias | Horas |
+| --- | --- | --- |
+| 11 | HU-34 Barrios de la ciudad, HU-35 Dominio por zonas, HU-36 Central de despacho | 34 |
+| 12 | HU-37 Negocios de barrio, HU-38 Gerentes, HU-39 Negocios de ciudad | 32 |
+| 13 | HU-40 Propiedades para arrendar, HU-41 Familia, HU-42 Trampas de Salgado | 32 |
+| 14 | HU-43 Capítulo 3 y su duelo, HU-44 Capítulo 4 y su duelo, HU-45 Garaje de colección | 34 |
+
+#### HU-34 Barrios de la ciudad · A · 10 h · Sprint 11
+
+Como jugador quiero ver el mapa dividido en barrios de Ciudad de México con nombre, para saber dónde trabajo y qué zonas me faltan.
+
+1. El mapa se divide en barrios (`data/city/districts.json`) con nombre y color; cada esquina pertenece a un barrio.
+2. Un botón "Barrios" muestra el mapa con los barrios pintados y su nombre.
+3. El detalle de un pedido dice de qué barrio a qué barrio va.
+
+#### HU-35 Dominio por zonas · A · 12 h · Sprint 11
+
+Como jugador quiero ganarle barrios a Salgado haciendo más viajes que él, para tener una meta de conquista e ingresos pasivos.
+
+1. Cada viaje (del jugador, sus conductores o del rival) suma en el barrio donde termina; quien tenga más viajes en la ventana de `[zones.window_days]` días controla el barrio.
+2. Cada barrio controlado da un ingreso pasivo por minuto de juego (`[zones.income_per_minute]`) y la panadería gana más en barrios propios.
+3. El panel de barrios muestra quién controla cada uno y cuánto falta para ganarlo; el noticiero avisa cuando se gana o se pierde uno.
+4. Se guarda el marcador de cada barrio.
+
+#### HU-36 Central de despacho · A · 12 h · Sprint 11
+
+Como dueño de una flotilla quiero una central que asigne los pedidos a mis conductores, para que trabajen mejor sin que yo los mire.
+
+1. Desde la etapa 4 se compra la central (mejora de la empresa con requisito padre).
+2. La central usa un heap de pedidos por prioridad (pago por cuadra y tiempo restante) y asigna a cada conductor libre el mejor pedido que alcance a tiempo.
+3. Con la central, los conductores rinden más (`[dispatch.efficiency_bonus]`); sin ella deciden solos como ahora.
+4. Prueba de rendimiento: asignar 200 pedidos a 5 conductores en menos de 2 ms.
+
+#### HU-37 Negocios de barrio · A · 12 h · Sprint 12
+
+Como jugador quiero comprar negocios de barrio (frutería, floristería) además de la panadería, para tener más ingresos pasivos.
+
+1. Catálogo de negocios en `config` con precio, ingreso por minuto y precio de subir de nivel.
+2. Cada negocio sube de nivel; en los niveles hito (10, 25, 50, 100) el ingreso se multiplica.
+3. Una sola decisión por negocio: precio bajo, normal o alto (más clientes o más ganancia).
+4. Pantalla "Negocios" con la lista, el ingreso de cada uno y el botón de subir de nivel. La panadería de la historia aparece ahí.
+
+#### HU-38 Gerentes · A · 10 h · Sprint 12
+
+Como jugador quiero contratar gerentes para mis negocios, para que sigan produciendo mientras no juego.
+
+1. Sin gerente, un negocio solo produce mientras juego; con gerente, también offline (con el tope de horas offline).
+2. Cada gerente tiene salario y habilidad; un mal gerente rinde menos que jugar activo.
+3. Las ganancias offline muestran lo de los negocios aparte.
+
+#### HU-39 Negocios de ciudad · B · 10 h · Sprint 12
+
+Como jugador quiero negocios de ciudad (taller mecánico, gasolinera, restaurante) con efectos en mi empresa, para que todo el imperio se ayude.
+
+1. Taller propio: reparaciones más baratas y menos desgaste.
+2. Gasolinera propia: gasolina más barata para el jugador y sus conductores.
+3. Restaurante: más ingreso, sin efecto especial.
+4. Se abren desde la etapa 3 y 4 (`[businesses.*.unlock_stage]`).
+
+#### HU-40 Propiedades para arrendar · B · 12 h · Sprint 13
+
+Como jugador quiero comprar apartamentos, casas y edificios para arrendarlos, para tener otra fuente de ingreso pasivo.
+
+1. Propiedades en el mapa con precio; se pueden comprar para vivir (lo que ya existe) o arrendar.
+2. El arriendo entra cada día de juego; los servicios se descuentan solos si hay administrador, si no hay que pagarlos a mano o la propiedad pierde valor.
+3. Eventos de inquilinos con una decisión pequeña (no paga, daño, quiere renovar).
+4. Plusvalía: cerca de barrios dominados la propiedad vale más al venderla.
+
+#### HU-41 Familia · B · 10 h · Sprint 13
+
+Como jugador quiero que la familia de Mateo (doña Rosa, Valeria y el primo Toño) me ayude, para que la historia se sienta en el juego.
+
+1. Visitar a doña Rosa una vez por día de juego da un bono de experiencia por un rato.
+2. Valeria, como contadora, baja los salarios y los impuestos un poco.
+3. El primo Toño hace reparaciones más baratas antes de tener taller propio.
+4. Una pantalla "Familia" con cada uno, su bono y su diálogo.
+
+#### HU-42 Trampas de Salgado · A · 12 h · Sprint 13
+
+Como jugador quiero que Salgado me haga trampas que pueda ver venir y defender, para que el rival se sienta peligroso pero justo.
+
+1. El noticiero avisa un rumor antes de cada trampa.
+2. Trampas: reseñas falsas (baja la reputación en un barrio), robo de un conductor (ofrece más salario) y denuncia (cierra un negocio unos días).
+3. Cada trampa tiene una defensa que el jugador puede comprar o activar a tiempo (publicidad, bono de lealtad, abogado).
+4. Ninguna trampa quita más de una parte de lo que tiene el jugador.
+
+#### HU-43 Capítulo 3 "La flotilla" y su duelo · A · 12 h · Sprint 14
+
+Escenas del capítulo 3: contrata a sus primeros conductores, Salgado le roba a sus dos mejores y Valeria lo convence de no rendirse. Duelo: retener a su equipo mientras Salgado ofrece más.
+
+#### HU-44 Capítulo 4 "La empresa" y su duelo · A · 12 h · Sprint 14
+
+Escenas del capítulo 4: funda Rivas Movilidad y pelea barrios; Salgado lo acusa ante la alcaldía y le congelan una sede; un abogado y su reputación lo absuelven. Duelo: licitación de la alcaldía por el transporte del aeropuerto.
+
+#### HU-45 Garaje de colección · B · 10 h · Sprint 14
+
+Como jugador quiero un garaje con todos los carros que he tenido y los clásicos que gano, para ver cómo creció mi personaje.
+
+1. Cada carro comprado o ganado queda en el garaje con su ficha.
+2. 12 carros al lanzamiento; algunos clásicos se ganan en retos y duelos.
+3. Completar una colección da un bono pequeño y lingotes.
 
 ### Fase 4: Monetización (agosto y septiembre)
 

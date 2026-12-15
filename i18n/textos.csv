@@ -262,14 +262,14 @@ UPGRADE_EFFECT_DISPATCH,Los pedidos salen %d %% más seguido,Orders come %d %% m
 UPGRADE_EFFECT_DRIVER_SPEED,Conductores %d %% más rápidos,Drivers %d %% faster
 UPGRADE_EFFECT_SALARY,Salarios %d %% más bajos,Salaries %d %% lower
 CH2_TITLE,Capítulo 2: Mi propio carro,Chapter 2: My own car
-CH2_1,{name} ya maneja su propio taxi. Su hermana Lucía tiene una idea: abrir una panadería en el barrio.,{name} now drives their own taxi. Their sister Lucía has an idea: open a bakery in the neighborhood.
+CH2_1,{name} ya maneja su propio taxi. Su hermana Valeria tiene una idea: abrir una panadería en el barrio.,{name} now drives their own taxi. Their sister Valeria has an idea: open a bakery in the neighborhood.
 CH2_2,"Con los ahorros de los dos, el horno se enciende. Cada día la panadería deja unas monedas para {name}.","With both their savings, the oven is lit. Every day the bakery leaves a few coins for {name}."
 CH2_3,Ahora {name} no solo maneja: también es socio de un negocio.,Now {name} doesn't just drive: they're also a business partner.
 CH2_4,Una madrugada suena el teléfono: la panadería se está quemando.,One early morning the phone rings: the bakery is on fire.
 CH2_5,"Nadie sabe quién dejó el gas abierto. En la esquina, un taxi morado se aleja despacio.","Nobody knows who left the gas on. On the corner, a purple taxi slowly drives away."
 CH2_6,Hay que pagar deudas y limpiar. {name} pierde parte de sus ahorros y la panadería cierra.,There are debts to pay and a mess to clean. {name} loses part of their savings and the bakery closes.
 CH2_7,"Semanas después, la panadería vuelve a abrir. Los vecinos hacen fila desde temprano.","Weeks later, the bakery opens again. The neighbors line up early."
-CH2_8,"«Salgado quiere asustarnos», dice Lucía. «Pero aquí seguimos.»","""Salgado wants to scare us,"" Lucía says. ""But we're still here."""
+CH2_8,"«Salgado quiere asustarnos», dice Valeria. «Pero aquí seguimos.»","""Salgado wants to scare us,"" Valeria says. ""But we're still here."""
 CH2_9,{name} mira el barrio. Esta vez lo va a defender.,{name} looks at the neighborhood. This time they're going to defend it.
 BAKERY_CHOICE_TITLE,¿Cómo reconstruyen la panadería?,How do you rebuild the bakery?
 BAKERY_INSURANCE,Usar el seguro: pagas %s ahora y abre con todo,Use the insurance: pay %s now and it reopens at full
