@@ -5,7 +5,7 @@ extends RefCounted
 ## comprados son un diccionario id -> nivel.
 
 ## Si se puede comprar el próximo nivel de una rama.
-enum Check { OK, MAXED, LOCKED, NO_MONEY, UNKNOWN, NEEDS_LEVEL }
+enum Check { OK, MAXED, LOCKED, NO_MONEY, UNKNOWN, NEEDS_LEVEL, NEEDS_HQ }
 
 var _tracks: Array[UpgradeTrack] = []
 
@@ -60,21 +60,38 @@ func next_cost(track_id: String, levels: Dictionary, growth: float) -> BigNumber
 
 
 ## Si se puede comprar el próximo nivel de track_id con money. player_level cuenta para las
-## ramas con nivel mínimo (HU-36).
+## ramas con nivel mínimo (HU-36) y hq_level para las que piden un nivel de sede (HU-49).
 func check(
-	track_id: String, levels: Dictionary, money: BigNumber, growth: float, player_level: int = 0
+	track_id: String,
+	levels: Dictionary,
+	money: BigNumber,
+	growth: float,
+	player_level: int = 0,
+	hq_level: int = 0
 ) -> Check:
 	var track: UpgradeTrack = find(track_id)
 	if track == null:
 		return Check.UNKNOWN
 	if level_of(levels, track_id) >= track.max_level:
 		return Check.MAXED
+	var missing: Check = _missing_requirement(track, levels, player_level, hq_level)
+	if missing != Check.OK:
+		return missing
+	if not money.is_greater_or_equal(next_cost(track_id, levels, growth)):
+		return Check.NO_MONEY
+	return Check.OK
+
+
+## Requisito que le falta a la rama (rama padre, nivel del jugador o sede); OK si ninguno.
+func _missing_requirement(
+	track: UpgradeTrack, levels: Dictionary, player_level: int, hq_level: int
+) -> Check:
 	if not track.requires.is_empty() and level_of(levels, track.requires) < 1:
 		return Check.LOCKED
 	if player_level < track.min_level:
 		return Check.NEEDS_LEVEL
-	if not money.is_greater_or_equal(next_cost(track_id, levels, growth)):
-		return Check.NO_MONEY
+	if hq_level < track.min_hq:
+		return Check.NEEDS_HQ
 	return Check.OK
 
 

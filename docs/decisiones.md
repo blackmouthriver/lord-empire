@@ -4,6 +4,7 @@ Todas las decisiones del proyecto, la más nueva arriba. Las de arquitectura tie
 
 | Fecha | Decisión | Detalle |
 | --- | --- | --- |
+| 15 dic 2026 | Sede de la empresa (HU-49): garaje gratis (5 carros), oficina $15.000 con nivel 10 y 2 conductores (8), edificio $60.000 con nivel 30 y 4 conductores (12), torre $250.000 con nivel 50 y 8 conductores (20). Capacitación y salarios piden oficina; la central, edificio. | Propuesto por Claude, sin confirmar. |
 | 15 dic 2026 | Negocios en el mapa (HU-48): restaurante en Polanco, floristería en Juárez, frutería en Condesa, panadería en Roma, tortillería y taller en Doctores, gasolinera en Centro. | Propuesto por Claude, sin confirmar. |
 | 15 dic 2026 | Carrera por el pasajero (HU-47): lo recoge quien llega primero; perder no baja la reputación; un pedido marcado dura su tiempo límite extra; el jugador no puede aceptar un pedido por el que ya va su flotilla. | Propuesto por Claude, sin confirmar. |
 | 15 dic 2026 | Las 17 mejoras de estrategia y economía de jhonnatan entran en la fase 3: 4 sprints nuevos después del sprint 12, luego los sprints 13 y 14 originales. Gerentes (HU-38): rinden 50 a 90 % de jugar activo. | Decidido por jhonnatan (mejoras). Valores de gerentes propuestos por Claude, sin confirmar. |

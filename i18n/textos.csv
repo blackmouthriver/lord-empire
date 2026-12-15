@@ -74,7 +74,7 @@ FLEET_DRIVER_BUSY,Lleva un pasajero.,Carrying a passenger.
 FLEET_DRIVER_WAITING,Busca pedidos.,Looking for rides.
 FLEET_DRIVER_UNPAID,"No ha cobrado: si no le pagas, renuncia.","Unpaid: they quit if you don't pay."
 FLEET_SUMMARY,"Carros de la flotilla: %d de %d · Conductores: %d","Fleet cars: %d of %d · Drivers: %d"
-FLEET_MAX_CARS,Llegaste al máximo de carros.,You reached the maximum number of cars.
+FLEET_MAX_CARS,Llegaste al máximo de carros: mejora tu sede para tener más cupos.,You reached the maximum number of cars: upgrade your HQ for more slots.
 FLEET_DRIVER_ROW,Conductor %d: %s,Driver %d: %s
 FIRST_DRIVER_TITLE,¡Primer conductor!,First driver!
 FIRST_DRIVER_SUBTITLE,Ahora ganas dinero aunque no manejes,Now you earn money even when you don't drive
@@ -344,3 +344,17 @@ NEWS_RACE_WON,{name} le gana un pasajero a la competencia,{name} beats the compe
 NEWS_RACE_LOST,Grupo Salgado le roba un pasajero a {name},Salgado Group snatches a passenger from {name}
 SHOPS_SEE_ALL,Ver todos los negocios,See all businesses
 SHOP_BAKERY_LOCKED,Panadería de Valeria · se abre con la historia,Valeria's bakery · opens with the story
+HQ_GARAGE,Garaje,Garage
+HQ_OFFICE,Oficina,Office
+HQ_BUILDING,Edificio,Building
+HQ_TOWER,Torre,Tower
+HQ_TITLE,Sede de tu empresa: %s,Your company HQ: %s
+HQ_CARS,"Carros de la flotilla: %d de %d cupos · Conductores: %d","Fleet cars: %d of %d slots · Drivers: %d"
+HQ_INCOME,"Negocios: $%d por minuto · Barrios: $%d por minuto","Businesses: $%d per minute · Districts: $%d per minute"
+HQ_SALARIES,Salarios de los conductores: $%d por hora,Driver salaries: $%d per hour
+HQ_NEXT,"Siguiente: %s · pide nivel %d y %d conductores · da %d cupos de carros","Next: %s · needs level %d and %d drivers · gives %d car slots"
+HQ_UPGRADE,Mejorar a %s ($%s),Upgrade to %s ($%s)
+HQ_MAXED,Tu sede ya es la más grande,Your HQ is already the biggest
+HQ_UPGRADED,¡Tu sede ahora es %s!,Your HQ is now a %s!
+UPGRADE_NEEDS_HQ,Necesitas sede: %s,Needs HQ: %s
+NEWS_HQ_UPGRADED,{name} estrena sede: %s,{name} opens a new HQ: %s

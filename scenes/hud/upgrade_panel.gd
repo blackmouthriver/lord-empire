@@ -107,6 +107,9 @@ func _refresh_buttons() -> void:
 func _button_text(track_id: String, check: UpgradeTree.Check) -> String:
 	if check == UpgradeTree.Check.MAXED:
 		return tr("UPGRADE_MAXED")
+	if check == UpgradeTree.Check.NEEDS_HQ:
+		var hq: int = _shop.tree().find(track_id).min_hq
+		return tr("UPGRADE_NEEDS_HQ") % tr(Headquarters.rules().name_key(hq))
 	if check == UpgradeTree.Check.NEEDS_LEVEL:
 		return tr("UPGRADE_NEEDS_LEVEL") % _shop.tree().find(track_id).min_level
 	if check == UpgradeTree.Check.LOCKED:

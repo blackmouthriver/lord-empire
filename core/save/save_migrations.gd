@@ -28,6 +28,7 @@ static func steps() -> Dictionary:
 		15: v15_to_v16,
 		16: v16_to_v17,
 		17: v17_to_v18,
+		18: v18_to_v19,
 	}
 
 
@@ -173,4 +174,13 @@ static func v16_to_v17(payload: Dictionary) -> Dictionary:
 static func v17_to_v18(payload: Dictionary) -> Dictionary:
 	var result: Dictionary = payload.duplicate(true)
 	result["shops"] = {"owned": {}, "pending_s": 0.0}
+	return result
+
+
+## Versión 19 (HU-49): la sede de la empresa empieza como garaje.
+static func v18_to_v19(payload: Dictionary) -> Dictionary:
+	var result: Dictionary = payload.duplicate(true)
+	var company: Dictionary = GameSnapshot.section(result, "company")
+	company["hq"] = 0
+	result["company"] = company
 	return result

@@ -28,6 +28,8 @@ var chapter_beat: int = 0
 var chapter_trips: int = 0
 ## Mejoras de la empresa (HU-31): id de rama -> nivel.
 var company_upgrades: Dictionary = {}
+## Nivel de la sede de la empresa (HU-49).
+var hq_level: int = 0
 ## Panadería (HU-32): estado, deuda del préstamo y segundos sin pagar.
 var bakery_state: int = 0
 var bakery_loan_left: float = 0.0
@@ -59,7 +61,7 @@ func write(into: Dictionary) -> void:
 		"progress": passenger_progress.duplicate(), "trips_since": trips_since_special
 	}
 	into["chapters"] = {"chapter": chapter_index, "beat": chapter_beat, "trips": chapter_trips}
-	into["company"] = {"upgrades": company_upgrades.duplicate()}
+	into["company"] = {"upgrades": company_upgrades.duplicate(), "hq": hq_level}
 	into["business"] = {
 		"bakery": bakery_state, "loan_left": bakery_loan_left, "pending_s": bakery_pending_s
 	}
@@ -106,11 +108,14 @@ func _read_zones(zones: Dictionary) -> bool:
 	return true
 
 
-## Lee las mejoras de la empresa (HU-31); que los niveles tengan sentido lo revisa Company.
+## Lee las mejoras de la empresa (HU-31) y el nivel de la sede (HU-49); que tengan sentido lo
+## revisan Company y Headquarters.
 func _read_company(company: Dictionary) -> bool:
 	var upgrades: Variant = company.get("upgrades")
-	if not upgrades is Dictionary:
+	var hq: Variant = company.get("hq")
+	if not upgrades is Dictionary or not SaveFields.is_number(hq):
 		return false
+	hq_level = int(hq)
 	var stored: Dictionary = upgrades
 	company_upgrades = stored.duplicate()
 	return true

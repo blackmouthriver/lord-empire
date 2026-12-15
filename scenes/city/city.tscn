@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=16 format=3]
 
 [ext_resource type="Script" path="res://scenes/city/city.gd" id="1_city"]
 [ext_resource type="Script" path="res://scenes/city/city_map.gd" id="2_map"]
@@ -14,6 +14,7 @@
 [ext_resource type="Script" path="res://scenes/city/districts_layer.gd" id="12_districts"]
 [ext_resource type="Script" path="res://scenes/city/fleet_routes_layer.gd" id="13_routes"]
 [ext_resource type="Script" path="res://scenes/city/shops_layer.gd" id="14_shops"]
+[ext_resource type="Script" path="res://scenes/city/headquarters_layer.gd" id="15_hq"]
 
 [node name="City" type="Node2D"]
 script = ExtResource("1_city")
@@ -29,6 +30,9 @@ script = ExtResource("9_homes")
 
 [node name="ShopsLayer" type="Node2D" parent="."]
 script = ExtResource("14_shops")
+
+[node name="HeadquartersLayer" type="Node2D" parent="."]
+script = ExtResource("15_hq")
 
 [node name="DistrictsLayer" type="Node2D" parent="."]
 script = ExtResource("12_districts")

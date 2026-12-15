@@ -26,7 +26,9 @@ func upgrade_cost(track_id: String) -> BigNumber:
 func check_upgrade(track_id: String) -> UpgradeTree.Check:
 	if not _is_open():
 		return UpgradeTree.Check.LOCKED
-	return _tree.check(track_id, _levels(), GameState.money, _growth(), GameState.level)
+	return _tree.check(
+		track_id, _levels(), GameState.money, _growth(), GameState.level, GameState.hq_level
+	)
 
 
 ## Comando: comprar el próximo nivel de la rama track_id. false si no se puede.

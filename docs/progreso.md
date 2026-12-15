@@ -7,10 +7,14 @@ Bitácora del proyecto. Al empezar una sesión se lee "Estado actual"; al termin
 - **Fase:** 0, fundación (15 dic 2026 a 3 ene 2027).
 - **Hecho:** repositorio con estructura, CI en verde, backlog del MVP, documentos de memoria, skills de Claude, prueba de rendimiento lista, modelo económico v1 (`docs/balance/modelo-economico.xlsx`) con todas las metas en OK.
 - **En curso:** sprints 1 a 4 terminados (PR 47 a 73) y sus pruebas manuales pasadas en el motorola edge 30 neo (la agencia de alquiler no se vio en el celular porque la partida ya tenía taxi). Falta repetir todo en el Moto G22. Sprint 5: precios nuevos y barra de nivel en dos filas (PR 75 fusionado), HU-22 Flotilla (PR 76), HU-20 Mejoras del taxi (PR 77) fusionadas; HU-21 Vivienda (PR 78) fusionadas y probadas en el celular.
-- **Siguiente:** fase 2 (Rival), sprints 7 y 8 hechos (HU-23 a HU-27) fase 2 terminada y probada en el celular (13 de 13 pruebas manuales pasaron). Fase 3 refinada: sprints 11 a 14, HU-34 a HU-45; sprint 11 terminado (HU-34 a HU-36); sprint 12 terminado (HU-37 a HU-39). jhonnatan mandó 17 mejoras de estrategia y economía y decidió meterlas en la fase 3: sprints 13 a 16 (HU-46 a HU-57, issues 123 a 134); los sprints 13 y 14 originales pasan a 17 y 18. Sprint 13 terminado (HU-46 a HU-48); sigue el sprint 14 (HU-49 a HU-51). jhonnatan pidió encadenar los sprints y hacer las pruebas manuales al final de la fase; deja sus sugerencias para el final de todas las fases. F0-05 y F0-06 siguen pendientes.
+- **Siguiente:** fase 2 (Rival), sprints 7 y 8 hechos (HU-23 a HU-27) fase 2 terminada y probada en el celular (13 de 13 pruebas manuales pasaron). Fase 3 refinada: sprints 11 a 14, HU-34 a HU-45; sprint 11 terminado (HU-34 a HU-36); sprint 12 terminado (HU-37 a HU-39). jhonnatan mandó 17 mejoras de estrategia y economía y decidió meterlas en la fase 3: sprints 13 a 16 (HU-46 a HU-57, issues 123 a 134); los sprints 13 y 14 originales pasan a 17 y 18. Sprint 13 terminado (HU-46 a HU-48); sprint 14 en curso (HU-49 hecha). jhonnatan pidió encadenar los sprints y hacer las pruebas manuales al final de la fase; deja sus sugerencias para el final de todas las fases. F0-05 y F0-06 siguen pendientes.
 - **Bloqueos:** ninguno.
 
 ## Bitácora
+
+### 15 dic 2026 (HU-49 Sede de la empresa)
+
+- Autoload `Headquarters` y `HeadquartersRules` (core/company): la sede sale en el mapa al contratar el primer conductor y sube de garaje a oficina, edificio y torre (`[headquarters.levels]`: precio, nivel del jugador, conductores y cupos de carros 5/8/12/20). `Fleet.max_cars()` sale de la sede (se quitó `[fleet.max_cars]`). Mejoras de la empresa con `min_hq` (capacitación y salarios piden oficina; la central, edificio) y `UpgradeTree.Check.NEEDS_HQ`. Tocar la sede abre `HeadquartersPanel`: cupos, ingresos de negocios y barrios, salarios, subir de nivel y accesos a Flotilla y Mejoras de la empresa. Guardado v19 (`company.hq`).
 
 ### 15 dic 2026 (HU-48 Negocios en el mapa)
 

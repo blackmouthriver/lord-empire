@@ -95,8 +95,16 @@ func test_rival_takes_an_old_order_and_scores() -> void:
 	_spawn_order()
 	_run(int(Config.get_float("rival", "min_order_age_s")) + 10)
 	assert_int(_taken.size()).is_equal(1)
-	assert_int(GameState.order_board.visible_count()).is_equal(0)
+	# Carrera (HU-47): el pedido queda marcado hasta que el rival recoge al pasajero.
+	var order: Order = (
+		GameState.order_board.visible_orders()[0]
+		if GameState.order_board.visible_count() > 0
+		else null
+	)
+	if order != null:
+		assert_bool(GameState.order_board.is_claimed_by(order.id, Rivals.COMPANY)).is_true()
 	_run(300)
+	assert_int(GameState.order_board.visible_count()).is_equal(0)
 	assert_int(Rivals.rival_trips_today()).is_equal(1)
 	assert_int(Rivals.leader()).is_equal(RivalScore.Leader.RIVAL)
 

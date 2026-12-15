@@ -176,7 +176,7 @@ func _maybe_buy() -> void:
 			_owns_taxi = true
 			report.own_taxi_minutes = report.active_minutes
 		return
-	if not FleetRules.can_add_car(_fleet_cars, int(_value("fleet", "max_cars"))):
+	if not FleetRules.can_add_car(_fleet_cars, _garage_cars()):
 		return
 	var cost: float = _next_car_cost()
 	var reserve: float = _value("driver", "salary_per_hour") * _drivers.size()
@@ -357,3 +357,10 @@ func _new_agent(start_node: int, efficiency: float) -> DriverAgent:
 func _value(section: String, key: String) -> float:
 	var values: Dictionary = _config.get(section, {})
 	return values.get(key, 0.0)
+
+
+## Cupos de carros del garaje (primer nivel de la sede, HU-49).
+func _garage_cars() -> int:
+	var section: Dictionary = _config.get("headquarters", {})
+	var rules: HeadquartersRules = HeadquartersRules.from_list(section.get("levels", []))
+	return rules.max_cars(0) if rules != null else 0

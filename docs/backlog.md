@@ -510,7 +510,7 @@ Como jugador quiero ver mis negocios y los que puedo comprar en el mapa, para ge
 2. Los que no he comprado se ven con candado y su precio; los propios, con su color y nivel.
 3. Tocar un edificio abre su panel: comprar si está libre, gestionarlo si es mío.
 
-#### HU-49 Sede de la empresa · A · 12 h · Sprint 14
+#### HU-49 Sede de la empresa · A · 12 h · Sprint 14 · Hecha (PR 139)
 
 Como fundador quiero una sede en el mapa que crezca de garaje a gran empresa, para gestionar todo desde ahí.
 

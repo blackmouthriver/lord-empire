@@ -52,3 +52,15 @@ func test_central_needs_a_player_level() -> void:
 	assert_int(tree.check("central", {}, money, 1.0, 30)).is_equal(UpgradeTree.Check.OK)
 	data["min_level"] = -1
 	assert_object(UpgradeTrack.from_dict(data)).is_null()
+
+
+func test_track_can_need_a_headquarters_level() -> void:
+	var data: Dictionary = _track("central", 0.15, 1)
+	data["min_hq"] = 2
+	assert_int(UpgradeTrack.from_dict(data).min_hq).is_equal(2)
+	var tree: UpgradeTree = UpgradeTree.from_list([data])
+	var money: BigNumber = BigNumber.from_float(1000.0)
+	assert_int(tree.check("central", {}, money, 1.0, 0, 1)).is_equal(UpgradeTree.Check.NEEDS_HQ)
+	assert_int(tree.check("central", {}, money, 1.0, 0, 2)).is_equal(UpgradeTree.Check.OK)
+	data["min_hq"] = -1
+	assert_object(UpgradeTrack.from_dict(data)).is_null()
