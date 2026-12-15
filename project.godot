@@ -23,6 +23,7 @@ EventBus="*res://managers/event_bus.gd"
 Services="*res://managers/services.gd"
 GameState="*res://managers/game_state.gd"
 World="*res://managers/world.gd"
+Driving="*res://managers/driving.gd"
 
 [debug]
 

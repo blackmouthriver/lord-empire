@@ -84,3 +84,22 @@ func test_unknown_node_has_no_neighbors() -> void:
 	var graph: CityGraph = CityGraph.from_dict(_small_map())
 	assert_array(graph.neighbors(42)).is_empty()
 	assert_that(graph.node_grid_position(42)).is_equal(Vector2i(-1, -1))
+
+
+func test_node_at_finds_intersection_by_grid_position() -> void:
+	var graph: CityGraph = CityGraph.from_dict(_small_map())
+	assert_int(graph.node_at(Vector2i(1, 1))).is_equal(2)
+	assert_int(graph.node_at(Vector2i(4, 4))).is_equal(CityGraph.NO_NODE)
+
+
+func test_set_edge_weight_changes_both_directions_of_two_way_street() -> void:
+	var graph: CityGraph = CityGraph.from_dict(_small_map())
+	graph.set_edge_weight(0, 1, 4.0)
+	assert_float(graph.edge_weight(0, 1)).is_equal(4.0)
+	assert_float(graph.edge_weight(1, 0)).is_equal(4.0)
+	graph.set_edge_weight(1, 2, 3.0)
+	assert_float(graph.edge_weight(1, 2)).is_equal(3.0)
+	assert_bool(is_inf(graph.edge_weight(2, 1))).is_true()
+	# No crea calles que no existen.
+	graph.set_edge_weight(0, 2, 1.0)
+	assert_bool(is_inf(graph.edge_weight(0, 2))).is_true()

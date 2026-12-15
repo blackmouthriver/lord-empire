@@ -1,21 +1,31 @@
 extends Node
-## Pantalla principal: el barrio con la barra superior de dinero.
+## Pantalla principal: el barrio, la barra superior de dinero y los avisos cortos.
 
 const DEBUG_BUTTON_MIN_SIZE: Vector2 = Vector2(0.0, 72.0)
+## Segundos que se ve un aviso corto.
+const TOAST_SECONDS: float = 2.0
 
 @onready var _money_label: Label = %MoneyLabel
 @onready var _top_row: HBoxContainer = %Row
+@onready var _toast: Label = %Toast
 
 
 func _ready() -> void:
 	EventBus.money_changed.connect(_on_money_changed)
 	_on_money_changed(GameState.money)
+	EventBus.route_not_found.connect(_on_route_not_found)
 	if OS.is_debug_build():
 		_add_benchmark_button()
 
 
 func _on_money_changed(new_total: BigNumber) -> void:
 	_money_label.text = tr("MONEY_LABEL") % new_total.to_short_string()
+
+
+func _on_route_not_found(_node_id: int) -> void:
+	_toast.text = tr("NO_ROUTE")
+	_toast.show()
+	get_tree().create_timer(TOAST_SECONDS).timeout.connect(_toast.hide)
 
 
 ## Solo en compilaciones de depuración: abre la prueba de rendimiento del Moto G22.

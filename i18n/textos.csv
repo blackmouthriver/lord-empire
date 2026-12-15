@@ -2,3 +2,4 @@ keys,es,en
 GAME_TITLE,Lord Empire: Taxi Tycoon,Lord Empire: Taxi Tycoon
 MONEY_LABEL,Dinero: $%s,Money: $%s
 DEBUG_BENCHMARK,Prueba de rendimiento,Performance test
+NO_ROUTE,No hay ruta hasta esa esquina,There is no route to that corner
