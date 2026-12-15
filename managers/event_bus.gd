@@ -209,3 +209,12 @@ signal zone_owner_changed(district: int, owner: int, previous: int)
 ## Los barrios propios pagaron su ingreso pasivo (HU-35).
 @warning_ignore("unused_signal")
 signal zones_paid(amount: float)
+## Se compró un negocio (HU-37).
+@warning_ignore("unused_signal")
+signal shop_bought(shop_id: String)
+## Un negocio subió de nivel o cambió de precio (HU-37).
+@warning_ignore("unused_signal")
+signal shop_changed(shop_id: String)
+## Los negocios pagaron su ingreso (HU-37).
+@warning_ignore("unused_signal")
+signal shops_paid(amount: float)

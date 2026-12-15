@@ -179,6 +179,7 @@ func _close_panels() -> void:
 		"TodayPanel",
 		"SettingsPanel",
 		"DistrictsPanel",
+		"BusinessPanel",
 	]:
 		var panel: Control = get_node("%" + panel_name)
 		panel.hide()
@@ -246,7 +247,8 @@ func _connect_today() -> void:
 	_update_today_button()
 
 
-## Botón Barrios (HU-34, HU-35): abre el panel de barrios; con los barrios pintados, los oculta.
+## Botones Barrios (HU-34, HU-35) y Negocios (HU-37). Barrios abre su panel; con los barrios
+## pintados, los oculta.
 func _connect_districts() -> void:
 	var button: Button = %DistrictsButton
 	var panel: DistrictsPanel = %DistrictsPanel
@@ -266,6 +268,16 @@ func _connect_districts() -> void:
 	)
 	EventBus.zones_paid.connect(
 		func(amount: float) -> void: _show_toast(tr("ZONES_PAID") % roundi(amount))
+	)
+	var shops: Button = %ShopsButton
+	shops.text = tr("SHOPS")
+	shops.pressed.connect(
+		func() -> void:
+			_close_panels()
+			%BusinessPanel.open()
+	)
+	EventBus.shops_paid.connect(
+		func(amount: float) -> void: _show_toast(tr("SHOPS_PAID") % roundi(amount))
 	)
 
 

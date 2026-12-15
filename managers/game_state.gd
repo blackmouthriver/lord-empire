@@ -82,6 +82,10 @@ var bakery_pending_s: float = 0.0
 ## los cambia Zones.
 var zone_board: ZoneBoard = null
 var zone_pending_s: float = 0.0
+## Negocios comprados (HU-37): id -> {"level": int, "price": ShopRules.Price}; segundos de
+## ingreso sin pagar. Solo los cambia Shops.
+var shops: Dictionary = {}
+var shops_pending_s: float = 0.0
 
 
 func add_money(amount: BigNumber) -> void:

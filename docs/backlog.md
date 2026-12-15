@@ -452,7 +452,7 @@ Como dueño de una flotilla quiero una central que asigne los pedidos a mis cond
 3. Con la central, los conductores rinden más (`[dispatch.efficiency_bonus]`); sin ella deciden solos como ahora.
 4. Prueba de rendimiento: asignar 200 pedidos a 5 conductores en menos de 2 ms.
 
-#### HU-37 Negocios de barrio · A · 12 h · Sprint 12
+#### HU-37 Negocios de barrio · A · 12 h · Sprint 12 · Hecha (PR 121)
 
 Como jugador quiero comprar negocios de barrio (frutería, floristería) además de la panadería, para tener más ingresos pasivos.
 

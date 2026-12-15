@@ -4,6 +4,7 @@ Todas las decisiones del proyecto, la más nueva arriba. Las de arquitectura tie
 
 | Fecha | Decisión | Detalle |
 | --- | --- | --- |
+| 15 dic 2026 | Negocios de barrio (HU-37): frutería, floristería y tortillería desde la etapa 2; ingreso × 2 en niveles 10/25/50/100; precio bajo = −20 % y +1 reputación por cobro, alto = +25 % y −1 reputación. | Propuesto por Claude, sin confirmar. La panadería sigue en `Business` (la maneja la historia) y solo se muestra en la pantalla Negocios. |
 | 15 dic 2026 | Central de despacho (HU-36): $8.000, nivel 30 (etapa 4), pide el convenio de salarios; los conductores rinden +15 % (el paso de la rama, no una clave aparte `dispatch.efficiency_bonus`). | Propuesto por Claude, sin confirmar. La central mide distancias en la cuadrícula para ser rápida y luego calcula la ruta real solo del pedido asignado. |
 | 15 dic 2026 | Dominio por zonas (HU-35): ventana de 3 días de juego, $20 por minuto por barrio propio, panadería × 1,5 si Roma es del jugador; con empate se queda el dueño anterior. | Propuesto por Claude, sin confirmar. El ingreso cuenta solo con el juego abierto (como la panadería). |
 | 15 dic 2026 | Barrios (HU-34): 6 barrios rectangulares de CDMX (Polanco, Juárez, Condesa, Roma, Doctores, Centro) en `data/city/districts.json`. | El botón Barrios va abajo a la derecha porque la barra de botones ya no tiene espacio. Propuesto por Claude, sin confirmar. |

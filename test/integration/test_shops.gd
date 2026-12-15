@@ -1,0 +1,59 @@
+extends GdUnitTestSuite
+## Integración: negocios de barrio (HU-37). Se abren por etapa, se compran, suben de nivel,
+## cambian de precio, cobran por minuto y se guardan.
+
+
+func before_test() -> void:
+	Economy.start()
+	Trips.start()
+	Progress.restore(Config.get_int_array("career", "stage_levels")[1], 0.0)
+	Shops.start()
+	GameState.add_money(BigNumber.from_float(100000.0))
+
+
+func after_test() -> void:
+	Shops.start()
+	Progress.start()
+	Trips.start()
+	Economy.start()
+
+
+func test_shops_open_by_stage() -> void:
+	Progress.start()
+	assert_bool(Shops.is_unlocked("fruit")).is_false()
+	assert_bool(Shops.buy("fruit")).is_false()
+	Progress.restore(Config.get_int_array("career", "stage_levels")[1], 0.0)
+	assert_bool(Shops.buy("fruit")).is_true()
+	assert_int(Shops.level("fruit")).is_equal(1)
+	assert_bool(Shops.buy("fruit")).is_false()
+
+
+func test_upgrade_costs_money_and_raises_income() -> void:
+	Shops.buy("fruit")
+	var income: float = Shops.income_per_minute("fruit")
+	var money: float = GameState.money.to_float()
+	var cost: float = Shops.upgrade_cost("fruit")
+	assert_bool(Shops.upgrade("fruit")).is_true()
+	assert_float(GameState.money.to_float()).is_equal_approx(money - cost, 0.01)
+	assert_float(Shops.income_per_minute("fruit")).is_equal_approx(income * 2.0, 0.01)
+	assert_float(Shops.upgrade_cost("fruit")).is_greater(cost)
+
+
+func test_shops_pay_and_price_moves_reputation() -> void:
+	Shops.buy("fruit")
+	assert_bool(Shops.set_price("fruit", ShopRules.Price.LOW)).is_true()
+	assert_bool(Shops.set_price("flowers", ShopRules.Price.LOW)).is_false()
+	var money: float = GameState.money.to_float()
+	var reputation: int = GameState.reputation
+	var expected: float = Shops.income_per_minute("fruit")
+	Shops.advance(Config.get_float("businesses", "pay_every_s"))
+	assert_float(GameState.money.to_float() - money).is_equal_approx(expected, 0.01)
+	assert_int(GameState.reputation).is_equal(reputation + 1)
+
+
+func test_restore_keeps_valid_shops_only() -> void:
+	Shops.restore({"fruit": {"level": 4, "price": 2}}, 10.0)
+	assert_int(Shops.level("fruit")).is_equal(4)
+	assert_int(Shops.price("fruit")).is_equal(ShopRules.Price.HIGH)
+	Shops.restore({"fruit": {"level": 4, "price": 9}}, 10.0)
+	assert_int(Shops.level("fruit")).is_equal(0)

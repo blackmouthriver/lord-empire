@@ -164,6 +164,8 @@ func _progression() -> ProgressionSnapshot:
 	extra.bakery_pending_s = GameState.bakery_pending_s
 	extra.zone_board = GameState.zone_board.to_dict()
 	extra.zone_pending_s = GameState.zone_pending_s
+	extra.shops = GameState.shops.duplicate(true)
+	extra.shops_pending_s = GameState.shops_pending_s
 	return extra
 
 
@@ -177,6 +179,7 @@ func _apply_progression(extra: ProgressionSnapshot) -> void:
 	Company.restore(extra.company_upgrades)
 	Business.restore(extra.bakery_state, extra.bakery_loan_left, extra.bakery_pending_s)
 	Zones.restore(extra.zone_board, extra.zone_pending_s)
+	Shops.restore(extra.shops, extra.shops_pending_s)
 
 
 ## El tanque más grande (agencia o taxi propio con todas las mejoras): el guardado no puede

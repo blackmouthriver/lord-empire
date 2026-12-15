@@ -1,0 +1,151 @@
+class_name BusinessPanel
+extends PanelContainer
+## Pantalla "Negocios" (HU-37): la panadería de la historia y los negocios comprables, con su
+## ingreso, botón de comprar o subir de nivel y el precio elegido. Solo envía comandos a Shops;
+## se arma en código.
+
+const PANEL_SIZE: Vector2 = Vector2(660.0, 0.0)
+const LIST_HEIGHT: float = 700.0
+const BACKGROUND: Color = Color(0.1, 0.09, 0.06, 0.97)
+const TITLE_SIZE: int = 36
+const TEXT_SIZE: int = 24
+const SMALL_SIZE: int = 20
+const BUTTON_HEIGHT: float = 64.0
+const MARGIN: int = 24
+const SCROLL_GAP: float = 16.0
+const OWNED_COLOR: Color = Color(1.0, 0.9, 0.55)
+const LOCKED_COLOR: Color = Color(0.65, 0.65, 0.7)
+const PRICE_KEYS: Array[String] = ["SHOP_PRICE_LOW", "SHOP_PRICE_NORMAL", "SHOP_PRICE_HIGH"]
+
+var _rows: VBoxContainer
+
+
+func _ready() -> void:
+	hide()
+	custom_minimum_size = PANEL_SIZE
+	var style: StyleBoxFlat = StyleBoxFlat.new()
+	style.bg_color = BACKGROUND
+	style.set_corner_radius_all(18)
+	style.set_content_margin_all(MARGIN)
+	add_theme_stylebox_override("panel", style)
+	var column: VBoxContainer = VBoxContainer.new()
+	column.add_theme_constant_override("separation", 14)
+	add_child(column)
+	column.add_child(_label(tr("SHOPS_TITLE"), TITLE_SIZE, Color.WHITE))
+	column.add_child(_label(tr("SHOPS_HINT"), SMALL_SIZE, LOCKED_COLOR))
+	var scroll: ScrollContainer = ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(_width(), LIST_HEIGHT)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	column.add_child(scroll)
+	_rows = VBoxContainer.new()
+	_rows.add_theme_constant_override("separation", 18)
+	scroll.add_child(_rows)
+	column.add_child(_button(tr("CLOSE"), hide))
+	EventBus.money_changed.connect(func(_total: BigNumber) -> void: _refresh_if_open())
+	EventBus.shop_changed.connect(func(_id: String) -> void: _refresh_if_open())
+	EventBus.shop_bought.connect(func(_id: String) -> void: _refresh_if_open())
+
+
+## Muestra la lista de negocios.
+func open() -> void:
+	_refresh()
+	show()
+	reset_size()
+	set_anchors_and_offsets_preset(Control.PRESET_CENTER, Control.PRESET_MODE_MINSIZE)
+
+
+func _refresh_if_open() -> void:
+	if visible:
+		_refresh()
+
+
+func _refresh() -> void:
+	for child: Node in _rows.get_children():
+		_rows.remove_child(child)
+		child.queue_free()
+	if GameState.bakery_state != BakeryRules.State.NONE:
+		_rows.add_child(_label(_bakery_text(), TEXT_SIZE, OWNED_COLOR))
+	for spec: ShopSpec in Shops.catalog().shops():
+		_rows.add_child(_shop_row(spec))
+
+
+func _bakery_text() -> String:
+	if GameState.bakery_state == BakeryRules.State.BURNED:
+		return tr("SHOP_BAKERY_BURNED")
+	var per_minute: float = Business.rules().income_per_minute * Zones.bakery_factor()
+	return tr("SHOP_BAKERY_OPEN") % roundi(per_minute)
+
+
+func _shop_row(spec: ShopSpec) -> VBoxContainer:
+	var row: VBoxContainer = VBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	var level: int = Shops.level(spec.id)
+	if not Shops.is_unlocked(spec.id):
+		var needed: int = Config.get_int_array("career", "stage_levels")[spec.unlock_stage]
+		row.add_child(
+			_label(tr("SHOP_LOCKED") % [tr(spec.name_key), needed], TEXT_SIZE, LOCKED_COLOR)
+		)
+		return row
+	if level == 0:
+		var line: String = tr("SHOP_FOR_SALE") % [tr(spec.name_key), roundi(spec.income_per_minute)]
+		row.add_child(_label(line, TEXT_SIZE, Color.WHITE))
+		var buy: Button = _button(
+			tr("SHOP_BUY") % _money(spec.cost), func() -> void: Shops.buy(spec.id)
+		)
+		buy.disabled = not Shops.can_buy(spec.id)
+		row.add_child(buy)
+		return row
+	row.add_child(_label(_owned_text(spec, level), TEXT_SIZE, OWNED_COLOR))
+	var buttons: HBoxContainer = HBoxContainer.new()
+	buttons.add_theme_constant_override("separation", 12)
+	row.add_child(buttons)
+	var up: Button = _button(
+		tr("SHOP_UPGRADE") % _money(Shops.upgrade_cost(spec.id)),
+		func() -> void: Shops.upgrade(spec.id)
+	)
+	up.disabled = not Shops.can_upgrade(spec.id)
+	buttons.add_child(up)
+	var price: ShopRules.Price = Shops.price(spec.id)
+	var next: ShopRules.Price = ((price + 1) % PRICE_KEYS.size()) as ShopRules.Price
+	buttons.add_child(
+		_button(tr(PRICE_KEYS[price]), func() -> void: Shops.set_price(spec.id, next))
+	)
+	return row
+
+
+func _owned_text(spec: ShopSpec, level: int) -> String:
+	var text: String = (
+		tr("SHOP_OWNED") % [tr(spec.name_key), level, roundi(Shops.income_per_minute(spec.id))]
+	)
+	var milestone: int = Shops.rules().next_milestone(level)
+	if milestone > 0:
+		text += "\n" + tr("SHOP_NEXT_MILESTONE") % milestone
+	return text
+
+
+func _money(amount: float) -> String:
+	return tr("MONEY_SHORT") % BigNumber.from_float(amount).to_short_string()
+
+
+func _width() -> float:
+	return PANEL_SIZE.x - 2.0 * MARGIN
+
+
+func _label(text: String, font_size: int, color: Color) -> Label:
+	var label: Label = Label.new()
+	label.text = text
+	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_color_override("font_color", color)
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.custom_minimum_size.x = _width() - SCROLL_GAP
+	return label
+
+
+func _button(text: String, action: Callable) -> Button:
+	var button: Button = Button.new()
+	button.text = text
+	button.custom_minimum_size = Vector2(0.0, BUTTON_HEIGHT)
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	button.add_theme_font_size_override("font_size", TEXT_SIZE)
+	button.pressed.connect(action)
+	return button

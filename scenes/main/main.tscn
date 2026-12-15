@@ -1,4 +1,4 @@
-[gd_scene load_steps=26 format=3]
+[gd_scene load_steps=27 format=3]
 
 [ext_resource type="Script" path="res://scenes/main/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/city/city.tscn" id="2_city"]
@@ -25,6 +25,7 @@
 [ext_resource type="Script" path="res://scenes/hud/duel_banner.gd" id="23_duel"]
 [ext_resource type="Script" path="res://scenes/hud/bakery_choice_panel.gd" id="24_bakery"]
 [ext_resource type="Script" path="res://scenes/hud/districts_panel.gd" id="25_districts"]
+[ext_resource type="Script" path="res://scenes/hud/business_panel.gd" id="26_business"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
@@ -137,6 +138,21 @@ grow_horizontal = 0
 grow_vertical = 0
 theme_override_font_sizes/font_size = 24
 
+[node name="ShopsButton" type="Button" parent="Hud"]
+unique_name_in_owner = true
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -156.0
+offset_top = -360.0
+offset_right = -16.0
+offset_bottom = -296.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 24
+
 [node name="OrderDetail" parent="Hud" instance=ExtResource("3_detail")]
 
 [node name="LevelBar" parent="Hud" instance=ExtResource("6_level")]
@@ -169,6 +185,10 @@ script = ExtResource("24_bakery")
 [node name="DistrictsPanel" type="PanelContainer" parent="Hud"]
 unique_name_in_owner = true
 script = ExtResource("25_districts")
+
+[node name="BusinessPanel" type="PanelContainer" parent="Hud"]
+unique_name_in_owner = true
+script = ExtResource("26_business")
 
 [node name="TodayPanel" parent="Hud" instance=ExtResource("20_today")]
 unique_name_in_owner = true

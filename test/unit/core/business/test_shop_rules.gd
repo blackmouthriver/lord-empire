@@ -1,0 +1,93 @@
+extends GdUnitTestSuite
+## Pruebas de ShopSpec, ShopRules y ShopCatalog (HU-37): ingreso por nivel, hitos, precio de
+## subir de nivel y decisión de precio.
+
+
+func _spec_data() -> Dictionary:
+	return {
+		"id": "fruit",
+		"name_key": "SHOP_FRUIT",
+		"cost": 3000,
+		"income_per_minute": 10,
+		"level_cost": 100,
+		"level_growth": 2.0,
+		"unlock_stage": 1,
+	}
+
+
+func _rules() -> ShopRules:
+	return (
+		ShopRules
+		. from_dict(
+			{
+				"milestones": [10, 25],
+				"milestone_factor": 2,
+				"max_level": 50,
+				"price_factors": [0.5, 1.0, 1.5],
+				"price_reputation": [1, 0, -1],
+			}
+		)
+	)
+
+
+func test_spec_reads_and_validates() -> void:
+	var spec: ShopSpec = ShopSpec.from_dict(_spec_data())
+	assert_str(spec.id).is_equal("fruit")
+	assert_int(spec.unlock_stage).is_equal(1)
+	var bad: Dictionary = _spec_data()
+	bad["income_per_minute"] = 0
+	assert_object(ShopSpec.from_dict(bad)).is_null()
+	bad = _spec_data()
+	bad["effect"] = "fuel"
+	assert_object(ShopSpec.from_dict(bad)).is_null()
+	bad["effect_value"] = 0.2
+	assert_float(ShopSpec.from_dict(bad).effect_value).is_equal(0.2)
+
+
+func test_income_grows_with_level_and_milestones() -> void:
+	var spec: ShopSpec = ShopSpec.from_dict(_spec_data())
+	var rules: ShopRules = _rules()
+	assert_float(rules.income(spec, 1, ShopRules.Price.NORMAL, 60.0)).is_equal(10.0)
+	assert_float(rules.income(spec, 9, ShopRules.Price.NORMAL, 60.0)).is_equal(90.0)
+	# Nivel 10: hito, el ingreso se duplica.
+	assert_float(rules.income(spec, 10, ShopRules.Price.NORMAL, 60.0)).is_equal(200.0)
+	assert_float(rules.milestone_multiplier(25)).is_equal(4.0)
+	assert_float(rules.income(spec, 0, ShopRules.Price.NORMAL, 60.0)).is_equal(0.0)
+	assert_int(rules.next_milestone(10)).is_equal(25)
+	assert_int(rules.next_milestone(25)).is_equal(0)
+
+
+func test_price_changes_income_and_reputation() -> void:
+	var spec: ShopSpec = ShopSpec.from_dict(_spec_data())
+	var rules: ShopRules = _rules()
+	assert_float(rules.income(spec, 1, ShopRules.Price.LOW, 60.0)).is_equal(5.0)
+	assert_float(rules.income(spec, 1, ShopRules.Price.HIGH, 60.0)).is_equal(15.0)
+	assert_int(rules.reputation_delta(ShopRules.Price.LOW)).is_equal(1)
+	assert_int(rules.reputation_delta(ShopRules.Price.HIGH)).is_equal(-1)
+
+
+func test_upgrade_cost_grows() -> void:
+	var spec: ShopSpec = ShopSpec.from_dict(_spec_data())
+	assert_float(_rules().upgrade_cost(spec, 1)).is_equal(100.0)
+	assert_float(_rules().upgrade_cost(spec, 3)).is_equal(400.0)
+
+
+func test_bad_rules_are_rejected() -> void:
+	assert_object(ShopRules.from_dict({"milestones": 3})).is_null()
+	assert_object(ShopRules.from_dict({"price_factors": [1.0], "price_reputation": [0]})).is_null()
+	var data: Dictionary = {"price_factors": [0.0, 1.0, 1.0], "price_reputation": [0, 0, 0]}
+	assert_object(ShopRules.from_dict(data)).is_null()
+
+
+func test_catalog_finds_and_validates_state() -> void:
+	var other: Dictionary = _spec_data()
+	other["id"] = "flowers"
+	var catalog: ShopCatalog = ShopCatalog.from_list([_spec_data(), other, _spec_data(), 5])
+	assert_int(catalog.shops().size()).is_equal(2)
+	assert_object(catalog.find("flowers")).is_not_null()
+	assert_object(catalog.find("x")).is_null()
+	assert_bool(catalog.is_valid_state({"fruit": {"level": 3, "price": 2}}, 50)).is_true()
+	assert_bool(catalog.is_valid_state({"fruit": {"level": 0, "price": 1}}, 50)).is_false()
+	assert_bool(catalog.is_valid_state({"fruit": {"level": 3, "price": 7}}, 50)).is_false()
+	assert_bool(catalog.is_valid_state({"x": {"level": 3, "price": 1}}, 50)).is_false()
+	assert_bool(catalog.is_valid_state({"fruit": 3}, 50)).is_false()

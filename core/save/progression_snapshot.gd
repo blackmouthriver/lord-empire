@@ -3,7 +3,7 @@ extends RefCounted
 ## Parte del guardado que agrega la fase 2 en adelante: marcador del rival (HU-23), tiempo de
 ## juego (HU-24), recompensa diaria y lingotes (HU-25), retos (HU-26), pasajeros (HU-28),
 ## capítulos (HU-29), mejoras de la empresa (HU-31), la panadería (HU-32) y el dominio por
-## zonas (HU-35).
+## zonas (HU-35) y los negocios (HU-37).
 ## GameSnapshot la escribe y la lee dentro del mismo diccionario.
 
 ## Marcador del día contra el rival: segundos del día y viajes de cada empresa.
@@ -35,6 +35,9 @@ var bakery_pending_s: float = 0.0
 ## Dominio por zonas (HU-35): ZoneBoard.to_dict() y segundos de ingreso sin pagar.
 var zone_board: Dictionary = {}
 var zone_pending_s: float = 0.0
+## Negocios (HU-37): id -> {level, price} y segundos de ingreso sin pagar.
+var shops: Dictionary = {}
+var shops_pending_s: float = 0.0
 
 
 ## Agrega sus secciones al diccionario del guardado.
@@ -61,6 +64,7 @@ func write(into: Dictionary) -> void:
 		"bakery": bakery_state, "loan_left": bakery_loan_left, "pending_s": bakery_pending_s
 	}
 	into["zones"] = {"board": zone_board.duplicate(true), "pending_s": zone_pending_s}
+	into["shops"] = {"owned": shops.duplicate(true), "pending_s": shops_pending_s}
 
 
 ## Lee sus secciones del guardado; false si alguna falta o está mal formada.
@@ -74,7 +78,20 @@ func read(data: Dictionary) -> bool:
 		and _read_company(GameSnapshot.section(data, "company"))
 		and _read_business(GameSnapshot.section(data, "business"))
 		and _read_zones(GameSnapshot.section(data, "zones"))
+		and _read_shops(GameSnapshot.section(data, "shops"))
 	)
+
+
+## Lee los negocios (HU-37); que tengan sentido lo revisa Shops.
+func _read_shops(section: Dictionary) -> bool:
+	var owned: Variant = section.get("owned")
+	var pending: Variant = section.get("pending_s")
+	if not owned is Dictionary or not SaveFields.is_number(pending):
+		return false
+	var stored: Dictionary = owned
+	shops = stored.duplicate(true)
+	shops_pending_s = pending
+	return true
 
 
 ## Lee el dominio por zonas (HU-35); que calce con los barrios lo revisa Zones.
