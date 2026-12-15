@@ -4,6 +4,7 @@ Todas las decisiones del proyecto, la más nueva arriba. Las de arquitectura tie
 
 | Fecha | Decisión | Detalle |
 | --- | --- | --- |
+| 15 dic 2026 | Negocios en el mapa (HU-48): restaurante en Polanco, floristería en Juárez, frutería en Condesa, panadería en Roma, tortillería y taller en Doctores, gasolinera en Centro. | Propuesto por Claude, sin confirmar. |
 | 15 dic 2026 | Carrera por el pasajero (HU-47): lo recoge quien llega primero; perder no baja la reputación; un pedido marcado dura su tiempo límite extra; el jugador no puede aceptar un pedido por el que ya va su flotilla. | Propuesto por Claude, sin confirmar. |
 | 15 dic 2026 | Las 17 mejoras de estrategia y economía de jhonnatan entran en la fase 3: 4 sprints nuevos después del sprint 12, luego los sprints 13 y 14 originales. Gerentes (HU-38): rinden 50 a 90 % de jugar activo. | Decidido por jhonnatan (mejoras). Valores de gerentes propuestos por Claude, sin confirmar. |
 | 15 dic 2026 | Negocios de barrio (HU-37): frutería, floristería y tortillería desde la etapa 2; ingreso × 2 en niveles 10/25/50/100; precio bajo = −20 % y +1 reputación por cobro, alto = +25 % y −1 reputación. | Propuesto por Claude, sin confirmar. La panadería sigue en `Business` (la maneja la historia) y solo se muestra en la pantalla Negocios. |

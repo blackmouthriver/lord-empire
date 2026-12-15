@@ -282,6 +282,11 @@ func _connect_districts() -> void:
 			_close_panels()
 			%BusinessPanel.open()
 	)
+	EventBus.shop_tapped.connect(
+		func(shop_id: String) -> void:
+			_close_panels()
+			%BusinessPanel.open_shop(shop_id)
+	)
 	EventBus.shops_paid.connect(
 		func(amount: float) -> void: _show_toast(tr("SHOPS_PAID") % roundi(amount))
 	)

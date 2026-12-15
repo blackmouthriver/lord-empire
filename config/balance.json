@@ -504,6 +504,7 @@
   },
   "businesses": {
     "pay_every_s": 60,
+    "bakery_node": 69,
     "milestones": [
       10,
       25,
@@ -530,7 +531,8 @@
         "income_per_minute": 15,
         "level_cost": 300,
         "level_growth": 1.15,
-        "unlock_stage": 1
+        "unlock_stage": 1,
+        "node": 55
       },
       {
         "id": "flowers",
@@ -539,7 +541,8 @@
         "income_per_minute": 25,
         "level_cost": 600,
         "level_growth": 1.15,
-        "unlock_stage": 1
+        "unlock_stage": 1,
+        "node": 24
       },
       {
         "id": "tortillas",
@@ -548,7 +551,8 @@
         "income_per_minute": 45,
         "level_cost": 1200,
         "level_growth": 1.15,
-        "unlock_stage": 1
+        "unlock_stage": 1,
+        "node": 100
       },
       {
         "id": "mechanic",
@@ -558,6 +562,7 @@
         "level_cost": 2500,
         "level_growth": 1.15,
         "unlock_stage": 2,
+        "node": 120,
         "effect": "repair",
         "effect_value": 0.25
       },
@@ -569,6 +574,7 @@
         "level_cost": 4000,
         "level_growth": 1.15,
         "unlock_stage": 2,
+        "node": 104,
         "effect": "fuel",
         "effect_value": 0.2
       },
@@ -579,7 +585,8 @@
         "income_per_minute": 150,
         "level_cost": 6000,
         "level_growth": 1.15,
-        "unlock_stage": 3
+        "unlock_stage": 3,
+        "node": 11
       }
     ],
     "managers": [

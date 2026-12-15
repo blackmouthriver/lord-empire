@@ -20,6 +20,8 @@ const PRICE_KEYS: Array[String] = ["SHOP_PRICE_LOW", "SHOP_PRICE_NORMAL", "SHOP_
 var _rows: VBoxContainer
 ## Negocio con la lista de gerentes abierta (HU-38); vacío si ninguno.
 var _expanded: String = ""
+## Negocio que se tocó en el mapa (HU-48): solo se muestra ese; vacío muestra todos.
+var _only: String = ""
 
 
 func _ready() -> void:
@@ -50,6 +52,18 @@ func _ready() -> void:
 
 ## Muestra la lista de negocios.
 func open() -> void:
+	_only = ""
+	_show()
+
+
+## Muestra solo el negocio que se tocó en el mapa (HU-48), con sus gerentes a la vista.
+func open_shop(shop_id: String) -> void:
+	_only = shop_id
+	_expanded = shop_id
+	_show()
+
+
+func _show() -> void:
 	_refresh()
 	show()
 	reset_size()
@@ -65,13 +79,21 @@ func _refresh() -> void:
 	for child: Node in _rows.get_children():
 		_rows.remove_child(child)
 		child.queue_free()
-	if GameState.bakery_state != BakeryRules.State.NONE:
+	if _only == ShopsLayer.BAKERY_ID:
+		var owned: bool = GameState.bakery_state != BakeryRules.State.NONE
+		_rows.add_child(_label(_bakery_text(), TEXT_SIZE, OWNED_COLOR if owned else LOCKED_COLOR))
+	elif _only.is_empty() and GameState.bakery_state != BakeryRules.State.NONE:
 		_rows.add_child(_label(_bakery_text(), TEXT_SIZE, OWNED_COLOR))
 	for spec: ShopSpec in Shops.catalog.shops():
-		_rows.add_child(_shop_row(spec))
+		if _only.is_empty() or _only == spec.id:
+			_rows.add_child(_shop_row(spec))
+	if not _only.is_empty():
+		_rows.add_child(_button(tr("SHOPS_SEE_ALL"), open))
 
 
 func _bakery_text() -> String:
+	if GameState.bakery_state == BakeryRules.State.NONE:
+		return tr("SHOP_BAKERY_LOCKED")
 	if GameState.bakery_state == BakeryRules.State.BURNED:
 		return tr("SHOP_BAKERY_BURNED")
 	var per_minute: float = Business.rules().income_per_minute * Zones.bakery_factor()
