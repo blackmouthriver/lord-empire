@@ -41,6 +41,12 @@ var car_owned: bool = false
 var rent_debt: float = 0.0
 ## Mejoras compradas del taxi propio (HU-20): id de rama -> nivel. Solo la cambia Garage.
 var taxi_upgrades: Dictionary = {}
+## Vivienda (HU-21): dónde vive, cuáles son suyas, deuda de renta y mejoras. Solo la cambia
+## Housing.
+var home_id: String = ""
+var owned_homes: Array[String] = []
+var home_rent_debt: float = 0.0
+var home_upgrades: Dictionary = {}
 
 
 func add_money(amount: BigNumber) -> void:

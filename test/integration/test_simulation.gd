@@ -5,9 +5,14 @@ extends GdUnitTestSuite
 func before_test() -> void:
 	Simulation.set_process(false)
 	GameState.money = BigNumber.from_float(100.0)
+	# Sin renta de vivienda (HU-21): la prueba mide solo su propio dinero.
+	var first: String = Housing.catalog().first().id
+	var owned: Array[String] = [first]
+	Housing.restore(first, owned, 0.0, {})
 
 
 func after_test() -> void:
+	Housing.start()
 	Simulation.remove_source("test_driver")
 	Simulation.remove_source("test_rent")
 	Simulation.set_process(true)

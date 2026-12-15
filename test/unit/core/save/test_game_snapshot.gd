@@ -149,3 +149,24 @@ func test_missing_upgrades_give_null() -> void:
 	var data: Dictionary = _through_json(_snapshot().to_dict(1000.0))
 	data["car"].erase("upgrades")
 	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()
+
+
+func test_home_round_trip() -> void:
+	var shot: GameSnapshot = _snapshot()
+	shot.home_id = "flat"
+	shot.owned_homes = ["flat", "villa"]
+	shot.home_rent_debt = 3.5
+	shot.home_upgrades = {"bed": 2}
+	var loaded: GameSnapshot = GameSnapshot.from_dict(_through_json(shot.to_dict(1000.0)), 0.0)
+	assert_str(loaded.home_id).is_equal("flat")
+	assert_array(loaded.owned_homes).contains_exactly(["flat", "villa"])
+	assert_float(loaded.home_rent_debt).is_equal(3.5)
+	assert_int(UpgradeTree.level_of(loaded.home_upgrades, "bed")).is_equal(2)
+
+
+func test_bad_home_gives_null() -> void:
+	var data: Dictionary = _through_json(_snapshot().to_dict(1000.0))
+	data["home"]["owned"] = [5]
+	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()
+	data.erase("home")
+	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()

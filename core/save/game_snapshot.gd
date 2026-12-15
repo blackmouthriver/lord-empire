@@ -6,7 +6,7 @@ extends RefCounted
 ## Los límites (dinero creíble, gasolina dentro del tanque...) los revisa SaveSanity.
 
 ## Versión actual del formato. Si cambia, se agrega un paso en SaveMigrator.
-const VERSION: int = 6
+const VERSION: int = 7
 
 var saved_at: float = 0.0
 var money: BigNumber = BigNumber.zero()
@@ -35,6 +35,11 @@ var car_owned: bool = false
 var rent_debt: float = 0.0
 ## Mejoras del taxi propio (HU-20): id de rama -> nivel.
 var taxi_upgrades: Dictionary = {}
+## Vivienda (HU-21).
+var home_id: String = ""
+var owned_homes: Array[String] = []
+var home_rent_debt: float = 0.0
+var home_upgrades: Dictionary = {}
 
 
 ## Diccionario para guardar. now sirve para guardar cuánto lleva el viaje en curso.
@@ -53,6 +58,13 @@ func to_dict(now: float) -> Dictionary:
 		"last_free_tow_at": _tow_time_or_null(),
 		"trip": _trip_or_null(now),
 		"fleet": _fleet_to_dict(),
+		"home":
+		{
+			"id": home_id,
+			"owned": owned_homes.duplicate(),
+			"rent_debt": home_rent_debt,
+			"upgrades": home_upgrades.duplicate(),
+		},
 		"car":
 		{
 			"model": car_id,
@@ -84,19 +96,42 @@ static func from_dict(data: Dictionary, now: float) -> GameSnapshot:
 	var snapshot: GameSnapshot = GameSnapshot.new()
 	if not snapshot._read_player(data) or not snapshot._read_trip(data.get("trip"), now):
 		return null
-	var fleet: Variant = data.get("fleet")
-	if not fleet is Dictionary:
+	var fleet: Dictionary = _section(data, "fleet")
+	var car: Dictionary = _section(data, "car")
+	var home: Dictionary = _section(data, "home")
+	if not snapshot._read_fleet(fleet) or not snapshot._read_car(car):
 		return null
-	var fleet_data: Dictionary = fleet
-	if not snapshot._read_fleet(fleet_data):
-		return null
-	var car: Variant = data.get("car")
-	if not car is Dictionary:
-		return null
-	var car_data: Dictionary = car
-	if not snapshot._read_car(car_data):
+	if not snapshot._read_home(home):
 		return null
 	return snapshot
+
+
+## Sección data[key] como diccionario; vacío si falta o no es un diccionario.
+static func _section(data: Dictionary, key: String) -> Dictionary:
+	var stored: Variant = data.get(key)
+	return stored if stored is Dictionary else {}
+
+
+## Lee la vivienda (HU-21); false si está mal formada.
+func _read_home(home: Dictionary) -> bool:
+	var stored_id: Variant = home.get("id")
+	var stored_owned: Variant = home.get("owned")
+	var stored_debt: Variant = home.get("rent_debt")
+	var stored_upgrades: Variant = home.get("upgrades")
+	if not stored_id is String or not stored_owned is Array or not _is_number(stored_debt):
+		return false
+	if not stored_upgrades is Dictionary:
+		return false
+	var owned_list: Array = stored_owned
+	for item: Variant in owned_list:
+		if not item is String:
+			return false
+		owned_homes.append(item)
+	home_id = stored_id
+	home_rent_debt = stored_debt
+	var upgrades: Dictionary = stored_upgrades
+	home_upgrades = upgrades.duplicate()
+	return true
 
 
 ## Lee el taxi (modelo, renta y desgaste); false si está mal formado.

@@ -111,6 +111,10 @@ func snapshot() -> GameSnapshot:
 	shot.car_owned = GameState.car_owned
 	shot.rent_debt = GameState.rent_debt
 	shot.taxi_upgrades = GameState.taxi_upgrades.duplicate()
+	shot.home_id = GameState.home_id
+	shot.owned_homes = GameState.owned_homes.duplicate()
+	shot.home_rent_debt = GameState.home_rent_debt
+	shot.home_upgrades = GameState.home_upgrades.duplicate()
 	# Un trabajo a medias se pierde: cada conductor vuelve a donde lo empezó.
 	shot.drivers = Fleet.records()
 	return shot
@@ -126,6 +130,7 @@ func apply(shot: GameSnapshot) -> void:
 	Economy.restore(shot.money, shot.fuel, shot.stranded, shot.last_free_tow_at)
 	Trips.restore(shot.trip, shot.reputation)
 	Fleet.restore(shot.fleet_cars, shot.has_hired_before, shot.drivers)
+	Housing.restore(shot.home_id, shot.owned_homes, shot.home_rent_debt, shot.home_upgrades)
 	Profile.restore_name(shot.player_name)
 
 
@@ -151,6 +156,8 @@ func limits() -> SaveLimits:
 	result.money_growth_floor = Config.get_float("save", "money_growth_floor")
 	result.max_cars = Fleet.max_cars()
 	result.upgrades = Workshop.tree()
+	result.homes = Housing.catalog()
+	result.home_upgrades = Housing.upgrade_tree()
 	return result
 
 

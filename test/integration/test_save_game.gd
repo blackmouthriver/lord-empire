@@ -35,6 +35,7 @@ func _reset_game() -> void:
 	Progress.start()
 	Fleet.start()
 	Garage.start()
+	Housing.start()
 
 
 ## Deja una partida con datos distintos a los de inicio.
@@ -90,6 +91,19 @@ func test_taxi_upgrades_are_restored() -> void:
 	assert_int(Workshop.upgrade_level("engine")).is_equal(0)
 	SaveGame.load_game()
 	assert_int(Workshop.upgrade_level("engine")).is_equal(2)
+
+
+func test_home_is_restored() -> void:
+	Profile.confirm_name("Mateo Rivas")
+	var target: HomeSpec = Housing.catalog().homes()[1]
+	GameState.money = BigNumber.from_float(target.buy_cost + 10000.0)
+	assert_bool(Housing.buy(target.id)).is_true()
+	assert_bool(Housing.buy_upgrade("bed")).is_true()
+	_save_and_reset()
+	SaveGame.load_game()
+	assert_str(GameState.home_id).is_equal(target.id)
+	assert_bool(Housing.is_owned(target.id)).is_true()
+	assert_int(Housing.upgrade_level("bed")).is_equal(1)
 
 
 func test_fleet_and_driver_are_restored() -> void:

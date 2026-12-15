@@ -1,13 +1,20 @@
 class_name UpgradeTrack
 extends RefCounted
-## Una rama del árbol de mejoras del taxi propio (HU-20): motor, llantas, ahorro o tanque.
-## Cada nivel pide el anterior; la rama puede pedir otra rama en nivel 1 o más.
+## Una rama de un árbol de mejoras: del taxi propio (HU-20: motor, llantas, ahorro, tanque) o de
+## la vivienda (HU-21: cama, taller). Cada nivel pide el anterior; la rama puede pedir otra
+## rama en nivel 1 o más.
 
-## Qué dato del taxi cambia cada nivel.
-enum Stat { SPEED, TANK, FUEL, WEAR }
+## Qué cambia cada nivel: datos del taxi, o bonos de la vivienda (más experiencia por viaje y
+## reparaciones más baratas).
+enum Stat { SPEED, TANK, FUEL, WEAR, XP, REPAIR }
 
 const STAT_NAMES: Dictionary[String, Stat] = {
-	"speed": Stat.SPEED, "tank": Stat.TANK, "fuel": Stat.FUEL, "wear": Stat.WEAR
+	"speed": Stat.SPEED,
+	"tank": Stat.TANK,
+	"fuel": Stat.FUEL,
+	"wear": Stat.WEAR,
+	"xp": Stat.XP,
+	"repair": Stat.REPAIR,
 }
 
 var id: String = ""
@@ -50,12 +57,13 @@ static func from_dict(data: Dictionary) -> UpgradeTrack:
 func is_valid() -> bool:
 	if id.is_empty() or step <= 0.0 or max_level < 1 or base_cost < 0.0:
 		return false
-	if stat == Stat.FUEL or stat == Stat.WEAR:
+	if stat == Stat.FUEL or stat == Stat.WEAR or stat == Stat.REPAIR:
 		return step * max_level < 1.0
 	return true
 
 
-## Aplica level niveles de esta rama sobre spec (lo cambia).
+## Aplica level niveles de esta rama sobre spec (lo cambia). Los bonos de vivienda no tocan
+## el taxi.
 func apply(spec: CarSpec, level: int) -> void:
 	match stat:
 		Stat.SPEED:
@@ -66,3 +74,5 @@ func apply(spec: CarSpec, level: int) -> void:
 			spec.fuel_per_unit *= 1.0 - step * level
 		Stat.WEAR:
 			spec.wear_per_trip *= 1.0 - step * level
+		_:
+			pass

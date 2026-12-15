@@ -155,7 +155,11 @@ func is_risky() -> bool:
 
 ## Lo que cuesta reparar ahora.
 func repair_cost() -> BigNumber:
-	return WearRules.repair_cost(GameState.wear, Config.get_float("wear", "repair_cost"))
+	# El taller de la vivienda (HU-21) abarata las reparaciones.
+	var full_cost: float = (
+		Config.get_float("wear", "repair_cost") * (1.0 - Housing.repair_discount())
+	)
+	return WearRules.repair_cost(GameState.wear, full_cost)
 
 
 ## true si hay algo que reparar y alcanza el dinero.

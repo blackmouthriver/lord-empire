@@ -1,7 +1,8 @@
 class_name UpgradeTree
 extends RefCounted
-## Árbol de mejoras del taxi propio (HU-20): ramas con niveles, qué se puede comprar, cuánto
-## cuesta y cómo queda el taxi. Los niveles comprados son un diccionario id -> nivel.
+## Árbol de mejoras (del taxi propio en HU-20, de la vivienda en HU-21): ramas con niveles,
+## qué se puede comprar, cuánto cuesta y cómo queda el taxi o cuánto bono da. Los niveles
+## comprados son un diccionario id -> nivel.
 
 ## Si se puede comprar el próximo nivel de una rama.
 enum Check { OK, MAXED, LOCKED, NO_MONEY, UNKNOWN }
@@ -78,6 +79,15 @@ func apply(base: CarSpec, levels: Dictionary) -> CarSpec:
 	for track: UpgradeTrack in _tracks:
 		track.apply(spec, mini(level_of(levels, track.id), track.max_level))
 	return spec
+
+
+## Suma de step × nivel de las ramas de stat (por ejemplo, 0,1 = 10 % más experiencia).
+func bonus(stat: UpgradeTrack.Stat, levels: Dictionary) -> float:
+	var total: float = 0.0
+	for track: UpgradeTrack in _tracks:
+		if track.stat == stat:
+			total += track.step * mini(level_of(levels, track.id), track.max_level)
+	return total
 
 
 ## Niveles con todas las ramas al máximo (para el tope de gasolina del guardado).

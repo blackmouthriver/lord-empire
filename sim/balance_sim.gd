@@ -36,6 +36,9 @@ var _rental: CarSpec = null
 var _owns_taxi: bool = false
 var _rent_debt: float = 0.0
 var _wear: float = 0.0
+## Renta de la vivienda inicial (HU-21): el bot se queda en el cuarto.
+var _home_rent_per_day: float = 0.0
+var _home_debt: float = 0.0
 
 
 func _init(config: Dictionary, graph: CityGraph, start_node: int, stations: Array[int]) -> void:
@@ -55,6 +58,10 @@ func _init(config: Dictionary, graph: CityGraph, start_node: int, stations: Arra
 	if rental is Array:
 		cars = rental
 	_rental = CarCatalog.from_list(cars).cheapest()
+	var housing: Dictionary = config.get("housing", {})
+	var homes: Variant = housing.get("homes")
+	var first_home: HomeSpec = HomeCatalog.from_list(homes if homes is Array else []).first()
+	_home_rent_per_day = first_home.rent_per_day if first_home != null else 0.0
 	_money -= _rental.entry_fee
 	_fuel = _value("fuel", "tank_liters")
 	_player = _new_agent(start_node, _value("balance_sim", "player_efficiency"))
@@ -109,6 +116,7 @@ func _step(seconds: float, active: bool) -> void:
 
 
 func _advance_player(seconds: float) -> void:
+	_pay_home_rent(seconds)
 	if _refuel_left > 0.0:
 		_refuel_left -= seconds
 		return
@@ -175,6 +183,16 @@ func _hire() -> void:
 	if report.first_hire_day == 0:
 		report.first_hire_minutes = report.active_minutes
 		report.first_hire_day = _day
+
+
+func _pay_home_rent(seconds: float) -> void:
+	var day_s: float = _value("housing", "day_minutes") * 60.0
+	var charge: RentCharge = HomeCatalog.charge_rent(
+		_money, _home_debt, _home_rent_per_day, day_s, seconds
+	)
+	_money -= charge.paid
+	_home_debt = charge.debt
+	report.home_rent_paid += charge.paid
 
 
 func _on_player_delivered() -> void:

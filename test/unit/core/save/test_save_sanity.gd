@@ -128,3 +128,18 @@ func test_unknown_or_too_high_upgrades_are_rejected() -> void:
 	assert_bool(SaveSanity.is_plausible(shot, limits)).is_false()
 	shot.taxi_upgrades = {"wings": 1}
 	assert_bool(SaveSanity.is_plausible(shot, limits)).is_false()
+
+
+func test_unknown_home_or_negative_debt_is_rejected() -> void:
+	var limits: SaveLimits = _limits()
+	limits.homes = HomeCatalog.from_list(
+		[{"id": "room", "name_key": "R", "node": 0, "rent_per_day": 40, "buy_cost": 0}]
+	)
+	var shot: GameSnapshot = _snapshot()
+	shot.home_id = "room"
+	assert_bool(SaveSanity.is_plausible(shot, limits)).is_true()
+	shot.home_id = "castle"
+	assert_bool(SaveSanity.is_plausible(shot, limits)).is_false()
+	shot.home_id = "room"
+	shot.home_rent_debt = -1.0
+	assert_bool(SaveSanity.is_plausible(shot, limits)).is_false()

@@ -1,11 +1,12 @@
 class_name LevelBar
 extends PanelContainer
 ## Barra de nivel bajo la barra superior: nivel, progreso de experiencia y botones de taxi,
-## flotilla, perfil y ajustes.
+## flotilla, vivienda, perfil y ajustes.
 
 signal taxi_requested
 signal profile_requested
 signal fleet_requested
+signal home_requested
 signal settings_requested
 
 @onready var _level: Label = %LevelLabel
@@ -19,6 +20,8 @@ func _ready() -> void:
 	%ProfileButton.pressed.connect(func() -> void: profile_requested.emit())
 	%FleetButton.text = tr("FLEET")
 	%FleetButton.pressed.connect(func() -> void: fleet_requested.emit())
+	%HomeButton.text = tr("HOME")
+	%HomeButton.pressed.connect(func() -> void: home_requested.emit())
 	%SettingsButton.text = tr("SETTINGS")
 	%SettingsButton.pressed.connect(func() -> void: settings_requested.emit())
 	EventBus.xp_changed.connect(_on_xp_changed)

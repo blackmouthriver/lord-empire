@@ -54,3 +54,11 @@ func test_apply_changes_each_stat() -> void:
 	assert_float(spec.tank_liters).is_equal_approx(9.0, 0.0001)
 	assert_float(spec.fuel_per_unit).is_equal_approx(0.18, 0.0001)
 	assert_float(spec.wear_per_trip).is_equal_approx(0.014, 0.0001)
+
+
+func test_home_bonuses_do_not_change_the_taxi() -> void:
+	var spec: CarSpec = _spec()
+	UpgradeTrack.from_dict(_data("xp")).apply(spec, 3)
+	UpgradeTrack.from_dict(_data("repair")).apply(spec, 3)
+	assert_float(spec.seconds_per_unit).is_equal(1.5)
+	assert_float(spec.tank_liters).is_equal(6.0)

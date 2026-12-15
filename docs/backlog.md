@@ -313,7 +313,7 @@ Como dueño, quiero comprar varios carros y contratar varios conductores, para q
 5. **Dado** la partida guardada, **entonces** se conservan todos los carros y conductores (migración del guardado).
 6. **Dado** las ganancias offline, **entonces** cuentan a todos los conductores.
 
-#### HU-20 Mejoras del taxi propio · A · 12 h · Sprint 5 · En PR
+#### HU-20 Mejoras del taxi propio · A · 12 h · Sprint 5 · Hecha (PR 77)
 
 Como taxista, quiero mejorar mi taxi en un árbol de mejoras, para ganar más y cuidar menos.
 
@@ -321,7 +321,7 @@ Como taxista, quiero mejorar mi taxi en un árbol de mejoras, para ganar más y 
 2. **Dado** una mejora comprada, **entonces** cambia su dato (velocidad, litros, consumo o desgaste) y se ve en el carro.
 3. **Dado** el costo, **entonces** sube con `[economy.upgrade_cost_growth]`.
 
-#### HU-21 Vivienda en el mapa · A · 14 h · Sprint 5
+#### HU-21 Vivienda en el mapa · A · 14 h · Sprint 5 · En PR
 
 Como personaje, quiero ver dónde vivo, pagar mi renta y mudarme a algo mejor, para sentir que salgo adelante.
 
