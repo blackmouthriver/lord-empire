@@ -36,6 +36,7 @@ func _reset_game() -> void:
 	Fleet.start()
 	Garage.start()
 	Housing.start()
+	Story.start()
 
 
 ## Deja una partida con datos distintos a los de inicio.
@@ -104,6 +105,15 @@ func test_home_is_restored() -> void:
 	assert_str(GameState.home_id).is_equal(target.id)
 	assert_bool(Housing.is_owned(target.id)).is_true()
 	assert_int(Housing.upgrade_level("bed")).is_equal(1)
+
+
+func test_prologue_mark_is_restored() -> void:
+	Profile.confirm_name("Mateo Rivas")
+	Story.mark_prologue_seen()
+	_save_and_reset()
+	assert_bool(Story.should_show_prologue()).is_true()
+	SaveGame.load_game()
+	assert_bool(Story.should_show_prologue()).is_false()
 
 
 func test_fleet_and_driver_are_restored() -> void:

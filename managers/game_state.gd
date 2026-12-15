@@ -47,6 +47,8 @@ var home_id: String = ""
 var owned_homes: Array[String] = []
 var home_rent_debt: float = 0.0
 var home_upgrades: Dictionary = {}
+## Historia (HU-09): si ya se vio el prólogo. Solo la cambia Story.
+var prologue_seen: bool = false
 
 
 func add_money(amount: BigNumber) -> void:

@@ -170,3 +170,12 @@ func test_bad_home_gives_null() -> void:
 	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()
 	data.erase("home")
 	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()
+
+
+func test_prologue_mark_round_trip_and_bad_type() -> void:
+	var shot: GameSnapshot = _snapshot()
+	shot.prologue_seen = true
+	var data: Dictionary = _through_json(shot.to_dict(1000.0))
+	assert_bool(GameSnapshot.from_dict(data, 0.0).prologue_seen).is_true()
+	data["story"]["prologue_seen"] = "sí"
+	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()

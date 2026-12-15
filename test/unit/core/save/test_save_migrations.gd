@@ -69,3 +69,10 @@ func test_v6_to_v7_starts_old_games_in_the_first_home() -> void:
 	assert_str(migrated["home"]["id"]).is_equal(SaveMigrations.FIRST_HOME)
 	assert_array(migrated["home"]["owned"]).is_empty()
 	assert_bool(original.has("home")).is_false()
+
+
+func test_v7_to_v8_marks_the_prologue_as_seen() -> void:
+	var original: Dictionary = {"version": 7, "level": 4}
+	var migrated: Dictionary = SaveMigrations.v7_to_v8(original)
+	assert_bool(migrated["story"]["prologue_seen"]).is_true()
+	assert_bool(original.has("story")).is_false()

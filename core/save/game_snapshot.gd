@@ -6,7 +6,7 @@ extends RefCounted
 ## Los límites (dinero creíble, gasolina dentro del tanque...) los revisa SaveSanity.
 
 ## Versión actual del formato. Si cambia, se agrega un paso en SaveMigrator.
-const VERSION: int = 7
+const VERSION: int = 8
 
 var saved_at: float = 0.0
 var money: BigNumber = BigNumber.zero()
@@ -40,6 +40,8 @@ var home_id: String = ""
 var owned_homes: Array[String] = []
 var home_rent_debt: float = 0.0
 var home_upgrades: Dictionary = {}
+## Historia (HU-09).
+var prologue_seen: bool = false
 
 
 ## Diccionario para guardar. now sirve para guardar cuánto lleva el viaje en curso.
@@ -58,6 +60,7 @@ func to_dict(now: float) -> Dictionary:
 		"last_free_tow_at": _tow_time_or_null(),
 		"trip": _trip_or_null(now),
 		"fleet": _fleet_to_dict(),
+		"story": {"prologue_seen": prologue_seen},
 		"home":
 		{
 			"id": home_id,
@@ -99,10 +102,12 @@ static func from_dict(data: Dictionary, now: float) -> GameSnapshot:
 	var fleet: Dictionary = _section(data, "fleet")
 	var car: Dictionary = _section(data, "car")
 	var home: Dictionary = _section(data, "home")
+	var seen: Variant = _section(data, "story").get("prologue_seen")
 	if not snapshot._read_fleet(fleet) or not snapshot._read_car(car):
 		return null
-	if not snapshot._read_home(home):
+	if not snapshot._read_home(home) or not seen is bool:
 		return null
+	snapshot.prologue_seen = seen
 	return snapshot
 
 

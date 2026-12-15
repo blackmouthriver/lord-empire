@@ -1,4 +1,4 @@
-[gd_scene load_steps=17 format=3]
+[gd_scene load_steps=18 format=3]
 
 [ext_resource type="Script" path="res://scenes/main/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/city/city.tscn" id="2_city"]
@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" path="res://scenes/hud/rental_panel.tscn" id="14_rental"]
 [ext_resource type="PackedScene" path="res://scenes/hud/upgrade_panel.tscn" id="15_upgrade"]
 [ext_resource type="PackedScene" path="res://scenes/hud/housing_panel.tscn" id="16_housing"]
+[ext_resource type="PackedScene" path="res://scenes/hud/prologue_screen.tscn" id="17_prologue"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
@@ -111,6 +112,9 @@ unique_name_in_owner = true
 [node name="LevelUp" parent="Hud" instance=ExtResource("8_levelup")]
 
 [node name="RentalPanel" parent="Hud" instance=ExtResource("14_rental")]
+unique_name_in_owner = true
+
+[node name="PrologueScreen" parent="Hud" instance=ExtResource("17_prologue")]
 unique_name_in_owner = true
 
 [node name="NameScreen" parent="Hud" instance=ExtResource("5_name")]

@@ -10,7 +10,9 @@ const FIRST_HOME: String = "room"
 
 ## Pasos para SaveMigrator: versión de origen -> función que lleva a la siguiente.
 static func steps() -> Dictionary:
-	return {1: v1_to_v2, 2: v2_to_v3, 3: v3_to_v4, 4: v4_to_v5, 5: v5_to_v6, 6: v6_to_v7}
+	return {
+		1: v1_to_v2, 2: v2_to_v3, 3: v3_to_v4, 4: v4_to_v5, 5: v5_to_v6, 6: v6_to_v7, 7: v7_to_v8
+	}
 
 
 ## Versión 2 (HU-11): agrega la flotilla, vacía en partidas viejas.
@@ -73,4 +75,11 @@ static func v5_to_v6(payload: Dictionary) -> Dictionary:
 static func v6_to_v7(payload: Dictionary) -> Dictionary:
 	var result: Dictionary = payload.duplicate(true)
 	result["home"] = {"id": FIRST_HOME, "owned": [], "rent_debt": 0.0, "upgrades": {}}
+	return result
+
+
+## Versión 8 (HU-09): marca del prólogo. Quien ya jugaba no lo ve de golpe al actualizar.
+static func v7_to_v8(payload: Dictionary) -> Dictionary:
+	var result: Dictionary = payload.duplicate(true)
+	result["story"] = {"prologue_seen": true}
 	return result

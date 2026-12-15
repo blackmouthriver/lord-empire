@@ -147,7 +147,7 @@ Como jugador, quiero ponerle nombre a mi personaje o dejar el sugerido, para sen
 
 Pruebas: vacío, 1 carácter, 21 caracteres, tildes, ñ, solo espacios, números, emojis. Manual: PM-01, PM-02.
 
-### HU-09 Prólogo · B · 10 h · Sprint 6
+### HU-09 Prólogo · B · 10 h · Sprint 6 · En PR
 
 Como jugador, quiero conocer la historia de mi personaje, para engancharme.
 
@@ -321,7 +321,7 @@ Como taxista, quiero mejorar mi taxi en un árbol de mejoras, para ganar más y 
 2. **Dado** una mejora comprada, **entonces** cambia su dato (velocidad, litros, consumo o desgaste) y se ve en el carro.
 3. **Dado** el costo, **entonces** sube con `[economy.upgrade_cost_growth]`.
 
-#### HU-21 Vivienda en el mapa · A · 14 h · Sprint 5 · En PR
+#### HU-21 Vivienda en el mapa · A · 14 h · Sprint 5 · Hecha (PR 78)
 
 Como personaje, quiero ver dónde vivo, pagar mi renta y mudarme a algo mejor, para sentir que salgo adelante.
 

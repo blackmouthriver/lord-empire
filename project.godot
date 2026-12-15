@@ -37,6 +37,7 @@ Progress="*res://managers/progress.gd"
 Fleet="*res://managers/fleet.gd"
 Offline="*res://managers/offline.gd"
 Lifecycle="*res://managers/lifecycle.gd"
+Story="*res://managers/story.gd"
 SaveGame="*res://managers/save_game.gd"
 
 [debug]
