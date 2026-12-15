@@ -502,7 +502,7 @@ Como jugador quiero ver cuándo dos empresas van por el mismo pasajero, para sab
 2. El punto en disputa se marca en el mapa con las rutas de los que van por él y el tiempo estimado de cada uno.
 3. Quien pierde la carrera queda libre y busca otro pedido; el noticiero cuenta las carreras ganadas.
 
-#### HU-48 Negocios en el mapa · A · 12 h · Sprint 13
+#### HU-48 Negocios en el mapa · A · 12 h · Sprint 13 · Hecha (PR 138)
 
 Como jugador quiero ver mis negocios y los que puedo comprar en el mapa, para gestionarlos tocándolos.
 

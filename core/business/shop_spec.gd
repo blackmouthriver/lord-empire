@@ -3,6 +3,8 @@ extends RefCounted
 ## Un negocio que se puede comprar (HU-37 de barrio, HU-39 de ciudad): precio, ingreso por
 ## minuto en nivel 1, precio de subir de nivel, etapa desde la que se abre y efecto especial.
 
+const NO_NODE: int = -1
+
 var id: String = ""
 var name_key: String = ""
 var cost: float = 0.0
@@ -16,6 +18,8 @@ var unlock_stage: int = 0
 var effect: String = ""
 ## Cuánto vale el efecto (0,2 = 20 % menos).
 var effect_value: float = 0.0
+## Esquina del mapa donde está su edificio (HU-48); NO_NODE si no sale en el mapa.
+var node: int = NO_NODE
 
 
 ## Arma el negocio desde config; null si falta un dato o no tiene sentido.
@@ -36,6 +40,7 @@ static func from_dict(data: Dictionary) -> ShopSpec:
 	spec.unlock_stage = int(data.get("unlock_stage", 0))
 	spec.effect = str(data.get("effect", ""))
 	spec.effect_value = float(data.get("effect_value", 0.0))
+	spec.node = int(data.get("node", NO_NODE))
 	return spec if spec.is_valid() else null
 
 
@@ -45,4 +50,4 @@ func is_valid() -> bool:
 		cost >= 0.0 and income_per_minute > 0.0 and level_cost > 0.0 and level_growth >= 1.0
 	)
 	var effect_ok: bool = effect.is_empty() or (effect_value > 0.0 and effect_value < 1.0)
-	return not id.is_empty() and numbers and unlock_stage >= 0 and effect_ok
+	return not id.is_empty() and numbers and unlock_stage >= 0 and effect_ok and node >= NO_NODE

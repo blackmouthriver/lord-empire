@@ -342,3 +342,5 @@ ORDER_CONTESTED,¡En disputa!,Contested!
 RACE_LOST,"Otra empresa llegó primero por tu pasajero. Busca otro pedido.","Another company got to your passenger first. Find another order."
 NEWS_RACE_WON,{name} le gana un pasajero a la competencia,{name} beats the competition to a passenger
 NEWS_RACE_LOST,Grupo Salgado le roba un pasajero a {name},Salgado Group snatches a passenger from {name}
+SHOPS_SEE_ALL,Ver todos los negocios,See all businesses
+SHOP_BAKERY_LOCKED,Panadería de Valeria · se abre con la historia,Valeria's bakery · opens with the story

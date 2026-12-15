@@ -1,6 +1,7 @@
 extends Node2D
 ## Vista del barrio: dibuja el mapa, prepara la cámara y convierte un toque corto
-## sobre una esquina en un comando: abrir el pedido que hay ahí o mover el taxi libre.
+## sobre una esquina en un comando: abrir el pedido que hay ahí o mover el taxi libre. Tocar
+## el edificio de un negocio (HU-48) abre su panel.
 
 ## Un toque que se mueve más que esto (píxeles de pantalla) es arrastre, no toque.
 const TAP_MAX_MOVE: float = 24.0
@@ -38,6 +39,10 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _on_tap(screen_position: Vector2) -> void:
 	var world_position: Vector2 = get_canvas_transform().affine_inverse() * screen_position
+	var shop_id: String = ShopsLayer.shop_at(world_position)
+	if not shop_id.is_empty():
+		EventBus.shop_tapped.emit(shop_id)
+		return
 	var cell: Vector2i = World.city_layout.world_to_grid(world_position)
 	var node_id: int = World.city_graph.node_at(cell)
 	if node_id == CityGraph.NO_NODE:

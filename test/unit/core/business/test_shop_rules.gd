@@ -44,6 +44,15 @@ func test_spec_reads_and_validates() -> void:
 	assert_float(ShopSpec.from_dict(bad).effect_value).is_equal(0.2)
 
 
+func test_spec_reads_its_map_corner() -> void:
+	assert_int(ShopSpec.from_dict(_spec_data()).node).is_equal(ShopSpec.NO_NODE)
+	var data: Dictionary = _spec_data()
+	data["node"] = 55
+	assert_int(ShopSpec.from_dict(data).node).is_equal(55)
+	data["node"] = -5
+	assert_object(ShopSpec.from_dict(data)).is_null()
+
+
 func test_income_grows_with_level_and_milestones() -> void:
 	var spec: ShopSpec = ShopSpec.from_dict(_spec_data())
 	var rules: ShopRules = _rules()
