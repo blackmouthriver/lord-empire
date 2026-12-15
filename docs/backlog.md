@@ -302,7 +302,7 @@ Cada épica se divide en historias con criterios completos un mes antes de su fa
 
 ### Sprint 5 (por refinar al cerrar el sprint 4)
 
-#### HU-22 Flotilla: varios carros y conductores · A · 14 h · Sprint 5 · En PR
+#### HU-22 Flotilla: varios carros y conductores · A · 14 h · Sprint 5 · Hecha (PR 76)
 
 Como dueño, quiero comprar varios carros y contratar varios conductores, para que mi empresa crezca. Pedido por jhonnatan el 15 dic (adelanta parte de E3-2).
 
@@ -313,7 +313,7 @@ Como dueño, quiero comprar varios carros y contratar varios conductores, para q
 5. **Dado** la partida guardada, **entonces** se conservan todos los carros y conductores (migración del guardado).
 6. **Dado** las ganancias offline, **entonces** cuentan a todos los conductores.
 
-#### HU-20 Mejoras del taxi propio · A · 12 h · Sprint 5
+#### HU-20 Mejoras del taxi propio · A · 12 h · Sprint 5 · En PR
 
 Como taxista, quiero mejorar mi taxi en un árbol de mejoras, para ganar más y cuidar menos.
 

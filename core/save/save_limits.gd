@@ -12,6 +12,8 @@ var name_max_length: int
 var max_money_growth: float
 ## Máximo de carros para conductores (HU-22).
 var max_cars: int = 0
+## Árbol de mejoras del taxi (HU-20); null = no se revisan.
+var upgrades: UpgradeTree = null
 ## Por debajo de este dinero no se revisa el crecimiento (de $0 a $500 es normal).
 var money_growth_floor: float
 

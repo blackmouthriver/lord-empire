@@ -59,6 +59,20 @@ func is_valid() -> bool:
 	)
 
 
+## Copia independiente (para aplicarle mejoras sin tocar el original).
+func copy() -> CarSpec:
+	var spec: CarSpec = CarSpec.new()
+	spec.id = id
+	spec.name_key = name_key
+	spec.entry_fee = entry_fee
+	spec.rent_per_minute = rent_per_minute
+	spec.seconds_per_unit = seconds_per_unit
+	spec.tank_liters = tank_liters
+	spec.fuel_per_unit = fuel_per_unit
+	spec.wear_per_trip = wear_per_trip
+	return spec
+
+
 ## Velocidad relativa a un modelo de referencia (1 = igual, 1.2 = 20 % más rápido).
 func speed_ratio(reference_seconds_per_unit: float) -> float:
 	return reference_seconds_per_unit / seconds_per_unit

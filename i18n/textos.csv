@@ -119,3 +119,19 @@ CAR_BUY_OWN,Comprar mi taxi propio ($%s),Buy my own taxi ($%s)
 OWN_TAXI_TITLE,¡Tu propio taxi!,Your own taxi!
 OWN_TAXI_SUBTITLE,Devolviste el alquilado: se acabó la renta,You returned the rental: no more rent
 FLEET_NEEDS_OWN,Primero compra tu taxi propio (en Taxi).,First buy your own taxi (in Taxi).
+CAR_UPGRADES,Mejorar mi taxi,Upgrade my taxi
+UPGRADE_TITLE,Mejoras del taxi,Taxi upgrades
+UPGRADE_HINT,"Cada mejora pide la anterior, y cada compra sube un poco el precio de las demás.","Each upgrade needs the previous one, and every purchase raises the price of the rest a little."
+UPGRADE_ENGINE,Motor,Engine
+UPGRADE_TIRES,Llantas,Tires
+UPGRADE_ECONOMY,Ahorro de gasolina,Fuel saver
+UPGRADE_TANK,Tanque grande,Bigger tank
+UPGRADE_LEVEL,%s · nivel %d de %d,%s · level %d of %d
+UPGRADE_EFFECT_SPEED,Velocidad: +%d %%,Speed: +%d%%
+UPGRADE_EFFECT_TANK,Tanque: +%.1f litros,Tank: +%.1f liters
+UPGRADE_EFFECT_FUEL,Consumo: -%d %%,Fuel use: -%d%%
+UPGRADE_EFFECT_WEAR,Desgaste por viaje: -%d %%,Wear per ride: -%d%%
+UPGRADE_BUY,Mejorar ($%s),Upgrade ($%s)
+UPGRADE_MAXED,Al máximo,Maxed out
+UPGRADE_LOCKED,Primero mejora %s,Upgrade %s first
+UPGRADE_NEXT,Primer nivel: %s,First level: %s

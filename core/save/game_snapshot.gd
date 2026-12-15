@@ -6,7 +6,7 @@ extends RefCounted
 ## Los límites (dinero creíble, gasolina dentro del tanque...) los revisa SaveSanity.
 
 ## Versión actual del formato. Si cambia, se agrega un paso en SaveMigrator.
-const VERSION: int = 5
+const VERSION: int = 6
 
 var saved_at: float = 0.0
 var money: BigNumber = BigNumber.zero()
@@ -33,6 +33,8 @@ var broken: bool = false
 var car_id: String = ""
 var car_owned: bool = false
 var rent_debt: float = 0.0
+## Mejoras del taxi propio (HU-20): id de rama -> nivel.
+var taxi_upgrades: Dictionary = {}
 
 
 ## Diccionario para guardar. now sirve para guardar cuánto lleva el viaje en curso.
@@ -58,6 +60,7 @@ func to_dict(now: float) -> Dictionary:
 			"rent_debt": rent_debt,
 			"wear": wear,
 			"broken": broken,
+			"upgrades": taxi_upgrades.duplicate(),
 		},
 	}
 
@@ -104,8 +107,11 @@ func _read_car(car: Dictionary) -> bool:
 	var stored_broken: Variant = car.get("broken")
 	if numbers.is_empty() or not model is String or not owned is bool:
 		return false
-	if not stored_broken is bool:
+	var stored_upgrades: Variant = car.get("upgrades")
+	if not stored_broken is bool or not stored_upgrades is Dictionary:
 		return false
+	var upgrades: Dictionary = stored_upgrades
+	taxi_upgrades = upgrades.duplicate()
 	wear = numbers["wear"]
 	rent_debt = numbers["rent_debt"]
 	car_id = model

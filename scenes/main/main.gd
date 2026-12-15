@@ -45,6 +45,12 @@ func _ready() -> void:
 			_close_panels()
 			rental.open()
 	)
+	var upgrades: UpgradePanel = %UpgradePanel
+	car.upgrades_requested.connect(
+		func() -> void:
+			_close_panels()
+			upgrades.open()
+	)
 	EventBus.taxi_broke_down.connect(
 		func() -> void:
 			_close_panels()
@@ -112,7 +118,9 @@ func _on_fuel_changed(liters: float) -> void:
 
 ## Solo un panel a la vez: al abrir uno se cierran perfil, flotilla y ajustes.
 func _close_panels() -> void:
-	for panel_name: String in ["ProfilePanel", "CarPanel", "FleetPanel", "SettingsPanel"]:
+	for panel_name: String in [
+		"ProfilePanel", "CarPanel", "UpgradePanel", "FleetPanel", "SettingsPanel"
+	]:
 		var panel: Control = get_node("%" + panel_name)
 		panel.hide()
 

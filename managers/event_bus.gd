@@ -113,3 +113,6 @@ signal car_rented(car_id: String)
 ## Se compró el taxi propio y se devolvió el alquilado (HU-19).
 @warning_ignore("unused_signal")
 signal own_taxi_bought
+## Se compró un nivel de mejora del taxi propio (HU-20).
+@warning_ignore("unused_signal")
+signal taxi_upgraded(track_id: String, level: int)

@@ -35,13 +35,23 @@ func start() -> void:
 	GameState.car_owned = false
 	GameState.rent_debt = 0.0
 	GameState.broken = false
+	GameState.taxi_upgrades = {}
 	_set_wear(0.0)
 
 
 ## Carga el taxi de una partida guardada (lo usa SaveGame). Un modelo que ya no existe pasa al
 ## más barato de la agencia.
-func restore(car_id: String, owned: bool, rent_debt: float, wear: float, broken: bool) -> void:
+func restore(
+	car_id: String,
+	owned: bool,
+	rent_debt: float,
+	wear: float,
+	broken: bool,
+	upgrades: Dictionary = {}
+) -> void:
 	_breakdown_pending = false
+	var tree: UpgradeTree = Workshop.tree()
+	GameState.taxi_upgrades = upgrades.duplicate() if tree.is_valid_levels(upgrades) else {}
 	GameState.car_owned = owned and car_id == _own_spec.id
 	var known: bool = GameState.car_owned or _catalog.find(car_id) != null
 	GameState.car_id = car_id if known else ""
@@ -63,7 +73,7 @@ func has_car() -> bool:
 ## Datos del taxi actual. Sin taxi todavía, los del más barato (solo para dibujar).
 func current_spec() -> CarSpec:
 	if GameState.car_owned:
-		return _own_spec
+		return Workshop.tree().apply(_own_spec, GameState.taxi_upgrades)
 	var spec: CarSpec = _catalog.find(GameState.car_id)
 	return spec if spec != null else _catalog.cheapest()
 
@@ -102,6 +112,11 @@ func buy_own_taxi() -> bool:
 	_new_car()
 	EventBus.own_taxi_bought.emit()
 	return true
+
+
+## El taxi propio sin mejoras (para mostrar cuánto cambió).
+func own_base_spec() -> CarSpec:
+	return _own_spec
 
 
 ## Comando: alquilar car_id pagando la entrada. El taxi llega nuevo y con el tanque lleno.

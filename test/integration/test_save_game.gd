@@ -80,6 +80,18 @@ func test_active_trip_is_restored_and_resumed() -> void:
 	assert_bool(Driving.is_driving() or GameState.taxi_node == order.origin).is_true()
 
 
+func test_taxi_upgrades_are_restored() -> void:
+	Profile.confirm_name("Mateo Rivas")
+	Garage.restore("own", true, 0.0, 0.0, false)
+	GameState.money = BigNumber.from_float(1.0e5)
+	assert_bool(Workshop.buy_upgrade("engine")).is_true()
+	assert_bool(Workshop.buy_upgrade("engine")).is_true()
+	_save_and_reset()
+	assert_int(Workshop.upgrade_level("engine")).is_equal(0)
+	SaveGame.load_game()
+	assert_int(Workshop.upgrade_level("engine")).is_equal(2)
+
+
 func test_fleet_and_driver_are_restored() -> void:
 	Profile.confirm_name("Mateo Rivas")
 	Garage.restore("own", true, 0.0, 0.0, false)

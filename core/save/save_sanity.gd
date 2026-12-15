@@ -16,7 +16,7 @@ static func is_plausible(
 		return false
 	if snapshot.trip != null and not _is_trip_ok(snapshot.trip, limits):
 		return false
-	if not _is_fleet_ok(snapshot, limits):
+	if not _is_fleet_ok(snapshot, limits) or not _are_upgrades_ok(snapshot, limits):
 		return false
 	return previous == null or is_money_growth_ok(previous.money, snapshot.money, limits)
 
@@ -73,3 +73,8 @@ static func _is_fleet_ok(snapshot: GameSnapshot, limits: SaveLimits) -> bool:
 		if record.debt < 0.0 or record.unpaid_s < 0.0:
 			return false
 	return true
+
+
+## Las mejoras del taxi: ramas conocidas y niveles dentro de su máximo.
+static func _are_upgrades_ok(snapshot: GameSnapshot, limits: SaveLimits) -> bool:
+	return limits.upgrades == null or limits.upgrades.is_valid_levels(snapshot.taxi_upgrades)

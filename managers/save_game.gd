@@ -110,6 +110,7 @@ func snapshot() -> GameSnapshot:
 	shot.car_id = GameState.car_id
 	shot.car_owned = GameState.car_owned
 	shot.rent_debt = GameState.rent_debt
+	shot.taxi_upgrades = GameState.taxi_upgrades.duplicate()
 	# Un trabajo a medias se pierde: cada conductor vuelve a donde lo empezó.
 	shot.drivers = Fleet.records()
 	return shot
@@ -119,19 +120,24 @@ func snapshot() -> GameSnapshot:
 func apply(shot: GameSnapshot) -> void:
 	Driving.place_taxi(shot.taxi_node)
 	Progress.restore(shot.level, shot.xp)
-	Garage.restore(shot.car_id, shot.car_owned, shot.rent_debt, shot.wear, shot.broken)
+	Garage.restore(
+		shot.car_id, shot.car_owned, shot.rent_debt, shot.wear, shot.broken, shot.taxi_upgrades
+	)
 	Economy.restore(shot.money, shot.fuel, shot.stranded, shot.last_free_tow_at)
 	Trips.restore(shot.trip, shot.reputation)
 	Fleet.restore(shot.fleet_cars, shot.has_hired_before, shot.drivers)
 	Profile.restore_name(shot.player_name)
 
 
-## El tanque más grande de la agencia: el guardado no puede tener más gasolina que eso.
+## El tanque más grande (agencia o taxi propio con todas las mejoras): el guardado no puede
+## tener más gasolina que eso.
 func _largest_tank() -> float:
 	var largest: float = 0.0
 	for spec: CarSpec in Garage.catalog().cars():
 		largest = maxf(largest, spec.tank_liters)
-	return largest
+	var tree: UpgradeTree = Workshop.tree()
+	var best_own: CarSpec = tree.apply(Garage.own_base_spec(), tree.maxed_levels())
+	return maxf(largest, best_own.tank_liters)
 
 
 ## Límites de cordura según la configuración y el mapa.
@@ -144,6 +150,7 @@ func limits() -> SaveLimits:
 	result.max_money_growth = Config.get_float("save", "max_money_growth")
 	result.money_growth_floor = Config.get_float("save", "money_growth_floor")
 	result.max_cars = Fleet.max_cars()
+	result.upgrades = Workshop.tree()
 	return result
 
 

@@ -54,3 +54,10 @@ func test_v4_to_v5_without_second_car_has_no_cars() -> void:
 	var migrated: Dictionary = SaveMigrations.v4_to_v5(original)
 	assert_int(migrated["fleet"]["cars"]).is_equal(0)
 	assert_array(migrated["fleet"]["drivers"]).is_empty()
+
+
+func test_v5_to_v6_gives_old_taxis_no_upgrades() -> void:
+	var original: Dictionary = {"version": 5, "car": {"model": "own", "owned": true}}
+	var migrated: Dictionary = SaveMigrations.v5_to_v6(original)
+	assert_dict(migrated["car"]["upgrades"]).is_empty()
+	assert_bool(original["car"].has("upgrades")).is_false()
