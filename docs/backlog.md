@@ -422,6 +422,7 @@ Refinada el 15 dic 2026, con la fase 2 terminada y sus pruebas manuales pasadas.
 | E3-7 Sede y negocios gestionables | HU-49, HU-50, HU-51 |
 | E3-8 Flotilla de verdad | HU-52, HU-53, HU-54 |
 | E3-9 Hegemonía | HU-55, HU-56, HU-57 |
+| E3-10 Servicio y ciudad viva | HU-58, HU-59, HU-60 |
 
 | Sprint | Historias | Horas |
 | --- | --- | --- |
@@ -433,6 +434,7 @@ Refinada el 15 dic 2026, con la fase 2 terminada y sus pruebas manuales pasadas.
 | 16 | HU-55 Más rivales, HU-56 Vencer y comprar rivales, HU-57 Vivienda con efectos y bolsa bloqueada | 34 |
 | 17 | HU-40 Propiedades para arrendar, HU-41 Familia, HU-42 Trampas de Salgado | 32 |
 | 18 | HU-43 Capítulo 3 y su duelo, HU-44 Capítulo 4 y su duelo, HU-45 Garaje de colección | 34 |
+| 19 | HU-58 Calificación del servicio, HU-59 Recoger y dejar al pasajero, HU-60 Noticias de la ciudad | 30 |
 
 #### HU-34 Barrios de la ciudad · A · 10 h · Sprint 11 · Hecha (PR 118)
 
@@ -559,7 +561,7 @@ Como jugador quiero poner un conductor en mi propio taxi después de crecer, par
 2. Un conductor contratado maneja el taxi del jugador y busca pedidos solo.
 3. El jugador puede volver a manejar cuando quiera.
 
-#### HU-55 Más rivales · A · 12 h · Sprint 16
+#### HU-55 Más rivales · A · 12 h · Sprint 16 · Hecha (PR 148)
 
 Como jugador quiero competir contra varias empresas además de Grupo Salgado, para que la ciudad sea una lucha de verdad.
 
@@ -625,6 +627,32 @@ Como jugador quiero un garaje con todos los carros que he tenido y los clásicos
 1. Cada carro comprado o ganado queda en el garaje con su ficha.
 2. 12 carros al lanzamiento; algunos clásicos se ganan en retos y duelos.
 3. Completar una colección da un bono pequeño y lingotes.
+
+#### HU-58 Calificación del servicio · A · 12 h · Sprint 19 · Issue #145
+
+Como jugador quiero que cada pasajero califique mi servicio y deje un comentario, para saber qué mejorar y que la reputación dependa de cómo trabajo.
+
+1. Al terminar un viaje el pasajero da de 1 a 5 estrellas según: si llegué tarde a recogerlo, si el taxi se quedó sin gasolina con él a bordo y el confort del carro (un taxi básico sin mejoras da menos).
+2. La calificación sube o baja la reputación (pesos en `[service]`); quedarse sin gasolina o recoger tarde siempre la baja.
+3. Se muestra la calificación con un comentario corto del pasajero (textos en es y en), y un promedio de servicio en el perfil.
+4. Los viajes de los conductores de la flotilla también se califican con las mismas reglas.
+
+#### HU-59 Recoger y dejar al pasajero · A · 8 h · Sprint 19 · Issue #146
+
+Como jugador quiero ver cuándo recojo y cuándo dejo al pasajero, para que el viaje se sienta real y no salga solo hacia el destino.
+
+1. Al llegar al origen aparece un diálogo "Recoger a [pasajero]" y el taxi no sale hasta tocarlo (con un tiempo máximo en `[orders]`; si pasa, cuenta como recogida tarde para HU-58).
+2. Al llegar al destino aparece "Dejar a [pasajero]" con el pago y la calificación del viaje.
+3. Los pasajeros recurrentes y los duelos usan el mismo diálogo.
+
+#### HU-60 Noticias de la ciudad · B · 10 h · Sprint 19 · Issue #147
+
+Como jugador quiero noticias de tráfico, orden público y la bolsa, para que la ciudad se sienta viva y las noticias me ayuden a decidir.
+
+1. Noticias de tráfico que avisan de calles lentas o cierres por un rato (cambian el peso de esas calles en las rutas).
+2. Noticias de orden público (marchas, operativos) que bajan los pedidos de un barrio por un rato.
+3. Noticias de la bolsa (subidas y bajadas de empresas ficticias) como adelanto de la bolsa bloqueada de HU-57; sin efecto en el juego hasta que se abra.
+4. Frecuencias y duraciones en `[news]`; textos en es y en.
 
 ### Fase 4: Monetización (agosto y septiembre)
 

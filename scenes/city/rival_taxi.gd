@@ -1,9 +1,7 @@
 class_name RivalTaxiView
 extends DriverTaxiView
-## Taxis de Grupo Salgado (HU-23): mismo dibujo que los conductores, en morado, siguiendo las
-## posiciones del gestor Rivals. Arte de relleno.
-
-const RIVAL_COLOR: Color = Color(0.55, 0.2, 0.75)
+## Taxis de las empresas rivales (HU-23, HU-55): mismo dibujo que los conductores, del color
+## de su empresa, siguiendo las posiciones del gestor Rivals. Arte de relleno.
 
 
 func _ready() -> void:
@@ -19,5 +17,5 @@ func _position_of(index: int) -> Vector2:
 	return Rivals.taxi_position(index)
 
 
-func _body_color() -> Color:
-	return RIVAL_COLOR
+func _body_color(index: int) -> Color:
+	return Rivals.taxi_color(index)

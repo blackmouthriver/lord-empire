@@ -97,7 +97,7 @@ func _on_rival_score(mine: int, theirs: int) -> void:
 	if leader == RivalScore.Leader.PLAYER:
 		push(Headline.new("NEWS_PLAYER_AHEAD"))
 	elif leader == RivalScore.Leader.RIVAL:
-		push(Headline.new("NEWS_RIVAL_AHEAD"))
+		push(Headline.new("NEWS_RIVAL_AHEAD", [_rival_name(Rivals.top_company())]))
 
 
 func _on_leveled_up(_level: int, new_stage: bool) -> void:
@@ -110,8 +110,19 @@ func _on_zone_owner_changed(district: int, owner: int, previous: int) -> void:
 	var name_key: String = World.district_map.district(district).name_key
 	if owner == ZoneBoard.Owner.PLAYER:
 		push(Headline.new("NEWS_ZONE_WON", [tr(name_key)]))
-	elif previous == ZoneBoard.Owner.PLAYER:
-		push(Headline.new("NEWS_ZONE_LOST", [tr(name_key)]))
+	elif previous != ZoneBoard.Owner.PLAYER:
+		return
+	elif ZoneBoard.rival_of(owner) >= 0:
+		var who: String = _rival_name(ZoneBoard.rival_of(owner))
+		push(Headline.new("NEWS_ZONE_LOST", [who, tr(name_key)]))
+	else:
+		push(Headline.new("NEWS_ZONE_FADED", [tr(name_key)]))
+
+
+## Nombre de la empresa rival index (HU-55).
+func _rival_name(index: int) -> String:
+	var rival: RivalCompany = Rivals.company(index)
+	return "" if rival == null else tr(rival.name_key)
 
 
 ## Pasajero en disputa (HU-47): el titular cuenta quién llegó primero.

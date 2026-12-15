@@ -146,6 +146,7 @@ func _progression() -> ProgressionSnapshot:
 	extra.rival_elapsed_s = GameState.rival_score.elapsed_s
 	extra.rival_player_trips = GameState.rival_score.player_trips
 	extra.rival_trips = GameState.rival_score.rival_trips
+	extra.rival_company_trips = GameState.rival_score.company_trips.duplicate()
 	extra.game_time_s = GameState.game_time_s
 	extra.daily_last_day = GameState.daily_streak.last_day
 	extra.daily_streak = GameState.daily_streak.streak
@@ -171,7 +172,12 @@ func _progression() -> ProgressionSnapshot:
 
 
 func _apply_progression(extra: ProgressionSnapshot) -> void:
-	Rivals.restore(extra.rival_elapsed_s, extra.rival_player_trips, extra.rival_trips)
+	Rivals.restore(
+		extra.rival_elapsed_s,
+		extra.rival_player_trips,
+		extra.rival_trips,
+		extra.rival_company_trips
+	)
 	Weather.restore(extra.game_time_s)
 	Rewards.restore(extra.daily_last_day, extra.daily_streak, extra.gold_bars)
 	Challenges.restore(extra.challenges_day, extra.challenges)

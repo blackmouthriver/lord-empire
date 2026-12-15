@@ -91,7 +91,8 @@ func _ready() -> void:
 			rival.open()
 	)
 	EventBus.rival_took_order.connect(
-		func(_order: Order) -> void: _show_toast(tr("RIVAL_TOOK_ORDER"))
+		func(_order: Order, company: int) -> void:
+			_show_toast(tr("RIVAL_TOOK_ORDER") % tr(Rivals.company(company).name_key))
 	)
 	EventBus.race_lost.connect(
 		func(_order: Order) -> void: _show_toast(tr("RACE_LOST"), LONG_TOAST_SECONDS)

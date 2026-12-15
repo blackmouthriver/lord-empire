@@ -10,6 +10,8 @@ extends RefCounted
 var rival_elapsed_s: float = 0.0
 var rival_player_trips: int = 0
 var rival_trips: int = 0
+## Viajes de hoy de cada empresa rival (HU-55); vacío en guardados viejos.
+var rival_company_trips: PackedInt32Array = PackedInt32Array()
 ## Segundos de juego activo: de aquí salen la hora y el clima.
 var game_time_s: float = 0.0
 ## Recompensa diaria y lingotes.
@@ -48,6 +50,7 @@ func write(into: Dictionary) -> void:
 		"elapsed_s": rival_elapsed_s,
 		"player_trips": rival_player_trips,
 		"rival_trips": rival_trips,
+		"companies": Array(rival_company_trips),
 	}
 	into["world"] = {"game_time_s": game_time_s}
 	into["rewards"] = {
@@ -197,4 +200,18 @@ func _read_rival(rival: Dictionary, world: Dictionary) -> bool:
 	rival_elapsed_s = numbers["elapsed_s"]
 	rival_player_trips = int(numbers["player_trips"])
 	rival_trips = int(numbers["rival_trips"])
+	return _read_company_trips(rival.get("companies"))
+
+
+## Viajes de hoy de cada empresa rival (HU-55); sin dato queda vacío. false si está mal formado.
+func _read_company_trips(raw: Variant) -> bool:
+	rival_company_trips = PackedInt32Array()
+	if raw == null:
+		return true
+	if not raw is Array:
+		return false
+	for value: Variant in raw:
+		if not SaveFields.is_number(value) or float(value) < 0.0:
+			return false
+		rival_company_trips.append(int(value))
 	return true
