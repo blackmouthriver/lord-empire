@@ -7,10 +7,14 @@ Bitácora del proyecto. Al empezar una sesión se lee "Estado actual"; al termin
 - **Fase:** 0, fundación (15 dic 2026 a 3 ene 2027).
 - **Hecho:** repositorio con estructura, CI en verde, backlog del MVP, documentos de memoria, skills de Claude, prueba de rendimiento lista, modelo económico v1 (`docs/balance/modelo-economico.xlsx`) con todas las metas en OK.
 - **En curso:** sprints 1 a 4 terminados (PR 47 a 73) y sus pruebas manuales pasadas en el motorola edge 30 neo (la agencia de alquiler no se vio en el celular porque la partida ya tenía taxi). Falta repetir todo en el Moto G22. Sprint 5: precios nuevos y barra de nivel en dos filas (PR 75 fusionado), HU-22 Flotilla (PR 76), HU-20 Mejoras del taxi (PR 77) fusionadas; HU-21 Vivienda (PR 78) fusionadas y probadas en el celular.
-- **Siguiente:** fase 2 (Rival), sprints 7 y 8 hechos (HU-23 a HU-27) sprint 9 hecho (HU-28 a HU-30) y HU-31 hecha; sigue HU-32 y HU-33 (sprint 10). jhonnatan pidió encadenar los sprints y hacer las pruebas manuales al final de la fase; deja sus sugerencias para el final de todas las fases. F0-05 y F0-06 siguen pendientes.
+- **Siguiente:** fase 2 (Rival), sprints 7 y 8 hechos (HU-23 a HU-27) sprint 9 hecho (HU-28 a HU-30), HU-31 y HU-32 hechas; sigue HU-33 (sprint 10) y luego las pruebas manuales de la fase 2. jhonnatan pidió encadenar los sprints y hacer las pruebas manuales al final de la fase; deja sus sugerencias para el final de todas las fases. F0-05 y F0-06 siguen pendientes.
 - **Bloqueos:** ninguno.
 
 ## Bitácora
+
+### 15 dic 2026 (HU-32 Capítulo 2)
+
+- Capítulo 2 "Mi propio carro" desde el nivel 5 en `data/story/chapters.json`: la hermana Lucía abre la panadería con {name} (deja `[bakery.income_per_minute]` $30 por minuto de juego activo, pagado cada 60 s), el incendio a los 6 viajes (pierde 15 % del dinero y cierra) y la elección: seguro ($800 ya) o préstamo (la mitad de lo que deja va al banco hasta pagar $1.500). La historia espera la elección; 5 viajes después, la reapertura: $1.000 + 8 lingotes. `ChapterBeat.action`, `BakeryRules` en `core/business/`, autoload `Business`, panel de elección que no se cierra sin elegir. Arreglo: el diálogo de pasajeros salía estirado (ancho mínimo en las etiquetas). Guardado v16. 572 pruebas.
 
 ### 15 dic 2026 (HU-31 Mejoras de la empresa)
 

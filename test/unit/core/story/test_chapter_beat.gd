@@ -26,3 +26,10 @@ func test_bad_data_is_rejected() -> void:
 	assert_object(ChapterBeat.from_dict({"after_trips": -1, "panels": _panels()}, 4)).is_null()
 	assert_object(ChapterBeat.from_dict({"loss_fraction": 1.5, "panels": _panels()}, 4)).is_null()
 	assert_object(ChapterBeat.from_dict({"money": "x", "panels": _panels()}, 4)).is_null()
+
+
+func test_reads_action() -> void:
+	var beat: ChapterBeat = ChapterBeat.from_dict({"action": "bakery_open", "panels": _panels()}, 4)
+	assert_str(beat.action).is_equal("bakery_open")
+	assert_str(ChapterBeat.from_dict({"panels": _panels()}, 4).action).is_empty()
+	assert_object(ChapterBeat.from_dict({"action": 3, "panels": _panels()}, 4)).is_null()

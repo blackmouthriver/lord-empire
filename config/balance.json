@@ -470,5 +470,12 @@
     "slack": 1.4,
     "accept_s": 10,
     "min_s": 20
+  },
+  "bakery": {
+    "income_per_minute": 30,
+    "pay_every_s": 60,
+    "insurance_cost": 800,
+    "loan_repay": 1500,
+    "loan_share": 0.5
   }
 }

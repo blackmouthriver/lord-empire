@@ -129,3 +129,10 @@ func test_v14_to_v15_starts_company_without_upgrades() -> void:
 	var migrated: Dictionary = SaveMigrations.v14_to_v15(original)
 	assert_dict(migrated["company"]["upgrades"]).is_empty()
 	assert_bool(original.has("company")).is_false()
+
+
+func test_v15_to_v16_starts_without_bakery() -> void:
+	var original: Dictionary = {"version": 15}
+	var migrated: Dictionary = SaveMigrations.v15_to_v16(original)
+	assert_int(migrated["business"]["bakery"]).is_equal(0)
+	assert_bool(original.has("business")).is_false()

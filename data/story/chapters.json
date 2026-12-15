@@ -77,6 +77,69 @@
           }
         ]
       }
+    },
+    {
+      "id": "chapter_2",
+      "title_key": "CH2_TITLE",
+      "unlock_level": 5,
+      "beats": [
+        {
+          "after_trips": 0,
+          "action": "bakery_open",
+          "panels": [
+            {
+              "text_key": "CH2_1",
+              "color": "#a37a12"
+            },
+            {
+              "text_key": "CH2_2",
+              "color": "#5a3d2b"
+            },
+            {
+              "text_key": "CH2_3",
+              "color": "#2f4f3a"
+            }
+          ]
+        },
+        {
+          "after_trips": 6,
+          "loss_fraction": 0.15,
+          "action": "bakery_fire",
+          "panels": [
+            {
+              "text_key": "CH2_4",
+              "color": "#1f1f2e"
+            },
+            {
+              "text_key": "CH2_5",
+              "color": "#8a2a12"
+            },
+            {
+              "text_key": "CH2_6",
+              "color": "#4a4a6a"
+            }
+          ]
+        },
+        {
+          "after_trips": 5,
+          "money": 1000,
+          "gold": 8,
+          "panels": [
+            {
+              "text_key": "CH2_7",
+              "color": "#a37a12"
+            },
+            {
+              "text_key": "CH2_8",
+              "color": "#22506b"
+            },
+            {
+              "text_key": "CH2_9",
+              "color": "#2f4f3a"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

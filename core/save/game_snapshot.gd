@@ -6,7 +6,7 @@ extends RefCounted
 ## Los límites (dinero creíble, gasolina dentro del tanque...) los revisa SaveSanity.
 
 ## Versión actual del formato. Si cambia, se agrega un paso en SaveMigrator.
-const VERSION: int = 15
+const VERSION: int = 16
 
 var saved_at: float = 0.0
 var money: BigNumber = BigNumber.zero()

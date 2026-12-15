@@ -100,6 +100,7 @@ func _ready() -> void:
 			_show_toast(tr("DUEL_START"), LONG_TOAST_SECONDS)
 	)
 	EventBus.duel_finished.connect(_on_duel_finished)
+	EventBus.bakery_paid.connect(_on_bakery_paid)
 	EventBus.passenger_waiting.connect(
 		func(order: Order) -> void:
 			_show_toast(
@@ -200,9 +201,14 @@ func _after_name() -> void:
 
 
 ## Sin taxi no se puede trabajar: la agencia se abre hasta que se alquile uno (HU-18). Con taxi,
-## si hay recompensa diaria sin reclamar se muestra el panel "Hoy" (HU-25).
+## si hay recompensa diaria sin reclamar se muestra el panel "Hoy" (HU-25). Antes que todo, si
+## la panadería se quemó, la elección de seguro o préstamo (HU-32).
 func _open_agency_if_no_car() -> void:
 	if not Profile.has_name():
+		return
+	if Business.is_waiting_choice():
+		var bakery: BakeryChoicePanel = %BakeryChoicePanel
+		bakery.open()
 		return
 	if not Garage.has_car():
 		var rental: RentalPanel = %RentalPanel
@@ -291,3 +297,12 @@ func _prize_text(reward: Reward) -> String:
 	if reward.gold > 0:
 		prize += " + " + tr("GOLD_SHORT") % reward.gold
 	return prize
+
+
+## La panadería pagó (HU-32): aviso corto; si terminó el préstamo, aviso largo.
+func _on_bakery_paid(amount: float, loan_done: bool) -> void:
+	if loan_done:
+		_show_toast(tr("BAKERY_LOAN_PAID"), LONG_TOAST_SECONDS)
+	elif amount > 0.0:
+		var money: String = tr("MONEY_SHORT") % BigNumber.from_float(amount).to_short_string()
+		_show_toast(tr("BAKERY_PAID") % money)

@@ -185,3 +185,11 @@ signal duel_finished(won: bool, chapter_index: int)
 ## Se compró el nivel level de la mejora de empresa track_id (HU-31).
 @warning_ignore("unused_signal")
 signal company_upgraded(track_id: String, level: int)
+
+## La panadería cambió de estado (HU-32): state es un BakeryRules.State.
+@warning_ignore("unused_signal")
+signal bakery_changed(state: int)
+
+## La panadería pagó amount al jugador; loan_done si con eso terminó de pagar el préstamo.
+@warning_ignore("unused_signal")
+signal bakery_paid(amount: float, loan_done: bool)

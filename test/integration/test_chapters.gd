@@ -82,7 +82,7 @@ func test_recovery_pays_and_finishes_the_chapter() -> void:
 	assert_bool(Chapters.check()).is_false()
 	Chapters.finish_duel()
 	assert_int(GameState.chapter_index).is_equal(1)
-	assert_object(Chapters.current()).is_null()
+	assert_str(Chapters.current().id).is_equal("chapter_2")
 
 
 func test_bad_progress_restarts_the_story() -> void:

@@ -399,7 +399,7 @@ Carrera por el pasajero VIP: llevarlo antes que el taxi de Salgado, con tiempo l
 
 Árbol de mejoras de la empresa con requisito padre (despacho más rápido, conductores más rápidos, salarios más bajos), con el mismo `UpgradeTree` del taxi.
 
-#### HU-32 Capítulo 2 "Mi propio carro" · B · 12 h · Sprint 10
+#### HU-32 Capítulo 2 "Mi propio carro" · B · 12 h · Sprint 10 · Hecha (PR 103)
 
 Escenas del capítulo 2: la panadería con la hermana (primer negocio simple), el incendio y el seguro o el préstamo.
 

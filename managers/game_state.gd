@@ -73,6 +73,11 @@ var chapter_beat: int = 0
 var chapter_trips: int = 0
 ## Mejoras de la empresa (HU-31): id de rama -> nivel. Solo las cambia Company.
 var company_upgrades: Dictionary = {}
+## Panadería (HU-32): estado (BakeryRules.State), deuda del préstamo y segundos sin pagar. Solo
+## los cambia Business.
+var bakery_state: int = 0
+var bakery_loan_left: float = 0.0
+var bakery_pending_s: float = 0.0
 
 
 func add_money(amount: BigNumber) -> void:

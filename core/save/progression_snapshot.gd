@@ -2,7 +2,8 @@ class_name ProgressionSnapshot
 extends RefCounted
 ## Parte del guardado que agrega la fase 2 en adelante: marcador del rival (HU-23), tiempo de
 ## juego (HU-24), recompensa diaria y lingotes (HU-25), retos (HU-26), pasajeros (HU-28),
-## capítulos (HU-29) y mejoras de la empresa (HU-31).
+## capítulos (HU-29), mejoras de la empresa (HU-31) y
+## la panadería (HU-32).
 ## GameSnapshot la escribe y la lee dentro del mismo diccionario.
 
 ## Marcador del día contra el rival: segundos del día y viajes de cada empresa.
@@ -27,6 +28,10 @@ var chapter_beat: int = 0
 var chapter_trips: int = 0
 ## Mejoras de la empresa (HU-31): id de rama -> nivel.
 var company_upgrades: Dictionary = {}
+## Panadería (HU-32): estado, deuda del préstamo y segundos sin pagar.
+var bakery_state: int = 0
+var bakery_loan_left: float = 0.0
+var bakery_pending_s: float = 0.0
 
 
 ## Agrega sus secciones al diccionario del guardado.
@@ -49,24 +54,44 @@ func write(into: Dictionary) -> void:
 	}
 	into["chapters"] = {"chapter": chapter_index, "beat": chapter_beat, "trips": chapter_trips}
 	into["company"] = {"upgrades": company_upgrades.duplicate()}
+	into["business"] = {
+		"bakery": bakery_state, "loan_left": bakery_loan_left, "pending_s": bakery_pending_s
+	}
 
 
 ## Lee sus secciones del guardado; false si alguna falta o está mal formada.
 func read(data: Dictionary) -> bool:
 	var world: Dictionary = GameSnapshot.section(data, "world")
-	if not _read_rival(GameSnapshot.section(data, "rival"), world):
-		return false
-	if not _read_rewards(GameSnapshot.section(data, "rewards")):
-		return false
-	if not _read_passengers(GameSnapshot.section(data, "passengers")):
-		return false
-	if not _read_chapters(GameSnapshot.section(data, "chapters")):
-		return false
-	var upgrades: Variant = GameSnapshot.section(data, "company").get("upgrades")
+	return (
+		_read_rival(GameSnapshot.section(data, "rival"), world)
+		and _read_rewards(GameSnapshot.section(data, "rewards"))
+		and _read_passengers(GameSnapshot.section(data, "passengers"))
+		and _read_chapters(GameSnapshot.section(data, "chapters"))
+		and _read_company(GameSnapshot.section(data, "company"))
+		and _read_business(GameSnapshot.section(data, "business"))
+	)
+
+
+## Lee las mejoras de la empresa (HU-31); que los niveles tengan sentido lo revisa Company.
+func _read_company(company: Dictionary) -> bool:
+	var upgrades: Variant = company.get("upgrades")
 	if not upgrades is Dictionary:
 		return false
 	var stored: Dictionary = upgrades
 	company_upgrades = stored.duplicate()
+	return true
+
+
+## Lee la panadería (HU-32); que el estado tenga sentido lo revisa Business.
+func _read_business(business: Dictionary) -> bool:
+	var numbers: Dictionary[String, float] = SaveFields.numbers(
+		business, ["bakery", "loan_left", "pending_s"]
+	)
+	if numbers.is_empty():
+		return false
+	bakery_state = int(numbers["bakery"])
+	bakery_loan_left = numbers["loan_left"]
+	bakery_pending_s = numbers["pending_s"]
 	return true
 
 
