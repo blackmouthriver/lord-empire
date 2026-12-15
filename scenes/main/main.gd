@@ -269,6 +269,9 @@ func _connect_districts() -> void:
 	EventBus.zones_paid.connect(
 		func(amount: float) -> void: _show_toast(tr("ZONES_PAID") % roundi(amount))
 	)
+	var routes: Button = %RoutesButton
+	routes.text = tr("ROUTES")
+	routes.toggled.connect(func(on: bool) -> void: EventBus.routes_view_toggled.emit(on))
 	var shops: Button = %ShopsButton
 	shops.text = tr("SHOPS")
 	shops.pressed.connect(
