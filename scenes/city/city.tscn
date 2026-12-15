@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scenes/city/city.gd" id="1_city"]
+[ext_resource type="Script" path="res://scenes/city/city_map.gd" id="2_map"]
+[ext_resource type="Script" path="res://scenes/city/taxi.gd" id="3_taxi"]
+[ext_resource type="Script" path="res://scenes/city/city_camera.gd" id="4_camera"]
+
+[node name="City" type="Node2D"]
+script = ExtResource("1_city")
+
+[node name="CityMap" type="Node2D" parent="."]
+script = ExtResource("2_map")
+
+[node name="Taxi" type="Node2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("3_taxi")
+
+[node name="CityCamera" type="Camera2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("4_camera")

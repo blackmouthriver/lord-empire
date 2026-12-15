@@ -53,5 +53,11 @@
       10,
       25
     ]
+  },
+  "camera": {
+    "zoom_min": 0.5,
+    "zoom_max": 2.0,
+    "zoom_start": 1.0,
+    "wheel_step": 1.1
   }
 }

@@ -18,9 +18,11 @@ config/icon="res://icon.svg"
 
 [autoload]
 
+Config="*res://managers/config.gd"
 EventBus="*res://managers/event_bus.gd"
 Services="*res://managers/services.gd"
 GameState="*res://managers/game_state.gd"
+World="*res://managers/world.gd"
 
 [debug]
 

@@ -6,11 +6,16 @@ Bitácora del proyecto. Al empezar una sesión se lee "Estado actual"; al termin
 
 - **Fase:** 0, fundación (15 dic 2026 a 3 ene 2027).
 - **Hecho:** repositorio con estructura, CI en verde, backlog del MVP, documentos de memoria, skills de Claude, prueba de rendimiento lista, modelo económico v1 (`docs/balance/modelo-economico.xlsx`) con todas las metas en OK.
-- **En curso:** F0-01 entorno Windows (jhonnatan), F0-02 despliegue al Moto G22, repetir la prueba de rendimiento en el Moto G22 cuando esté disponible.
-- **Siguiente:** F0-05 logger y F0-06 mapa de pantallas (Claude); luego planear el sprint 1 (4 ene 2027).
+- **En curso:** sprint 1 adelantado. HU-01 Ver la ciudad en PR (falta PM-03 en el celular). F0-01 y F0-02 (jhonnatan), repetir la prueba de rendimiento en el Moto G22.
+- **Siguiente:** HU-04 Ruta más corta (Dijkstra en `core/`), luego HU-02 Recibir pedidos. F0-05 y F0-06 siguen pendientes.
 - **Bloqueos:** ninguno.
 
 ## Bitácora
+
+### 15 dic 2026 (sprint 1)
+
+- jhonnatan pidió arrancar el sprint 1 del MVP antes de la fecha planeada.
+- HU-01 Ver la ciudad: barrio de 9 × 16 intersecciones en `data/maps/barrio_01.json` (calles de un sentido y avenidas más rápidas), `CityGraph`, `CityLayout` y `CameraLimits` en `core/`, autoloads `Config` y `World`, escena `scenes/city/` con arrastre y pellizco. 44 pruebas en verde. Falta PM-03 en el celular.
 
 ### 15 dic 2026
 
