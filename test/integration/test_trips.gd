@@ -143,8 +143,32 @@ func _drive_until_done() -> void:
 	for i: int in 2000:
 		if not Trips.has_active_trip():
 			return
+		# Al llegar al origen hay que tocar "Recoger" (HU-59).
+		Trips.pick_up_passenger()
 		Driving.advance(0.1)
 
 
 func _on_completed(_trip: Trip, on_time: bool) -> void:
 	_completed.append(on_time)
+
+
+func test_taxi_waits_at_pickup_until_the_player_picks_up() -> void:
+	var order: Order = _spawn_order()
+	Trips.accept(order.id)
+	Driving.place_taxi(order.origin)
+	EventBus.taxi_arrived.emit(order.origin)
+	assert_int(GameState.active_trip.phase).is_equal(Trip.Phase.AT_PICKUP)
+	assert_bool(Trips.pick_up_passenger()).is_true()
+	assert_int(GameState.active_trip.phase).is_equal(Trip.Phase.TO_DESTINATION)
+	assert_bool(GameState.active_trip.late_pickup).is_false()
+	assert_bool(Trips.pick_up_passenger()).is_false()
+
+
+func test_passenger_gets_in_alone_after_waiting_too_long() -> void:
+	var order: Order = _spawn_order()
+	Trips.accept(order.id)
+	Driving.place_taxi(order.origin)
+	EventBus.taxi_arrived.emit(order.origin)
+	Trips.advance(Config.get_float("orders", "pickup_wait_s"))
+	assert_int(GameState.active_trip.phase).is_equal(Trip.Phase.TO_DESTINATION)
+	assert_bool(GameState.active_trip.late_pickup).is_true()

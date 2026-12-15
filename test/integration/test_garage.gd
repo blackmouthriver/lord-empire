@@ -60,6 +60,8 @@ func _accept_nearby_order() -> Order:
 func _arrive(node_id: int) -> void:
 	Driving.place_taxi(node_id)
 	EventBus.taxi_arrived.emit(node_id)
+	# En el origen hay que tocar "Recoger" (HU-59).
+	Trips.pick_up_passenger()
 
 
 func test_finished_trip_adds_wear() -> void:

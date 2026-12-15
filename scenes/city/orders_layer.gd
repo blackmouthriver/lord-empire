@@ -138,7 +138,7 @@ func _draw_active_trip() -> void:
 	if trip == null:
 		return
 	_draw_flag(_node_position(trip.order.destination), ACTIVE_COLOR)
-	if trip.phase == Trip.Phase.TO_PICKUP:
+	if trip.phase != Trip.Phase.TO_DESTINATION:
 		_draw_pin(_node_position(trip.order.origin), ACTIVE_COLOR, 0.0)
 
 

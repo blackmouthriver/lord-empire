@@ -13,7 +13,8 @@ var _elapsed: float = 0.0
 
 func _ready() -> void:
 	EventBus.trip_completed.connect(_on_trip_completed)
-	EventBus.trip_picked_up.connect(_on_picked_up)
+	# Llegar primero al VIP es lo que cuenta, aunque el jugador lo recoja un poco después (HU-59).
+	EventBus.trip_at_pickup.connect(_on_picked_up)
 	EventBus.trip_failed.connect(_on_trip_failed)
 	EventBus.order_expired.connect(_on_order_expired)
 	EventBus.sim_ticked.connect(_on_sim_ticked)

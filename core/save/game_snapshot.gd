@@ -251,7 +251,9 @@ static func _trip_to_dict(active: Trip, now: float) -> Dictionary:
 		"distance": active.order.distance,
 		"pay": active.order.pay.to_dict(),
 		"time_limit_s": active.order.time_limit_s,
-		"phase": active.phase,
+		# Esperando en el origen (HU-59) se guarda como ya recogido: al volver sigue al destino.
+		"phase":
+		Trip.Phase.TO_DESTINATION if active.phase == Trip.Phase.AT_PICKUP else active.phase,
 		"elapsed_s": maxf(now - active.accepted_at, 0.0),
 	}
 

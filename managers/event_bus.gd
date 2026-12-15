@@ -310,3 +310,6 @@ signal collection_car_added(id: String)
 ## Se completó la colección set_id y se pagó su premio (HU-45).
 @warning_ignore("unused_signal")
 signal collection_set_completed(set_id: String)
+## El taxi del jugador llegó al origen: el pasajero espera a que lo recojan (HU-59).
+@warning_ignore("unused_signal")
+signal trip_at_pickup(trip: Trip)

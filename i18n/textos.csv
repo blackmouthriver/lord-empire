@@ -574,3 +574,11 @@ COLLECTION_INFO_COMET,Premio por cumplir retos. Brilla de noche.,A prize for com
 COLLECTION_INFO_GOLDEN_CAB,El taxi del dueño de la ciudad.,The taxi of the city's owner.
 COLLECTION_TOAST_CAR,Nuevo en tu garaje de colección: %s,New in your collection garage: %s
 COLLECTION_TOAST_SET,¡Colección completa: %s! Cobraste su premio.,Collection complete: %s! You got its prize.
+TRIP_WAITING,%s te espera en la esquina · sube solo en %d s,%s is waiting at the corner · gets in alone in %d s
+TRIP_PICK_UP,Recoger a %s,Pick up %s
+TRIP_PAID,Llegaste: %s pagó $%s,You arrived: %s paid $%s
+TRIP_DROP_OFF,Dejar a %s,Drop off %s
+TRIP_WAITING_ANY,Un pasajero te espera en la esquina · sube solo en %d s,A passenger is waiting at the corner · gets in alone in %d s
+TRIP_PICK_UP_ANY,Recoger al pasajero,Pick up the passenger
+TRIP_PAID_ANY,Llegaste: el pasajero pagó $%s,You arrived: the passenger paid $%s
+TRIP_DROP_OFF_ANY,Dejar al pasajero,Drop off the passenger
