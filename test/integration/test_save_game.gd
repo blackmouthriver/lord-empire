@@ -130,7 +130,7 @@ func test_save_cut_in_half_uses_backup() -> void:
 	SaveGame.save_game()
 	_save_and_reset()
 	var text: String = _storage.read_text(SaveGame.MAIN_SLOT)
-	_storage.write_text(SaveGame.MAIN_SLOT, text.substr(0, text.length() / 2))
+	_storage.write_text(SaveGame.MAIN_SLOT, text.substr(0, text.length() >> 1))
 	assert_int(SaveGame.load_game()).is_equal(SaveGame.LoadOutcome.LOADED_BACKUP)
 	assert_str(GameState.player_name).is_equal("Ñata Pérez")
 

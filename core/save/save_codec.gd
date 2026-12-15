@@ -33,12 +33,15 @@ static func decode(text: String, key: PackedByteArray) -> SaveReadResult:
 	var signature: Variant = fields.get("signature")
 	if fields.get("format") != FORMAT or not body is String or not signature is String:
 		return SaveReadResult.new(SaveReadResult.Status.CORRUPT)
-	if not is_signature_valid(body, signature, key):
+	var body_text: String = body
+	var signature_text: String = signature
+	if not is_signature_valid(body_text, signature_text, key):
 		return SaveReadResult.new(SaveReadResult.Status.BAD_SIGNATURE)
-	var payload: Variant = JSON.parse_string(body)
+	var payload: Variant = JSON.parse_string(body_text)
 	if not payload is Dictionary:
 		return SaveReadResult.new(SaveReadResult.Status.CORRUPT)
-	return SaveReadResult.new(SaveReadResult.Status.OK, payload)
+	var payload_data: Dictionary = payload
+	return SaveReadResult.new(SaveReadResult.Status.OK, payload_data)
 
 
 ## Firma HMAC-SHA256 de text, en hexadecimal.

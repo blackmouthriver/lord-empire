@@ -31,6 +31,9 @@ func _ready() -> void:
 	level_bar.profile_requested.connect(profile.open)
 	var fleet: FleetPanel = %FleetPanel
 	level_bar.fleet_requested.connect(fleet.open)
+	var settings: SettingsPanel = %SettingsPanel
+	level_bar.settings_requested.connect(settings.open)
+	EventBus.language_changed.connect(_on_language_changed)
 	EventBus.driver_unpaid.connect(
 		func() -> void: _show_toast(tr("DRIVER_UNPAID"), LONG_TOAST_SECONDS)
 	)
@@ -38,7 +41,18 @@ func _ready() -> void:
 	_on_fuel_changed(GameState.fuel)
 	if OS.is_debug_build():
 		_add_benchmark_button()
-	_load_saved_game()
+	if not SaveGame.has_loaded():
+		_load_saved_game()
+	elif not SaveGame.is_autosave_enabled():
+		# Se volvió a armar la pantalla mientras se esperaba la respuesta del panel.
+		var damaged: SaveDamagedPanel = %SaveDamagedPanel
+		damaged.open()
+
+
+## Al cambiar el idioma se vuelve a armar la pantalla con los textos nuevos. El estado vive en
+## los gestores, así que no se pierde nada ni hay que reiniciar el juego.
+func _on_language_changed(_code: String) -> void:
+	get_tree().reload_current_scene.call_deferred()
 
 
 ## Carga la partida guardada y activa el guardado automático. Si ningún guardado sirve, pregunta

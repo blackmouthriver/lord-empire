@@ -77,3 +77,7 @@ FIRST_DRIVER_TITLE,¡Primer conductor!,First driver!
 FIRST_DRIVER_SUBTITLE,Ahora ganas dinero aunque no manejes,Now you earn money even when you don't drive
 DRIVER_UNPAID,"No alcanza para el salario de tu conductor. Si sigue sin cobrar, renunciará.","There isn't enough for your driver's salary. If they stay unpaid, they will quit."
 DRIVER_QUIT,Tu conductor renunció porque no le pagaste.,Your driver quit because you didn't pay them.
+SETTINGS,Ajustes,Settings
+SETTINGS_LANGUAGE,Idioma,Language
+LANGUAGE_ES,Español,Español
+LANGUAGE_EN,English,English

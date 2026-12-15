@@ -37,7 +37,7 @@ func test_other_key_has_bad_signature() -> void:
 
 func test_file_cut_in_half_is_corrupt() -> void:
 	var text: String = SaveCodec.encode(_payload(), _key())
-	var cut: String = text.substr(0, text.length() / 2)
+	var cut: String = text.substr(0, text.length() >> 1)
 	assert_int(SaveCodec.decode(cut, _key()).status).is_equal(SaveReadResult.Status.CORRUPT)
 
 

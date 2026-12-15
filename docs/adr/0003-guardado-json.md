@@ -15,3 +15,7 @@ La partida se guarda en `user://save.json` con número de versión, firma HMAC y
 
 - Hay que escribir migraciones entre versiones del guardado.
 - La firma solo frena ediciones casuales; lo que vale dinero real se valida en el servidor (fase v4).
+
+## Actualización (15 dic 2026, HU-14)
+
+Los ajustes se guardan en `user://settings.json` (JSON simple) y no en ConfigFile: ConfigFile puede interpretar objetos y no queremos eso para un archivo que el jugador puede editar.

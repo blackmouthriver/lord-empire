@@ -91,3 +91,6 @@ signal driver_delivered(amount: BigNumber, world_position: Vector2)
 ## Primera vez que no alcanza el dinero para el salario del conductor.
 @warning_ignore("unused_signal")
 signal driver_unpaid
+## El jugador cambió el idioma en Ajustes.
+@warning_ignore("unused_signal")
+signal language_changed(code: String)

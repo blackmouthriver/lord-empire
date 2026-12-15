@@ -44,10 +44,23 @@ func to_dict(now: float) -> Dictionary:
 		"reputation": reputation,
 		"fuel": fuel,
 		"stranded": stranded,
-		"last_free_tow_at": null if is_inf(last_free_tow_at) else last_free_tow_at,
-		"trip": null if trip == null else _trip_to_dict(trip, now),
+		"last_free_tow_at": _tow_time_or_null(),
+		"trip": _trip_or_null(now),
 		"fleet": _fleet_to_dict(),
 	}
+
+
+## Hora de la grúa gratis, o null si nunca se usó (JSON no guarda infinito).
+func _tow_time_or_null() -> Variant:
+	if is_inf(last_free_tow_at):
+		return null
+	return last_free_tow_at
+
+
+func _trip_or_null(now: float) -> Variant:
+	if trip == null:
+		return null
+	return _trip_to_dict(trip, now)
 
 
 ## Arma la foto desde un diccionario guardado; null si está incompleto o mal formado.
@@ -57,14 +70,17 @@ static func from_dict(data: Dictionary, now: float) -> GameSnapshot:
 	if not snapshot._read_player(data) or not snapshot._read_trip(data.get("trip"), now):
 		return null
 	var fleet: Variant = data.get("fleet")
-	if not fleet is Dictionary or not snapshot._read_fleet(fleet):
+	if not fleet is Dictionary:
+		return null
+	var fleet_data: Dictionary = fleet
+	if not snapshot._read_fleet(fleet_data):
 		return null
 	return snapshot
 
 
 ## Lee dinero, nombre, nivel, taxi, reputación y gasolina; false si algo está mal formado.
 func _read_player(data: Dictionary) -> bool:
-	var numbers: Dictionary = _read_numbers(
+	var numbers: Dictionary[String, float] = _read_numbers(
 		data, ["saved_at", "level", "xp", "taxi_node", "reputation", "fuel"]
 	)
 	var money_data: Variant = data.get("money")
@@ -75,7 +91,8 @@ func _read_player(data: Dictionary) -> bool:
 		return false
 	if not stored_stranded is bool or not (tow_at == null or _is_number(tow_at)):
 		return false
-	var money_value: BigNumber = _read_money(money_data)
+	var money_dict: Dictionary = money_data
+	var money_value: BigNumber = _read_money(money_dict)
 	if money_value == null:
 		return false
 	saved_at = numbers["saved_at"]
@@ -87,7 +104,10 @@ func _read_player(data: Dictionary) -> bool:
 	reputation = int(numbers["reputation"])
 	fuel = numbers["fuel"]
 	stranded = stored_stranded
-	last_free_tow_at = -INF if tow_at == null else float(tow_at)
+	last_free_tow_at = -INF
+	if tow_at != null:
+		var tow_time: float = tow_at
+		last_free_tow_at = tow_time
 	return true
 
 
@@ -97,7 +117,8 @@ func _read_trip(stored_trip: Variant, now: float) -> bool:
 		return true
 	if not stored_trip is Dictionary:
 		return false
-	trip = _trip_from_dict(stored_trip, now)
+	var trip_data: Dictionary = stored_trip
+	trip = _trip_from_dict(trip_data, now)
 	return trip != null
 
 
@@ -126,8 +147,11 @@ func _read_fleet(fleet: Dictionary) -> bool:
 		return true
 	if not driver is Dictionary:
 		return false
-	var numbers: Dictionary = _read_numbers(driver, ["node", "debt", "unpaid_s"])
-	var warned: Variant = driver.get("warned")
+	var driver_data: Dictionary = driver
+	var numbers: Dictionary[String, float] = _read_numbers(
+		driver_data, ["node", "debt", "unpaid_s"]
+	)
+	var warned: Variant = driver_data.get("warned")
 	if numbers.is_empty() or not warned is bool:
 		return false
 	driver_hired = true
@@ -152,14 +176,15 @@ static func _trip_to_dict(active: Trip, now: float) -> Dictionary:
 
 
 static func _trip_from_dict(data: Dictionary, now: float) -> Trip:
-	var numbers: Dictionary = _read_numbers(
+	var numbers: Dictionary[String, float] = _read_numbers(
 		data,
 		["order_id", "origin", "destination", "distance", "time_limit_s", "phase", "elapsed_s"]
 	)
 	var pay_data: Variant = data.get("pay")
 	if numbers.is_empty() or not pay_data is Dictionary:
 		return null
-	var pay: BigNumber = _read_money(pay_data)
+	var pay_dict: Dictionary = pay_data
+	var pay: BigNumber = _read_money(pay_dict)
 	var phase: int = int(numbers["phase"])
 	if pay == null or not phase in Trip.Phase.values():
 		return null
@@ -178,20 +203,21 @@ static func _trip_from_dict(data: Dictionary, now: float) -> Trip:
 
 
 static func _read_money(data: Dictionary) -> BigNumber:
-	var numbers: Dictionary = _read_numbers(data, ["m", "e"])
+	var numbers: Dictionary[String, float] = _read_numbers(data, ["m", "e"])
 	if numbers.is_empty():
 		return null
 	return BigNumber.new(numbers["m"], int(numbers["e"]))
 
 
 ## Lee las llaves como números finitos; vacío si alguna falta o no es número.
-static func _read_numbers(data: Dictionary, keys: Array[String]) -> Dictionary:
-	var result: Dictionary = {}
+static func _read_numbers(data: Dictionary, keys: Array[String]) -> Dictionary[String, float]:
+	var result: Dictionary[String, float] = {}
 	for key: String in keys:
 		var raw: Variant = data.get(key)
 		if not _is_number(raw):
 			return {}
-		result[key] = float(raw)
+		var number: float = raw
+		result[key] = number
 	return result
 
 
