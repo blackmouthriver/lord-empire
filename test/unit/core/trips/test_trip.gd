@@ -26,3 +26,16 @@ func test_is_late_after_deadline() -> void:
 	var trip: Trip = Trip.new(_order(), 100.0)
 	assert_bool(trip.is_late(130.0)).is_false()
 	assert_bool(trip.is_late(130.1)).is_true()
+
+
+func test_pause_moves_the_deadline() -> void:
+	var trip: Trip = Trip.new(_order(), 100.0)
+	trip.pause_for(600.0)
+	assert_float(trip.deadline()).is_equal(730.0)
+	assert_bool(trip.is_late(700.0)).is_false()
+
+
+func test_negative_pause_changes_nothing() -> void:
+	var trip: Trip = Trip.new(_order(), 100.0)
+	trip.pause_for(-50.0)
+	assert_float(trip.deadline()).is_equal(130.0)
