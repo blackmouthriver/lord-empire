@@ -51,18 +51,10 @@ var rival_shops: Dictionary = {}
 ## Propiedades para arrendar (HU-40) y segundos del día en curso.
 var rentals: Dictionary[String, RentalProperty] = {}
 var rentals_elapsed_s: float = 0.0
-## Familia (HU-41): último día de visita a doña Rosa y segundos que le quedan a su bono.
-var rosa_last_visit_day: int = -1
-var rosa_bonus_left_s: float = 0.0
-## Garaje de colección (HU-45): carros, colecciones premiadas y retos cumplidos.
-var collection_cars: Array[String] = []
-var collection_sets: Array[String] = []
-var collection_challenges: int = 0
+## Secciones de la fase 3 que no caben aquí (familia, trampas, colección, servicio).
+var late: LateSections = LateSections.new()
 ## Sede congelada por la alcaldía (HU-44).
 var hq_frozen: bool = false
-## Trampas de Salgado (HU-42): la que viene (o null) y negocios cerrados (id -> días).
-var rival_trick: RivalTrick = null
-var closed_shops: Dictionary = {}
 
 
 ## Agrega sus secciones al diccionario del guardado.
@@ -106,16 +98,7 @@ func write(into: Dictionary) -> void:
 	for id: String in rentals:
 		owned_rentals[id] = rentals[id].to_dict()
 	into["rentals"] = {"owned": owned_rentals, "elapsed_s": rentals_elapsed_s}
-	into["family"] = {"last_visit_day": rosa_last_visit_day, "bonus_left_s": rosa_bonus_left_s}
-	into["collection"] = {
-		"cars": Array(collection_cars),
-		"sets": Array(collection_sets),
-		"challenges": collection_challenges,
-	}
-	into["tricks"] = {
-		"pending": rival_trick.to_dict() if rival_trick != null else null,
-		"closed": closed_shops.duplicate(),
-	}
+	late.write(into)
 
 
 ## Lee sus secciones del guardado; false si alguna falta o está mal formada.
@@ -132,74 +115,8 @@ func read(data: Dictionary) -> bool:
 		and _read_shops(GameSnapshot.section(data, "shops"))
 		and _read_hegemony(data.get("hegemony"))
 		and _read_rentals(data.get("rentals"))
-		and _read_family(data.get("family"))
-		and _read_tricks(data.get("tricks"))
-		and _read_collection(data.get("collection"))
+		and late.read(data)
 	)
-
-
-## Lee el garaje de colección (HU-45); los guardados de antes no lo traen.
-func _read_collection(raw: Variant) -> bool:
-	if raw == null:
-		return true
-	if not raw is Dictionary:
-		return false
-	var section: Dictionary = raw
-	var cars: Variant = section.get("cars")
-	var sets: Variant = section.get("sets")
-	if (
-		not cars is Array
-		or not sets is Array
-		or not SaveFields.is_number(section.get("challenges"))
-	):
-		return false
-	for id: Variant in cars:
-		if not id is String:
-			return false
-		collection_cars.append(id)
-	for id: Variant in sets:
-		if not id is String:
-			return false
-		collection_sets.append(id)
-	collection_challenges = maxi(int(section["challenges"]), 0)
-	return true
-
-
-## Lee las trampas de Salgado (HU-42); los guardados de antes no las traen.
-func _read_tricks(raw: Variant) -> bool:
-	if raw == null:
-		return true
-	if not raw is Dictionary or not (raw as Dictionary).get("closed") is Dictionary:
-		return false
-	var section: Dictionary = raw
-	var pending: Variant = section.get("pending")
-	if pending != null:
-		rival_trick = RivalTrick.from_dict(pending) if pending is Dictionary else null
-		if rival_trick == null:
-			return false
-	for key: Variant in section["closed"]:
-		var days: Variant = (section["closed"] as Dictionary)[key]
-		if not SaveFields.is_number(days):
-			return false
-		closed_shops[str(key)] = int(days)
-	return true
-
-
-## Lee la familia (HU-41); los guardados de antes no la traen.
-func _read_family(raw: Variant) -> bool:
-	if raw == null:
-		return true
-	if not raw is Dictionary:
-		return false
-	var section: Dictionary = raw
-	if not (
-		SaveFields.is_number(section.get("last_visit_day"))
-		and SaveFields.is_number(section.get("bonus_left_s"))
-	):
-		return false
-	rosa_last_visit_day = maxi(int(section["last_visit_day"]), -1)
-	rosa_bonus_left_s = maxf(float(section["bonus_left_s"]), 0.0)
-	return true
 
 
 ## Lee las propiedades para arrendar (HU-40); los guardados de antes no las traen.

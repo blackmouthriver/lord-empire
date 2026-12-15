@@ -1057,5 +1057,28 @@
         "year": 1959
       }
     ]
+  },
+  "service": {
+    "min_comfort": 1,
+    "uncomfortable_stars": 1,
+    "late_pickup_stars": 1,
+    "late_stars": 2,
+    "reputation_by_stars": [
+      -2,
+      -1,
+      0,
+      1,
+      2
+    ],
+    "comfort_by_car": {
+      "compact": 0,
+      "sedan": 1,
+      "wagon": 1,
+      "executive": 2,
+      "own": 0
+    },
+    "own_upgrades_per_comfort": 3,
+    "fleet_comfort": 1,
+    "novice_stars": 1
   }
 }

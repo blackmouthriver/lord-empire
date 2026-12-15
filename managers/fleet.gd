@@ -348,6 +348,7 @@ func _count_trip(driver: FleetDriver) -> void:
 	if Maintenance.after_trip(driver, not _quiet) and not _quiet:
 		EventBus.fleet_taxi_broke.emit(GameState.drivers.find(driver))
 	driver.profile.trips += 1
+	Ratings.rate_fleet_trip(driver.profile.tier)
 	var tier: int = Recruiting.tiers().promoted(driver.profile.tier, driver.profile.trips)
 	if tier == driver.profile.tier:
 		_apply_profile(driver)

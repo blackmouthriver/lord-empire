@@ -162,9 +162,9 @@ func _progression() -> ProgressionSnapshot:
 	extra.company_upgrades = GameState.company_upgrades.duplicate()
 	extra.hq_level = GameState.hq_level
 	extra.hq_frozen = GameState.hq_frozen
-	extra.collection_cars = GameState.collection_cars.duplicate()
-	extra.collection_sets = GameState.collection_sets.duplicate()
-	extra.collection_challenges = GameState.collection_challenges
+	extra.late.collection_cars = GameState.collection_cars.duplicate()
+	extra.late.collection_sets = GameState.collection_sets.duplicate()
+	extra.late.collection_challenges = GameState.collection_challenges
 	extra.bakery_state = GameState.bakery_state
 	extra.bakery_loan_left = GameState.bakery_loan_left
 	extra.bakery_pending_s = GameState.bakery_pending_s
@@ -178,10 +178,12 @@ func _progression() -> ProgressionSnapshot:
 	extra.rival_shops = GameState.rival_shops.duplicate()
 	extra.rentals = GameState.rentals.duplicate()
 	extra.rentals_elapsed_s = GameState.rentals_elapsed_s
-	extra.rosa_last_visit_day = GameState.rosa_last_visit_day
-	extra.rosa_bonus_left_s = GameState.rosa_bonus_left_s
-	extra.rival_trick = GameState.rival_trick
-	extra.closed_shops = GameState.closed_shops.duplicate()
+	extra.late.rosa_last_visit_day = GameState.rosa_last_visit_day
+	extra.late.rosa_bonus_left_s = GameState.rosa_bonus_left_s
+	extra.late.rival_trick = GameState.rival_trick
+	extra.late.closed_shops = GameState.closed_shops.duplicate()
+	extra.late.service_stars = GameState.service_stars
+	extra.late.service_count = GameState.service_count
 	return extra
 
 
@@ -205,10 +207,12 @@ func _apply_progression(extra: ProgressionSnapshot) -> void:
 	Hegemony.restore(extra.rival_standings, extra.hegemony_elapsed_s, extra.city_won)
 	RivalShops.restore(extra.rival_shops)
 	Rentals.restore(extra.rentals, extra.rentals_elapsed_s)
-	Family.restore(extra.rosa_last_visit_day, extra.rosa_bonus_left_s)
-	Tricks.restore(extra.rival_trick, extra.closed_shops)
+	Family.restore(extra.late.rosa_last_visit_day, extra.late.rosa_bonus_left_s)
+	Tricks.restore(extra.late.rival_trick, extra.late.closed_shops)
 	# Va al final: suma lo que la partida ya ganó (taxi, flotilla, duelos, ciudad).
-	Collection.restore(extra.collection_cars, extra.collection_sets, extra.collection_challenges)
+	var late: LateSections = extra.late
+	Ratings.restore(late.service_stars, late.service_count)
+	Collection.restore(late.collection_cars, late.collection_sets, late.collection_challenges)
 
 
 ## El tanque más grande (agencia o taxi propio con todas las mejoras): el guardado no puede
