@@ -1,0 +1,18 @@
+# Decisiones
+
+Todas las decisiones del proyecto, la más nueva arriba. Las de arquitectura tienen además su ADR.
+
+| Fecha | Decisión | Detalle |
+| --- | --- | --- |
+| 15 dic 2026 | Claude puede fusionar sus PR cuando el CI está en verde y avisa al hacerlo | ADR 0006 |
+| 15 dic 2026 | main sin protección técnica (GitHub Free privado): regla del equipo, todo por PR | ADR 0006 |
+| 15 dic 2026 | Orientación vertical, 720 × 1280 | ADR 0005 |
+| 15 dic 2026 | Lista de pendientes del ciclo de vida aceptada | `docs/ciclo-de-vida.md` |
+| 15 dic 2026 | Regla de pruebas: toda función pública de core/ tiene prueba (en vez de 80 % de cobertura) | ADR 0001 |
+| 15 dic 2026 | Renderizador Compatibility por el Moto G22 | ADR 0001 |
+| 15 dic 2026 | Repositorio privado `lord-empire` | — |
+| 15 dic 2026 | Servidor futuro: Supabase (PostgreSQL) | ADR 0004 |
+| 15 dic 2026 | Guardado local JSON + HMAC + respaldo | ADR 0003 |
+| 15 dic 2026 | Arquitectura por capas con núcleo puro | ADR 0002 |
+| 15 dic 2026 | Godot 4.8 + GDScript tipado | ADR 0001 |
+| 14 dic 2026 | Nombre "Lord Empire: Taxi Tycoon"; lanzamiento Android dic 2027; CDMX primera ciudad | Diseño v4 |

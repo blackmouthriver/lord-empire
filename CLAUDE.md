@@ -1,5 +1,10 @@
 # CLAUDE.md
 
+## Al empezar y al terminar cada sesión
+
+- Al empezar: lee `docs/contexto.md`, "Estado actual" de `docs/progreso.md` y la historia en curso de `docs/backlog.md`.
+- Al terminar: actualiza "Estado actual" y agrega una entrada en la bitácora de `docs/progreso.md`; si se decidió algo, agrégalo a `docs/decisiones.md` (y una ADR si es de arquitectura).
+
 Juego Lord Empire: Taxi Tycoon. Godot 4.8 + GDScript tipado. Equipo: jhonnatan (decide, arte, música, prueba en su Moto G22) y Claude (diseño, código, pruebas, documentación). Idioma de trabajo: español. Código e identificadores en inglés; comentarios y documentación en español.
 
 ## Arquitectura (obligatoria)
@@ -31,6 +36,8 @@ Juego Lord Empire: Taxi Tycoon. Godot 4.8 + GDScript tipado. Equipo: jhonnatan (
 ## Flujo de trabajo
 
 - Rama por historia: `hu-XX-descripcion`. Pull request con la plantilla de `.github/`.
+- Nadie hace push directo a main. Claude puede fusionar sus PR (squash) cuando el CI está en verde, y avisa a jhonnatan (ADR 0006).
+- El backlog (`docs/backlog.md`) es la fuente de las historias; las issues de GitHub lo reflejan con la misma clave HU-XX.
 - Commits Conventional Commits.
 - Plugins nuevos solo vía `addons.lock.json` + `tools/install_addons.py`; nunca editar `addons/` a mano.
 - Decisiones importantes: una ADR en `docs/adr/`.

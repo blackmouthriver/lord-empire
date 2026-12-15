@@ -1,0 +1,298 @@
+# Backlog de Lord Empire: Taxi Tycoon
+
+Fuente única de las historias de usuario. Cada historia tiene su issue en GitHub con la misma clave (HU-XX) y el milestone de su fase. Si una historia cambia, se cambia aquí primero y luego en la issue.
+
+- **Formato:** Como [quién], quiero [qué], para [para qué]. Criterios en Dado / Cuando / Entonces.
+- **Prioridad:** A imprescindible, B importante, C deseable.
+- **Estimación:** horas de trabajo conjunto. Capacidad de un sprint de 2 semanas: unas 40 h.
+- **Valores entre corchetes** (por ejemplo `[orders.spawn_interval_s]`) son parámetros de `config/balance.json`; los números al lado son el valor de partida.
+- **Definición de listo (para empezar una HU):** criterios escritos, dependencias terminadas, valores de config propuestos, arte de relleno disponible.
+- **Definición de terminado:** criterios cumplidos, pruebas unitarias en verde local y en CI, pruebas manuales PM-xx pasadas en el Moto G22, textos en es y en, PR revisado y fusionado, `docs/progreso.md` actualizado.
+
+## Resumen
+
+| Fase | Milestone | Historias | Horas estimadas |
+| --- | --- | --- | --- |
+| Fase 0: Fundación | Fase 0 | F0-01 a F0-06 | 22 |
+| Fase 1: MVP | Fase 1 - MVP | HU-01 a HU-17 | 160 |
+| Fase 2: Rival | Fase 2 - Rival | Épicas E2-x (se refinan en marzo) | — |
+| Fase 3: Empresa | Fase 3 - Empresa | Épicas E3-x (se refinan en abril) | — |
+| Fase 4: Monetización | Fase 4 - Monetizar | Épicas E4-x (se refinan en julio) | — |
+
+---
+
+## Fase 0: Fundación (15 dic 2026 a 3 ene 2027)
+
+| Clave | Tarea | Resp. | Horas | Criterio de terminado |
+| --- | --- | --- | --- | --- |
+| F0-01 | Entorno Windows listo | jhonnatan | 6 | `.\tools\run_tests.ps1` da 16 pruebas en verde y el editor abre el proyecto |
+| F0-02 | Despliegue al Moto G22 | jhonnatan + Claude | 4 | La pantalla inicial corre en el celular con despliegue en un clic |
+| F0-03 | Tutorial "Tu primer juego 2D" y lecturas del plan | jhonnatan | 6 | Tutorial terminado; dudas anotadas en una issue |
+| F0-04 | Ejercicio guiado: taxi en cuadrícula 5 × 5 | jhonnatan + Claude | 4 | El taxi va a la intersección tocada; queda en una rama de práctica |
+| F0-05 | Logger común (`managers/log.gd`) | Claude | 2 | Niveles debug/info/warn/error; en exportación solo warn y error; pruebas |
+| F0-06 | Mapa de pantallas del MVP y guía de UI | Claude + jhonnatan | — (incluido) | `docs/ui.md` con flujo de pantallas, tamaños mínimos y zonas seguras, aprobado |
+
+---
+
+## Fase 1: MVP (4 ene a 28 feb 2027)
+
+Puerta de la fase: jhonnatan y al menos tres personas juegan 15 minutos y dicen que quieren seguir; contratar al primer conductor se siente como un premio.
+
+### HU-01 Ver la ciudad · A · 12 h · Sprint 1
+
+Como jugador, quiero ver el barrio y moverme por él, para ubicar pedidos y mi taxi.
+
+Depende de: F0-02.
+
+1. **Dado** que abro el juego, **cuando** termina de cargar, **entonces** veo un barrio en cuadrícula con calles, edificios y mi taxi en una intersección.
+2. **Dado** que veo el mapa, **cuando** arrastro un dedo, **entonces** la cámara se mueve con el dedo y nunca muestra fuera de los límites del mapa.
+3. **Dado** que veo el mapa, **cuando** pellizco, **entonces** el zoom cambia entre `[camera.zoom_min]` 0.5 y `[camera.zoom_max]` 2.0 y no pasa de esos límites.
+4. **Dado** un Moto G22, **cuando** abro el juego en frío, **entonces** la ciudad aparece en menos de 3 s y se mantiene en 60 cuadros por segundo al mover la cámara.
+5. **Dado** el grafo del barrio en `data/`, **cuando** se carga, **entonces** cada intersección del grafo coincide con una intersección dibujada.
+
+Pruebas: carga del grafo desde datos (nodos, aristas, sentido); límites de cámara como función pura. Manual: PM-03.
+
+### HU-02 Recibir pedidos · A · 10 h · Sprint 1
+
+Como taxista, quiero que aparezcan pedidos de viaje, para tener trabajo.
+
+Depende de: HU-01, HU-04 (grafo).
+
+1. **Dado** que estoy en la ciudad, **cuando** pasan `[orders.spawn_interval_s]` 8 s, **entonces** aparece un pedido con origen, destino, pago estimado y tiempo límite.
+2. **Dado** que hay `[orders.max_visible]` 4 pedidos visibles, **cuando** toca crear otro, **entonces** no se crea.
+3. **Dado** un pedido sin aceptar, **cuando** vence su tiempo `[orders.expire_s]` 30 s, **entonces** desaparece del mapa.
+4. **Dado** un pedido nuevo, **entonces** su origen y su destino son intersecciones distintas y existe ruta entre ellas.
+5. **Dado** un pedido, **entonces** su pago estimado se calcula con la distancia de la ruta por `[orders.pay_per_unit]` más `[orders.base_pay]`.
+
+Pruebas: generador con semilla fija; tope de pedidos; vencimiento con FakeClock; origen y destino conectados. Manual: parte de PM-04.
+
+### HU-03 Aceptar o rechazar · A · 8 h · Sprint 2
+
+Como taxista, quiero decidir si tomo un pedido, para elegir los que más me convienen.
+
+Depende de: HU-02.
+
+1. **Dado** un pedido visible, **cuando** lo toco, **entonces** veo su detalle (origen, destino, pago, tiempo, distancia) con botones Aceptar y Rechazar.
+2. **Dado** que mi taxi está libre, **cuando** acepto, **entonces** el taxi va al origen y el pedido queda "en curso".
+3. **Dado** que mi taxi tiene un pedido en curso, **cuando** toco otro pedido, **entonces** el botón Aceptar está deshabilitado y se explica por qué.
+4. **Dado** un pedido, **cuando** lo rechazo, **entonces** desaparece y la reputación baja `[reputation.reject_penalty]` 1 punto, sin bajar de 0.
+5. **Dado** que mi gasolina no alcanza para ir al origen y luego al destino, **cuando** abro el detalle, **entonces** veo una advertencia antes de aceptar.
+6. **Dado** varios pedidos, **entonces** se guardan en un heap (OrderQueue) que devuelve primero el de mayor prioridad.
+
+Pruebas: OrderQueue (insertar, sacar, orden, vacío); reglas de aceptación; reputación con límites. Manual: PM-05.
+
+### HU-04 Ruta más corta · A · 16 h · Sprint 1
+
+Como taxista, quiero que el taxi siga la ruta más corta, para llegar a tiempo.
+
+Depende de: HU-01.
+
+1. **Dado** un origen y un destino, **cuando** se calcula la ruta, **entonces** se usa Dijkstra implementado a mano en `core/` sobre el grafo ponderado.
+2. **Dado** una calle de un solo sentido, **entonces** la ruta nunca la recorre en contra.
+3. **Dado** que no hay camino posible, **entonces** la ruta devuelve "sin ruta" y el pedido no se puede aceptar.
+4. **Dado** una ruta calculada, **cuando** el taxi viaja, **entonces** se mueve de forma fluida por las calles y la ruta se ve dibujada en el mapa.
+5. **Dado** que sube el peso de una calle, **cuando** se recalcula, **entonces** la ruta cambia si hay otra más barata.
+
+Pruebas: ruta conocida en grafo pequeño; sentido único; sin ruta; cambio de peso; comparación contra fuerza bruta en 200 grafos al azar con semilla. Manual: PM-04.
+
+### HU-05 Cobrar y ganar reputación · A · 6 h · Sprint 2
+
+Como taxista, quiero cobrar al llegar, para ganar dinero.
+
+Depende de: HU-03, HU-04.
+
+1. **Dado** un viaje en curso, **cuando** dejo al pasajero dentro del tiempo, **entonces** recibo el pago completo y la reputación sube `[reputation.on_time_bonus]` 1 punto, sin pasar de 100.
+2. **Dado** un viaje en curso, **cuando** llego tarde, **entonces** recibo `[orders.late_pay_ratio]` 50 % del pago y la reputación baja 1 punto.
+3. **Dado** un cobro, **entonces** veo una animación del dinero que sube y el saldo nuevo en formato corto (1.5K).
+4. **Dado** cualquier cobro, **entonces** el dinero se suma a través de GameState y el EventBus avisa el cambio.
+
+Pruebas: pago a tiempo y tarde; límites de reputación 0 a 100. Manual: PM-04, PM-05.
+
+### HU-06 Gasolina · A · 10 h · Sprint 2
+
+Como taxista, quiero manejar mi gasolina, para no quedarme varado.
+
+Depende de: HU-04, HU-05.
+
+1. **Dado** un viaje, **cuando** el taxi avanza, **entonces** gasta gasolina proporcional a la distancia (`[fuel.per_unit]`).
+2. **Dado** una gasolinera del mapa, **cuando** llevo el taxi y pago, **entonces** el tanque se llena y se cobra lo que falte por `[fuel.price_per_liter]`.
+3. **Dado** que no me alcanza el dinero para la compra, **entonces** el botón de compra está deshabilitado y el dinero nunca queda negativo.
+4. **Dado** que la gasolina llega a 0, **entonces** el taxi se detiene, el viaje en curso se pierde y se ofrece la grúa por `[fuel.tow_cost]`.
+5. **Dado** que no tengo dinero ni para la grúa, **entonces** la grúa es gratis una vez cada `[fuel.free_tow_cooldown_h]` 24 h, para que nadie quede bloqueado.
+
+Pruebas: consumo proporcional; compra sin dinero; dinero nunca negativo; grúa gratis con FakeClock. Manual: PM-06.
+
+### HU-07 Desgaste y reparación · B · 6 h · Sprint 4
+
+Como taxista, quiero cuidar mi carro, para que no falle.
+
+Depende de: HU-05.
+
+1. **Dado** un viaje terminado, **entonces** el desgaste sube `[wear.per_trip]` y se ve en el perfil del carro.
+2. **Dado** un desgaste mayor a `[wear.risk_threshold]` 70 %, **cuando** empieza un viaje, **entonces** hay probabilidad `[wear.breakdown_chance]` de falla a mitad de carrera.
+3. **Dado** el taller, **cuando** pago `[wear.repair_cost]`, **entonces** el desgaste vuelve a 0.
+4. **Dado** desgaste mayor al umbral, **entonces** se muestra un aviso antes de aceptar pedidos.
+
+Pruebas: subida del desgaste; reparación; probabilidad de falla con semilla fija (1.000 tiradas dentro del margen esperado).
+
+### HU-08 Nombre del personaje · A · 4 h · Sprint 2
+
+Como jugador, quiero ponerle nombre a mi personaje o dejar el sugerido, para sentirlo mío.
+
+1. **Dado** una partida nueva, **cuando** llego a la pantalla de nombre, **entonces** veo "Mateo Rivas" escrito y editable.
+2. **Dado** un nombre, **entonces** se aceptan letras (con tildes y ñ), espacios, guion y apóstrofo, entre 2 y 20 caracteres, sin contar espacios al inicio y al final.
+3. **Dado** un nombre inválido, **entonces** el botón Continuar está deshabilitado y se muestra el motivo.
+4. **Dado** un nombre aceptado, **entonces** aparece en el perfil y en los diálogos de la historia.
+
+Pruebas: vacío, 1 carácter, 21 caracteres, tildes, ñ, solo espacios, números, emojis. Manual: PM-01, PM-02.
+
+### HU-09 Prólogo · B · 10 h · Sprint 4
+
+Como jugador, quiero conocer la historia de mi personaje, para engancharme.
+
+Depende de: HU-08, HU-14.
+
+1. **Dado** la primera partida, **cuando** empieza, **entonces** se muestra el prólogo en viñetas con texto (máximo 8 viñetas).
+2. **Dado** el prólogo, **cuando** toco la pantalla, **entonces** avanza a la siguiente viñeta; con el botón Saltar termina.
+3. **Dado** que ya vi el prólogo, **cuando** abro el menú Historia, **entonces** lo puedo volver a ver.
+4. **Dado** el prólogo, **entonces** sus textos vienen de `i18n/` y de `data/`, no del código.
+
+Pruebas: secuencia de viñetas desde datos; marca de "visto" guardada. Manual: PM-01.
+
+### HU-10 Evolución del personaje · A · 12 h · Sprint 3
+
+Como jugador, quiero ver cómo mi personaje progresa, para sentir que salgo adelante.
+
+1. **Dado** un viaje terminado, **entonces** gano experiencia `[xp.per_trip]` y la barra de nivel avanza.
+2. **Dado** que la experiencia llega al umbral del nivel (`[xp.level_curve]`), **entonces** subo de nivel y se ve una animación de celebración.
+3. **Dado** mi nivel, **entonces** el título corresponde a la tabla de `config/` (por ejemplo nivel 1 "Taxista novato", nivel 5 "Taxista de confianza").
+4. **Dado** el perfil, **entonces** muestra nombre, nivel, título, vivienda actual y carro.
+5. **Dado** que alcanzo el nivel `[xp.second_look_level]`, **entonces** el personaje cambia a su segunda apariencia.
+
+Pruebas: umbrales de nivel; experiencia que sobra pasa al siguiente nivel; título por nivel; varios niveles de una vez.
+
+### HU-11 Primer conductor · A · 16 h · Sprint 3
+
+Como dueño, quiero contratar un conductor, para ganar dinero sin manejar.
+
+Depende de: HU-05, HU-06, HU-13.
+
+1. **Dado** que tengo `[fleet.second_car_cost]` en dinero, **cuando** compro el segundo carro, **entonces** se desbloquea la contratación.
+2. **Dado** el segundo carro, **cuando** contrato un conductor, **entonces** toma pedidos solo con la misma lógica de decisión que usará la IA (pago, distancia, gasolina).
+3. **Dado** un conductor contratado, **entonces** cobra `[driver.salary_per_hour]` por hora de juego, descontado automáticamente.
+4. **Dado** que no alcanza el dinero para el salario, **entonces** el conductor avisa una vez y renuncia si sigue sin pago después de `[driver.grace_hours]` 1 h de juego.
+5. **Dado** un conductor, **cuando** lo despido, **entonces** deja de trabajar y de cobrar.
+6. **Dado** la primera contratación, **entonces** hay una pequeña celebración (la puerta del MVP pide que se sienta como premio).
+
+Pruebas: decisión del conductor con casos fijos; salario; renuncia; despido. Manual: PM-07.
+
+### HU-12 Ganancias offline · A · 10 h · Sprint 4
+
+Como jugador, quiero ganar mientras no juego, para volver con gusto.
+
+Depende de: HU-11, HU-13, HU-16.
+
+1. **Dado** que cerré el juego con un conductor contratado, **cuando** vuelvo, **entonces** veo una ventana con lo que ganó mientras no estaba (ingresos menos salarios).
+2. **Dado** el tiempo fuera, **entonces** se pagan como máximo `[economy.offline_max_hours]` 2 h.
+3. **Dado** que la hora del celular retrocedió desde el último guardado, **entonces** no se paga nada de ese periodo y se registra un aviso en el log.
+4. **Dado** el cálculo offline, **entonces** usa la misma simulación que el juego activo (sim/), en pasos grandes, y da el mismo resultado que jugar ese tiempo con un margen de 5 %.
+
+Pruebas: tope de horas; hora que retrocede; comparación activo contra offline. Manual: PM-07, PM-08, PM-09.
+
+### HU-13 Guardar y cargar · A · 14 h · Sprint 3
+
+Como jugador, quiero que mi progreso se guarde, para no perderlo.
+
+1. **Dado** que estoy jugando, **entonces** la partida se guarda cada `[save.autosave_s]` 30 s, al ir a segundo plano y al salir.
+2. **Dado** una partida guardada, **cuando** abro el juego, **entonces** se carga en el mismo estado (dinero, carros, conductor, nivel, nombre, viaje en curso).
+3. **Dado** un archivo dañado o con firma inválida, **entonces** se usa la copia de respaldo anterior y se avisa al jugador.
+4. **Dado** que ninguna copia sirve, **entonces** se ofrece empezar de nuevo sin cerrar el juego.
+5. **Dado** el guardado, **entonces** se escribe primero en un archivo temporal y luego se renombra; incluye `save_version` y pasa por migraciones.
+
+Pruebas: ida y vuelta del estado; archivo alterado; archivo cortado a la mitad; migración de versión 1 a 2 con un archivo de referencia. Manual: PM-10.
+
+### HU-14 Idiomas · B · 6 h · Sprint 3
+
+Como jugador, quiero jugar en español o inglés.
+
+1. **Dado** un celular en español, **entonces** el juego abre en español; en inglés, en inglés; en otro idioma, en inglés.
+2. **Dado** Ajustes, **cuando** cambio el idioma, **entonces** todo el texto visible cambia sin reiniciar.
+3. **Dado** el código, **entonces** ningún texto visible está escrito en scenes/ ni en core/ (lo revisa una prueba).
+4. **Dado** los números, **entonces** el formato corto (K, M) es igual en ambos idiomas.
+
+Pruebas: selección de idioma; búsqueda de textos sueltos en escenas. Manual: PM-11.
+
+### HU-15 Simulación de balance · A · 8 h · Sprint 3 (técnica)
+
+Depende de: HU-16.
+
+Como equipo, queremos simular 30 días de partida en segundos, para detectar una economía rota antes de que la vea un jugador.
+
+1. **Dado** `config/balance.json`, **cuando** corro la simulación, **entonces** un bot juega 30 días con una estrategia fija y semilla fija.
+2. **Dado** el resultado, **entonces** se genera un resumen: dinero por día, día de la primera contratación, dinero máximo.
+3. **Dado** un cambio en config/, **entonces** el CI corre la simulación y falla si la primera contratación cae fuera de `[balance_targets.first_hire_minutes]` 10 a 25 minutos de juego activo.
+
+### HU-16 Simulación por ticks · A · 8 h · Sprint 2 (técnica)
+
+Como equipo, queremos que la economía avance en pasos fijos, para que el juego activo y el offline den el mismo resultado.
+
+1. **Dado** el juego corriendo, **entonces** la economía avanza `[sim.ticks_per_second]` 10 veces por segundo, sin importar los cuadros por segundo.
+2. **Dado** un intervalo largo, **cuando** se simula en pasos grandes, **entonces** el resultado difiere menos de 5 % del cálculo paso a paso.
+
+### HU-17 Pausa y ciclo de vida de la app · A · 4 h · Sprint 4
+
+Como jugador, quiero que el juego se pause bien, para no perder nada al recibir una llamada.
+
+1. **Dado** que el juego pasa a segundo plano (llamada, bloqueo, cambio de app), **entonces** se pausa y se guarda.
+2. **Dado** que vuelvo, **entonces** se calculan las ganancias offline si pasó más de `[economy.offline_min_seconds]` 60 s.
+3. **Dado** que giro el celular, **entonces** el juego sigue en vertical.
+
+Manual: PM-12, PM-13.
+
+### Plan de sprints del MVP
+
+| Sprint | Fechas (2027) | Historias | Horas |
+| --- | --- | --- | --- |
+| 1 | 4 a 17 ene | HU-01, HU-04, HU-02 | 38 |
+| 2 | 18 a 31 ene | HU-03, HU-05, HU-06, HU-08, HU-16 | 36 |
+| 3 | 1 a 14 feb | HU-10, HU-11, HU-13, HU-14, HU-15 | 56 |
+| 4 | 15 a 28 feb | HU-07, HU-09, HU-12, HU-17, pulido y puerta | 30 |
+
+El sprint 3 está cargado: si al final del sprint 2 la velocidad real es menor a 35 h, HU-14 pasa al sprint 4 y HU-07 y HU-09 quedan como candidatas a recorte.
+
+---
+
+## Fases siguientes (épicas por refinar)
+
+Cada épica se divide en historias con criterios completos un mes antes de su fase.
+
+### Fase 2: Rival (marzo y abril)
+
+| Épica | Historias candidatas |
+| --- | --- |
+| E2-1 Grupo Salgado como rival | IA con árbol de decisión y personalidad; compite por los mismos pedidos; taxis del rival en el mapa |
+| E2-2 Mapa vivo | Lluvia con partículas y pesos de calle; hora pico; recálculo de rutas |
+| E2-3 Árbol de mejoras | Mejoras del carro y de la empresa con requisito padre |
+| E2-4 Volver cada día | Recompensa diaria con racha de 7 días; retos diarios |
+| E2-5 Historia | Capítulos 1 y 2; jefe del capítulo 1; pasajeros recurrentes (primeros dos) |
+
+### Fase 3: Empresa (mayo a julio)
+
+| Épica | Historias candidatas |
+| --- | --- |
+| E3-1 Ciudad completa | Barrios de Ciudad de México; dominio por zonas; mapa de la ciudad |
+| E3-2 Flotilla | Varios conductores; central de despacho con heap de pedidos |
+| E3-3 Negocios y propiedades | Negocios de barrio y de ciudad con gerente; propiedades para vivir o arrendar |
+| E3-4 Familia y trampas | Madre, hermana y primo; trampas de Salgado con aviso |
+| E3-5 Historia y arte | Capítulos 3 y 4; jefes 2 a 4; noticiero; garaje; arte final en caricatura |
+
+### Fase 4: Monetización (agosto y septiembre)
+
+| Épica | Historias candidatas |
+| --- | --- |
+| E4-1 Prestigio | Vender o delegar la ciudad; Influencia y bonos permanentes |
+| E4-2 Tienda | Google Play Billing; lingotes; paquete sin anuncios; pase de temporada |
+| E4-3 Anuncios | AdMob recompensados con límite diario; consentimiento UMP |
+| E4-4 Servidor | Supabase: validar compras y hora confiable |
+| E4-5 Ranking y analítica | Play Games Services; eventos de analítica; Sentry |
+| E4-6 Publicación | Pipeline de AAB firmado; checklist de Play Console; política de privacidad; créditos y licencias |
