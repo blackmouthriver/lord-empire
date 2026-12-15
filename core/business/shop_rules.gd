@@ -15,6 +15,11 @@ var max_level: int = 100
 ## Factor de ingreso y cambio de reputación al cobrar, por precio.
 var price_factors: Array[float] = [0.8, 1.0, 1.25]
 var price_reputation: Array[int] = [1, 0, -1]
+## Empleados (HU-50): cada uno suma employee_bonus al ingreso; hasta max_employees por negocio.
+var employee_bonus: float = 0.0
+var max_employees: int = 0
+## Parte del ingreso que se va en insumos (HU-50).
+var supplies_ratio: float = 0.0
 
 
 ## Arma las reglas desde config; null si no tienen sentido.
@@ -27,6 +32,9 @@ static func from_dict(data: Dictionary) -> ShopRules:
 		rules.milestones.append(int(value))
 	rules.milestone_factor = float(data.get("milestone_factor", 2.0))
 	rules.max_level = int(data.get("max_level", 100))
+	rules.employee_bonus = float(data.get("employee_bonus", 0.0))
+	rules.max_employees = int(data.get("max_employees", 0))
+	rules.supplies_ratio = float(data.get("supplies_ratio", 0.0))
 	var factors: Variant = data.get("price_factors", [])
 	var reputation: Variant = data.get("price_reputation", [])
 	if not factors is Array or not reputation is Array:
@@ -45,6 +53,8 @@ static func from_dict(data: Dictionary) -> ShopRules:
 func is_valid() -> bool:
 	if milestone_factor < 1.0 or max_level < 1:
 		return false
+	if employee_bonus < 0.0 or max_employees < 0 or supplies_ratio < 0.0 or supplies_ratio >= 1.0:
+		return false
 	for factor: float in price_factors:
 		if factor <= 0.0:
 			return false
@@ -60,12 +70,25 @@ func milestone_multiplier(level: int) -> float:
 	return result
 
 
-## Ingreso de un negocio en seconds de juego.
-func income(spec: ShopSpec, level: int, price: Price, seconds: float) -> float:
+## Ingreso de un negocio en seconds de juego, antes de costos; cada empleado (HU-50) suma
+## employee_bonus.
+func income(spec: ShopSpec, level: int, price: Price, seconds: float, employees: int = 0) -> float:
 	if level < 1:
 		return 0.0
 	var per_minute: float = spec.income_per_minute * level * milestone_multiplier(level)
-	return per_minute * price_factors[price] * maxf(seconds, 0.0) / 60.0
+	var staff: float = 1.0 + employee_bonus * clampi(employees, 0, max_employees)
+	return per_minute * price_factors[price] * staff * maxf(seconds, 0.0) / 60.0
+
+
+## Cuentas de un negocio en seconds de juego (HU-50): ingreso, insumos y salarios de los
+## empleados. El gerente lo suma quien lo sabe (ShopStaff).
+func ledger(spec: ShopSpec, level: int, price: Price, employees: int, seconds: float) -> ShopLedger:
+	var result: ShopLedger = ShopLedger.new()
+	result.income = income(spec, level, price, seconds, employees)
+	result.supplies = result.income * supplies_ratio
+	var hours: float = maxf(seconds, 0.0) / 3600.0
+	result.staff = spec.employee_salary * clampi(employees, 0, max_employees) * hours
+	return result
 
 
 ## Precio de subir del nivel level al siguiente.

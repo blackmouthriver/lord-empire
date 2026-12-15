@@ -129,16 +129,18 @@ func test_managed_shops_earn_offline_apart() -> void:
 	assert_bool(Shops.buy("flowers")).is_true()
 	# Sin gerente no se paga nada (y no hay conductores).
 	assert_float(Offline.catch_up(START, START + HOUR_S)).is_equal(0.0)
-	assert_bool(Shops.hire_manager("fruit", "chela")).is_true()
-	assert_bool(Shops.can_hire("flowers", "chela")).is_false()
+	assert_bool(ShopStaff.hire_manager("fruit", "chela")).is_true()
+	assert_bool(ShopStaff.can_hire("flowers", "chela")).is_false()
 	var before: float = GameState.money.to_float()
 	var paid: float = Offline.catch_up(START, START + HOUR_S)
 	var manager: ManagerSpec = Shops.catalog.find_manager("chela")
-	var expected: float = manager.offline_net(Shops.income_per_minute("fruit") * 60.0, HOUR_S)
+	# Ganancia del negocio (HU-50: ingreso menos insumos y empleados) × habilidad menos salario.
+	var books: ShopLedger = ShopStaff.ledger("fruit", HOUR_S)
+	var expected: float = manager.offline_net(books.income - books.supplies - books.staff, HOUR_S)
 	assert_float(paid).is_equal_approx(expected, 0.01)
 	assert_float(GameState.money.to_float() - before).is_equal_approx(expected, 0.01)
 	assert_float(_earned[0][2] as float).is_equal_approx(expected, 0.01)
 	# Jugar activo rinde más que con gerente.
 	assert_float(expected).is_less(Shops.income_per_minute("fruit") * 60.0)
-	assert_bool(Shops.fire_manager("fruit")).is_true()
-	assert_bool(Shops.fire_manager("fruit")).is_false()
+	assert_bool(ShopStaff.fire_manager("fruit")).is_true()
+	assert_bool(ShopStaff.fire_manager("fruit")).is_false()

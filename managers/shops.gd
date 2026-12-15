@@ -1,7 +1,8 @@
 extends Node
 ## Gestor de los negocios comprables (HU-37): comprar, subir de nivel, elegir precio y cobrar
-## el ingreso por minuto de juego activo. Con gerente (HU-38) el negocio produce también
-## offline. La panadería de la historia sigue en Business.
+## la ganancia por minuto de juego activo (ingreso menos insumos y salarios, HU-50). Con
+## gerente (HU-38) el negocio produce también offline. Gerentes y empleados los maneja
+## ShopStaff. La panadería de la historia sigue en Business.
 ##
 ## Flujo: escena -> comando -> Shops -> GameState -> EventBus; sim_ticked -> advance().
 
@@ -33,13 +34,14 @@ func start() -> void:
 ## Carga los negocios de una partida guardada (lo usa SaveGame). Datos raros vuelven a cero.
 func restore(state: Dictionary, pending_s: float) -> void:
 	start()
-	if _rules != null and catalog.is_valid_state(state, _rules.max_level):
+	if _rules != null and catalog.is_valid_state(state, _rules.max_level, _rules.max_employees):
 		for shop_id: Variant in state:
 			var entry: Dictionary = state[shop_id]
 			GameState.shops[str(shop_id)] = {
 				"level": int(entry["level"]),
 				"price": int(entry["price"]),
 				"manager": str(entry.get("manager", "")),
+				"employees": int(entry.get("employees", 0)),
 			}
 	GameState.shops_pending_s = clampf(pending_s, 0.0, _pay_every_s())
 
@@ -138,12 +140,12 @@ func set_price(shop_id: String, new_price: ShopRules.Price) -> bool:
 	return true
 
 
-## Ingreso por minuto de un negocio con su nivel y precio actuales.
+## Ingreso por minuto de un negocio con su nivel, precio y empleados actuales (antes de costos).
 func income_per_minute(shop_id: String) -> float:
 	var spec: ShopSpec = catalog.find(shop_id)
 	if spec == null:
 		return 0.0
-	return _rules.income(spec, level(shop_id), price(shop_id), 60.0)
+	return _rules.income(spec, level(shop_id), price(shop_id), 60.0, ShopStaff.employees(shop_id))
 
 
 ## Avanza seconds de juego: cada pay_every_s cobra lo de todos los negocios.
@@ -156,72 +158,38 @@ func advance(seconds: float) -> void:
 	var total: float = 0.0
 	var reputation: int = 0
 	for shop_id: String in GameState.shops:
-		var spec: ShopSpec = catalog.find(shop_id)
-		total += _rules.income(spec, level(shop_id), price(shop_id), GameState.shops_pending_s)
+		total += ShopStaff.ledger(shop_id, GameState.shops_pending_s).net()
 		reputation += _rules.reputation_delta(price(shop_id))
 	GameState.shops_pending_s = 0.0
-	GameState.add_money(BigNumber.from_float(total))
+	_pay(total)
 	if reputation != 0:
 		Trips.change_reputation(clampi(reputation, -1, 1))
 	EventBus.shops_paid.emit(total)
 
 
-## Gerente del negocio; vacío si no tiene.
-func manager_of(shop_id: String) -> String:
-	return str(GameState.shops.get(shop_id, {}).get("manager", ""))
-
-
-## true si se puede contratar a ese gerente para ese negocio (comprado, gerente libre, dinero).
-func can_hire(shop_id: String, manager_id: String) -> bool:
-	var manager: ManagerSpec = catalog.find_manager(manager_id)
-	if manager == null or level(shop_id) == 0 or not manager_of(shop_id).is_empty():
-		return false
-	for other: String in GameState.shops:
-		if manager_of(other) == manager_id:
-			return false
-	return GameState.money.to_float() >= manager.hire_cost
-
-
-## Comando: contratar un gerente para un negocio. false si no se puede.
-func hire_manager(shop_id: String, manager_id: String) -> bool:
-	if not can_hire(shop_id, manager_id):
-		return false
-	var cost: float = catalog.find_manager(manager_id).hire_cost
-	if not GameState.try_spend(BigNumber.from_float(cost)):
-		return false
-	GameState.shops[shop_id]["manager"] = manager_id
-	EventBus.shop_changed.emit(shop_id)
-	return true
-
-
-## Comando: despedir al gerente de un negocio. false si no tenía.
-func fire_manager(shop_id: String) -> bool:
-	if manager_of(shop_id).is_empty():
-		return false
-	GameState.shops[shop_id]["manager"] = ""
-	EventBus.shop_changed.emit(shop_id)
-	return true
-
-
-## Trabajo offline de los negocios con gerente (HU-38): paga seconds de ingreso × habilidad
-## menos salarios. Devuelve el cambio de dinero (puede ser negativo).
+## Trabajo offline de los negocios con gerente (HU-38): paga seconds de ganancia × habilidad
+## menos el salario del gerente. Devuelve el cambio de dinero (puede ser negativo).
 func work_offline(seconds: float) -> float:
 	var net: float = 0.0
 	for shop_id: String in GameState.shops:
-		var manager: ManagerSpec = catalog.find_manager(manager_of(shop_id))
+		var manager: ManagerSpec = catalog.find_manager(ShopStaff.manager_of(shop_id))
 		if manager == null:
 			continue
-		var spec: ShopSpec = catalog.find(shop_id)
-		net += manager.offline_net(
-			_rules.income(spec, level(shop_id), price(shop_id), seconds), seconds
-		)
+		var books: ShopLedger = ShopStaff.ledger(shop_id, seconds)
+		# offline_net ya descuenta el salario del gerente.
+		net += manager.offline_net(books.net() + books.manager, seconds)
+	return _pay(net)
+
+
+## Suma net al dinero; si es negativo cobra hasta lo que haya. Devuelve lo que cambió.
+func _pay(net: float) -> float:
 	if net > 0.0:
 		GameState.add_money(BigNumber.from_float(net))
-	elif net < 0.0:
-		var cost: float = minf(-net, GameState.money.to_float())
+		return net
+	var cost: float = minf(-net, GameState.money.to_float())
+	if cost > 0.0:
 		GameState.try_spend(BigNumber.from_float(cost))
-		net = -cost
-	return net
+	return -cost
 
 
 func _pay_every_s() -> float:

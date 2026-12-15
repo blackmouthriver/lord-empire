@@ -45,8 +45,10 @@ func test_shops_pay_and_price_moves_reputation() -> void:
 	assert_bool(Shops.set_price("flowers", ShopRules.Price.LOW)).is_false()
 	var money: float = GameState.money.to_float()
 	var reputation: int = GameState.reputation
-	var expected: float = Shops.income_per_minute("fruit")
-	Shops.advance(Config.get_float("businesses", "pay_every_s"))
+	var pay_every: float = Config.get_float("businesses", "pay_every_s")
+	var expected: float = ShopStaff.ledger("fruit", pay_every).net()
+	assert_float(expected).is_less(Shops.income_per_minute("fruit") * pay_every / 60.0)
+	Shops.advance(pay_every)
 	assert_float(GameState.money.to_float() - money).is_equal_approx(expected, 0.01)
 	assert_int(GameState.reputation).is_equal(reputation + 1)
 
@@ -77,3 +79,33 @@ func test_city_shops_open_later_and_help_the_company() -> void:
 	assert_float(Fleet.driver_settings()["fuel_cost_per_block"]).is_equal_approx(fuel * 0.8, 0.0001)
 	assert_float(Shops.effect("nada")).is_equal(0.0)
 	GameState.wear = 0.0
+
+
+func test_employees_raise_income_and_costs() -> void:
+	Shops.buy("fruit")
+	var day: float = Housing.day_seconds()
+	var alone: ShopLedger = ShopStaff.ledger("fruit", day)
+	assert_float(alone.staff).is_equal(0.0)
+	assert_bool(ShopStaff.fire_employee("fruit")).is_false()
+	assert_bool(ShopStaff.hire_employee("fruit")).is_true()
+	var helped: ShopLedger = ShopStaff.ledger("fruit", day)
+	assert_float(helped.income).is_greater(alone.income)
+	assert_float(helped.staff).is_greater(0.0)
+	for i: int in Shops.rules().max_employees:
+		ShopStaff.hire_employee("fruit")
+	assert_int(ShopStaff.employees("fruit")).is_equal(Shops.rules().max_employees)
+	assert_bool(ShopStaff.can_hire_employee("fruit")).is_false()
+	assert_bool(ShopStaff.fire_employee("fruit")).is_true()
+	assert_bool(ShopStaff.can_hire_employee("flowers")).is_false()
+
+
+func test_manager_salary_counts_in_the_books() -> void:
+	GameState.add_money(BigNumber.from_float(100000.0))
+	Shops.buy("fruit")
+	assert_bool(ShopStaff.hire_manager("fruit", "kevin")).is_true()
+	var books: ShopLedger = ShopStaff.ledger("fruit", 3600.0)
+	assert_float(books.manager).is_equal_approx(
+		Shops.catalog.find_manager("kevin").salary_per_hour, 0.01
+	)
+	Shops.restore(GameState.shops.duplicate(true), 0.0)
+	assert_str(ShopStaff.manager_of("fruit")).is_equal("kevin")

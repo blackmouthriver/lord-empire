@@ -14,6 +14,7 @@ const TEXT_SIZE: int = 24
 const HINT_SIZE: int = 20
 const BUTTON_HEIGHT: float = 72.0
 const MARGIN: int = 24
+const SECONDS_PER_MINUTE: float = 60.0
 const TEXT_COLOR: Color = Color(0.9, 0.9, 0.95)
 const GOOD_COLOR: Color = Color(0.5, 1.0, 0.55)
 const COST_COLOR: Color = Color(1.0, 0.65, 0.55)
@@ -99,7 +100,7 @@ func _refresh() -> void:
 func _shops_per_minute() -> float:
 	var total: float = 0.0
 	for spec: ShopSpec in Shops.catalog.shops():
-		total += Shops.income_per_minute(spec.id)
+		total += ShopStaff.ledger(spec.id, SECONDS_PER_MINUTE).net()
 	return total
 
 
