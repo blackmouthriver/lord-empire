@@ -47,7 +47,8 @@ func current() -> Chapter:
 ## Si toca, lanza el siguiente momento: aplica la caída o el premio y avisa. true si lanzó uno.
 func check() -> bool:
 	var chapter: Chapter = current()
-	if chapter == null:
+	# La historia espera a que se elija cómo reconstruir la panadería (HU-32).
+	if chapter == null or Business.is_waiting_choice():
 		return false
 	if not chapter.is_due(GameState.chapter_beat, GameState.chapter_trips, GameState.level):
 		return false

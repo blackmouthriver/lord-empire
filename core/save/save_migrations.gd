@@ -25,6 +25,7 @@ static func steps() -> Dictionary:
 		12: v12_to_v13,
 		13: v13_to_v14,
 		14: v14_to_v15,
+		15: v15_to_v16,
 	}
 
 
@@ -149,4 +150,11 @@ static func v13_to_v14(payload: Dictionary) -> Dictionary:
 static func v14_to_v15(payload: Dictionary) -> Dictionary:
 	var result: Dictionary = payload.duplicate(true)
 	result["company"] = {"upgrades": {}}
+	return result
+
+
+## Versión 16 (HU-32): sin panadería todavía.
+static func v15_to_v16(payload: Dictionary) -> Dictionary:
+	var result: Dictionary = payload.duplicate(true)
+	result["business"] = {"bakery": 0, "loan_left": 0.0, "pending_s": 0.0}
 	return result

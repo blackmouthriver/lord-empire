@@ -55,9 +55,9 @@ func open(id: String, step: int, reward: Reward) -> void:
 	if reward.gold > 0:
 		prize += " + " + tr("GOLD_SHORT") % reward.gold
 	_reward.text = tr("PASSENGER_REWARD") % prize
-	reset_size()
-	set_anchors_and_offsets_preset(Control.PRESET_CENTER)
 	show()
+	reset_size()
+	set_anchors_and_offsets_preset(Control.PRESET_CENTER, Control.PRESET_MODE_MINSIZE)
 
 
 func _label(parent: Control, font_size: int) -> Label:
@@ -65,5 +65,6 @@ func _label(parent: Control, font_size: int) -> Label:
 	label.add_theme_font_size_override("font_size", font_size)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.custom_minimum_size.x = PANEL_SIZE.x - 2.0 * MARGIN
 	parent.add_child(label)
 	return label

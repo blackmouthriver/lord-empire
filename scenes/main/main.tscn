@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3]
+[gd_scene load_steps=25 format=3]
 
 [ext_resource type="Script" path="res://scenes/main/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/city/city.tscn" id="2_city"]
@@ -23,6 +23,7 @@
 [ext_resource type="Script" path="res://scenes/hud/news_ticker.gd" id="21_news"]
 [ext_resource type="Script" path="res://scenes/hud/passenger_panel.gd" id="22_passenger"]
 [ext_resource type="Script" path="res://scenes/hud/duel_banner.gd" id="23_duel"]
+[ext_resource type="Script" path="res://scenes/hud/bakery_choice_panel.gd" id="24_bakery"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
@@ -144,6 +145,10 @@ unique_name_in_owner = true
 
 [node name="PassengerPanel" type="PanelContainer" parent="Hud"]
 script = ExtResource("22_passenger")
+
+[node name="BakeryChoicePanel" type="PanelContainer" parent="Hud"]
+unique_name_in_owner = true
+script = ExtResource("24_bakery")
 
 [node name="TodayPanel" parent="Hud" instance=ExtResource("20_today")]
 unique_name_in_owner = true

@@ -9,6 +9,9 @@ var sequence: StorySequence = null
 ## Parte del dinero que se pierde (0 = no es una caída).
 var loss_fraction: float = 0.0
 var reward: Reward = Reward.new()
+## Qué pasa en el juego además de las viñetas (por ejemplo "bakery_open"); vacío si nada. Lo
+## interpreta el gestor dueño de esa parte del juego.
+var action: String = ""
 
 
 ## Arma el momento desde data/story/; null si faltan las viñetas o los números están mal.
@@ -24,6 +27,10 @@ static func from_dict(data: Dictionary, max_panels: int) -> ChapterBeat:
 		return null
 	beat.after_trips = int(trips_value)
 	beat.loss_fraction = loss_value
+	var action: Variant = data.get("action", "")
+	if not action is String:
+		return null
+	beat.action = action
 	beat.sequence = StorySequence.from_dict(data, max_panels)
 	beat.reward = Reward.from_dict(data)
 	if beat.sequence == null or beat.reward == null:

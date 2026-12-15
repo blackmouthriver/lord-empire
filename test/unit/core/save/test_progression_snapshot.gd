@@ -11,6 +11,8 @@ func test_write_and_read() -> void:
 	extra.chapter_beat = 2
 	extra.chapter_trips = 3
 	extra.company_upgrades = {"dispatch": 2}
+	extra.bakery_state = 2
+	extra.bakery_loan_left = 750.0
 	var data: Dictionary = {}
 	extra.write(data)
 	data = JSON.parse_string(JSON.stringify(data))
@@ -23,6 +25,8 @@ func test_write_and_read() -> void:
 	assert_int(loaded.chapter_beat).is_equal(2)
 	assert_int(loaded.chapter_trips).is_equal(3)
 	assert_int(int(loaded.company_upgrades["dispatch"])).is_equal(2)
+	assert_int(loaded.bakery_state).is_equal(2)
+	assert_float(loaded.bakery_loan_left).is_equal(750.0)
 
 
 func test_missing_sections_fail() -> void:
