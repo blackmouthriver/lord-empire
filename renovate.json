@@ -1,0 +1,47 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended"
+  ],
+  "enabledManagers": [
+    "custom.regex"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "Versión de Godot fijada en .godot-version",
+      "matchStrings": [
+        "^(?<currentValue>[0-9.]+-stable)\\s*$"
+      ],
+      "depNameTemplate": "godotengine/godot",
+      "datasourceTemplate": "github-releases",
+      "versioningTemplate": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)(\\.(?<patch>\\d+))?-stable$",
+      "managerFilePatterns": [
+        "/^\\.godot-version$/"
+      ]
+    },
+    {
+      "customType": "regex",
+      "description": "Plugins de Godot en addons.lock.json (avisa; el commit se actualiza con tools/install_addons.py)",
+      "matchStrings": [
+        "\"repository\": \"https://github.com/(?<depName>[^\"]+)\",\\s*\"tag\": \"(?<currentValue>[^\"]+)\""
+      ],
+      "datasourceTemplate": "github-tags",
+      "managerFilePatterns": [
+        "/^addons\\.lock\\.json$/"
+      ]
+    }
+  ],
+  "packageRules": [
+    {
+      "matchDepNames": [
+        "godotengine/godot"
+      ],
+      "matchUpdateTypes": [
+        "major",
+        "minor"
+      ],
+      "dependencyDashboardApproval": true
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+# Godot
+.godot/
+.import/
+*.translation
+export_credentials.cfg
+/android/
+/build/
+*.apk
+*.aab
+
+# Secretos: nunca al repositorio
+*.keystore
+*.jks
+.env
+.env.*
+secrets/
+
+# Python y herramientas
+.venv/
+__pycache__/
+reports/
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Claude Code (ajustes personales)
+.claude/settings.local.json

@@ -1,0 +1,12 @@
+{
+  "addons": [
+    {
+      "name": "gdUnit4",
+      "repository": "https://github.com/MikeSchulze/gdUnit4",
+      "tag": "v6.2.3",
+      "commit": "f2e4f8679ebd28e27ef523a4fb7b09e8337bfce9",
+      "source_dir": "addons/gdUnit4",
+      "license": "MIT"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# Herramientas de desarrollo (Python 3.11 o superior). Instalar con:
+#   py -m pip install -r requirements-dev.txt
+gdtoolkit==4.8.0
+pre-commit==4.7.0
