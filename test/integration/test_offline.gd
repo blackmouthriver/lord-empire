@@ -133,7 +133,7 @@ func test_managed_shops_earn_offline_apart() -> void:
 	assert_bool(Shops.can_hire("flowers", "chela")).is_false()
 	var before: float = GameState.money.to_float()
 	var paid: float = Offline.catch_up(START, START + HOUR_S)
-	var manager: ManagerSpec = Shops.catalog().find_manager("chela")
+	var manager: ManagerSpec = Shops.catalog.find_manager("chela")
 	var expected: float = manager.offline_net(Shops.income_per_minute("fruit") * 60.0, HOUR_S)
 	assert_float(paid).is_equal_approx(expected, 0.01)
 	assert_float(GameState.money.to_float() - before).is_equal_approx(expected, 0.01)

@@ -19,6 +19,8 @@ func _ready() -> void:
 	EventBus.sim_ticked.connect(advance)
 	# Con lluvia u hora pico cambian los pesos: las rutas guardadas ya no sirven.
 	EventBus.weather_changed.connect(func(_rain: bool, _rush: bool) -> void: _routes.clear())
+	# La gasolinera propia (HU-39) abarata la gasolina de los conductores.
+	EventBus.shop_bought.connect(func(_id: String) -> void: apply_company())
 	start()
 
 
@@ -170,12 +172,13 @@ func work_offline(start_time: float, seconds: float, step_s: float, board: Order
 
 
 ## Lleva las mejoras de la empresa (HU-31, HU-36) a los conductores que ya trabajan:
-## velocidad, rendimiento, central de despacho y salario.
+## velocidad, rendimiento, central de despacho, salario y gasolina (HU-39).
 func apply_company() -> void:
 	for driver: FleetDriver in GameState.drivers:
 		driver.agent.seconds_per_unit = _seconds_per_unit()
 		driver.agent.efficiency = _efficiency()
 		driver.agent.dispatched = Company.has_central()
+		driver.agent.fuel_cost_per_block = _fuel_cost_per_block()
 		driver.contract.salary_per_hour = salary_per_hour()
 
 
@@ -295,7 +298,11 @@ func _build_walker(path: Array[int]) -> RouteWalker:
 
 
 func _fuel_cost_per_block() -> float:
-	return Config.get_float("fuel", "per_unit") * Config.get_float("fuel", "price_per_liter")
+	return (
+		Config.get_float("fuel", "per_unit")
+		* Config.get_float("fuel", "price_per_liter")
+		* (1.0 - Shops.effect("fuel"))
+	)
 
 
 func _seconds_per_unit() -> float:

@@ -91,3 +91,16 @@ func test_catalog_finds_and_validates_state() -> void:
 	assert_bool(catalog.is_valid_state({"fruit": {"level": 3, "price": 7}}, 50)).is_false()
 	assert_bool(catalog.is_valid_state({"x": {"level": 3, "price": 1}}, 50)).is_false()
 	assert_bool(catalog.is_valid_state({"fruit": 3}, 50)).is_false()
+
+
+func test_catalog_effect_adds_owned_shops_with_a_cap() -> void:
+	var gas: Dictionary = _spec_data()
+	gas["id"] = "gas"
+	gas["effect"] = "fuel"
+	gas["effect_value"] = 0.6
+	var gas_two: Dictionary = gas.duplicate()
+	gas_two["id"] = "gas_two"
+	var catalog: ShopCatalog = ShopCatalog.from_list([_spec_data(), gas, gas_two])
+	assert_float(catalog.effect({"gas": {}}, "fuel", 0.9)).is_equal(0.6)
+	assert_float(catalog.effect({"gas": {}, "gas_two": {}}, "fuel", 0.9)).is_equal(0.9)
+	assert_float(catalog.effect({}, "fuel", 0.9)).is_equal(0.0)

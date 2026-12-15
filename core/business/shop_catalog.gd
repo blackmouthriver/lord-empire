@@ -20,6 +20,16 @@ static func from_list(list: Array, managers: Array = []) -> ShopCatalog:
 	return catalog
 
 
+## Suma del efecto effect (HU-39: "repair", "fuel") de los negocios comprados en state
+## (id -> {level, ...}), con tope max_value.
+func effect(state: Dictionary, effect_name: String, max_value: float) -> float:
+	var total: float = 0.0
+	for spec: ShopSpec in _shops:
+		if spec.effect == effect_name and state.has(spec.id):
+			total += spec.effect_value
+	return clampf(total, 0.0, maxf(max_value, 0.0))
+
+
 ## Gerentes en orden (HU-38).
 func managers() -> Array[ManagerSpec]:
 	return _managers.duplicate()

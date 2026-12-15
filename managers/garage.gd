@@ -155,9 +155,12 @@ func is_risky() -> bool:
 
 ## Lo que cuesta reparar ahora.
 func repair_cost() -> BigNumber:
-	# El taller de la vivienda (HU-21) abarata las reparaciones.
+	# El taller de la vivienda (HU-21) y el taller mecánico propio (HU-39) abaratan las
+	# reparaciones.
 	var full_cost: float = (
-		Config.get_float("wear", "repair_cost") * (1.0 - Housing.repair_discount())
+		Config.get_float("wear", "repair_cost")
+		* (1.0 - Housing.repair_discount())
+		* (1.0 - Shops.effect("repair"))
 	)
 	return WearRules.repair_cost(GameState.wear, full_cost)
 
@@ -213,7 +216,8 @@ func _on_trip_picked_up(_trip: Trip) -> void:
 
 func _on_trip_completed(_trip: Trip, _on_time: bool) -> void:
 	_breakdown_pending = false
-	_set_wear(WearRules.add(GameState.wear, current_spec().wear_per_trip))
+	var wear: float = current_spec().wear_per_trip * (1.0 - Shops.effect("repair"))
+	_set_wear(WearRules.add(GameState.wear, wear))
 
 
 ## Cobra la renta del taxi alquilado por cada tick de juego activo.

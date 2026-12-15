@@ -67,7 +67,7 @@ func _refresh() -> void:
 		child.queue_free()
 	if GameState.bakery_state != BakeryRules.State.NONE:
 		_rows.add_child(_label(_bakery_text(), TEXT_SIZE, OWNED_COLOR))
-	for spec: ShopSpec in Shops.catalog().shops():
+	for spec: ShopSpec in Shops.catalog.shops():
 		_rows.add_child(_shop_row(spec))
 
 
@@ -90,14 +90,14 @@ func _shop_row(spec: ShopSpec) -> VBoxContainer:
 		return row
 	if level == 0:
 		var line: String = tr("SHOP_FOR_SALE") % [tr(spec.name_key), roundi(spec.income_per_minute)]
-		row.add_child(_label(line, TEXT_SIZE, Color.WHITE))
+		row.add_child(_label(line + _effect_text(spec), TEXT_SIZE, Color.WHITE))
 		var buy: Button = _button(
 			tr("SHOP_BUY") % _money(spec.cost), func() -> void: Shops.buy(spec.id)
 		)
 		buy.disabled = not Shops.can_buy(spec.id)
 		row.add_child(buy)
 		return row
-	row.add_child(_label(_owned_text(spec, level), TEXT_SIZE, OWNED_COLOR))
+	row.add_child(_label(_owned_text(spec, level) + _effect_text(spec), TEXT_SIZE, OWNED_COLOR))
 	var buttons: HBoxContainer = HBoxContainer.new()
 	buttons.add_theme_constant_override("separation", 12)
 	row.add_child(buttons)
@@ -118,7 +118,7 @@ func _shop_row(spec: ShopSpec) -> VBoxContainer:
 
 ## Gerente del negocio (HU-38): quién es y, con la lista abierta, contratar o despedir.
 func _add_manager_rows(row: VBoxContainer, shop_id: String) -> void:
-	var manager: ManagerSpec = Shops.catalog().find_manager(Shops.manager_of(shop_id))
+	var manager: ManagerSpec = Shops.catalog.find_manager(Shops.manager_of(shop_id))
 	var status: String = tr("SHOP_NO_MANAGER")
 	if manager != null:
 		status = tr("SHOP_MANAGER") % tr(manager.name_key)
@@ -129,7 +129,7 @@ func _add_manager_rows(row: VBoxContainer, shop_id: String) -> void:
 	if manager != null:
 		row.add_child(_button(tr("SHOP_FIRE_MANAGER"), func() -> void: Shops.fire_manager(shop_id)))
 		return
-	for option: ManagerSpec in Shops.catalog().managers():
+	for option: ManagerSpec in Shops.catalog.managers():
 		var text: String = (
 			tr("SHOP_HIRE_MANAGER")
 			% [
@@ -158,6 +158,14 @@ func _owned_text(spec: ShopSpec, level: int) -> String:
 	if milestone > 0:
 		text += "\n" + tr("SHOP_NEXT_MILESTONE") % milestone
 	return text
+
+
+## Efecto en la empresa de los negocios de ciudad (HU-39); vacío si no tiene.
+func _effect_text(spec: ShopSpec) -> String:
+	if spec.effect.is_empty():
+		return ""
+	var key: String = "SHOP_EFFECT_REPAIR" if spec.effect == "repair" else "SHOP_EFFECT_FUEL"
+	return "\n" + tr(key) % roundi(spec.effect_value * 100.0)
 
 
 func _money(amount: float) -> String:
