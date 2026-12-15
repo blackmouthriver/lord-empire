@@ -147,7 +147,7 @@ Como jugador, quiero ponerle nombre a mi personaje o dejar el sugerido, para sen
 
 Pruebas: vacío, 1 carácter, 21 caracteres, tildes, ñ, solo espacios, números, emojis. Manual: PM-01, PM-02.
 
-### HU-09 Prólogo · B · 10 h · Sprint 6 · En PR
+### HU-09 Prólogo · B · 10 h · Sprint 6 · Hecha (PR 80, 81)
 
 Como jugador, quiero conocer la historia de mi personaje, para engancharme.
 
