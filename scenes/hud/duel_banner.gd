@@ -1,7 +1,8 @@
 class_name DuelBanner
 extends PanelContainer
-## Aviso del duelo (HU-30) arriba del noticiero: cuántos segundos faltan para que llegue el
-## taxi de Salgado o, si ya se recogió al VIP, que hay que llevarlo a tiempo. Solo dibuja.
+## Aviso del duelo arriba del noticiero: en la carrera (HU-30), cuántos segundos faltan para
+## que llegue el taxi de Salgado o que hay que llevar al VIP a tiempo; en la guerra de precios
+## (HU-33), el marcador y el tiempo que queda. Solo dibuja.
 
 const HEIGHT: float = 52.0
 ## Espacio que deja abajo para el noticiero.
@@ -29,10 +30,15 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	visible = Duels.is_running()
+	var war: PriceWar = PriceWars.war()
+	visible = Duels.is_running() or war != null
 	if not visible:
 		return
-	if Duels.has_vip():
+	if war != null:
+		var left: int = ceili(war.remaining())
+		var clock: String = "%d:%02d" % [floori(left / 60.0), left % 60]
+		_label.text = tr("PRICE_WAR_BANNER") % [war.player_trips, war.rival_trips, clock]
+	elif Duels.has_vip():
 		_label.text = tr("DUEL_DELIVER")
 	else:
 		_label.text = tr("DUEL_COUNTDOWN") % ceili(Duels.remaining())

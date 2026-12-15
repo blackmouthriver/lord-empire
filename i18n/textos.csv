@@ -276,3 +276,8 @@ BAKERY_INSURANCE,Usar el seguro: pagas %s ahora y abre con todo,Use the insuranc
 BAKERY_LOAN,"Pedir un préstamo: no pagas ahora, pero la mitad de lo que deja va al banco hasta pagar %s","Take a loan: pay nothing now, but half of what it makes goes to the bank until %s is paid"
 BAKERY_PAID,Panadería: +%s,Bakery: +%s
 BAKERY_LOAN_PAID,¡Préstamo de la panadería pagado!,Bakery loan paid off!
+PRICE_WAR_START,¡Guerra de precios! Salgado bajó sus tarifas en tu barrio. Haz más viajes que él este fin de semana.,Price war! Salgado cut his fares in your neighborhood. Make more trips than him this weekend.
+PRICE_WAR_BANNER,Guerra de precios: tú %d · Salgado %d · quedan %s,Price war: you %d · Salgado %d · %s left
+PRICE_WAR_LOST,Salgado hizo más viajes este fin de semana. Habrá revancha en unos viajes.,Salgado made more trips this weekend. You'll get a rematch in a few trips.
+CH2_D1,"El lunes, los vecinos solo hablan de una cosa: los taxis de {name} nunca dejaron de pasar.","On Monday, the neighbors only talk about one thing: {name}'s taxis never stopped coming."
+CH2_D2,Salgado sube otra vez sus tarifas. El barrio ya eligió de qué lado está.,Salgado raises his fares again. The neighborhood has chosen its side.

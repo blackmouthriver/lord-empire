@@ -477,5 +477,9 @@
     "insurance_cost": 800,
     "loan_repay": 1500,
     "loan_share": 0.5
+  },
+  "price_war": {
+    "pay_factor": 0.8,
+    "spawn_factor": 0.7
   }
 }

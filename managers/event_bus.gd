@@ -193,3 +193,7 @@ signal bakery_changed(state: int)
 ## La panadería pagó amount al jugador; loan_done si con eso terminó de pagar el préstamo.
 @warning_ignore("unused_signal")
 signal bakery_paid(amount: float, loan_done: bool)
+
+## Empezó la guerra de precios del capítulo 2 (HU-33); dura seconds de juego.
+@warning_ignore("unused_signal")
+signal price_war_started(seconds: float)
