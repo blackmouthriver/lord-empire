@@ -308,7 +308,9 @@ func _dispatch(board: OrderBoard) -> void:
 
 
 func _efficiency() -> float:
-	return minf(Config.get_float("driver", "efficiency") + Company.central_bonus(), 1.0)
+	# La central (HU-36) y el centro logístico (HU-51) hacen rendir más a los conductores.
+	var bonus: float = Company.central_bonus() + Shops.effect("dispatch")
+	return minf(Config.get_float("driver", "efficiency") + bonus, 1.0)
 
 
 func _build_walker(path: Array[int]) -> RouteWalker:

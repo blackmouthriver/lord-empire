@@ -20,13 +20,14 @@ static func from_list(list: Array, managers: Array = []) -> ShopCatalog:
 	return catalog
 
 
-## Suma del efecto effect (HU-39: "repair", "fuel") de los negocios comprados en state
-## (id -> {level, ...}), con tope max_value.
+## Suma del efecto effect (HU-39: "repair", "fuel"; HU-51: "orders", "dispatch",
+## "reputation", "news") de los negocios comprados en state (id -> {level, ...}), con tope
+## max_value.
 func effect(state: Dictionary, effect_name: String, max_value: float) -> float:
 	var total: float = 0.0
 	for spec: ShopSpec in _shops:
-		if spec.effect == effect_name and state.has(spec.id):
-			total += spec.effect_value
+		if state.has(spec.id):
+			total += spec.effects.get(effect_name, 0.0)
 	return clampf(total, 0.0, maxf(max_value, 0.0))
 
 

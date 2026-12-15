@@ -14,6 +14,7 @@ func _ready() -> void:
 	if _rules == null:
 		push_error("La sección weather de config/balance.json no es válida.")
 	EventBus.sim_ticked.connect(advance)
+	EventBus.shop_bought.connect(func(_id: String) -> void: apply_to_board(GameState.order_board))
 	start()
 
 
@@ -67,6 +68,8 @@ func apply_to_board(board: OrderBoard) -> void:
 		var conditions: OrderConditions = _state.order_conditions(_rules)
 		# La central de radio de la empresa (HU-31) acorta la espera entre pedidos.
 		conditions.spawn_factor *= Company.dispatch_factor()
+		# Centro logístico y canal de TV (HU-51): más pedidos.
+		conditions.spawn_factor *= 1.0 - Shops.effect("orders")
 		# La guerra de precios (HU-33): pedidos más baratos pero más seguidos.
 		conditions.spawn_factor *= PriceWars.spawn_factor()
 		conditions.pay_factor *= PriceWars.pay_factor()
