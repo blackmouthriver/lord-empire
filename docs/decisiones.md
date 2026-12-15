@@ -4,6 +4,7 @@ Todas las decisiones del proyecto, la más nueva arriba. Las de arquitectura tie
 
 | Fecha | Decisión | Detalle |
 | --- | --- | --- |
+| 15 dic 2026 | Guardado: el contenido se firma como texto dentro del JSON; dos respaldos rotan en cada guardado; un guardado cuyo dinero creció más de `[save.max_money_growth]` 1000 veces frente al anterior se descarta; el tiempo con el juego cerrado no cuenta para el viaje en curso | HU-13, ADR 0003 |
 | 15 dic 2026 | Sprint 1 del MVP se adelanta; se empieza por HU-01 | Pedido de jhonnatan |
 | 15 dic 2026 | Mapas como grafo en JSON (`data/maps/`); autoload `World` para datos fijos y `Config` para leer `balance.json` | HU-01 |
 | 15 dic 2026 | Claude puede fusionar sus PR cuando el CI está en verde y avisa al hacerlo | ADR 0006 |

@@ -19,6 +19,17 @@ func start() -> void:
 	EventBus.money_changed.emit(GameState.money)
 
 
+## Carga dinero y gasolina de una partida guardada (lo usa SaveGame).
+func restore(money: BigNumber, fuel: float, stranded: bool, last_free_tow_at: float) -> void:
+	GameState.money = money
+	GameState.last_free_tow_at = last_free_tow_at
+	EventBus.money_changed.emit(money)
+	_set_fuel(fuel)
+	GameState.stranded = stranded
+	if stranded:
+		EventBus.taxi_out_of_fuel.emit()
+
+
 ## Gasta gasolina por distance cuadras recorridas. Si llega a 0, el taxi queda varado.
 func consume(distance: float) -> void:
 	var liters: float = FuelRules.consumption(distance, Config.get_float("fuel", "per_unit"))

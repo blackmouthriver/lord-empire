@@ -17,6 +17,16 @@ func start() -> void:
 	EventBus.reputation_changed.emit(GameState.reputation)
 
 
+## Carga reputación y viaje en curso de una partida guardada (lo usa SaveGame) y vuelve a
+## mandar el taxi a donde iba. Con el taxi varado no hay viaje.
+func restore(trip: Trip, reputation: int) -> void:
+	GameState.reputation = reputation
+	EventBus.reputation_changed.emit(reputation)
+	GameState.active_trip = null if GameState.stranded else trip
+	if GameState.active_trip != null:
+		Driving.request_drive_to(trip.current_target())
+
+
 ## true si hay un viaje en curso.
 func has_active_trip() -> bool:
 	return GameState.active_trip != null

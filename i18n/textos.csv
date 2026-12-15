@@ -57,3 +57,7 @@ PROFILE_HOME,Vivienda: %s,Home: %s
 PROFILE_CAR,Carro: %s,Car: %s
 LEVEL_UP,¡Nivel %d!,Level %d!
 NEW_TITLE,Ahora eres: %s,You are now: %s
+SAVE_DAMAGED_TITLE,No se pudo cargar tu partida,Your game could not be loaded
+SAVE_DAMAGED_MESSAGE,"El guardado y sus copias están dañados. Puedes empezar una partida nueva.","The save and its backups are damaged. You can start a new game."
+NEW_GAME,Empezar de nuevo,Start over
+SAVE_RESTORED_BACKUP,"El guardado estaba dañado: se cargó la copia anterior.","The save was damaged: the previous copy was loaded."

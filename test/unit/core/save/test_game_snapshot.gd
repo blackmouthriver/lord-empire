@@ -1,0 +1,80 @@
+extends GdUnitTestSuite
+## Pruebas de GameSnapshot: ida y vuelta del estado y datos mal formados.
+
+
+func _snapshot() -> GameSnapshot:
+	var order: Order = Order.new(7, 10, 20, 6)
+	order.pay = BigNumber.from_float(68.0)
+	order.time_limit_s = 25.0
+	var trip: Trip = Trip.new(order, 900.0)
+	trip.pick_up()
+	var shot: GameSnapshot = GameSnapshot.new()
+	shot.money = BigNumber.from_float(1234.5)
+	shot.player_name = "José Ñúñez"
+	shot.level = 4
+	shot.xp = 12.5
+	shot.taxi_node = 76
+	shot.reputation = 55
+	shot.fuel = 3.25
+	shot.trip = trip
+	return shot
+
+
+## Simula escribir y leer el JSON (los enteros vuelven como float).
+func _through_json(data: Dictionary) -> Dictionary:
+	return JSON.parse_string(JSON.stringify(data))
+
+
+func test_round_trip_keeps_state() -> void:
+	var data: Dictionary = _through_json(_snapshot().to_dict(1000.0))
+	var loaded: GameSnapshot = GameSnapshot.from_dict(data, 5000.0)
+	assert_object(loaded).is_not_null()
+	assert_float(loaded.saved_at).is_equal(1000.0)
+	assert_float(loaded.money.to_float()).is_equal_approx(1234.5, 0.001)
+	assert_str(loaded.player_name).is_equal("José Ñúñez")
+	assert_int(loaded.level).is_equal(4)
+	assert_float(loaded.xp).is_equal(12.5)
+	assert_int(loaded.taxi_node).is_equal(76)
+	assert_int(loaded.reputation).is_equal(55)
+	assert_float(loaded.fuel).is_equal(3.25)
+	assert_bool(loaded.stranded).is_false()
+	assert_float(loaded.last_free_tow_at).is_equal(-INF)
+
+
+func test_trip_keeps_elapsed_time_not_closed_time() -> void:
+	# Se guardó 100 s después de aceptar; se abre mucho después.
+	var data: Dictionary = _through_json(_snapshot().to_dict(1000.0))
+	var loaded: GameSnapshot = GameSnapshot.from_dict(data, 50000.0)
+	assert_int(loaded.trip.order.id).is_equal(7)
+	assert_int(loaded.trip.order.destination).is_equal(20)
+	assert_float(loaded.trip.order.pay.to_float()).is_equal_approx(68.0, 0.001)
+	assert_int(loaded.trip.phase).is_equal(Trip.Phase.TO_DESTINATION)
+	assert_float(loaded.trip.accepted_at).is_equal(49900.0)
+
+
+func test_free_tow_time_and_stranded_are_kept() -> void:
+	var shot: GameSnapshot = _snapshot()
+	shot.trip = null
+	shot.stranded = true
+	shot.last_free_tow_at = 800.0
+	var loaded: GameSnapshot = GameSnapshot.from_dict(_through_json(shot.to_dict(1000.0)), 0.0)
+	assert_bool(loaded.stranded).is_true()
+	assert_float(loaded.last_free_tow_at).is_equal(800.0)
+	assert_object(loaded.trip).is_null()
+
+
+func test_missing_or_wrong_types_give_null() -> void:
+	var data: Dictionary = _through_json(_snapshot().to_dict(1000.0))
+	var no_money: Dictionary = data.duplicate(true)
+	no_money.erase("money")
+	assert_object(GameSnapshot.from_dict(no_money, 0.0)).is_null()
+	var text_level: Dictionary = data.duplicate(true)
+	text_level["level"] = "99"
+	assert_object(GameSnapshot.from_dict(text_level, 0.0)).is_null()
+	var bad_trip: Dictionary = data.duplicate(true)
+	bad_trip["trip"]["phase"] = 9
+	assert_object(GameSnapshot.from_dict(bad_trip, 0.0)).is_null()
+	var trip_text: Dictionary = data.duplicate(true)
+	trip_text["trip"] = "viaje"
+	assert_object(GameSnapshot.from_dict(trip_text, 0.0)).is_null()
+	assert_object(GameSnapshot.from_dict({}, 0.0)).is_null()

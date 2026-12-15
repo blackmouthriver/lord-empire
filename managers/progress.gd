@@ -14,6 +14,13 @@ func start() -> void:
 	_announce_xp()
 
 
+## Carga nivel y experiencia de una partida guardada (lo usa SaveGame).
+func restore(level: int, xp: float) -> void:
+	GameState.level = level
+	GameState.xp = xp
+	_announce_xp()
+
+
 ## Suma experiencia y avisa si se subió de nivel o de etapa.
 func add_xp(amount: float) -> void:
 	var stage_before: int = stage()

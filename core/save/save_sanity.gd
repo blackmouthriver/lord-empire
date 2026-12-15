@@ -1,0 +1,49 @@
+class_name SaveSanity
+extends RefCounted
+## Revisa que un guardado sea creíble antes de usarlo: valores dentro de sus rangos, lugares
+## que existen en el mapa y un dinero que no saltó de golpe frente al guardado anterior.
+
+
+## true si snapshot es creíble. previous es el guardado anterior (respaldo) o null.
+static func is_plausible(
+	snapshot: GameSnapshot, limits: SaveLimits, previous: GameSnapshot = null
+) -> bool:
+	if snapshot.money.is_negative() or snapshot.level < 1 or snapshot.xp < 0.0:
+		return false
+	if snapshot.fuel < 0.0 or snapshot.fuel > limits.tank_liters:
+		return false
+	if snapshot.reputation < limits.reputation_min or snapshot.reputation > limits.reputation_max:
+		return false
+	if not limits.graph.has_node(snapshot.taxi_node):
+		return false
+	if not _is_name_ok(snapshot.player_name, limits):
+		return false
+	if snapshot.trip != null and not _is_trip_ok(snapshot.trip, limits):
+		return false
+	return previous == null or is_money_growth_ok(previous.money, snapshot.money, limits)
+
+
+## true si el dinero pasó de before a after sin crecer más de lo creíble.
+static func is_money_growth_ok(before: BigNumber, after: BigNumber, limits: SaveLimits) -> bool:
+	var allowed: BigNumber = before.multiply_float(limits.max_money_growth)
+	var floor_value: BigNumber = BigNumber.from_float(limits.money_growth_floor)
+	if floor_value.compare(allowed) > 0:
+		allowed = floor_value
+	return allowed.is_greater_or_equal(after)
+
+
+## El nombre puede estar vacío (aún no lo eligió) o cumplir las reglas de NameRules.
+static func _is_name_ok(player_name: String, limits: SaveLimits) -> bool:
+	if player_name.is_empty():
+		return true
+	var check: NameRules.NameCheck = NameRules.check(
+		player_name, limits.name_min_length, limits.name_max_length
+	)
+	return check == NameRules.NameCheck.OK
+
+
+static func _is_trip_ok(trip: Trip, limits: SaveLimits) -> bool:
+	var order: Order = trip.order
+	if not limits.graph.has_node(order.origin) or not limits.graph.has_node(order.destination):
+		return false
+	return order.distance >= 0 and order.time_limit_s > 0.0 and not order.pay.is_negative()

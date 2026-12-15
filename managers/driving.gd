@@ -31,6 +31,13 @@ func place_taxi(node_id: int) -> void:
 	EventBus.taxi_moved.emit(_position, Vector2.ZERO)
 
 
+## Última intersección por la que pasó el taxi (si va en camino, la del tramo actual).
+func current_node() -> int:
+	if not is_driving():
+		return GameState.taxi_node
+	return _route_nodes[_walker.segment_index_at(_progress)]
+
+
 ## true si el taxi va en camino.
 func is_driving() -> bool:
 	return _walker != null
