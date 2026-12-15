@@ -18,6 +18,7 @@ const SIGNATURE_SALT: String = "lord-empire-taxi-tycoon-save-format"
 var storage: SaveStorage = FileSaveStorage.new()
 var last_outcome: LoadOutcome = LoadOutcome.NEW_GAME
 var _autosave_enabled: bool = false
+var _loaded: bool = false
 var _since_save: float = 0.0
 var _migrator: SaveMigrator = SaveMigrator.new(SaveMigrations.steps())
 
@@ -80,7 +81,13 @@ func load_game() -> LoadOutcome:
 		any_file = any_file or storage.has_slot(slot)
 		found.append(_read_slot(slot))
 	last_outcome = _pick_and_apply(found, any_file)
+	_loaded = true
 	return last_outcome
+
+
+## true si ya se intentó cargar la partida en esta ejecución del juego.
+func has_loaded() -> bool:
+	return _loaded
 
 
 ## Foto del estado actual de la partida.
