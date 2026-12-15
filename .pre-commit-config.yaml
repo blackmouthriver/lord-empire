@@ -1,7 +1,8 @@
 # Hooks de Git. Instalar una vez con:
 #   py -m pre_commit install --hook-type pre-commit --hook-type commit-msg --hook-type pre-push
 default_install_hook_types: [pre-commit, commit-msg, pre-push]
-exclude: ^addons/
+# addons/ y las skills copiadas de GodotPrompter se guardan tal cual vienen de su origen.
+exclude: ^(addons/|\.claude/skills/(godot-mentor|godot-testing|gdscript-patterns|godot-code-review|save-load|mobile-development|localization|responsive-ui|2d-essentials|camera-system|tween-animation|godot-optimization|event-bus)/)
 
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
