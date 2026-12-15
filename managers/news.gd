@@ -1,0 +1,91 @@
+extends Node
+## Gestor del noticiero (HU-27): convierte lo que pasa en el juego en titulares para la cinta
+## de abajo de la pantalla. Lluvia que viene, hora pico, el rival, logros del jugador y, si no
+## hay noticias, titulares de relleno de la ciudad.
+##
+## Flujo: EventBus -> push() -> NewsFeed (core) -> next_text() <- escena NewsTicker.
+
+var _feed: NewsFeed = null
+var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
+var _rush: bool = false
+var _leader: RivalScore.Leader = RivalScore.Leader.TIED
+
+
+func _ready() -> void:
+	_rng.randomize()
+	start()
+	EventBus.rain_warning.connect(func() -> void: push(Headline.new("NEWS_RAIN_SOON")))
+	EventBus.weather_changed.connect(_on_weather_changed)
+	EventBus.rival_score_changed.connect(_on_rival_score)
+	EventBus.leveled_up.connect(_on_leveled_up)
+	EventBus.own_taxi_bought.connect(func() -> void: push(Headline.new("NEWS_OWN_TAXI")))
+	EventBus.fleet_car_bought.connect(
+		func(cars: int) -> void: push(Headline.new("NEWS_FLEET_CAR", [cars]))
+	)
+	EventBus.driver_hired.connect(
+		func(_first: bool) -> void: push(Headline.new("NEWS_DRIVER_HIRED"))
+	)
+	EventBus.home_bought.connect(func(_id: String) -> void: push(Headline.new("NEWS_HOME_BOUGHT")))
+
+
+## Noticiero vacío (partida nueva o al cargar).
+func start() -> void:
+	var section: Dictionary = Config.get_section("news")
+	var fillers: Array[String] = []
+	var list: Variant = section.get("fillers")
+	if list is Array:
+		var keys: Array = list
+		for key: Variant in keys:
+			if key is String:
+				fillers.append(key)
+	_feed = NewsFeed.new(fillers, int(Config.get_float("news", "max_queued")))
+	_leader = RivalScore.Leader.TIED
+	_rush = false
+
+
+## Cambia el azar de los titulares de relleno (las pruebas pasan uno con semilla).
+func set_rng(rng: RandomNumberGenerator) -> void:
+	_rng = rng
+
+
+## Agrega una noticia a la cola.
+func push(headline: Headline) -> void:
+	_feed.push(headline)
+
+
+## Cuántas noticias esperan.
+func pending() -> int:
+	return _feed.pending()
+
+
+## Texto del siguiente titular, ya traducido; vacío si no hay ninguno.
+func next_text() -> String:
+	var headline: Headline = _feed.next(_rng)
+	if headline == null:
+		return ""
+	var text: String = tr(headline.key).replace("{name}", GameState.player_name)
+	return text % headline.args if not headline.args.is_empty() else text
+
+
+func _on_weather_changed(_raining: bool, rush: bool) -> void:
+	if rush and not _rush:
+		push(Headline.new("NEWS_RUSH"))
+	_rush = rush
+
+
+func _on_rival_score(mine: int, theirs: int) -> void:
+	var leader: RivalScore.Leader = RivalScore.Leader.TIED
+	if mine != theirs:
+		leader = RivalScore.Leader.PLAYER if mine > theirs else RivalScore.Leader.RIVAL
+	if leader == _leader:
+		return
+	_leader = leader
+	if leader == RivalScore.Leader.PLAYER:
+		push(Headline.new("NEWS_PLAYER_AHEAD"))
+	elif leader == RivalScore.Leader.RIVAL:
+		push(Headline.new("NEWS_RIVAL_AHEAD"))
+
+
+func _on_leveled_up(_level: int, new_stage: bool) -> void:
+	if new_stage:
+		push(Headline.new("NEWS_NEW_TITLE", [Progress.stage_text("TITLE")]))

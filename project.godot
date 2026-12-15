@@ -42,6 +42,7 @@ Challenges="*res://managers/challenges.gd"
 Offline="*res://managers/offline.gd"
 Lifecycle="*res://managers/lifecycle.gd"
 Story="*res://managers/story.gd"
+News="*res://managers/news.gd"
 SaveGame="*res://managers/save_game.gd"
 
 [debug]

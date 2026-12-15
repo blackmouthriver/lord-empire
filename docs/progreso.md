@@ -7,10 +7,14 @@ Bitácora del proyecto. Al empezar una sesión se lee "Estado actual"; al termin
 - **Fase:** 0, fundación (15 dic 2026 a 3 ene 2027).
 - **Hecho:** repositorio con estructura, CI en verde, backlog del MVP, documentos de memoria, skills de Claude, prueba de rendimiento lista, modelo económico v1 (`docs/balance/modelo-economico.xlsx`) con todas las metas en OK.
 - **En curso:** sprints 1 a 4 terminados (PR 47 a 73) y sus pruebas manuales pasadas en el motorola edge 30 neo (la agencia de alquiler no se vio en el celular porque la partida ya tenía taxi). Falta repetir todo en el Moto G22. Sprint 5: precios nuevos y barra de nivel en dos filas (PR 75 fusionado), HU-22 Flotilla (PR 76), HU-20 Mejoras del taxi (PR 77) fusionadas; HU-21 Vivienda (PR 78) fusionadas y probadas en el celular.
-- **Siguiente:** fase 2 (Rival), sprints 7 a 10 seguidos (HU-23 a HU-33). jhonnatan pidió encadenar los sprints y hacer las pruebas manuales al final de la fase; deja sus sugerencias para el final de todas las fases. F0-05 y F0-06 siguen pendientes.
+- **Siguiente:** fase 2 (Rival), sprints 7 y 8 hechos (HU-23 a HU-27); sigue el sprint 9 (HU-28 a HU-30). jhonnatan pidió encadenar los sprints y hacer las pruebas manuales al final de la fase; deja sus sugerencias para el final de todas las fases. F0-05 y F0-06 siguen pendientes.
 - **Bloqueos:** ninguno.
 
 ## Bitácora
+
+### 15 dic 2026 (HU-27 Noticiero)
+
+- `Headline` y `NewsFeed` en `core/news/`: noticias del juego primero y en orden, sin repetir, con tope; si no hay, titular de relleno al azar sin repetir el último. Autoload `News` convierte en titulares la lluvia que viene, la hora pico, quién va ganando el día contra Salgado, los títulos nuevos, el taxi propio, carros, conductores y casa comprada. Cinta "NOTICIAS" abajo de la pantalla que corre a `[news.scroll_speed]`. Textos de relleno propuestos por Claude. Sprint 8 terminado. 508 pruebas.
 
 ### 15 dic 2026 (HU-26 Retos diarios)
 
