@@ -10,6 +10,7 @@ extends Control
 
 
 func _ready() -> void:
+	EventBus.player_named.connect(func(_player_name: String) -> void: hide())
 	if Profile.has_name():
 		hide()
 		return

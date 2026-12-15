@@ -1,6 +1,7 @@
 class_name CityCamera
 extends Camera2D
-## Cámara del barrio: arrastrar con un dedo mueve, pellizcar con dos hace zoom.
+## Cámara del barrio: arrastrar con un dedo mueve, pellizcar con dos hace zoom y,
+## mientras el taxi va en camino, lo sigue.
 ##
 ## Las reglas (topes de zoom y no salir del mapa) están en core/camera/camera_limits.gd.
 
@@ -11,6 +12,11 @@ var _wheel_step: float = 1.0
 var _touches: Dictionary = {}
 var _pinch_start_distance: float = 0.0
 var _pinch_start_zoom: float = 1.0
+var _follow_sharpness: float = 1.0
+var _follow_pause_s: float = 0.0
+var _pause_left_s: float = 0.0
+var _follow_target: Vector2 = Vector2.ZERO
+var _following: bool = false
 
 
 ## Prepara la cámara para un mapa y la centra en focus.
@@ -19,9 +25,31 @@ func setup(map_rect: Rect2, focus: Vector2) -> void:
 	_zoom_min = Config.get_float("camera", "zoom_min")
 	_zoom_max = Config.get_float("camera", "zoom_max")
 	_wheel_step = Config.get_float("camera", "wheel_step")
+	_follow_sharpness = Config.get_float("camera", "follow_sharpness")
+	_follow_pause_s = Config.get_float("camera", "follow_pause_after_drag_s")
+	EventBus.taxi_moved.connect(_on_taxi_moved)
+	EventBus.taxi_route_changed.connect(_on_route_changed)
 	position = focus
 	_set_zoom_level(Config.get_float("camera", "zoom_start"))
 	get_viewport().size_changed.connect(_apply_limits)
+
+
+## Mientras el taxi va en camino, la cámara lo sigue suave; si el jugador arrastra,
+## deja de seguirlo unos segundos.
+func _process(delta: float) -> void:
+	_pause_left_s = maxf(_pause_left_s - delta, 0.0)
+	if not _following or _pause_left_s > 0.0:
+		return
+	position = CameraLimits.follow_step(position, _follow_target, delta, _follow_sharpness)
+	_apply_limits()
+
+
+func _on_taxi_moved(world_position: Vector2, _heading: Vector2) -> void:
+	_follow_target = world_position
+
+
+func _on_route_changed(points: PackedVector2Array) -> void:
+	_following = not points.is_empty()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -45,6 +73,7 @@ func _on_touch(event: InputEventScreenTouch) -> void:
 
 func _on_drag(event: InputEventScreenDrag) -> void:
 	_touches[event.index] = event.position
+	_pause_left_s = _follow_pause_s
 	if _touches.size() == 1:
 		position -= event.relative / zoom.x
 		_apply_limits()

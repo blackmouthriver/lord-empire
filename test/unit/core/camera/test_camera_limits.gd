@@ -55,3 +55,26 @@ func test_pinch_zoom_follows_finger_distance() -> void:
 	assert_float(CameraLimits.pinch_zoom(1.0, 100.0, 200.0)).is_equal(2.0)
 	assert_float(CameraLimits.pinch_zoom(1.0, 200.0, 100.0)).is_equal(0.5)
 	assert_float(CameraLimits.pinch_zoom(1.5, 0.0, 100.0)).is_equal(1.5)
+
+
+func test_follow_step_moves_part_of_the_way() -> void:
+	var step: Vector2 = CameraLimits.follow_step(Vector2.ZERO, Vector2(100.0, 0.0), 0.1, 5.0)
+	# 1 - e^(-5 × 0.1) ≈ 0.3935 del camino.
+	assert_float(step.x).is_equal_approx(39.35, 0.01)
+	assert_float(step.y).is_equal(0.0)
+
+
+func test_follow_step_never_overshoots() -> void:
+	var step: Vector2 = CameraLimits.follow_step(Vector2.ZERO, Vector2(100.0, 0.0), 100.0, 5.0)
+	assert_float(step.x).is_equal_approx(100.0, 0.001)
+
+
+func test_follow_step_is_frame_rate_independent() -> void:
+	var at_30: Vector2 = Vector2.ZERO
+	var at_60: Vector2 = Vector2.ZERO
+	var target: Vector2 = Vector2(300.0, 200.0)
+	for i: int in 30:
+		at_30 = CameraLimits.follow_step(at_30, target, 1.0 / 30.0, 4.0)
+	for i: int in 60:
+		at_60 = CameraLimits.follow_step(at_60, target, 1.0 / 60.0, 4.0)
+	assert_float(at_30.distance_to(at_60)).is_less(0.01)

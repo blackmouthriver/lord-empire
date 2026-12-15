@@ -44,3 +44,12 @@ static func _clamp_axis(value: float, half: float, low: float, high: float) -> f
 	if high - low <= half * 2.0:
 		return (low + high) / 2.0
 	return clampf(value, low + half, high - half)
+
+
+## Paso suave de la cámara hacia target: avanza una parte del camino que depende de delta
+## (igual a 30 o 90 cuadros por segundo) y nunca se pasa.
+static func follow_step(
+	current: Vector2, target: Vector2, delta: float, sharpness: float
+) -> Vector2:
+	var weight: float = 1.0 - exp(-sharpness * delta)
+	return current.lerp(target, weight)
