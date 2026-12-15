@@ -1,6 +1,6 @@
 class_name LevelUpCelebration
 extends Control
-## Celebración al subir de nivel o al contratar al primer conductor: texto grande que aparece
+## Celebración al subir de nivel, al comprar el taxi propio o al contratar al primer conductor: texto grande que aparece
 ## con rebote y lluvia de papelitos.
 
 const POP_SCALE: Vector2 = Vector2(1.3, 1.3)
@@ -17,6 +17,9 @@ func _ready() -> void:
 	hide()
 	EventBus.leveled_up.connect(_on_leveled_up)
 	EventBus.driver_hired.connect(_on_driver_hired)
+	EventBus.own_taxi_bought.connect(
+		func() -> void: celebrate(tr("OWN_TAXI_TITLE"), tr("OWN_TAXI_SUBTITLE"))
+	)
 
 
 func _on_leveled_up(new_level: int, new_stage: bool) -> void:

@@ -4,6 +4,7 @@ Todas las decisiones del proyecto, la más nueva arriba. Las de arquitectura tie
 
 | Fecha | Decisión | Detalle |
 | --- | --- | --- |
+| 15 dic 2026 | Taxi propio $1.200 (igual al Compacto, sin renta); hace falta para comprar el segundo carro, que baja de $2.500 a $1.300 para que la primera contratación siga en la meta (minuto 20,5). Valores propuestos, sin confirmar | HU-19 |
 | 15 dic 2026 | Agencia: 4 taxis (Compacto $30 de entrada y $10/min, Sedán $400 y $16/min, Familiar $1.200 y $24/min, Ejecutivo $3.000 y $35/min); renta por minuto de juego activo, deuda si no alcanza; cambiar de taxi lo entrega nuevo y lleno. Valores propuestos, sin confirmar | HU-18 |
 | 15 dic 2026 | Al empezar se alquila un taxi de una gama de 4 y luego se compra el propio (sprint 4); mejoras del taxi y vivienda en el mapa con renta, mejoras y compra (sprint 5); prólogo pasa al sprint 5 | jhonnatan, HU-18 a HU-21 |
 | 15 dic 2026 | Títulos en los niveles 1, 5, 15, 30, 50 y 80 (`career.stage_levels`) y un traje distinto por título; se quita `xp.second_look_level` | jhonnatan, HU-10 |

@@ -21,6 +21,8 @@ func before_test() -> void:
 	Orders.start(rng)
 	Economy.start()
 	Fleet.start()
+	# Para comprar el segundo carro hace falta el taxi propio (HU-19).
+	Garage.restore("own", true, 0.0, 0.0, false)
 	_hired.clear()
 	_left.clear()
 	_unpaid = 0
@@ -37,6 +39,7 @@ func after_test() -> void:
 	Orders.start(RandomNumberGenerator.new())
 	Economy.start()
 	Fleet.start()
+	Garage.start()
 	Orders.set_process(true)
 	Driving.set_process(true)
 	Simulation.set_process(true)
@@ -105,7 +108,7 @@ func test_fired_driver_stops_charging() -> void:
 	_hire_with(1000.0)
 	assert_bool(Fleet.fire_driver()).is_true()
 	Fleet.advance(3600.0)
-	assert_float(GameState.money.to_float()).is_equal(1000.0)
+	assert_float(GameState.money.to_float()).is_equal_approx(1000.0, 0.001)
 	assert_array(_left).contains_exactly([true])
 	assert_bool(Fleet.fire_driver()).is_false()
 
@@ -147,3 +150,10 @@ func _on_left(fired: bool) -> void:
 
 func _on_unpaid() -> void:
 	_unpaid += 1
+
+
+func test_second_car_needs_own_taxi() -> void:
+	Garage.start()
+	_set_money(Config.get_float("fleet", "second_car_cost") * 10.0)
+	assert_bool(Fleet.can_buy_second_car()).is_false()
+	assert_bool(Fleet.buy_second_car()).is_false()

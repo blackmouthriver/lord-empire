@@ -9,6 +9,7 @@ extends Node
 var _rng: RandomNumberGenerator = RandomNumberGenerator.new()
 var _breakdown_pending: bool = false
 var _catalog: CarCatalog = null
+var _own_spec: CarSpec = null
 
 
 func _ready() -> void:
@@ -18,6 +19,8 @@ func _ready() -> void:
 	if stored is Array:
 		cars = stored
 	_catalog = CarCatalog.from_list(cars)
+	var own: Dictionary = Config.get_section("own_taxi").get("car", {})
+	_own_spec = CarSpec.from_dict(own)
 	EventBus.sim_ticked.connect(_charge_rent)
 	EventBus.order_accepted.connect(_on_order_accepted)
 	EventBus.trip_picked_up.connect(_on_trip_picked_up)
@@ -39,8 +42,9 @@ func start() -> void:
 ## más barato de la agencia.
 func restore(car_id: String, owned: bool, rent_debt: float, wear: float, broken: bool) -> void:
 	_breakdown_pending = false
-	GameState.car_id = car_id if _catalog.find(car_id) != null else ""
-	GameState.car_owned = owned
+	GameState.car_owned = owned and car_id == _own_spec.id
+	var known: bool = GameState.car_owned or _catalog.find(car_id) != null
+	GameState.car_id = car_id if known else ""
 	GameState.rent_debt = maxf(rent_debt, 0.0)
 	GameState.broken = broken
 	_set_wear(wear)
@@ -58,6 +62,8 @@ func has_car() -> bool:
 
 ## Datos del taxi actual. Sin taxi todavía, los del más barato (solo para dibujar).
 func current_spec() -> CarSpec:
+	if GameState.car_owned:
+		return _own_spec
 	var spec: CarSpec = _catalog.find(GameState.car_id)
 	return spec if spec != null else _catalog.cheapest()
 
@@ -69,20 +75,57 @@ func check_rent(car_id: String) -> CarCatalog.RentCheck:
 	)
 
 
+## Precio del taxi propio (HU-19).
+func own_taxi_cost() -> BigNumber:
+	return BigNumber.from_float(Config.get_float("own_taxi", "cost"))
+
+
+## true si se puede comprar el taxi propio: se está alquilando, sin deuda de renta, sin viaje
+## en curso y con el dinero.
+func can_buy_own_taxi() -> bool:
+	return (
+		has_car()
+		and not GameState.car_owned
+		and GameState.rent_debt <= 0.0
+		and not Trips.has_active_trip()
+		and GameState.money.is_greater_or_equal(own_taxi_cost())
+	)
+
+
+## Comando: comprar el taxi propio y devolver el alquilado. Se deja de pagar renta; el taxi
+## llega nuevo y con el tanque lleno. false si no se puede.
+func buy_own_taxi() -> bool:
+	if not can_buy_own_taxi() or not GameState.try_spend(own_taxi_cost()):
+		return false
+	GameState.car_owned = true
+	GameState.car_id = _own_spec.id
+	_new_car()
+	EventBus.own_taxi_bought.emit()
+	return true
+
+
 ## Comando: alquilar car_id pagando la entrada. El taxi llega nuevo y con el tanque lleno.
 ## false si no se puede.
 func rent(car_id: String) -> bool:
-	if Trips.has_active_trip() or check_rent(car_id) != CarCatalog.RentCheck.OK:
+	if GameState.car_owned or Trips.has_active_trip():
+		return false
+	if check_rent(car_id) != CarCatalog.RentCheck.OK:
 		return false
 	if not GameState.try_spend(BigNumber.from_float(_catalog.find(car_id).entry_fee)):
 		return false
 	GameState.car_id = car_id
 	GameState.car_owned = false
+	_new_car()
+	EventBus.car_rented.emit(car_id)
+	return true
+
+
+## Un taxi recién llegado: sin desgaste ni avería y con el tanque lleno.
+func _new_car() -> void:
+	_breakdown_pending = false
 	GameState.broken = false
 	_set_wear(0.0)
 	Economy.fill_tank()
-	EventBus.car_rented.emit(car_id)
-	return true
 
 
 ## Cambia el azar de las averías (las pruebas pasan uno con semilla).

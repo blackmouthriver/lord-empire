@@ -39,7 +39,7 @@
     ]
   },
   "fleet": {
-    "second_car_cost": 2500
+    "second_car_cost": 1300
   },
   "driver": {
     "salary_per_hour": 2400,
@@ -157,5 +157,18 @@
         "wear_per_trip": 0.012
       }
     ]
+  },
+  "own_taxi": {
+    "cost": 1200,
+    "car": {
+      "id": "own",
+      "name_key": "CAR_OWN",
+      "entry_fee": 0,
+      "rent_per_minute": 0,
+      "seconds_per_unit": 1.5,
+      "tank_liters": 6,
+      "fuel_per_unit": 0.12,
+      "wear_per_trip": 0.02
+    }
   }
 }

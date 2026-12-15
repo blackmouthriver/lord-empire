@@ -5,9 +5,10 @@ extends RefCounted
 ## salario del conductor). Sirve para ver en segundos si la economía está rota.
 ##
 ## Estrategia del bot ([balance_sim] en config/balance.json): juega sessions_per_day sesiones
-## de session_minutes al día; toma el mejor pedido con DriverBrain y rinde
-## player_efficiency; tanquea cuando no le alcanza; compra el segundo carro y contrata en
-## cuanto tiene el dinero. Fuera de las sesiones el conductor trabaja como máximo
+## de session_minutes al día; alquila el taxi más barato y paga su renta; toma el mejor pedido
+## con DriverBrain y rinde player_efficiency; tanquea cuando no le alcanza; repara al pasar el
+## umbral de desgaste; compra su taxi propio y luego el segundo carro y contrata en cuanto
+## tiene el dinero. Fuera de las sesiones el conductor trabaja como máximo
 ## [economy.offline_max_hours] horas (como las ganancias offline).
 
 const DAY_S: float = 86400.0
@@ -30,6 +31,10 @@ var _player: DriverAgent
 var _driver: DriverAgent = null
 var _contract: DriverContract = null
 var _day: int = 0
+var _rental: CarSpec = null
+var _owns_taxi: bool = false
+var _rent_debt: float = 0.0
+var _wear: float = 0.0
 
 
 func _init(config: Dictionary, graph: CityGraph, start_node: int, stations: Array[int]) -> void:
@@ -43,6 +48,13 @@ func _init(config: Dictionary, graph: CityGraph, start_node: int, stations: Arra
 	var rules: OrderRules = OrderRules.from_dict(config.get("orders", {}))
 	_board = OrderBoard.new(OrderGenerator.new(graph, rules, rng), rules, 0.0)
 	_money = _value("economy", "start_money")
+	var cars: Array = []
+	var rental_section: Dictionary = config.get("rental", {})
+	var rental: Variant = rental_section.get("cars")
+	if rental is Array:
+		cars = rental
+	_rental = CarCatalog.from_list(cars).cheapest()
+	_money -= _rental.entry_fee
 	_fuel = _value("fuel", "tank_liters")
 	_player = _new_agent(start_node, _value("balance_sim", "player_efficiency"))
 	# El jugador paga la gasolina al tanquear, no en cada viaje.
@@ -99,8 +111,15 @@ func _advance_player(seconds: float) -> void:
 	if _refuel_left > 0.0:
 		_refuel_left -= seconds
 		return
+	if not _owns_taxi:
+		var charge: RentCharge = CarCatalog.charge_rent(
+			_money, _rent_debt, _rental.rent_per_minute, seconds
+		)
+		_money -= charge.paid
+		_rent_debt = charge.debt
+		report.rent_paid += charge.paid
 	if _player.job == null:
-		_maybe_hire()
+		_maybe_buy()
 	_fuel_blocked = false
 	_money += _player.advance(seconds, _board, _graph)
 	if _fuel_blocked:
@@ -118,8 +137,15 @@ func _advance_driver(seconds: float) -> void:
 	_money += _driver.advance(seconds, _board, _graph)
 
 
-## Compra el segundo carro y contrata en cuanto alcanza el dinero.
-func _maybe_hire() -> void:
+## Compra el taxi propio y después el segundo carro y contrata, en cuanto alcanza el dinero.
+func _maybe_buy() -> void:
+	if not _owns_taxi:
+		var own_cost: float = _value("own_taxi", "cost")
+		if _money >= own_cost and _rent_debt <= 0.0:
+			_money -= own_cost
+			_owns_taxi = true
+			report.own_taxi_minutes = report.active_minutes
+		return
 	if _driver != null or report.first_hire_day > 0:
 		return
 	var cost: float = _value("fleet", "second_car_cost")
@@ -136,6 +162,12 @@ func _maybe_hire() -> void:
 
 func _on_player_delivered() -> void:
 	report.player_trips += 1
+	_wear = WearRules.add(_wear, _rental.wear_per_trip)
+	if WearRules.is_risky(_wear, _value("wear", "risk_threshold")):
+		_money -= WearRules.repair_cost(_wear, _value("wear", "repair_cost")).to_float()
+		_money = maxf(_money, 0.0)
+		_wear = 0.0
+		report.repairs += 1
 	var blocks: int = _player.job.path.size() - 1
 	_fuel = FuelRules.burn(_fuel, FuelRules.consumption(blocks, _value("fuel", "per_unit")))
 

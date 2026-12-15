@@ -6,11 +6,15 @@ Bitácora del proyecto. Al empezar una sesión se lee "Estado actual"; al termin
 
 - **Fase:** 0, fundación (15 dic 2026 a 3 ene 2027).
 - **Hecho:** repositorio con estructura, CI en verde, backlog del MVP, documentos de memoria, skills de Claude, prueba de rendimiento lista, modelo económico v1 (`docs/balance/modelo-economico.xlsx`) con todas las metas en OK.
-- **En curso:** sprints 1, 2 y 3 terminados (PR 47 a 63) y sus pruebas manuales pasadas en el motorola edge 30 neo, salvo PM-06 sin dinero (cubierto por pruebas automáticas). Falta repetir todo en el Moto G22. Sprint 4 propuesto: ropa por título, HU-17 Pausa, HU-12 Ganancias offline, HU-07 Desgaste y HU-09 Prólogo. Hecho: ropa por título (PR 64). HU-12 Ganancias offline (PR 65). HU-17 Pausa (PR 70). HU-07 Desgaste (PR 71). En curso: HU-18 Alquilar el primer taxi (en PR).
+- **En curso:** sprints 1, 2 y 3 terminados (PR 47 a 63) y sus pruebas manuales pasadas en el motorola edge 30 neo, salvo PM-06 sin dinero (cubierto por pruebas automáticas). Falta repetir todo en el Moto G22. Sprint 4 propuesto: ropa por título, HU-17 Pausa, HU-12 Ganancias offline, HU-07 Desgaste y HU-09 Prólogo. Hecho: ropa por título (PR 64). HU-12 Ganancias offline (PR 65). HU-17 Pausa (PR 70). HU-07 Desgaste (PR 71). HU-18 Alquilar el primer taxi (PR 72). En curso: HU-19 Comprar el taxi propio (en PR).
 - **Siguiente:** HU-07 Desgaste, HU-18 Alquilar el primer taxi y HU-19 Comprar el taxi propio (nuevas, issues 66 y 67). Sprint 5: HU-20 Mejoras del taxi (68), HU-21 Vivienda en el mapa (69) y HU-09 Prólogo. Revisar con la simulación (HU-15) si la distancia de los pedidos al azar necesita un tope. F0-05 y F0-06 siguen pendientes.
 - **Bloqueos:** ninguno.
 
 ## Bitácora
+
+### 15 dic 2026 (HU-19 Comprar el taxi propio)
+
+- `Garage.buy_own_taxi()`: con `[own_taxi.cost]` se compra el taxi propio (mismos datos que el Compacto, sin renta), se devuelve el alquilado y hay celebración. Sin taxi propio no se puede comprar el segundo carro. La simulación de balance ahora paga la entrada y la renta del Compacto, repara al pasar el umbral y compra el taxi propio antes del segundo carro. Para mantener la meta se proponen `own_taxi.cost` 1.200 y `fleet.second_car_cost` 1.300 (antes 2.500): taxi propio en el minuto 9,9 y primera contratación en el 20,5 (meta 10 a 25).
 
 ### 15 dic 2026 (HU-18 Alquilar el primer taxi)
 

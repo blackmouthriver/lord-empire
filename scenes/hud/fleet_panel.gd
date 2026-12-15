@@ -43,7 +43,7 @@ func _refresh() -> void:
 	_fire.visible = Fleet.has_driver()
 	if not GameState.has_second_car:
 		_status.text = tr("FLEET_ONE_CAR")
-		_detail.text = tr("FLEET_BUY_HINT")
+		_detail.text = tr("FLEET_BUY_HINT") if GameState.car_owned else tr("FLEET_NEEDS_OWN")
 		_action.text = tr("FLEET_BUY_CAR") % Fleet.second_car_cost().to_short_string()
 		_action.visible = true
 		_action.disabled = not Fleet.can_buy_second_car()
