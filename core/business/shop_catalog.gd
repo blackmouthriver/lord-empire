@@ -56,12 +56,15 @@ func find(shop_id: String) -> ShopSpec:
 	return null
 
 
-## true si state (id -> {level, price, manager}) solo tiene negocios conocidos con datos
-## válidos; el gerente es opcional, debe existir y no repetirse.
-func is_valid_state(state: Dictionary, max_level: int) -> bool:
+## true si state (id -> {level, price, manager, employees}) solo tiene negocios conocidos con
+## datos válidos; el gerente es opcional, debe existir y no repetirse; los empleados (HU-50)
+## son opcionales, de 0 a max_employees.
+func is_valid_state(state: Dictionary, max_level: int, max_employees: int = 0) -> bool:
 	var used: Dictionary = {}
 	for key: Variant in state:
 		if not _is_valid_manager(state[key], used):
+			return false
+		if not _is_valid_employees(state[key], max_employees):
 			return false
 		var entry: Variant = state[key]
 		if find(str(key)) == null or not entry is Dictionary:
@@ -91,3 +94,10 @@ func _is_valid_manager(entry: Variant, used: Dictionary) -> bool:
 		return false
 	used[manager_id] = true
 	return true
+
+
+func _is_valid_employees(entry: Variant, max_employees: int) -> bool:
+	var stored: Variant = (entry as Dictionary).get("employees", 0)
+	if not (stored is int or stored is float) or float(stored) != floorf(float(stored)):
+		return false
+	return int(stored) >= 0 and int(stored) <= max_employees

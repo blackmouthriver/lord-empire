@@ -518,7 +518,7 @@ Como fundador quiero una sede en el mapa que crezca de garaje a gran empresa, pa
 2. Cada nivel abre mejoras de la empresa y más cupos de taxis.
 3. Tocar la sede abre la gestión: mejoras de la empresa, flotilla, central de despacho y resumen de ganancias.
 
-#### HU-50 Gestión de cada negocio · A · 10 h · Sprint 14
+#### HU-50 Gestión de cada negocio · A · 10 h · Sprint 14 · Hecha (PR 140)
 
 Como dueño quiero gestionar cada negocio por completo, para decidir cuánto invierto y cuánto gano.
 

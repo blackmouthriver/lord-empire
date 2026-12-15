@@ -113,3 +113,61 @@ func test_catalog_effect_adds_owned_shops_with_a_cap() -> void:
 	assert_float(catalog.effect({"gas": {}}, "fuel", 0.9)).is_equal(0.6)
 	assert_float(catalog.effect({"gas": {}, "gas_two": {}}, "fuel", 0.9)).is_equal(0.9)
 	assert_float(catalog.effect({}, "fuel", 0.9)).is_equal(0.0)
+
+
+func _staff_rules() -> ShopRules:
+	return (
+		ShopRules
+		. from_dict(
+			{
+				"milestones": [],
+				"price_factors": [1.0, 1.0, 1.0],
+				"price_reputation": [0, 0, 0],
+				"employee_bonus": 0.5,
+				"max_employees": 2,
+				"supplies_ratio": 0.25,
+			}
+		)
+	)
+
+
+func test_employees_raise_income_up_to_the_cap() -> void:
+	var spec: ShopSpec = ShopSpec.from_dict(_spec_data())
+	var rules: ShopRules = _staff_rules()
+	assert_float(rules.income(spec, 1, ShopRules.Price.NORMAL, 60.0)).is_equal(10.0)
+	assert_float(rules.income(spec, 1, ShopRules.Price.NORMAL, 60.0, 1)).is_equal(15.0)
+	assert_float(rules.income(spec, 1, ShopRules.Price.NORMAL, 60.0, 9)).is_equal(20.0)
+
+
+func test_ledger_counts_supplies_and_staff() -> void:
+	var data: Dictionary = _spec_data()
+	data["employee_salary"] = 36.0
+	var spec: ShopSpec = ShopSpec.from_dict(data)
+	var books: ShopLedger = _staff_rules().ledger(spec, 1, ShopRules.Price.NORMAL, 2, 600.0)
+	assert_float(books.income).is_equal_approx(200.0, 0.001)
+	assert_float(books.supplies).is_equal_approx(50.0, 0.001)
+	assert_float(books.staff).is_equal_approx(12.0, 0.001)
+	books.manager = 8.0
+	assert_float(books.costs()).is_equal_approx(70.0, 0.001)
+	assert_float(books.net()).is_equal_approx(130.0, 0.001)
+	data["employee_salary"] = -1.0
+	assert_object(ShopSpec.from_dict(data)).is_null()
+
+
+func test_bad_staff_rules_are_rejected() -> void:
+	var data: Dictionary = {
+		"price_factors": [1.0, 1.0, 1.0], "price_reputation": [0, 0, 0], "supplies_ratio": 1.0
+	}
+	assert_object(ShopRules.from_dict(data)).is_null()
+	data["supplies_ratio"] = 0.1
+	data["max_employees"] = -1
+	assert_object(ShopRules.from_dict(data)).is_null()
+
+
+func test_catalog_validates_employees() -> void:
+	var catalog: ShopCatalog = ShopCatalog.from_list([_spec_data()])
+	var state: Dictionary = {"fruit": {"level": 3, "price": 1, "employees": 2}}
+	assert_bool(catalog.is_valid_state(state, 50, 2)).is_true()
+	assert_bool(catalog.is_valid_state(state, 50, 1)).is_false()
+	state["fruit"]["employees"] = 1.5
+	assert_bool(catalog.is_valid_state(state, 50, 5)).is_false()

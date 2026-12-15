@@ -558,6 +558,9 @@
       0,
       -1
     ],
+    "employee_bonus": 0.25,
+    "max_employees": 5,
+    "supplies_ratio": 0.2,
     "shops": [
       {
         "id": "fruit",
@@ -567,7 +570,8 @@
         "level_cost": 300,
         "level_growth": 1.15,
         "unlock_stage": 1,
-        "node": 55
+        "node": 55,
+        "employee_salary": 120
       },
       {
         "id": "flowers",
@@ -577,7 +581,8 @@
         "level_cost": 600,
         "level_growth": 1.15,
         "unlock_stage": 1,
-        "node": 24
+        "node": 24,
+        "employee_salary": 200
       },
       {
         "id": "tortillas",
@@ -587,7 +592,8 @@
         "level_cost": 1200,
         "level_growth": 1.15,
         "unlock_stage": 1,
-        "node": 100
+        "node": 100,
+        "employee_salary": 360
       },
       {
         "id": "mechanic",
@@ -599,7 +605,8 @@
         "unlock_stage": 2,
         "node": 120,
         "effect": "repair",
-        "effect_value": 0.25
+        "effect_value": 0.25,
+        "employee_salary": 480
       },
       {
         "id": "gas",
@@ -611,7 +618,8 @@
         "unlock_stage": 2,
         "node": 104,
         "effect": "fuel",
-        "effect_value": 0.2
+        "effect_value": 0.2,
+        "employee_salary": 640
       },
       {
         "id": "restaurant",
@@ -621,7 +629,8 @@
         "level_cost": 6000,
         "level_growth": 1.15,
         "unlock_stage": 3,
-        "node": 11
+        "node": 11,
+        "employee_salary": 1200
       }
     ],
     "managers": [

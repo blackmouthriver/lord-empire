@@ -14,6 +14,7 @@ const BUTTON_HEIGHT: float = 64.0
 const MARGIN: int = 24
 const SCROLL_GAP: float = 16.0
 const OWNED_COLOR: Color = Color(1.0, 0.9, 0.55)
+const LOSS_COLOR: Color = Color(1.0, 0.55, 0.5)
 const LOCKED_COLOR: Color = Color(0.65, 0.65, 0.7)
 const PRICE_KEYS: Array[String] = ["SHOP_PRICE_LOW", "SHOP_PRICE_NORMAL", "SHOP_PRICE_HIGH"]
 
@@ -140,7 +141,7 @@ func _shop_row(spec: ShopSpec) -> VBoxContainer:
 
 ## Gerente del negocio (HU-38): quién es y, con la lista abierta, contratar o despedir.
 func _add_manager_rows(row: VBoxContainer, shop_id: String) -> void:
-	var manager: ManagerSpec = Shops.catalog.find_manager(Shops.manager_of(shop_id))
+	var manager: ManagerSpec = Shops.catalog.find_manager(ShopStaff.manager_of(shop_id))
 	var status: String = tr("SHOP_NO_MANAGER")
 	if manager != null:
 		status = tr("SHOP_MANAGER") % tr(manager.name_key)
@@ -148,8 +149,11 @@ func _add_manager_rows(row: VBoxContainer, shop_id: String) -> void:
 	row.add_child(_button(tr("SHOP_MANAGERS"), func() -> void: _toggle(shop_id)))
 	if _expanded != shop_id:
 		return
+	_add_books_rows(row, shop_id)
 	if manager != null:
-		row.add_child(_button(tr("SHOP_FIRE_MANAGER"), func() -> void: Shops.fire_manager(shop_id)))
+		row.add_child(
+			_button(tr("SHOP_FIRE_MANAGER"), func() -> void: ShopStaff.fire_manager(shop_id))
+		)
 		return
 	for option: ManagerSpec in Shops.catalog.managers():
 		var text: String = (
@@ -161,10 +165,50 @@ func _add_manager_rows(row: VBoxContainer, shop_id: String) -> void:
 				_money(option.hire_cost)
 			]
 		)
-		var hire: Button = _button(text, func() -> void: Shops.hire_manager(shop_id, option.id))
+		var hire: Button = _button(text, func() -> void: ShopStaff.hire_manager(shop_id, option.id))
 		hire.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		hire.disabled = not Shops.can_hire(shop_id, option.id)
+		hire.disabled = not ShopStaff.can_hire(shop_id, option.id)
 		row.add_child(hire)
+
+
+## Gestión del negocio (HU-50): cuentas de un día de juego y empleados.
+func _add_books_rows(row: VBoxContainer, shop_id: String) -> void:
+	var books: ShopLedger = ShopStaff.ledger(shop_id, Housing.day_seconds())
+	var text: String = (
+		tr("SHOP_BOOKS")
+		% [
+			roundi(books.income),
+			roundi(books.supplies),
+			roundi(books.staff),
+			roundi(books.manager),
+			roundi(books.net())
+		]
+	)
+	row.add_child(_label(text, SMALL_SIZE, OWNED_COLOR if books.net() >= 0.0 else LOSS_COLOR))
+	var spec: ShopSpec = Shops.catalog.find(shop_id)
+	var staff: String = (
+		tr("SHOP_EMPLOYEES")
+		% [
+			ShopStaff.employees(shop_id),
+			Shops.rules().max_employees,
+			roundi(Shops.rules().employee_bonus * 100.0),
+			roundi(spec.employee_salary)
+		]
+	)
+	row.add_child(_label(staff, SMALL_SIZE, Color.WHITE))
+	var buttons: HBoxContainer = HBoxContainer.new()
+	buttons.add_theme_constant_override("separation", 12)
+	row.add_child(buttons)
+	var hire: Button = _button(
+		tr("SHOP_HIRE_EMPLOYEE"), func() -> void: ShopStaff.hire_employee(shop_id)
+	)
+	hire.disabled = not ShopStaff.can_hire_employee(shop_id)
+	buttons.add_child(hire)
+	var fire: Button = _button(
+		tr("SHOP_FIRE_EMPLOYEE"), func() -> void: ShopStaff.fire_employee(shop_id)
+	)
+	fire.disabled = ShopStaff.employees(shop_id) == 0
+	buttons.add_child(fire)
 
 
 func _toggle(shop_id: String) -> void:

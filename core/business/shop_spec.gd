@@ -18,6 +18,8 @@ var unlock_stage: int = 0
 var effect: String = ""
 ## Cuánto vale el efecto (0,2 = 20 % menos).
 var effect_value: float = 0.0
+## Salario por hora de cada empleado (HU-50).
+var employee_salary: float = 0.0
 ## Esquina del mapa donde está su edificio (HU-48); NO_NODE si no sale en el mapa.
 var node: int = NO_NODE
 
@@ -41,6 +43,7 @@ static func from_dict(data: Dictionary) -> ShopSpec:
 	spec.effect = str(data.get("effect", ""))
 	spec.effect_value = float(data.get("effect_value", 0.0))
 	spec.node = int(data.get("node", NO_NODE))
+	spec.employee_salary = float(data.get("employee_salary", 0.0))
 	return spec if spec.is_valid() else null
 
 
@@ -50,4 +53,5 @@ func is_valid() -> bool:
 		cost >= 0.0 and income_per_minute > 0.0 and level_cost > 0.0 and level_growth >= 1.0
 	)
 	var effect_ok: bool = effect.is_empty() or (effect_value > 0.0 and effect_value < 1.0)
-	return not id.is_empty() and numbers and unlock_stage >= 0 and effect_ok and node >= NO_NODE
+	var staff_ok: bool = employee_salary >= 0.0 and node >= NO_NODE
+	return not id.is_empty() and numbers and unlock_stage >= 0 and effect_ok and staff_ok

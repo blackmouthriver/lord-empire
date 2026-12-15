@@ -50,7 +50,7 @@ func simulate(start_time: float, seconds: float, step_s: float) -> float:
 
 func _has_managers() -> bool:
 	for shop_id: String in GameState.shops:
-		if not Shops.manager_of(shop_id).is_empty():
+		if not ShopStaff.manager_of(shop_id).is_empty():
 			return true
 	return false
 

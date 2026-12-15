@@ -309,7 +309,9 @@ func _connect_districts() -> void:
 			%BusinessPanel.open_shop(shop_id)
 	)
 	EventBus.shops_paid.connect(
-		func(amount: float) -> void: _show_toast(tr("SHOPS_PAID") % roundi(amount))
+		func(amount: float) -> void:
+			var key: String = "SHOPS_PAID" if amount >= 0.0 else "SHOPS_LOST"
+			_show_toast(tr(key) % absi(roundi(amount)))
 	)
 
 

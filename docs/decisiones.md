@@ -4,6 +4,7 @@ Todas las decisiones del proyecto, la más nueva arriba. Las de arquitectura tie
 
 | Fecha | Decisión | Detalle |
 | --- | --- | --- |
+| 15 dic 2026 | Gestión de negocios (HU-50): empleados +25 % de ingreso cada uno (máx. 5) con salario por hora de 8 × el ingreso por minuto; insumos 20 % del ingreso; el gerente cobra también mientras se juega. Los negocios rinden un poco menos que antes (insumos). | Propuesto por Claude, sin confirmar. |
 | 15 dic 2026 | Sede de la empresa (HU-49): garaje gratis (5 carros), oficina $15.000 con nivel 10 y 2 conductores (8), edificio $60.000 con nivel 30 y 4 conductores (12), torre $250.000 con nivel 50 y 8 conductores (20). Capacitación y salarios piden oficina; la central, edificio. | Propuesto por Claude, sin confirmar. |
 | 15 dic 2026 | Negocios en el mapa (HU-48): restaurante en Polanco, floristería en Juárez, frutería en Condesa, panadería en Roma, tortillería y taller en Doctores, gasolinera en Centro. | Propuesto por Claude, sin confirmar. |
 | 15 dic 2026 | Carrera por el pasajero (HU-47): lo recoge quien llega primero; perder no baja la reputación; un pedido marcado dura su tiempo límite extra; el jugador no puede aceptar un pedido por el que ya va su flotilla. | Propuesto por Claude, sin confirmar. |

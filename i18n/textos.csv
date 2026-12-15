@@ -329,7 +329,7 @@ SHOP_MANAGER,Gerente: %s,Manager: %s
 SHOP_NO_MANAGER,Sin gerente (solo produce mientras juegas),No manager (only earns while you play)
 SHOP_HIRE_MANAGER,"Contratar a %s · rinde %d %% · $%d por hora · %s","Hire %s · %d %% output · $%d per hour · %s"
 SHOP_FIRE_MANAGER,Despedir gerente,Fire manager
-SHOP_MANAGERS,Gerentes,Managers
+SHOP_MANAGERS,Gestionar,Manage
 SHOP_MECHANIC,Taller mecánico,Mechanic shop
 SHOP_GAS,Gasolinera,Gas station
 SHOP_RESTAURANT,Restaurante,Restaurant
@@ -358,3 +358,8 @@ HQ_MAXED,Tu sede ya es la más grande,Your HQ is already the biggest
 HQ_UPGRADED,¡Tu sede ahora es %s!,Your HQ is now a %s!
 UPGRADE_NEEDS_HQ,Necesitas sede: %s,Needs HQ: %s
 NEWS_HQ_UPGRADED,{name} estrena sede: %s,{name} opens a new HQ: %s
+SHOP_BOOKS,"Por día de juego: ingreso $%d · insumos −$%d · empleados −$%d · gerente −$%d · ganancia $%d","Per game day: income $%d · supplies −$%d · staff −$%d · manager −$%d · profit $%d"
+SHOP_EMPLOYEES,"Empleados: %d de %d (cada uno +%d %% de ingreso, $%d por hora)","Staff: %d of %d (each +%d %% income, $%d per hour)"
+SHOP_HIRE_EMPLOYEE,Contratar empleado,Hire staff
+SHOP_FIRE_EMPLOYEE,Despedir empleado,Fire staff
+SHOPS_LOST,Tus negocios perdieron $%d,Your businesses lost $%d
