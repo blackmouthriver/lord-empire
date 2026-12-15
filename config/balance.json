@@ -66,7 +66,9 @@
     "zoom_min": 0.5,
     "zoom_max": 2.0,
     "zoom_start": 1.0,
-    "wheel_step": 1.1
+    "wheel_step": 1.1,
+    "follow_sharpness": 4.0,
+    "follow_pause_after_drag_s": 3.0
   },
   "taxi": {
     "seconds_per_unit": 1.5

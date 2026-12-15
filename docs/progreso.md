@@ -6,11 +6,15 @@ Bitácora del proyecto. Al empezar una sesión se lee "Estado actual"; al termin
 
 - **Fase:** 0, fundación (15 dic 2026 a 3 ene 2027).
 - **Hecho:** repositorio con estructura, CI en verde, backlog del MVP, documentos de memoria, skills de Claude, prueba de rendimiento lista, modelo económico v1 (`docs/balance/modelo-economico.xlsx`) con todas las metas en OK.
-- **En curso:** sprints 1 y 2 terminados (PR 47 a 55) y sus pruebas manuales pasadas en el motorola edge 30 neo, salvo el caso del botón de gasolina sin dinero (PM-06), que falta confirmar. Falta repetir todo en el Moto G22. Sprint 3 en espera de la confirmación de jhonnatan.
+- **En curso:** sprints 1 y 2 terminados (PR 47 a 55) y sus pruebas manuales pasadas en el motorola edge 30 neo, salvo el caso del botón de gasolina sin dinero (PM-06), que falta confirmar. Falta repetir todo en el Moto G22. Sprint 3 en curso (jhonnatan confirmó): la cámara sigue al taxi, en PR.
 - **Siguiente:** sprint 2: HU-03 Aceptar o rechazar, HU-05 Cobrar, HU-06 Gasolina, HU-08 Nombre, HU-16 Ticks. Revisar con la simulación (HU-15) si la distancia de los pedidos al azar (promedio mayor que las 6 cuadras del modelo) necesita un tope. F0-05 y F0-06 siguen pendientes.
 - **Bloqueos:** ninguno.
 
 ## Bitácora
+
+### 15 dic 2026 (sprint 3)
+
+- Cámara que sigue al taxi mientras va en camino (`CameraLimits.follow_step`, suave e igual a cualquier FPS); si el jugador arrastra, deja de seguirlo `[camera.follow_pause_after_drag_s]` 3 s. La pantalla de nombre ahora se oculta también cuando el nombre llega por otro camino.
 
 ### 15 dic 2026 (pruebas manuales del sprint 2)
 
