@@ -6,11 +6,15 @@ Bitácora del proyecto. Al empezar una sesión se lee "Estado actual"; al termin
 
 - **Fase:** 0, fundación (15 dic 2026 a 3 ene 2027).
 - **Hecho:** repositorio con estructura, CI en verde, backlog del MVP, documentos de memoria, skills de Claude, prueba de rendimiento lista, modelo económico v1 (`docs/balance/modelo-economico.xlsx`) con todas las metas en OK.
-- **En curso:** sprint 1 terminado: HU-01, HU-04 y HU-02 fusionadas (PR 47, 48, 49) y PM-03 y PM-04 pasadas en el motorola edge 30 neo. Falta repetirlas en el Moto G22. Sprint 2 en curso (jhonnatan confirmó): HU-03 fusionada (PR 51, falta PM-05). HU-05 fusionada (PR 52). HU-06 fusionada (PR 53). HU-08 fusionada (PR 54). HU-16 Ticks en PR. F0-01 y F0-02 (jhonnatan), repetir la prueba de rendimiento en el Moto G22.
+- **En curso:** sprints 1 y 2 terminados (PR 47 a 55) y sus pruebas manuales pasadas en el motorola edge 30 neo, salvo el caso del botón de gasolina sin dinero (PM-06), que falta confirmar. Falta repetir todo en el Moto G22. Sprint 3 en espera de la confirmación de jhonnatan.
 - **Siguiente:** sprint 2: HU-03 Aceptar o rechazar, HU-05 Cobrar, HU-06 Gasolina, HU-08 Nombre, HU-16 Ticks. Revisar con la simulación (HU-15) si la distancia de los pedidos al azar (promedio mayor que las 6 cuadras del modelo) necesita un tope. F0-05 y F0-06 siguen pendientes.
 - **Bloqueos:** ninguno.
 
 ## Bitácora
+
+### 15 dic 2026 (pruebas manuales del sprint 2)
+
+- jhonnatan corrió PM-01, PM-02, PM-05 y PM-06 en el motorola edge 30 neo y todo pasa: aparece "Mateo Rivas" y se puede cambiar; acepta tildes y ñ; pide mínimo 2 letras, no deja vacío y con más de 20 caracteres bloquea Continuar y muestra el motivo; el detalle del pedido muestra origen, destino, pago y los botones; al aceptar, el taxi recoge al pasajero y lo lleva al destino; con un viaje en curso solo queda activo Rechazar; la reputación sube al completar y baja un punto al rechazar; la gasolina baja al manejar; en la gasolinera se llena y se cobra; al llegar a 0 se pierde el viaje y aparece la grúa con costo. Falta confirmar que el botón de llenar se deshabilita sin dinero (cubierto por pruebas automáticas).
 
 ### 15 dic 2026 (sprint 2)
 
