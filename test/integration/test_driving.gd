@@ -8,6 +8,7 @@ var _no_route: Array[int] = []
 
 func before_test() -> void:
 	Driving.set_process(false)
+	Economy.start()
 	Driving.place_taxi(World.taxi_start_node)
 	_routes.clear()
 	_arrivals.clear()
@@ -23,6 +24,7 @@ func after_test() -> void:
 	EventBus.route_not_found.disconnect(_on_no_route)
 	World.load_city(World.CITY_PATH)
 	Driving.place_taxi(World.taxi_start_node)
+	Economy.start()
 	Driving.set_process(true)
 
 

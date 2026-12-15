@@ -16,6 +16,7 @@ func before_test() -> void:
 	rng.seed = 77
 	Orders.start(rng)
 	Driving.place_taxi(World.taxi_start_node)
+	Economy.start()
 	Trips.start()
 	_completed.clear()
 	EventBus.trip_completed.connect(_on_completed)
@@ -26,6 +27,7 @@ func after_test() -> void:
 	Services.set_clock(SystemClock.new())
 	Orders.start(RandomNumberGenerator.new())
 	Driving.place_taxi(World.taxi_start_node)
+	Economy.start()
 	Trips.start()
 	Orders.set_process(true)
 	Driving.set_process(true)

@@ -15,3 +15,11 @@ ORDER_NO_ROUTE_TO_ORIGIN,No hay ruta hasta el pasajero,There is no route to the 
 FUEL_WARNING,Cuidado: la gasolina no alcanza para este viaje,Careful: you don't have enough fuel for this ride
 REPUTATION_LABEL,Reputación %d,Reputation %d
 MONEY_GAIN,+$%s,+$%s
+FUEL_LABEL,Gasolina %.1f L,Fuel %.1f L
+GAS_STATION,Estás en la gasolinera,You are at the gas station
+FUEL_NO_MONEY,No te alcanza el dinero para llenar el tanque,You don't have enough money to fill the tank
+FUEL_BUY,Llenar tanque ($%s),Fill tank ($%s)
+OUT_OF_FUEL,Te quedaste sin gasolina. El viaje se perdió.,You ran out of fuel. The ride was lost.
+TOW_PAID,Llamar grúa ($%s),Call tow truck ($%s)
+TOW_FREE,Llamar grúa gratis,Call free tow truck
+TOW_WAIT,Grúa gratis en %d h %d min,Free tow in %d h %d min

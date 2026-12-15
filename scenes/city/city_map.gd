@@ -18,6 +18,10 @@ const ROOF_INSET_RATIO: float = 0.18
 const AVENUE_WEIGHT: float = 1.0
 const LANE_WIDTH: float = 3.0
 const ARROW_SIZE: float = 12.0
+const STATION_SIZE: Vector2 = Vector2(64.0, 64.0)
+const STATION_COLOR: Color = Color(0.85, 0.15, 0.15)
+const PUMP_SIZE: Vector2 = Vector2(22.0, 34.0)
+const PUMP_COLOR: Color = Color(1.0, 1.0, 1.0)
 
 
 func _draw() -> void:
@@ -26,6 +30,7 @@ func _draw() -> void:
 	_draw_blocks(layout)
 	_draw_streets(layout)
 	_draw_intersections(layout)
+	_draw_gas_stations(layout)
 
 
 func _draw_blocks(layout: CityLayout) -> void:
@@ -64,3 +69,13 @@ func _draw_intersections(layout: CityLayout) -> void:
 		draw_rect(
 			Rect2(center - Vector2(half, half), Vector2(half, half) * 2.0), INTERSECTION_COLOR
 		)
+
+
+## Gasolinera de relleno: cuadro rojo con una bomba blanca, en la esquina de la manzana.
+func _draw_gas_stations(layout: CityLayout) -> void:
+	var corner_offset: Vector2 = Vector2(layout.street_width, layout.street_width) / 2.0
+	for station: int in World.gas_stations:
+		var center: Vector2 = layout.grid_to_world(World.city_graph.node_grid_position(station))
+		var box: Rect2 = Rect2(center + corner_offset, STATION_SIZE)
+		draw_rect(box, STATION_COLOR)
+		draw_rect(Rect2(box.get_center() - PUMP_SIZE / 2.0, PUMP_SIZE), PUMP_COLOR)

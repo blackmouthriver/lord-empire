@@ -48,3 +48,15 @@ signal reputation_changed(new_value: int)
 ## Se cobró un viaje: amount es un BigNumber; world_position es dónde quedó el taxi.
 @warning_ignore("unused_signal")
 signal trip_paid(amount: BigNumber, world_position: Vector2)
+## Cambió la gasolina del tanque (litros).
+@warning_ignore("unused_signal")
+signal fuel_changed(liters: float)
+## El taxi se quedó sin gasolina y se detuvo.
+@warning_ignore("unused_signal")
+signal taxi_out_of_fuel
+## La grúa llevó el taxi a una gasolinera.
+@warning_ignore("unused_signal")
+signal taxi_towed(node_id: int)
+## Un viaje en curso se perdió (por ejemplo, sin gasolina).
+@warning_ignore("unused_signal")
+signal trip_failed(trip: Trip)

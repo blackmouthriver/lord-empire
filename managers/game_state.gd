@@ -13,8 +13,12 @@ var order_board: OrderBoard = null
 var active_trip: Trip = null
 ## Reputación del taxista (0 a 100). Solo la cambia el gestor Trips.
 var reputation: int = 0
-## Litros de gasolina en el tanque.
+## Litros de gasolina en el tanque. Solo los cambia el gestor Economy.
 var fuel: float = 0.0
+## true si el taxi se quedó sin gasolina y espera la grúa.
+var stranded: bool = false
+## Hora (reloj del juego) de la última grúa gratis; -INF si nunca se usó.
+var last_free_tow_at: float = -INF
 
 
 func add_money(amount: BigNumber) -> void:
