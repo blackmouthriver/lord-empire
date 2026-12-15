@@ -6,7 +6,7 @@ extends RefCounted
 ## Los límites (dinero creíble, gasolina dentro del tanque...) los revisa SaveSanity.
 
 ## Versión actual del formato. Si cambia, se agrega un paso en SaveMigrator.
-const VERSION: int = 2
+const VERSION: int = 3
 
 var saved_at: float = 0.0
 var money: BigNumber = BigNumber.zero()
@@ -29,6 +29,9 @@ var driver_node: int = 0
 var driver_debt: float = 0.0
 var driver_unpaid_s: float = 0.0
 var driver_warned: bool = false
+## Desgaste del taxi (0 a 1) y si está averiado (HU-07).
+var wear: float = 0.0
+var broken: bool = false
 
 
 ## Diccionario para guardar. now sirve para guardar cuánto lleva el viaje en curso.
@@ -47,6 +50,7 @@ func to_dict(now: float) -> Dictionary:
 		"last_free_tow_at": _tow_time_or_null(),
 		"trip": _trip_or_null(now),
 		"fleet": _fleet_to_dict(),
+		"car": {"wear": wear, "broken": broken},
 	}
 
 
@@ -75,7 +79,24 @@ static func from_dict(data: Dictionary, now: float) -> GameSnapshot:
 	var fleet_data: Dictionary = fleet
 	if not snapshot._read_fleet(fleet_data):
 		return null
+	var car: Variant = data.get("car")
+	if not car is Dictionary:
+		return null
+	var car_data: Dictionary = car
+	if not snapshot._read_car(car_data):
+		return null
 	return snapshot
+
+
+## Lee el desgaste del taxi; false si está mal formado.
+func _read_car(car: Dictionary) -> bool:
+	var stored_wear: Variant = car.get("wear")
+	var stored_broken: Variant = car.get("broken")
+	if not _is_number(stored_wear) or not stored_broken is bool:
+		return false
+	wear = stored_wear
+	broken = stored_broken
+	return true
 
 
 ## Lee dinero, nombre, nivel, taxi, reputación y gasolina; false si algo está mal formado.

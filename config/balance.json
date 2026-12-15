@@ -21,7 +21,8 @@
   "wear": {
     "per_trip": 0.02,
     "risk_threshold": 0.7,
-    "repair_cost": 120
+    "repair_cost": 120,
+    "breakdown_chance": 0.15
   },
   "rent": {
     "per_minute": 10

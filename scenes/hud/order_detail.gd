@@ -57,11 +57,16 @@ func _show_warning(info: TripPreview) -> void:
 	if info.accept_check == TripRules.AcceptCheck.BUSY:
 		text = tr("ORDER_BUSY")
 		color = ERROR_COLOR
+	elif info.accept_check == TripRules.AcceptCheck.BROKEN:
+		text = tr("WEAR_BROKEN")
+		color = ERROR_COLOR
 	elif info.accept_check == TripRules.AcceptCheck.NO_ROUTE:
 		text = tr("ORDER_NO_ROUTE_TO_ORIGIN")
 		color = ERROR_COLOR
 	elif not info.fuel_enough:
 		text = tr("FUEL_WARNING")
+	elif Garage.is_risky():
+		text = tr("WEAR_WARNING")
 	_warning.text = text
 	_warning.add_theme_color_override("font_color", color)
 	_warning.visible = not text.is_empty()

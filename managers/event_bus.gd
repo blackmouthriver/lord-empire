@@ -98,3 +98,12 @@ signal language_changed(code: String)
 ## negativo) y seconds el tiempo pagado.
 @warning_ignore("unused_signal")
 signal offline_earned(net: float, seconds: float)
+## Cambió el desgaste del taxi del jugador (0 a 1).
+@warning_ignore("unused_signal")
+signal wear_changed(wear: float)
+## El taxi se averió a mitad de carrera: el viaje se pierde y hay que repararlo.
+@warning_ignore("unused_signal")
+signal taxi_broke_down
+## Se reparó el taxi.
+@warning_ignore("unused_signal")
+signal taxi_repaired

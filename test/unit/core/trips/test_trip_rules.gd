@@ -22,3 +22,7 @@ func test_fuel_warning_when_not_enough() -> void:
 	assert_bool(TripRules.is_fuel_enough(1.0, 3, 6, 0.12)).is_false()
 	assert_bool(TripRules.is_fuel_enough(1.08, 3, 6, 0.12)).is_true()
 	assert_bool(TripRules.is_fuel_enough(5.0, 3, 6, 0.12)).is_true()
+
+
+func test_broken_taxi_cannot_accept() -> void:
+	assert_int(TripRules.check_accept(false, true, true)).is_equal(TripRules.AcceptCheck.BROKEN)

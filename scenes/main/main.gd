@@ -33,6 +33,17 @@ func _ready() -> void:
 			_close_panels()
 			profile.open()
 	)
+	var car: CarPanel = %CarPanel
+	level_bar.taxi_requested.connect(
+		func() -> void:
+			_close_panels()
+			car.open()
+	)
+	EventBus.taxi_broke_down.connect(
+		func() -> void:
+			_close_panels()
+			car.open()
+	)
 	var fleet: FleetPanel = %FleetPanel
 	level_bar.fleet_requested.connect(
 		func() -> void:
@@ -94,7 +105,7 @@ func _on_fuel_changed(liters: float) -> void:
 
 ## Solo un panel a la vez: al abrir uno se cierran perfil, flotilla y ajustes.
 func _close_panels() -> void:
-	for panel_name: String in ["ProfilePanel", "FleetPanel", "SettingsPanel"]:
+	for panel_name: String in ["ProfilePanel", "CarPanel", "FleetPanel", "SettingsPanel"]:
 		var panel: Control = get_node("%" + panel_name)
 		panel.hide()
 

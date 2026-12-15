@@ -32,6 +32,10 @@ var driver_contract: DriverContract = null
 var driver_agent: DriverAgent = null
 ## true si alguna vez se contrató un conductor (la primera vez se celebra).
 var has_hired_before: bool = false
+## Desgaste del taxi del jugador (0 a 1). Solo lo cambia el gestor Garage.
+var wear: float = 0.0
+## true si el taxi se averió y espera reparación.
+var broken: bool = false
 
 
 func add_money(amount: BigNumber) -> void:

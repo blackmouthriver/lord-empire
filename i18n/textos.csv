@@ -86,3 +86,12 @@ OFFLINE_EARNED,Tu conductor dejó $%s en %s (ya con su salario pagado).,Your dri
 OFFLINE_LOST,Tu conductor trabajó %s pero su salario costó $%s más de lo que ganó.,Your driver worked %s but their salary cost $%s more than they earned.
 DURATION_MINUTES,%d min,%d min
 DURATION_HOURS,%d h %d min,%d h %d min
+TAXI,Taxi,Taxi
+CAR_TITLE,Mi taxi,My taxi
+WEAR_LEVEL,Desgaste: %d %%,Wear: %d %%
+WEAR_OK,Tu taxi está en buen estado.,Your taxi is in good shape.
+WEAR_WARNING,Tu taxi está muy gastado y puede fallar a mitad de carrera. Repáralo pronto.,Your taxi is badly worn and may break down mid-ride. Repair it soon.
+WEAR_BROKEN_TITLE,¡Se averió el taxi!,Your taxi broke down!
+WEAR_BROKEN,El taxi está averiado: repáralo para seguir trabajando.,Your taxi is broken: repair it to keep working.
+WEAR_REPAIR,Reparar ($%s),Repair ($%s)
+WEAR_EMERGENCY_REPAIR,Reparación de emergencia (gratis),Emergency repair (free)

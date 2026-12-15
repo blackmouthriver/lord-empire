@@ -3,11 +3,15 @@ extends RefCounted
 ## Reglas para aceptar un pedido y para avisar si la gasolina no alcanza.
 
 ## Resultado de revisar si se puede aceptar un pedido.
-enum AcceptCheck { OK, BUSY, NO_ROUTE }
+enum AcceptCheck { OK, BUSY, NO_ROUTE, BROKEN }
 
 
-## Revisa si se puede aceptar: el taxi debe estar libre y debe haber ruta al origen.
-static func check_accept(has_active_trip: bool, route_to_origin_found: bool) -> AcceptCheck:
+## Revisa si se puede aceptar: el taxi debe estar libre, sin avería y con ruta al origen.
+static func check_accept(
+	has_active_trip: bool, route_to_origin_found: bool, broken: bool = false
+) -> AcceptCheck:
+	if broken:
+		return AcceptCheck.BROKEN
 	if has_active_trip:
 		return AcceptCheck.BUSY
 	if not route_to_origin_found:
