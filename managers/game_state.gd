@@ -39,6 +39,8 @@ var car_id: String = ""
 var car_owned: bool = false
 ## Renta que no alcanzó a pagarse.
 var rent_debt: float = 0.0
+## Mejoras compradas del taxi propio (HU-20): id de rama -> nivel. Solo la cambia Garage.
+var taxi_upgrades: Dictionary = {}
 
 
 func add_money(amount: BigNumber) -> void:

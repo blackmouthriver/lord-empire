@@ -4,6 +4,7 @@ Todas las decisiones del proyecto, la más nueva arriba. Las de arquitectura tie
 
 | Fecha | Decisión | Detalle |
 | --- | --- | --- |
+| 15 dic 2026 | Mejoras del taxi propio: 4 ramas de 3 niveles en `[upgrades.taxi]` (Motor +10 % velocidad, Llantas -15 % desgaste, Ahorro -10 % consumo que pide Motor, Tanque +1,5 L que pide Ahorro); precio = base × nivel × `[economy.upgrade_cost_growth]` 1,15^(mejoras ya compradas). Nuevo autoload `Workshop` (Garage pasaba de 20 funciones públicas). Guardado versión 6. Valores propuestos, sin confirmar | HU-20 |
 | 15 dic 2026 | Flotilla: hasta `[fleet.max_cars]` 5 carros además del taxi propio; el primero cuesta $2.500 y cada uno sube `[fleet.car_cost_growth]` 1,35 (2.500, 3.375, 4.556, 6.151, 8.304); un conductor por carro, cada uno con su salario. Guardado versión 5. Valores propuestos, sin confirmar | HU-22 |
 | 15 dic 2026 | Taxi propio $2.000 y segundo carro $2.500; meta de primera contratación 25 a 40 min de juego activo; varios carros y conductores (HU-22) en el sprint 5; prólogo al sprint 6 | jhonnatan |
 | 15 dic 2026 | Taxi propio $1.200 (igual al Compacto, sin renta); hace falta para comprar el segundo carro, que baja de $2.500 a $1.300 para que la primera contratación siga en la meta (minuto 20,5). Valores propuestos, sin confirmar | HU-19 |

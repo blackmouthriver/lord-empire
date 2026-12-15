@@ -135,3 +135,17 @@ func test_bad_car_gives_null() -> void:
 	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()
 	data.erase("car")
 	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()
+
+
+func test_taxi_upgrades_round_trip() -> void:
+	var shot: GameSnapshot = _snapshot()
+	shot.taxi_upgrades = {"engine": 2, "tires": 1}
+	var loaded: GameSnapshot = GameSnapshot.from_dict(_through_json(shot.to_dict(1000.0)), 0.0)
+	assert_int(UpgradeTree.level_of(loaded.taxi_upgrades, "engine")).is_equal(2)
+	assert_int(UpgradeTree.level_of(loaded.taxi_upgrades, "tires")).is_equal(1)
+
+
+func test_missing_upgrades_give_null() -> void:
+	var data: Dictionary = _through_json(_snapshot().to_dict(1000.0))
+	data["car"].erase("upgrades")
+	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()

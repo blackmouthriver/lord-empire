@@ -105,3 +105,26 @@ func test_money_growth_floor() -> void:
 		assert_bool(SaveSanity.is_money_growth_ok(zero, BigNumber.from_float(1001.0), limits))
 		. is_false()
 	)
+
+
+func test_unknown_or_too_high_upgrades_are_rejected() -> void:
+	var limits: SaveLimits = _limits()
+	limits.upgrades = UpgradeTree.from_list(
+		[
+			{
+				"id": "engine",
+				"name_key": "E",
+				"stat": "speed",
+				"step": 0.1,
+				"max_level": 3,
+				"base_cost": 1
+			}
+		]
+	)
+	var shot: GameSnapshot = _snapshot()
+	shot.taxi_upgrades = {"engine": 3}
+	assert_bool(SaveSanity.is_plausible(shot, limits)).is_true()
+	shot.taxi_upgrades = {"engine": 4}
+	assert_bool(SaveSanity.is_plausible(shot, limits)).is_false()
+	shot.taxi_upgrades = {"wings": 1}
+	assert_bool(SaveSanity.is_plausible(shot, limits)).is_false()

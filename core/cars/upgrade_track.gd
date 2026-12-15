@@ -1,0 +1,68 @@
+class_name UpgradeTrack
+extends RefCounted
+## Una rama del árbol de mejoras del taxi propio (HU-20): motor, llantas, ahorro o tanque.
+## Cada nivel pide el anterior; la rama puede pedir otra rama en nivel 1 o más.
+
+## Qué dato del taxi cambia cada nivel.
+enum Stat { SPEED, TANK, FUEL, WEAR }
+
+const STAT_NAMES: Dictionary[String, Stat] = {
+	"speed": Stat.SPEED, "tank": Stat.TANK, "fuel": Stat.FUEL, "wear": Stat.WEAR
+}
+
+var id: String = ""
+## Clave del texto con el nombre de la mejora.
+var name_key: String = ""
+var stat: Stat = Stat.SPEED
+## Cuánto cambia por nivel: fracción para velocidad, ahorro y desgaste; litros para el tanque.
+var step: float = 0.0
+var max_level: int = 1
+## Precio del nivel 1 antes de subir por las mejoras ya compradas.
+var base_cost: float = 0.0
+## Rama que hace falta tener en nivel 1 o más; vacío si no pide nada.
+var requires: String = ""
+
+
+## Arma la rama desde config; null si falta un dato o no tiene sentido.
+static func from_dict(data: Dictionary) -> UpgradeTrack:
+	for key: String in ["id", "name_key", "stat"]:
+		if not data.get(key) is String:
+			return null
+	for key: String in ["step", "max_level", "base_cost"]:
+		if not (data.get(key) is float or data.get(key) is int):
+			return null
+	if not STAT_NAMES.has(data["stat"]):
+		return null
+	var track: UpgradeTrack = UpgradeTrack.new()
+	track.id = data["id"]
+	track.name_key = data["name_key"]
+	track.stat = STAT_NAMES[data["stat"]]
+	track.step = data["step"]
+	var levels: float = data["max_level"]
+	track.max_level = int(levels)
+	track.base_cost = data["base_cost"]
+	var required: Variant = data.get("requires", "")
+	track.requires = required if required is String else ""
+	return track if track.is_valid() else null
+
+
+## true si los números tienen sentido. Ahorro y desgaste no pueden llegar a 100 %.
+func is_valid() -> bool:
+	if id.is_empty() or step <= 0.0 or max_level < 1 or base_cost < 0.0:
+		return false
+	if stat == Stat.FUEL or stat == Stat.WEAR:
+		return step * max_level < 1.0
+	return true
+
+
+## Aplica level niveles de esta rama sobre spec (lo cambia).
+func apply(spec: CarSpec, level: int) -> void:
+	match stat:
+		Stat.SPEED:
+			spec.seconds_per_unit /= 1.0 + step * level
+		Stat.TANK:
+			spec.tank_liters += step * level
+		Stat.FUEL:
+			spec.fuel_per_unit *= 1.0 - step * level
+		Stat.WEAR:
+			spec.wear_per_trip *= 1.0 - step * level

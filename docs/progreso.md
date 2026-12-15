@@ -6,11 +6,15 @@ Bitácora del proyecto. Al empezar una sesión se lee "Estado actual"; al termin
 
 - **Fase:** 0, fundación (15 dic 2026 a 3 ene 2027).
 - **Hecho:** repositorio con estructura, CI en verde, backlog del MVP, documentos de memoria, skills de Claude, prueba de rendimiento lista, modelo económico v1 (`docs/balance/modelo-economico.xlsx`) con todas las metas en OK.
-- **En curso:** sprints 1 a 4 terminados (PR 47 a 73) y sus pruebas manuales pasadas en el motorola edge 30 neo (la agencia de alquiler no se vio en el celular porque la partida ya tenía taxi). Falta repetir todo en el Moto G22. Sprint 5: precios nuevos y barra de nivel en dos filas (PR 75 fusionado), HU-22 Flotilla en PR; faltan HU-20 Mejoras del taxi y HU-21 Vivienda.
-- **Siguiente:** HU-20 Mejoras del taxi propio, luego HU-21 Vivienda. HU-09 Prólogo pasa al sprint 6. F0-05 y F0-06 siguen pendientes.
+- **En curso:** sprints 1 a 4 terminados (PR 47 a 73) y sus pruebas manuales pasadas en el motorola edge 30 neo (la agencia de alquiler no se vio en el celular porque la partida ya tenía taxi). Falta repetir todo en el Moto G22. Sprint 5: precios nuevos y barra de nivel en dos filas (PR 75 fusionado), HU-22 Flotilla (PR 76 fusionado), HU-20 Mejoras del taxi en PR; falta HU-21 Vivienda.
+- **Siguiente:** HU-21 Vivienda en el mapa; luego instalar el sprint 5 y sus pruebas manuales. HU-09 Prólogo pasa al sprint 6. F0-05 y F0-06 siguen pendientes.
 - **Bloqueos:** ninguno.
 
 ## Bitácora
+
+### 15 dic 2026 (HU-20 Mejoras del taxi propio)
+
+- `UpgradeTrack` y `UpgradeTree` en `core/cars/`: ramas con niveles, requisito de otra rama, precio que sube con cada compra y copia del taxi con las mejoras aplicadas (`CarSpec.copy()`). Autoload `Workshop` (antes de Garage) vende los niveles; `Garage.current_spec()` aplica las mejoras al taxi propio, así velocidad, tanque, consumo y desgaste cambian en todo el juego. Panel "Mejoras del taxi" desde "Mi taxi". Guardado versión 6 (`car.upgrades`), con revisión de ramas y niveles. La simulación de balance todavía no compra mejoras. 369 pruebas.
 
 ### 15 dic 2026 (HU-22 Flotilla)
 

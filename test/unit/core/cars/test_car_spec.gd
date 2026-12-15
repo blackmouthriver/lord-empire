@@ -40,3 +40,13 @@ func test_speed_ratio() -> void:
 	assert_float(spec.speed_ratio(1.5)).is_equal(1.0)
 	spec.seconds_per_unit = 1.25
 	assert_float(spec.speed_ratio(1.5)).is_equal(1.2)
+
+
+func test_copy_is_independent() -> void:
+	var spec: CarSpec = CarSpec.new()
+	spec.id = "own"
+	spec.tank_liters = 6.0
+	var other: CarSpec = spec.copy()
+	other.tank_liters = 9.0
+	assert_str(other.id).is_equal("own")
+	assert_float(spec.tank_liters).is_equal(6.0)
