@@ -33,3 +33,8 @@ func deadline() -> float:
 ## true si en el momento now ya se pasó del límite.
 func is_late(now: float) -> bool:
 	return now > deadline()
+
+
+## El reloj del viaje se detiene seconds (el juego estuvo en pausa): el límite se corre igual.
+func pause_for(seconds: float) -> void:
+	accepted_at += maxf(seconds, 0.0)

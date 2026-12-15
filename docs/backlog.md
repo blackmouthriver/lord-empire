@@ -14,7 +14,7 @@ Fuente única de las historias de usuario. Cada historia tiene su issue en GitHu
 | Fase | Milestone | Historias | Horas estimadas |
 | --- | --- | --- | --- |
 | Fase 0: Fundación | Fase 0 | F0-01 a F0-06 | 22 |
-| Fase 1: MVP | Fase 1 - MVP | HU-01 a HU-17 | 160 |
+| Fase 1: MVP | Fase 1 - MVP | HU-01 a HU-21 | 204 |
 | Fase 2: Rival | Fase 2 - Rival | Épicas E2-x (se refinan en marzo) | — |
 | Fase 3: Empresa | Fase 3 - Empresa | Épicas E3-x (se refinan en abril) | — |
 | Fase 4: Monetización | Fase 4 - Monetizar | Épicas E4-x (se refinan en julio) | — |
@@ -146,7 +146,7 @@ Como jugador, quiero ponerle nombre a mi personaje o dejar el sugerido, para sen
 
 Pruebas: vacío, 1 carácter, 21 caracteres, tildes, ñ, solo espacios, números, emojis. Manual: PM-01, PM-02.
 
-### HU-09 Prólogo · B · 10 h · Sprint 4
+### HU-09 Prólogo · B · 10 h · Sprint 5
 
 Como jugador, quiero conocer la historia de mi personaje, para engancharme.
 
@@ -239,6 +239,35 @@ Como equipo, queremos que la economía avance en pasos fijos, para que el juego 
 1. **Dado** el juego corriendo, **entonces** la economía avanza `[sim.ticks_per_second]` 10 veces por segundo, sin importar los cuadros por segundo.
 2. **Dado** un intervalo largo, **cuando** se simula en pasos grandes, **entonces** el resultado difiere menos de 5 % del cálculo paso a paso.
 
+### HU-18 Alquilar el primer taxi · A · 10 h · Sprint 4
+
+Como taxista que empieza sin nada, quiero alquilar un taxi eligiéndolo de una gama, para arrancar a trabajar y soñar con los mejores.
+
+Depende de: HU-05, HU-06, HU-13. Idea de jhonnatan (15 dic).
+
+1. **Dado** una partida nueva, **después** del nombre, **entonces** veo la agencia de alquiler con `[rental.cars]` (4 taxis) ordenados del más barato al más caro, con velocidad, tanque, consumo y costo de alquiler.
+2. **Dado** mi presupuesto inicial `[economy.start_money]`, **entonces** solo puedo alquilar el más barato; los demás se ven con candado y el dinero que falta.
+3. **Dado** un taxi alquilado, **entonces** pago `[rental.cars[i].rent_per_hour]` por hora de juego activo, descontado solo, y sus datos (velocidad, tanque, consumo, desgaste) se usan al manejar.
+4. **Dado** un taxi alquilado, **entonces** tiene desgaste y reparación como en HU-07 (los pago yo, no la agencia).
+5. **Dado** que no alcanza para el alquiler, **entonces** se acumula como deuda y no se puede cambiar de taxi hasta pagarla.
+6. **Dado** la partida guardada, **entonces** se conserva qué taxi alquilé y su desgaste (migración del guardado a la versión 3).
+
+Pruebas: orden de la gama; candado por presupuesto; cobro por hora; datos del carro aplicados; migración v2 a v3. Manual: PM-14 (nueva).
+
+### HU-19 Comprar el taxi propio · A · 8 h · Sprint 4
+
+Como taxista, quiero comprar mi propio taxi y devolver el alquilado, para dejar de pagar renta y empezar a crecer.
+
+Depende de: HU-18, HU-07.
+
+1. **Dado** que tengo `[own_taxi.cost]`, **cuando** compro mi taxi, **entonces** devuelvo el alquilado, se deja de cobrar la renta y hay una pequeña celebración.
+2. **Dado** el taxi propio, **entonces** es muy parecido al alquilado más barato y tiene desgaste y reparación (HU-07).
+3. **Dado** el taxi propio, **entonces** queda listo para su árbol de mejoras (HU-20, sprint 5).
+4. **Dado** que no tengo taxi propio, **entonces** no puedo comprar el segundo carro ni contratar (HU-11).
+5. **Dado** el cambio, **entonces** la simulación de balance (HU-15) se ajusta y la primera contratación sigue entre 10 y 25 minutos de juego activo.
+
+Pruebas: compra con y sin dinero; fin de la renta; orden de desbloqueo; meta de balance. Manual: PM-15 (nueva).
+
 ### HU-17 Pausa y ciclo de vida de la app · A · 4 h · Sprint 4
 
 Como jugador, quiero que el juego se pause bien, para no perder nada al recibir una llamada.
@@ -256,7 +285,10 @@ Manual: PM-12, PM-13.
 | 1 | 4 a 17 ene | HU-01, HU-04, HU-02 | 38 |
 | 2 | 18 a 31 ene | HU-03, HU-05, HU-06, HU-08, HU-16 | 36 |
 | 3 | 1 a 14 feb | HU-10, HU-11, HU-13, HU-14, HU-15 | 56 |
-| 4 | 15 a 28 feb | HU-07, HU-09, HU-12, HU-17, pulido y puerta | 30 |
+| 4 | 15 a 28 feb | HU-07, HU-12, HU-17, HU-18, HU-19, ropa por título | 40 |
+| 5 | 1 a 14 mar | HU-20, HU-21, HU-09, pulido y puerta | 34 |
+
+El 15 dic jhonnatan decidió meter el taxi alquilado y el propio (HU-18, HU-19) en el sprint 4 y las mejoras y la vivienda (HU-20, HU-21) en el sprint 5, con el prólogo (HU-09). Esto adelanta parte de E2-3 y E3-3.
 
 El sprint 3 está cargado: si al final del sprint 2 la velocidad real es menor a 35 h, HU-14 pasa al sprint 4 y HU-07 y HU-09 quedan como candidatas a recorte.
 
@@ -266,13 +298,33 @@ El sprint 3 está cargado: si al final del sprint 2 la velocidad real es menor a
 
 Cada épica se divide en historias con criterios completos un mes antes de su fase.
 
+### Sprint 5 (por refinar al cerrar el sprint 4)
+
+#### HU-20 Mejoras del taxi propio · A · 12 h · Sprint 5
+
+Como taxista, quiero mejorar mi taxi en un árbol de mejoras, para ganar más y cuidar menos.
+
+1. **Dado** el taxi propio, **entonces** veo un árbol `[upgrades.taxi]` (por ejemplo motor, tanque, llantas, suspensión) donde cada mejora pide la anterior.
+2. **Dado** una mejora comprada, **entonces** cambia su dato (velocidad, litros, consumo o desgaste) y se ve en el carro.
+3. **Dado** el costo, **entonces** sube con `[economy.upgrade_cost_growth]`.
+
+#### HU-21 Vivienda en el mapa · A · 14 h · Sprint 5
+
+Como personaje, quiero ver dónde vivo, pagar mi renta y mudarme a algo mejor, para sentir que salgo adelante.
+
+1. **Dado** la partida, **entonces** mi vivienda se ve en el mapa con un ícono.
+2. **Dado** una vivienda alquilada, **entonces** pago `[housing.rent_per_day]` cada día de juego.
+3. **Dado** el mapa, **entonces** hay lugares para alquilar y, con más dinero, para comprar; al comprar deja de cobrarse la renta.
+4. **Dado** mi vivienda, **entonces** puedo comprarle mejoras que dan bonos pequeños (por ejemplo, descanso que da más experiencia).
+5. **Dado** el perfil, **entonces** la vivienda que se muestra es la real y no solo el texto de la etapa.
+
 ### Fase 2: Rival (marzo y abril)
 
 | Épica | Historias candidatas |
 | --- | --- |
 | E2-1 Grupo Salgado como rival | IA con árbol de decisión y personalidad; compite por los mismos pedidos; taxis del rival en el mapa |
 | E2-2 Mapa vivo | Lluvia con partículas y pesos de calle; hora pico; recálculo de rutas |
-| E2-3 Árbol de mejoras | Mejoras del carro y de la empresa con requisito padre |
+| E2-3 Árbol de mejoras | Mejoras de la empresa con requisito padre (las del taxi propio se adelantan a HU-20) |
 | E2-4 Volver cada día | Recompensa diaria con racha de 7 días; retos diarios |
 | E2-5 Historia | Capítulos 1 y 2; jefe del capítulo 1; pasajeros recurrentes (primeros dos) |
 
