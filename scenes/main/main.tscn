@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3]
+[gd_scene load_steps=28 format=3]
 
 [ext_resource type="Script" path="res://scenes/main/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/city/city.tscn" id="2_city"]
@@ -26,6 +26,7 @@
 [ext_resource type="Script" path="res://scenes/hud/bakery_choice_panel.gd" id="24_bakery"]
 [ext_resource type="Script" path="res://scenes/hud/districts_panel.gd" id="25_districts"]
 [ext_resource type="Script" path="res://scenes/hud/business_panel.gd" id="26_business"]
+[ext_resource type="Script" path="res://scenes/hud/headquarters_panel.gd" id="27_hq"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
@@ -206,6 +207,10 @@ script = ExtResource("25_districts")
 [node name="BusinessPanel" type="PanelContainer" parent="Hud"]
 unique_name_in_owner = true
 script = ExtResource("26_business")
+
+[node name="HeadquartersPanel" type="PanelContainer" parent="Hud"]
+unique_name_in_owner = true
+script = ExtResource("27_hq")
 
 [node name="TodayPanel" parent="Hud" instance=ExtResource("20_today")]
 unique_name_in_owner = true

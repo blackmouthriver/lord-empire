@@ -36,6 +36,8 @@ var requires: String = ""
 ## Nivel del jugador que hace falta para comprarla (HU-36: la central pide la etapa 4); 0 si
 ## no pide.
 var min_level: int = 0
+## Nivel de la sede de la empresa que hace falta (HU-49: 1 = oficina); 0 si no pide.
+var min_hq: int = 0
 
 
 ## Arma la rama desde config; null si falta un dato o no tiene sentido.
@@ -60,6 +62,8 @@ static func from_dict(data: Dictionary) -> UpgradeTrack:
 	track.requires = required if required is String else ""
 	var needed: Variant = data.get("min_level", 0)
 	track.min_level = int(needed) if (needed is int or needed is float) else 0
+	var hq: Variant = data.get("min_hq", 0)
+	track.min_hq = int(hq) if (hq is int or hq is float) else 0
 	return track if track.is_valid() else null
 
 
@@ -68,7 +72,7 @@ static func from_dict(data: Dictionary) -> UpgradeTrack:
 func is_valid() -> bool:
 	if id.is_empty() or step <= 0.0 or max_level < 1 or base_cost < 0.0:
 		return false
-	if min_level < 0:
+	if min_level < 0 or min_hq < 0:
 		return false
 	if stat in [Stat.FUEL, Stat.WEAR, Stat.REPAIR, Stat.DISPATCH, Stat.SALARY, Stat.CENTRAL]:
 		return step * max_level < 1.0

@@ -150,3 +150,11 @@ func test_v17_to_v18_starts_without_shops() -> void:
 	var migrated: Dictionary = SaveMigrations.v17_to_v18(original)
 	assert_dict(migrated["shops"]["owned"]).is_empty()
 	assert_bool(original.has("shops")).is_false()
+
+
+func test_v18_to_v19_starts_headquarters_as_garage() -> void:
+	var original: Dictionary = {"version": 18, "company": {"upgrades": {"dispatch": 1}}}
+	var migrated: Dictionary = SaveMigrations.v18_to_v19(original)
+	assert_int(migrated["company"]["hq"]).is_equal(0)
+	assert_int(migrated["company"]["upgrades"]["dispatch"]).is_equal(1)
+	assert_bool(original["company"].has("hq")).is_false()

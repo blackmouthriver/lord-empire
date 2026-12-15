@@ -219,6 +219,12 @@ signal zones_paid(amount: float)
 ## Se compró un negocio (HU-37).
 @warning_ignore("unused_signal")
 signal shop_bought(shop_id: String)
+## La sede de la empresa subió a level (HU-49): 1 oficina, 2 edificio, 3 torre.
+@warning_ignore("unused_signal")
+signal hq_upgraded(level: int)
+## El jugador tocó la sede de la empresa en el mapa (HU-49).
+@warning_ignore("unused_signal")
+signal hq_tapped
 ## El jugador tocó el edificio de un negocio en el mapa (HU-48); "bakery" es la panadería.
 @warning_ignore("unused_signal")
 signal shop_tapped(shop_id: String)

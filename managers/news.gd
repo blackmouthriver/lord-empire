@@ -28,6 +28,10 @@ func _ready() -> void:
 	EventBus.home_bought.connect(func(_id: String) -> void: push(Headline.new("NEWS_HOME_BOUGHT")))
 	EventBus.zone_owner_changed.connect(_on_zone_owner_changed)
 	EventBus.order_taken.connect(_on_order_taken)
+	EventBus.hq_upgraded.connect(
+		func(level: int) -> void:
+			push(Headline.new("NEWS_HQ_UPGRADED", [tr(Headquarters.rules().name_key(level))]))
+	)
 
 
 ## Noticiero vacío (partida nueva o al cargar).

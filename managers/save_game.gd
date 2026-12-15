@@ -159,6 +159,7 @@ func _progression() -> ProgressionSnapshot:
 	extra.chapter_beat = GameState.chapter_beat
 	extra.chapter_trips = GameState.chapter_trips
 	extra.company_upgrades = GameState.company_upgrades.duplicate()
+	extra.hq_level = GameState.hq_level
 	extra.bakery_state = GameState.bakery_state
 	extra.bakery_loan_left = GameState.bakery_loan_left
 	extra.bakery_pending_s = GameState.bakery_pending_s
@@ -176,6 +177,7 @@ func _apply_progression(extra: ProgressionSnapshot) -> void:
 	Challenges.restore(extra.challenges_day, extra.challenges)
 	Passengers.restore(extra.passenger_progress, extra.trips_since_special)
 	Chapters.restore(extra.chapter_index, extra.chapter_beat, extra.chapter_trips)
+	Headquarters.restore(extra.hq_level)
 	Company.restore(extra.company_upgrades)
 	Business.restore(extra.bakery_state, extra.bakery_loan_left, extra.bakery_pending_s)
 	Zones.restore(extra.zone_board, extra.zone_pending_s)
@@ -202,7 +204,7 @@ func limits() -> SaveLimits:
 	result.name_max_length = Profile.max_length()
 	result.max_money_growth = Config.get_float("save", "max_money_growth")
 	result.money_growth_floor = Config.get_float("save", "money_growth_floor")
-	result.max_cars = Fleet.max_cars()
+	result.max_cars = Headquarters.highest_max_cars()
 	result.upgrades = Workshop.tree()
 	result.homes = Housing.catalog()
 	result.home_upgrades = Housing.upgrade_tree()

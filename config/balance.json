@@ -40,8 +40,7 @@
   },
   "fleet": {
     "second_car_cost": 2500,
-    "car_cost_growth": 1.35,
-    "max_cars": 5
+    "car_cost_growth": 1.35
   },
   "driver": {
     "salary_per_hour": 2400,
@@ -226,7 +225,8 @@
         "step": 0.1,
         "max_level": 3,
         "base_cost": 2000,
-        "requires": "dispatch"
+        "requires": "dispatch",
+        "min_hq": 1
       },
       {
         "id": "payroll",
@@ -235,7 +235,8 @@
         "step": 0.1,
         "max_level": 3,
         "base_cost": 2500,
-        "requires": "training"
+        "requires": "training",
+        "min_hq": 1
       },
       {
         "id": "central",
@@ -245,7 +246,8 @@
         "max_level": 1,
         "base_cost": 8000,
         "requires": "payroll",
-        "min_level": 30
+        "min_level": 30,
+        "min_hq": 2
       }
     ]
   },
@@ -501,6 +503,39 @@
   },
   "dispatch": {
     "urgency_weight": 0.01
+  },
+  "headquarters": {
+    "node": 58,
+    "levels": [
+      {
+        "name_key": "HQ_GARAGE",
+        "cost": 0,
+        "min_level": 0,
+        "min_drivers": 0,
+        "max_cars": 5
+      },
+      {
+        "name_key": "HQ_OFFICE",
+        "cost": 15000,
+        "min_level": 10,
+        "min_drivers": 2,
+        "max_cars": 8
+      },
+      {
+        "name_key": "HQ_BUILDING",
+        "cost": 60000,
+        "min_level": 30,
+        "min_drivers": 4,
+        "max_cars": 12
+      },
+      {
+        "name_key": "HQ_TOWER",
+        "cost": 250000,
+        "min_level": 50,
+        "min_drivers": 8,
+        "max_cars": 20
+      }
+    ]
   },
   "businesses": {
     "pay_every_s": 60,

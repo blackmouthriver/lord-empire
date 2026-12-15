@@ -65,6 +65,26 @@ func _ready() -> void:
 			_close_panels()
 			upgrades.open_for(Company, "COMPANY_TITLE", "COMPANY_HINT")
 	)
+	var hq: HeadquartersPanel = %HeadquartersPanel
+	EventBus.hq_tapped.connect(
+		func() -> void:
+			_close_panels()
+			hq.open()
+	)
+	hq.fleet_requested.connect(
+		func() -> void:
+			_close_panels()
+			fleet.open()
+	)
+	hq.company_requested.connect(
+		func() -> void:
+			_close_panels()
+			upgrades.open_for(Company, "COMPANY_TITLE", "COMPANY_HINT")
+	)
+	EventBus.hq_upgraded.connect(
+		func(level: int) -> void:
+			_show_toast(tr("HQ_UPGRADED") % tr(Headquarters.rules().name_key(level)))
+	)
 	level_bar.fleet_requested.connect(
 		func() -> void:
 			_close_panels()
@@ -183,6 +203,7 @@ func _close_panels() -> void:
 		"SettingsPanel",
 		"DistrictsPanel",
 		"BusinessPanel",
+		"HeadquartersPanel",
 	]:
 		var panel: Control = get_node("%" + panel_name)
 		panel.hide()

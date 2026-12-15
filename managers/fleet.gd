@@ -34,9 +34,10 @@ func start() -> void:
 	_routes = RouteCache.new(World.city_graph)
 
 
-## Carros de la flotilla que se pueden tener como máximo (sin contar el del jugador).
+## Carros de la flotilla que se pueden tener como máximo (sin contar el del jugador); los da
+## la sede de la empresa (HU-49).
 func max_cars() -> int:
-	return int(Config.get_float("fleet", "max_cars"))
+	return Headquarters.max_cars()
 
 
 ## Precio del próximo carro: sube con cada carro comprado.

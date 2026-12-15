@@ -6,12 +6,15 @@ func before_test() -> void:
 	Economy.start()
 	Fleet.start()
 	Company.start()
+	# La sede en torre (HU-49) para que ninguna mejora espere por ella.
+	GameState.hq_level = Headquarters.rules().level_count() - 1
 	GameState.has_hired_before = false
 
 
 func after_test() -> void:
 	Garage.start()
 	Company.start()
+	Headquarters.start()
 	Fleet.start()
 	Economy.start()
 	GameState.has_hired_before = false
