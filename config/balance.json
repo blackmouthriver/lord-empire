@@ -953,5 +953,18 @@
     "loyalty_hours": 4,
     "lawyer_cost": 2500,
     "lawsuit_days": 2
+  },
+  "retention": {
+    "offer_every_s": 90,
+    "offer_window_s": 25,
+    "max_lost": 1,
+    "counter_hours": 3,
+    "poach_count": 2
+  },
+  "tender": {
+    "trip": 1.0,
+    "district": 5.0,
+    "reputation": 0.2,
+    "rival_reputation": 60
   }
 }

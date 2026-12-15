@@ -620,11 +620,11 @@ Como jugador quiero que Salgado me haga trampas que pueda ver venir y defender, 
 3. Cada trampa tiene una defensa que el jugador puede comprar o activar a tiempo (publicidad, bono de lealtad, abogado).
 4. Ninguna trampa quita más de una parte de lo que tiene el jugador.
 
-#### HU-43 Capítulo 3 "La flotilla" y su duelo · A · 12 h · Sprint 18
+#### HU-43 Capítulo 3 "La flotilla" y su duelo · A · 12 h · Sprint 18 · Hecha (PR 156)
 
 Escenas del capítulo 3: contrata a sus primeros conductores, Salgado le roba a sus dos mejores y Valeria lo convence de no rendirse. Duelo: retener a su equipo mientras Salgado ofrece más.
 
-#### HU-44 Capítulo 4 "La empresa" y su duelo · A · 12 h · Sprint 18
+#### HU-44 Capítulo 4 "La empresa" y su duelo · A · 12 h · Sprint 18 · Hecha (PR 156)
 
 Escenas del capítulo 4: funda Rivas Movilidad y pelea barrios; Salgado lo acusa ante la alcaldía y le congelan una sede; un abogado y su reputación lo absuelven. Duelo: licitación de la alcaldía por el transporte del aeropuerto.
 

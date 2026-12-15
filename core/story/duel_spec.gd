@@ -1,15 +1,18 @@
 class_name DuelSpec
 extends RefCounted
-## El duelo que cierra un capítulo: carrera por el pasajero VIP (HU-30) o guerra de precios
-## (HU-33). Cuántos viajes esperar para lanzarlo (y para reintentarlo si se pierde), cuánto más
-## paga el VIP, cuántos días de juego dura la guerra, el premio grande y las viñetas de la
+## El duelo que cierra un capítulo: carrera por el pasajero VIP (HU-30), guerra de precios
+## (HU-33), retener al equipo (HU-43) o la licitación del aeropuerto (HU-44). Cuántos viajes
+## esperar para lanzarlo (y para reintentarlo si se pierde), cuánto más paga el VIP, cuántos
+## días de juego dura (guerra, retención, licitación), el premio grande y las viñetas de la
 ## victoria.
 
-enum Kind { VIP_RACE, PRICE_WAR }
+enum Kind { VIP_RACE, PRICE_WAR, RETENTION, TENDER }
 
 const KIND_NAMES: Dictionary[String, Kind] = {
 	"vip_race": Kind.VIP_RACE,
 	"price_war": Kind.PRICE_WAR,
+	"retention": Kind.RETENTION,
+	"tender": Kind.TENDER,
 }
 
 var kind: Kind = Kind.VIP_RACE
@@ -53,4 +56,5 @@ static func _with_defaults(data: Dictionary) -> Dictionary:
 func _numbers_ok() -> bool:
 	if after_trips < 0 or pay_factor < 1.0:
 		return false
-	return duration_days > 0.0 if kind == Kind.PRICE_WAR else true
+	var timed: bool = kind in [Kind.PRICE_WAR, Kind.RETENTION, Kind.TENDER]
+	return duration_days > 0.0 if timed else true

@@ -47,3 +47,14 @@ func test_reads_price_war() -> void:
 	data["kind"] = "tennis"
 	assert_object(DuelSpec.from_dict(data, 4)).is_null()
 	assert_int(DuelSpec.from_dict(_data(), 4).kind).is_equal(DuelSpec.Kind.VIP_RACE)
+
+
+func test_reads_retention_duel() -> void:
+	var data: Dictionary = _data()
+	data["kind"] = "retention"
+	data["duration_days"] = 1
+	assert_int(DuelSpec.from_dict(data, 4).kind).is_equal(DuelSpec.Kind.RETENTION)
+	data["kind"] = "tender"
+	assert_int(DuelSpec.from_dict(data, 4).kind).is_equal(DuelSpec.Kind.TENDER)
+	data.erase("duration_days")
+	assert_object(DuelSpec.from_dict(data, 4)).is_null()

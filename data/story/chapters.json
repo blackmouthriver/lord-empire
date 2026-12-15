@@ -157,6 +157,164 @@
           }
         ]
       }
+    },
+    {
+      "id": "chapter_3",
+      "title_key": "CH3_TITLE",
+      "unlock_level": 15,
+      "beats": [
+        {
+          "after_trips": 0,
+          "panels": [
+            {
+              "text_key": "CH3_1",
+              "color": "#22506b"
+            },
+            {
+              "text_key": "CH3_2",
+              "color": "#2f4f3a"
+            },
+            {
+              "text_key": "CH3_3",
+              "color": "#a37a12"
+            }
+          ]
+        },
+        {
+          "after_trips": 6,
+          "action": "poach_best",
+          "panels": [
+            {
+              "text_key": "CH3_4",
+              "color": "#1f1f2e"
+            },
+            {
+              "text_key": "CH3_5",
+              "color": "#5c1f24"
+            },
+            {
+              "text_key": "CH3_6",
+              "color": "#4a4a6a"
+            }
+          ]
+        },
+        {
+          "after_trips": 5,
+          "money": 3000,
+          "gold": 10,
+          "panels": [
+            {
+              "text_key": "CH3_7",
+              "color": "#a37a12"
+            },
+            {
+              "text_key": "CH3_8",
+              "color": "#22506b"
+            },
+            {
+              "text_key": "CH3_9",
+              "color": "#2f4f3a"
+            }
+          ]
+        }
+      ],
+      "duel": {
+        "kind": "retention",
+        "after_trips": 3,
+        "duration_days": 1,
+        "money": 8000,
+        "gold": 25,
+        "panels": [
+          {
+            "text_key": "CH3_D1",
+            "color": "#a37a12"
+          },
+          {
+            "text_key": "CH3_D2",
+            "color": "#2f4f3a"
+          }
+        ]
+      }
+    },
+    {
+      "id": "chapter_4",
+      "title_key": "CH4_TITLE",
+      "unlock_level": 30,
+      "beats": [
+        {
+          "after_trips": 0,
+          "panels": [
+            {
+              "text_key": "CH4_1",
+              "color": "#22506b"
+            },
+            {
+              "text_key": "CH4_2",
+              "color": "#a37a12"
+            },
+            {
+              "text_key": "CH4_3",
+              "color": "#2f4f3a"
+            }
+          ]
+        },
+        {
+          "after_trips": 6,
+          "loss_fraction": 0.1,
+          "action": "hq_freeze",
+          "panels": [
+            {
+              "text_key": "CH4_4",
+              "color": "#1f1f2e"
+            },
+            {
+              "text_key": "CH4_5",
+              "color": "#5c1f24"
+            },
+            {
+              "text_key": "CH4_6",
+              "color": "#4a4a6a"
+            }
+          ]
+        },
+        {
+          "after_trips": 5,
+          "money": 6000,
+          "gold": 12,
+          "action": "hq_unfreeze",
+          "panels": [
+            {
+              "text_key": "CH4_7",
+              "color": "#2f4f3a"
+            },
+            {
+              "text_key": "CH4_8",
+              "color": "#a37a12"
+            },
+            {
+              "text_key": "CH4_9",
+              "color": "#22506b"
+            }
+          ]
+        }
+      ],
+      "duel": {
+        "kind": "tender",
+        "after_trips": 3,
+        "duration_days": 1,
+        "money": 15000,
+        "gold": 30,
+        "panels": [
+          {
+            "text_key": "CH4_D1",
+            "color": "#a37a12"
+          },
+          {
+            "text_key": "CH4_D2",
+            "color": "#22506b"
+          }
+        ]
+      }
     }
   ]
 }

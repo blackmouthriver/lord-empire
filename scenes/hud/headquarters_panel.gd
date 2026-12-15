@@ -101,6 +101,10 @@ func _refresh() -> void:
 	)
 	var cost: String = BigNumber.from_float(rules.next_cost(level)).to_short_string()
 	_upgrade.text = tr("HQ_UPGRADE") % [tr(rules.name_key(level + 1)), cost]
+	# La alcaldía congeló la sede (HU-44).
+	if Headquarters.is_frozen():
+		_upgrade.text = tr("HQ_FROZEN")
+		_upgrade.disabled = true
 
 
 func _shops_per_minute() -> float:
