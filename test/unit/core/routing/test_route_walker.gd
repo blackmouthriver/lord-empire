@@ -50,3 +50,13 @@ func test_single_point_route_is_already_finished() -> void:
 	assert_bool(walker.is_finished(0.0)).is_true()
 	assert_that(walker.position_at(0.0)).is_equal(Vector2(5, 5))
 	assert_that(walker.heading_at(0.0)).is_equal(Vector2.ZERO)
+
+
+func test_remaining_points_start_at_the_taxi() -> void:
+	var walker: RouteWalker = _walker()
+	var rest: PackedVector2Array = walker.remaining_points(0.5)
+	assert_int(rest.size()).is_equal(3)
+	assert_that(rest[0]).is_equal(Vector2(50, 0))
+	assert_that(rest[2]).is_equal(Vector2(100, 100))
+	assert_int(walker.remaining_points(2.0).size()).is_equal(2)
+	assert_int(walker.remaining_points(3.0).size()).is_equal(1)

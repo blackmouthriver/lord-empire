@@ -486,7 +486,7 @@ Como jugador quiero negocios de ciudad (taller mecánico, gasolinera, restaurant
 3. Restaurante: más ingreso, sin efecto especial.
 4. Se abren desde la etapa 3 y 4 (`[businesses.*.unlock_stage]`).
 
-#### HU-46 Rutas visibles de flotilla y rivales · A · 10 h · Sprint 13
+#### HU-46 Rutas visibles de flotilla y rivales · A · 10 h · Sprint 13 · Hecha (PR 136)
 
 Como dueño de una empresa quiero ver la ruta y el pasajero de cada taxi de mi flotilla y de los rivales, para entender qué hace cada uno.
 

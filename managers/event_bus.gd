@@ -218,3 +218,6 @@ signal shop_changed(shop_id: String)
 ## Los negocios pagaron su ingreso (HU-37).
 @warning_ignore("unused_signal")
 signal shops_paid(amount: float)
+## Se pidió mostrar u ocultar las rutas de la flotilla y los rivales (HU-46). Solo es vista.
+@warning_ignore("unused_signal")
+signal routes_view_toggled(visible: bool)

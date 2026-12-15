@@ -57,3 +57,13 @@ func heading_at(progress: float) -> Vector2:
 		return Vector2.ZERO
 	var index: int = segment_index_at(progress)
 	return (_points[index + 1] - _points[index]).normalized()
+
+
+## Lo que falta de la ruta con ese avance: la posición actual y los puntos que siguen (HU-46).
+func remaining_points(progress: float) -> PackedVector2Array:
+	var result: PackedVector2Array = PackedVector2Array([position_at(progress)])
+	if _costs.is_empty() or is_finished(progress):
+		return result
+	for i: int in range(segment_index_at(maxf(progress, 0.0)) + 1, _points.size()):
+		result.append(_points[i])
+	return result
