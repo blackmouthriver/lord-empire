@@ -6,6 +6,7 @@ extends PanelContainer
 
 signal fleet_requested
 signal company_requested
+signal maintenance_requested
 
 const PANEL_SIZE: Vector2 = Vector2(640.0, 0.0)
 const BACKGROUND: Color = Color(0.08, 0.1, 0.16, 0.97)
@@ -53,6 +54,7 @@ func _ready() -> void:
 	column.add_child(shortcuts)
 	shortcuts.add_child(_button(tr("FLEET"), func() -> void: fleet_requested.emit()))
 	shortcuts.add_child(_button(tr("COMPANY_BUTTON"), func() -> void: company_requested.emit()))
+	column.add_child(_button(tr("MAINTENANCE_TITLE"), func() -> void: maintenance_requested.emit()))
 	column.add_child(_button(tr("CLOSE"), hide))
 	EventBus.hq_upgraded.connect(func(_level: int) -> void: _refresh_if_open())
 	EventBus.money_changed.connect(func(_total: BigNumber) -> void: _refresh_if_open())

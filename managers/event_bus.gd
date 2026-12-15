@@ -85,6 +85,12 @@ signal driver_left(fired: bool)
 ## El conductor tomó un pedido del mapa.
 @warning_ignore("unused_signal")
 signal driver_took_order(order: Order)
+## El taxi de un conductor de la flotilla se dañó (HU-53).
+@warning_ignore("unused_signal")
+signal fleet_taxi_broke(index: int)
+## Se reparó o se le cambió una pieza al taxi del conductor index (HU-53).
+@warning_ignore("unused_signal")
+signal fleet_taxi_changed(index: int)
 ## Un conductor subió de nivel (HU-52) y ahora pide más salario.
 @warning_ignore("unused_signal")
 signal driver_promoted(driver_name: String, tier: int)

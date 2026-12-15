@@ -32,3 +32,15 @@ func test_record_keeps_the_driver_profile() -> void:
 	assert_int(DriverRecord.from_dict(old).profile.tier).is_equal(DriverRecord.DEFAULT_TIER)
 	old["profile"] = "x"
 	assert_object(DriverRecord.from_dict(old)).is_null()
+
+
+func test_record_keeps_the_taxi_parts() -> void:
+	var record: DriverRecord = DriverRecord.new(3, 0.0, 0.0, false)
+	record.wears = {"engine": 0.4}
+	record.broken = true
+	var back: DriverRecord = DriverRecord.from_dict(record.to_dict())
+	assert_float(back.wears["engine"]).is_equal(0.4)
+	assert_bool(back.broken).is_true()
+	var data: Dictionary = record.to_dict()
+	data["car"] = {"wears": {}, "broken": "si"}
+	assert_object(DriverRecord.from_dict(data)).is_null()

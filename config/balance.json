@@ -42,6 +42,36 @@
     "second_car_cost": 2500,
     "car_cost_growth": 1.35
   },
+  "fleet_maintenance": {
+    "repair_cost": 500,
+    "worn_out_chance": 0.2,
+    "parts": [
+      {
+        "id": "engine",
+        "name_key": "PART_ENGINE",
+        "wear_per_trip": 0.005,
+        "cost": 800,
+        "effect": "speed",
+        "weight": 0.3
+      },
+      {
+        "id": "tires",
+        "name_key": "PART_TIRES",
+        "wear_per_trip": 0.008,
+        "cost": 300,
+        "effect": "speed",
+        "weight": 0.15
+      },
+      {
+        "id": "brakes",
+        "name_key": "PART_BRAKES",
+        "wear_per_trip": 0.006,
+        "cost": 400,
+        "effect": "breakdown",
+        "weight": 0.1
+      }
+    ]
+  },
   "driver": {
     "salary_per_hour": 2400,
     "efficiency": 0.6,
