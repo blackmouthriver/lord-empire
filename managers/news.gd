@@ -37,6 +37,16 @@ func _ready() -> void:
 		func(level: int) -> void:
 			push(Headline.new("NEWS_HQ_UPGRADED", [tr(Headquarters.rules().name_key(level))]))
 	)
+	# Hegemonía (HU-56): rivales vencidos, comprados y la ciudad ganada.
+	EventBus.rival_defeated.connect(
+		func(company: int) -> void:
+			push(Headline.new("NEWS_RIVAL_DEFEATED", [_rival_name(company)]))
+	)
+	EventBus.rival_bought.connect(
+		func(company: int, _cars: int) -> void:
+			push(Headline.new("NEWS_RIVAL_BOUGHT", [_rival_name(company)]))
+	)
+	EventBus.city_won.connect(func() -> void: push(Headline.new("NEWS_CITY_WON")))
 
 
 ## Noticiero vacío (partida nueva o al cargar).

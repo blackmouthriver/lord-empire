@@ -167,9 +167,9 @@ func _sync_taxis() -> void:
 		EventBus.rival_taxis_changed.emit(taxi_count())
 
 
-## Taxis que saca ahora la empresa index (HU-56 la deja sin taxis si se compró).
+## Taxis que saca ahora la empresa index: ninguno si está vencida o comprada (HU-56).
 func _wanted_now(index: int) -> int:
-	return wanted_taxis(index)
+	return 0 if Hegemony.is_out(index) else wanted_taxis(index)
 
 
 func _remove_last_taxi(index: int) -> void:

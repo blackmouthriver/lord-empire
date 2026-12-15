@@ -412,3 +412,14 @@ CHAUFFEUR_RESTING,Espera en el garaje (sin carro libre).,Waiting at the garage (
 CHAUFFEUR_TOAST_ON,%s maneja ahora tu taxi. Tú diriges la empresa.,%s now drives your taxi. You run the company.
 CHAUFFEUR_TOAST_BACK,Volviste al volante de tu taxi.,You are back behind the wheel.
 CHAUFFEUR_ORDER_BLOCKED,Tu taxi lo maneja un conductor. Vuelve a manejar desde la flotilla.,A driver has your taxi. Drive again from the fleet panel.
+NEWS_RIVAL_DEFEATED,"%s se quedó sin barrios y sale de la pelea por la ciudad.","%s has no districts left and drops out of the fight for the city."
+NEWS_RIVAL_BOUGHT,{name} compró %s: sus taxis y barrios ahora son suyos,{name} bought %s: its taxis and districts are now theirs
+NEWS_CITY_WON,"¡{name} domina todos los barrios: la ciudad es suya!","{name} rules every district: the city is theirs!"
+RIVAL_DEFEATED_ROW,%s · vencida: lleva %d días sin barrios.,%s · defeated: %d days without districts.
+RIVAL_BOUGHT_ROW,%s · comprada: ahora es parte de tu empresa.,%s · bought: now part of your company.
+RIVAL_BUY,Comprar ($%s),Buy ($%s)
+RIVAL_NOT_FOR_SALE,No vende,Won't sell
+RIVAL_DEFEAT_HINT,"Un rival queda vencido si pasa %d días sin ningún barrio. Domina todos los barrios para ganar la ciudad.","A rival is defeated after %d days without any district. Rule every district to win the city."
+RIVAL_DEFEATED_TOAST,%s quedó vencida. Mira si la puedes comprar en el panel de rivales.,%s is defeated. Check if you can buy it in the rivals panel.
+RIVAL_BOUGHT_TOAST,Compraste %s: %d carros nuevos en tu flotilla.,You bought %s: %d new cars in your fleet.
+CITY_WON_TOAST,¡Ganaste la ciudad! Todos los barrios son tuyos.,You won the city! Every district is yours.

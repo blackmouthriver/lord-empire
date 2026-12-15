@@ -10,6 +10,8 @@ var base_node: int = 0
 var personality: RivalPersonality = null
 ## Taxis por etapa del jugador; 0 = todavía no llega a la ciudad.
 var taxis_by_stage: Array[int] = []
+## true si el jugador la puede comprar cuando esté vencida (HU-56); Salgado no vende.
+var buyable: bool = true
 
 
 ## Arma la empresa desde config; personalities es [rival.personalities]. null si falta algo.
@@ -33,6 +35,10 @@ static func from_dict(data: Dictionary, personalities: Dictionary) -> RivalCompa
 	company.name_key = data["name_key"]
 	company.color = Color.html(data["color"])
 	company.base_node = int(data["base_node"])
+	var sells: Variant = data.get("buyable", true)
+	if not sells is bool:
+		return null
+	company.buyable = sells
 	return company
 
 

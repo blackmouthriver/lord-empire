@@ -25,6 +25,7 @@ func test_reads_a_company() -> void:
 	assert_float(company.color.r).is_greater(0.8)
 	assert_int(company.taxis_for_stage(0)).is_equal(0)
 	assert_int(company.taxis_for_stage(9)).is_equal(2)
+	assert_bool(company.buyable).is_true()
 
 
 func test_rejects_bad_companies() -> void:
@@ -35,6 +36,9 @@ func test_rejects_bad_companies() -> void:
 	var bad_color: Dictionary = _data()
 	bad_color["color"] = "nada"
 	assert_object(RivalCompany.from_dict(bad_color, STYLES)).is_null()
+	var bad_sale: Dictionary = _data()
+	bad_sale["buyable"] = "si"
+	assert_object(RivalCompany.from_dict(bad_sale, STYLES)).is_null()
 	var bad_taxis: Dictionary = _data()
 	bad_taxis["taxis_by_stage"] = [1, -1]
 	assert_object(RivalCompany.from_dict(bad_taxis, STYLES)).is_null()
