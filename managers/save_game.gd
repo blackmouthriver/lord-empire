@@ -108,9 +108,8 @@ func snapshot() -> GameSnapshot:
 	var contract: DriverContract = GameState.driver_contract
 	shot.driver_hired = contract != null
 	if contract != null:
-		var job: DriverJob = GameState.driver_job
 		# Un trabajo a medias se pierde: el conductor vuelve a donde lo empezó.
-		shot.driver_node = job.path[0] if job != null else GameState.driver_node
+		shot.driver_node = GameState.driver_agent.node
 		shot.driver_debt = contract.debt
 		shot.driver_unpaid_s = contract.unpaid_s
 		shot.driver_warned = contract.warned

@@ -117,14 +117,14 @@ func test_driver_takes_an_order_and_earns() -> void:
 	Fleet.advance(0.1)
 	assert_bool(Fleet.is_driver_busy()).is_true()
 	assert_int(GameState.order_board.visible_orders().size()).is_equal(before_orders - 1)
-	var job: DriverJob = GameState.driver_job
+	var job: DriverJob = GameState.driver_agent.job
 	var money_before: float = GameState.money.to_float()
 	Fleet.advance(job.drive_s)
 	assert_float(GameState.money.to_float()).is_greater(money_before)
 	assert_bool(Fleet.is_driver_busy()).is_false()
 	Fleet.advance(job.rest_s + 0.1)
-	assert_int(GameState.driver_node).is_equal(job.end_node())
-	assert_object(GameState.driver_job).is_null()
+	assert_int(GameState.driver_agent.node).is_equal(job.end_node())
+	assert_object(GameState.driver_agent.job).is_null()
 
 
 func test_driver_position_moves_along_the_job() -> void:
@@ -132,8 +132,9 @@ func test_driver_position_moves_along_the_job() -> void:
 	_spawn_orders(2)
 	var start: Vector2 = Fleet.driver_position()
 	Fleet.advance(0.1)
-	Fleet.advance(GameState.driver_job.drive_s / 2.0)
-	assert_bool(Fleet.driver_position() != start or GameState.driver_job.path.size() == 1).is_true()
+	var job: DriverJob = GameState.driver_agent.job
+	Fleet.advance(job.drive_s / 2.0)
+	assert_bool(Fleet.driver_position() != start or job.path.size() == 1).is_true()
 
 
 func _on_hired(first_time: bool) -> void:

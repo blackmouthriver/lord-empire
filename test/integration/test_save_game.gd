@@ -92,7 +92,7 @@ func test_fleet_and_driver_are_restored() -> void:
 	assert_bool(GameState.has_hired_before).is_true()
 	assert_bool(Fleet.has_driver()).is_true()
 	assert_float(GameState.driver_contract.debt).is_equal(12.5)
-	assert_int(GameState.driver_node).is_equal(World.taxi_start_node)
+	assert_int(GameState.driver_agent.node).is_equal(World.taxi_start_node)
 
 
 func test_save_rotates_two_backups() -> void:

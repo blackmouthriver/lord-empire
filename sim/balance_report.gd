@@ -1,0 +1,54 @@
+class_name BalanceReport
+extends RefCounted
+## Resultado de la simulación de balance: dinero por día, primera contratación y más.
+
+## Dinero al terminar cada día.
+var money_by_day: Array[float] = []
+## Minutos de juego activo hasta contratar al primer conductor; -1 si nunca.
+var first_hire_minutes: float = -1.0
+## Día (desde 1) de la primera contratación; 0 si nunca.
+var first_hire_day: int = 0
+var max_money: float = 0.0
+var player_trips: int = 0
+var driver_trips: int = 0
+var refuels: int = 0
+var driver_quits: int = 0
+var active_minutes: float = 0.0
+
+
+## true si la primera contratación cae entre min_minutes y max_minutes de juego activo.
+func is_first_hire_within(min_minutes: float, max_minutes: float) -> bool:
+	return first_hire_minutes >= min_minutes and first_hire_minutes <= max_minutes
+
+
+## Resumen en Markdown para el CI y para revisar a mano.
+func to_markdown() -> String:
+	var lines: PackedStringArray = [
+		"# Simulación de balance",
+		"",
+		"| Medida | Valor |",
+		"| --- | --- |",
+		"| Primera contratación | %s |" % _hire_text(),
+		"| Dinero máximo | $%s |" % _money(max_money),
+		"| Minutos de juego activo | %.0f |" % active_minutes,
+		"| Viajes del jugador | %d |" % player_trips,
+		"| Viajes del conductor | %d |" % driver_trips,
+		"| Veces que tanqueó | %d |" % refuels,
+		"| Renuncias del conductor | %d |" % driver_quits,
+		"",
+		"| Día | Dinero al final |",
+		"| --- | --- |",
+	]
+	for i: int in money_by_day.size():
+		lines.append("| %d | $%s |" % [i + 1, _money(money_by_day[i])])
+	return "\n".join(lines) + "\n"
+
+
+func _hire_text() -> String:
+	if first_hire_day == 0:
+		return "nunca"
+	return "minuto %.1f de juego activo (día %d)" % [first_hire_minutes, first_hire_day]
+
+
+func _money(value: float) -> String:
+	return BigNumber.from_float(value).to_short_string()

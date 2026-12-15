@@ -28,10 +28,8 @@ var last_free_tow_at: float = -INF
 var has_second_car: bool = false
 ## Contrato del conductor; null si no hay conductor.
 var driver_contract: DriverContract = null
-## Intersección donde está (o desde donde salió) el conductor.
-var driver_node: int = 0
-## Trabajo en curso del conductor; null si está esperando pedido.
-var driver_job: DriverJob = null
+## El conductor trabajando (dónde está y su trabajo en curso); null si no hay conductor.
+var driver_agent: DriverAgent = null
 ## true si alguna vez se contrató un conductor (la primera vez se celebra).
 var has_hired_before: bool = false
 
