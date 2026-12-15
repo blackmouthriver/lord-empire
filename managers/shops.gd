@@ -1,6 +1,7 @@
 extends Node
 ## Gestor de los negocios comprables (HU-37): comprar, subir de nivel, elegir precio y cobrar
-## el ingreso por minuto de juego activo. La panadería de la historia sigue en Business.
+## el ingreso por minuto de juego activo. Con gerente (HU-38) el negocio produce también
+## offline. La panadería de la historia sigue en Business.
 ##
 ## Flujo: escena -> comando -> Shops -> GameState -> EventBus; sim_ticked -> advance().
 
@@ -11,7 +12,10 @@ var _rules: ShopRules = null
 func _ready() -> void:
 	var section: Dictionary = Config.get_section("businesses")
 	var list: Variant = section.get("shops", [])
-	_catalog = ShopCatalog.from_list(list if list is Array else [])
+	var managers: Variant = section.get("managers", [])
+	_catalog = ShopCatalog.from_list(
+		list if list is Array else [], managers if managers is Array else []
+	)
 	_rules = ShopRules.from_dict(section)
 	if _rules == null:
 		push_error("La sección [businesses] de config no es válida.")
@@ -32,7 +36,9 @@ func restore(state: Dictionary, pending_s: float) -> void:
 		for shop_id: Variant in state:
 			var entry: Dictionary = state[shop_id]
 			GameState.shops[str(shop_id)] = {
-				"level": int(entry["level"]), "price": int(entry["price"])
+				"level": int(entry["level"]),
+				"price": int(entry["price"]),
+				"manager": str(entry.get("manager", "")),
 			}
 	GameState.shops_pending_s = clampf(pending_s, 0.0, _pay_every_s())
 
@@ -83,7 +89,7 @@ func buy(shop_id: String) -> bool:
 		return false
 	if not GameState.try_spend(BigNumber.from_float(_catalog.find(shop_id).cost)):
 		return false
-	GameState.shops[shop_id] = {"level": 1, "price": ShopRules.Price.NORMAL}
+	GameState.shops[shop_id] = {"level": 1, "price": ShopRules.Price.NORMAL, "manager": ""}
 	EventBus.shop_bought.emit(shop_id)
 	return true
 
@@ -152,6 +158,64 @@ func advance(seconds: float) -> void:
 	if reputation != 0:
 		Trips.change_reputation(clampi(reputation, -1, 1))
 	EventBus.shops_paid.emit(total)
+
+
+## Gerente del negocio; vacío si no tiene.
+func manager_of(shop_id: String) -> String:
+	return str(GameState.shops.get(shop_id, {}).get("manager", ""))
+
+
+## true si se puede contratar a ese gerente para ese negocio (comprado, gerente libre, dinero).
+func can_hire(shop_id: String, manager_id: String) -> bool:
+	var manager: ManagerSpec = _catalog.find_manager(manager_id)
+	if manager == null or level(shop_id) == 0 or not manager_of(shop_id).is_empty():
+		return false
+	for other: String in GameState.shops:
+		if manager_of(other) == manager_id:
+			return false
+	return GameState.money.to_float() >= manager.hire_cost
+
+
+## Comando: contratar un gerente para un negocio. false si no se puede.
+func hire_manager(shop_id: String, manager_id: String) -> bool:
+	if not can_hire(shop_id, manager_id):
+		return false
+	var cost: float = _catalog.find_manager(manager_id).hire_cost
+	if not GameState.try_spend(BigNumber.from_float(cost)):
+		return false
+	GameState.shops[shop_id]["manager"] = manager_id
+	EventBus.shop_changed.emit(shop_id)
+	return true
+
+
+## Comando: despedir al gerente de un negocio. false si no tenía.
+func fire_manager(shop_id: String) -> bool:
+	if manager_of(shop_id).is_empty():
+		return false
+	GameState.shops[shop_id]["manager"] = ""
+	EventBus.shop_changed.emit(shop_id)
+	return true
+
+
+## Trabajo offline de los negocios con gerente (HU-38): paga seconds de ingreso × habilidad
+## menos salarios. Devuelve el cambio de dinero (puede ser negativo).
+func work_offline(seconds: float) -> float:
+	var net: float = 0.0
+	for shop_id: String in GameState.shops:
+		var manager: ManagerSpec = _catalog.find_manager(manager_of(shop_id))
+		if manager == null:
+			continue
+		var spec: ShopSpec = _catalog.find(shop_id)
+		net += manager.offline_net(
+			_rules.income(spec, level(shop_id), price(shop_id), seconds), seconds
+		)
+	if net > 0.0:
+		GameState.add_money(BigNumber.from_float(net))
+	elif net < 0.0:
+		var cost: float = minf(-net, GameState.money.to_float())
+		GameState.try_spend(BigNumber.from_float(cost))
+		net = -cost
+	return net
 
 
 func _pay_every_s() -> float:

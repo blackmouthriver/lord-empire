@@ -550,6 +550,29 @@
         "level_growth": 1.15,
         "unlock_stage": 1
       }
+    ],
+    "managers": [
+      {
+        "id": "chela",
+        "name_key": "MANAGER_CHELA",
+        "hire_cost": 2000,
+        "salary_per_hour": 120,
+        "skill": 0.9
+      },
+      {
+        "id": "beto",
+        "name_key": "MANAGER_BETO",
+        "hire_cost": 800,
+        "salary_per_hour": 60,
+        "skill": 0.7
+      },
+      {
+        "id": "kevin",
+        "name_key": "MANAGER_KEVIN",
+        "hire_cost": 300,
+        "salary_per_hour": 30,
+        "skill": 0.5
+      }
     ]
   }
 }

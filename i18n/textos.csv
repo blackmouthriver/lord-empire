@@ -320,3 +320,13 @@ SHOP_PRICE_HIGH,Precio alto (más ganancia),High price (more profit)
 SHOP_BAKERY_OPEN,Panadería de Valeria · $%d por minuto,Valeria's bakery · $%d per minute
 SHOP_BAKERY_BURNED,Panadería de Valeria · quemada,Valeria's bakery · burned
 SHOPS_PAID,Tus negocios dejaron $%d,Your businesses paid $%d
+OFFLINE_SHOPS,Tus negocios con gerente dejaron $%s en %s (ya con sus salarios).,Your managed businesses made $%s in %s (salaries already paid).
+OFFLINE_SHOPS_LOST,Los salarios de tus gerentes costaron $%s más de lo que dejaron en %s.,Your managers' salaries cost $%s more than they earned in %s.
+MANAGER_CHELA,Doña Chela,Doña Chela
+MANAGER_BETO,Beto,Beto
+MANAGER_KEVIN,Kevin,Kevin
+SHOP_MANAGER,Gerente: %s,Manager: %s
+SHOP_NO_MANAGER,Sin gerente (solo produce mientras juegas),No manager (only earns while you play)
+SHOP_HIRE_MANAGER,"Contratar a %s · rinde %d %% · $%d por hora · %s","Hire %s · %d %% output · $%d per hour · %s"
+SHOP_FIRE_MANAGER,Despedir gerente,Fire manager
+SHOP_MANAGERS,Gerentes,Managers

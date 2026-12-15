@@ -3,16 +3,34 @@ extends RefCounted
 ## Lista de negocios que se pueden comprar (HU-37, HU-39), en el orden de config.
 
 var _shops: Array[ShopSpec] = []
+var _managers: Array[ManagerSpec] = []
 
 
-## Arma el catálogo; deja fuera los negocios inválidos o repetidos.
-static func from_list(list: Array) -> ShopCatalog:
+## Arma el catálogo; deja fuera los negocios y gerentes (HU-38) inválidos o repetidos.
+static func from_list(list: Array, managers: Array = []) -> ShopCatalog:
 	var catalog: ShopCatalog = ShopCatalog.new()
 	for item: Variant in list:
 		var spec: ShopSpec = ShopSpec.from_dict(item if item is Dictionary else {})
 		if spec != null and catalog.find(spec.id) == null:
 			catalog._shops.append(spec)
+	for item: Variant in managers:
+		var manager: ManagerSpec = ManagerSpec.from_dict(item if item is Dictionary else {})
+		if manager != null and catalog.find_manager(manager.id) == null:
+			catalog._managers.append(manager)
 	return catalog
+
+
+## Gerentes en orden (HU-38).
+func managers() -> Array[ManagerSpec]:
+	return _managers.duplicate()
+
+
+## Gerente con ese id; null si no existe.
+func find_manager(manager_id: String) -> ManagerSpec:
+	for manager: ManagerSpec in _managers:
+		if manager.id == manager_id:
+			return manager
+	return null
 
 
 ## Negocios en orden.
@@ -28,9 +46,13 @@ func find(shop_id: String) -> ShopSpec:
 	return null
 
 
-## true si state (id -> {level, price}) solo tiene negocios conocidos con datos válidos.
+## true si state (id -> {level, price, manager}) solo tiene negocios conocidos con datos
+## válidos; el gerente es opcional, debe existir y no repetirse.
 func is_valid_state(state: Dictionary, max_level: int) -> bool:
+	var used: Dictionary = {}
 	for key: Variant in state:
+		if not _is_valid_manager(state[key], used):
+			return false
 		var entry: Variant = state[key]
 		if find(str(key)) == null or not entry is Dictionary:
 			return false
@@ -43,4 +65,19 @@ func is_valid_state(state: Dictionary, max_level: int) -> bool:
 		)
 		if not ok or float(level) != floorf(float(level)):
 			return false
+	return true
+
+
+func _is_valid_manager(entry: Variant, used: Dictionary) -> bool:
+	if not entry is Dictionary:
+		return false
+	var manager: Variant = (entry as Dictionary).get("manager", "")
+	if not manager is String:
+		return false
+	var manager_id: String = manager
+	if manager_id.is_empty():
+		return true
+	if find_manager(manager_id) == null or used.has(manager_id):
+		return false
+	used[manager_id] = true
 	return true
