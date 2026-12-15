@@ -28,6 +28,7 @@ Economy="*res://managers/economy.gd"
 Driving="*res://managers/driving.gd"
 Orders="*res://managers/orders.gd"
 Trips="*res://managers/trips.gd"
+Simulation="*res://managers/simulation.gd"
 
 [debug]
 

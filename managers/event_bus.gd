@@ -63,3 +63,6 @@ signal trip_failed(trip: Trip)
 ## El jugador eligió el nombre de su personaje; empieza la partida.
 @warning_ignore("unused_signal")
 signal player_named(player_name: String)
+## Pasó un tick fijo de la simulación (tick_seconds es su duración).
+@warning_ignore("unused_signal")
+signal sim_ticked(tick_seconds: float)

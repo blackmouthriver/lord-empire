@@ -1,7 +1,8 @@
 extends GdUnitTestSuite
-## Reglas de arquitectura: el núcleo es lógica pura y el balance vive en config/.
+## Reglas de arquitectura: core/ y sim/ son lógica pura y el balance vive en config/.
 
 const CORE_DIR: String = "res://core"
+const SIM_DIR: String = "res://sim"
 const FORBIDDEN_IN_CORE: Array[String] = [
 	"extends Node",
 	"extends Control",
@@ -16,7 +17,7 @@ const FORBIDDEN_IN_CORE: Array[String] = [
 
 func test_core_scripts_are_pure_logic() -> void:
 	var violations: Array[String] = []
-	for path: String in _list_scripts(CORE_DIR):
+	for path: String in _list_scripts(CORE_DIR) + _list_scripts(SIM_DIR):
 		var source: String = FileAccess.get_file_as_string(path)
 		for forbidden: String in FORBIDDEN_IN_CORE:
 			if source.contains(forbidden):
