@@ -43,7 +43,7 @@ func preview(order_id: int) -> TripPreview:
 		has_active_trip(), pickup.is_found(), GameState.broken
 	)
 	var pickup_distance: int = pickup.nodes.size() - 1 if pickup.is_found() else 0
-	var per_unit: float = Config.get_float("fuel", "per_unit")
+	var per_unit: float = Garage.current_spec().fuel_per_unit
 	var enough: bool = TripRules.is_fuel_enough(
 		GameState.fuel, pickup_distance, order.distance, per_unit
 	)

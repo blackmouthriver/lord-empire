@@ -36,6 +36,12 @@ var has_hired_before: bool = false
 var wear: float = 0.0
 ## true si el taxi se averió y espera reparación.
 var broken: bool = false
+## Modelo del taxi que maneja el jugador ("" hasta que alquila uno). Solo lo cambia Garage.
+var car_id: String = ""
+## true si el taxi es propio (HU-19); false si es alquilado y paga renta.
+var car_owned: bool = false
+## Renta que no alcanzó a pagarse.
+var rent_debt: float = 0.0
 
 
 func add_money(amount: BigNumber) -> void:

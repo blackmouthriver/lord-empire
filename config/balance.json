@@ -24,9 +24,6 @@
     "repair_cost": 120,
     "breakdown_chance": 0.15
   },
-  "rent": {
-    "per_minute": 10
-  },
   "economy": {
     "start_money": 50,
     "offline_max_hours": 2,
@@ -115,6 +112,50 @@
       30,
       50,
       80
+    ]
+  },
+  "rental": {
+    "cars": [
+      {
+        "id": "compact",
+        "name_key": "CAR_COMPACT",
+        "entry_fee": 30,
+        "rent_per_minute": 10,
+        "seconds_per_unit": 1.5,
+        "tank_liters": 6,
+        "fuel_per_unit": 0.12,
+        "wear_per_trip": 0.02
+      },
+      {
+        "id": "sedan",
+        "name_key": "CAR_SEDAN",
+        "entry_fee": 400,
+        "rent_per_minute": 16,
+        "seconds_per_unit": 1.35,
+        "tank_liters": 7,
+        "fuel_per_unit": 0.11,
+        "wear_per_trip": 0.018
+      },
+      {
+        "id": "wagon",
+        "name_key": "CAR_WAGON",
+        "entry_fee": 1200,
+        "rent_per_minute": 24,
+        "seconds_per_unit": 1.25,
+        "tank_liters": 8,
+        "fuel_per_unit": 0.1,
+        "wear_per_trip": 0.015
+      },
+      {
+        "id": "executive",
+        "name_key": "CAR_EXECUTIVE",
+        "entry_fee": 3000,
+        "rent_per_minute": 35,
+        "seconds_per_unit": 1.1,
+        "tank_liters": 9,
+        "fuel_per_unit": 0.09,
+        "wear_per_trip": 0.012
+      }
     ]
   }
 }

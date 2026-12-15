@@ -24,3 +24,12 @@ func test_v2_to_v3_adds_new_car() -> void:
 	assert_float(migrated["car"]["wear"]).is_equal(0.0)
 	assert_bool(migrated["car"]["broken"]).is_false()
 	assert_bool(original.has("car")).is_false()
+
+
+func test_v3_to_v4_gives_old_games_the_cheapest_rental() -> void:
+	var original: Dictionary = {"version": 3, "car": {"wear": 0.3, "broken": false}}
+	var migrated: Dictionary = SaveMigrations.v3_to_v4(original)
+	assert_str(migrated["car"]["model"]).is_equal(SaveMigrations.FIRST_RENTAL)
+	assert_bool(migrated["car"]["owned"]).is_false()
+	assert_float(migrated["car"]["wear"]).is_equal(0.3)
+	assert_bool(original["car"].has("model")).is_false()

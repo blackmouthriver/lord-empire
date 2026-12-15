@@ -7,12 +7,10 @@ extends Node
 var _walker: RouteWalker = null
 var _route_nodes: Array[int] = []
 var _progress: float = 0.0
-var _seconds_per_unit: float = 1.0
 var _position: Vector2 = Vector2.ZERO
 
 
 func _ready() -> void:
-	_seconds_per_unit = Config.get_float("taxi", "seconds_per_unit")
 	place_taxi(World.taxi_start_node)
 
 
@@ -71,7 +69,7 @@ func request_drive_to(node_id: int) -> bool:
 func advance(delta: float) -> void:
 	if not is_driving():
 		return
-	_progress += delta / _seconds_per_unit
+	_progress += delta / Garage.current_spec().seconds_per_unit
 	var previous: Vector2 = _position
 	_position = _walker.position_at(_progress)
 	EventBus.taxi_moved.emit(_position, _walker.heading_at(_progress))

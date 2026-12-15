@@ -30,9 +30,15 @@ func restore(money: BigNumber, fuel: float, stranded: bool, last_free_tow_at: fl
 		EventBus.taxi_out_of_fuel.emit()
 
 
+## Comando: deja el tanque lleno sin cobrar (un taxi recién alquilado llega lleno).
+func fill_tank() -> void:
+	GameState.stranded = false
+	_set_fuel(_tank())
+
+
 ## Gasta gasolina por distance cuadras recorridas. Si llega a 0, el taxi queda varado.
 func consume(distance: float) -> void:
-	var liters: float = FuelRules.consumption(distance, Config.get_float("fuel", "per_unit"))
+	var liters: float = FuelRules.consumption(distance, Garage.current_spec().fuel_per_unit)
 	_set_fuel(FuelRules.burn(GameState.fuel, liters))
 	if GameState.fuel <= 0.0 and not GameState.stranded:
 		GameState.stranded = true
@@ -124,7 +130,7 @@ func _set_fuel(liters: float) -> void:
 
 
 func _tank() -> float:
-	return Config.get_float("fuel", "tank_liters")
+	return Garage.current_spec().tank_liters
 
 
 func _tow_cooldown_s() -> float:

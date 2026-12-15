@@ -6,11 +6,15 @@ Bitácora del proyecto. Al empezar una sesión se lee "Estado actual"; al termin
 
 - **Fase:** 0, fundación (15 dic 2026 a 3 ene 2027).
 - **Hecho:** repositorio con estructura, CI en verde, backlog del MVP, documentos de memoria, skills de Claude, prueba de rendimiento lista, modelo económico v1 (`docs/balance/modelo-economico.xlsx`) con todas las metas en OK.
-- **En curso:** sprints 1, 2 y 3 terminados (PR 47 a 63) y sus pruebas manuales pasadas en el motorola edge 30 neo, salvo PM-06 sin dinero (cubierto por pruebas automáticas). Falta repetir todo en el Moto G22. Sprint 4 propuesto: ropa por título, HU-17 Pausa, HU-12 Ganancias offline, HU-07 Desgaste y HU-09 Prólogo. Hecho: ropa por título (PR 64). HU-12 Ganancias offline (PR 65). HU-17 Pausa (PR 70). En curso: HU-07 Desgaste (en PR).
+- **En curso:** sprints 1, 2 y 3 terminados (PR 47 a 63) y sus pruebas manuales pasadas en el motorola edge 30 neo, salvo PM-06 sin dinero (cubierto por pruebas automáticas). Falta repetir todo en el Moto G22. Sprint 4 propuesto: ropa por título, HU-17 Pausa, HU-12 Ganancias offline, HU-07 Desgaste y HU-09 Prólogo. Hecho: ropa por título (PR 64). HU-12 Ganancias offline (PR 65). HU-17 Pausa (PR 70). HU-07 Desgaste (PR 71). En curso: HU-18 Alquilar el primer taxi (en PR).
 - **Siguiente:** HU-07 Desgaste, HU-18 Alquilar el primer taxi y HU-19 Comprar el taxi propio (nuevas, issues 66 y 67). Sprint 5: HU-20 Mejoras del taxi (68), HU-21 Vivienda en el mapa (69) y HU-09 Prólogo. Revisar con la simulación (HU-15) si la distancia de los pedidos al azar necesita un tope. F0-05 y F0-06 siguen pendientes.
 - **Bloqueos:** ninguno.
 
 ## Bitácora
+
+### 15 dic 2026 (HU-18 Alquilar el primer taxi)
+
+- `CarSpec`, `CarCatalog` y `RentCharge` en `core/cars/`; `Garage` ahora maneja el modelo del taxi, la entrada y la renta por minuto de juego activo (lo que no alcanza queda como deuda y se paga solo). Agencia de alquiler con 4 taxis en `[rental.cars]` (Compacto, Sedán, Familiar, Ejecutivo): con los $50 iniciales solo alcanza el Compacto (entrada $30, $10/min, la renta del modelo económico). Velocidad, tanque, consumo y desgaste salen del taxi actual. La agencia se abre después del nombre y desde "Mi taxi". Guardado versión 4; las partidas viejas quedan con el Compacto. Se quitó la sección `rent` de config (pasó a `rental`). La simulación de balance cobra la renta desde HU-19.
 
 ### 15 dic 2026 (HU-07 Desgaste y reparación)
 

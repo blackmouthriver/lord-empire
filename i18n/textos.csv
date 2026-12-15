@@ -95,3 +95,18 @@ WEAR_BROKEN_TITLE,¡Se averió el taxi!,Your taxi broke down!
 WEAR_BROKEN,El taxi está averiado: repáralo para seguir trabajando.,Your taxi is broken: repair it to keep working.
 WEAR_REPAIR,Reparar ($%s),Repair ($%s)
 WEAR_EMERGENCY_REPAIR,Reparación de emergencia (gratis),Emergency repair (free)
+RENTAL_TITLE,Agencia de alquiler,Taxi rental agency
+RENTAL_NOTE_FIRST,"Para empezar necesitas un taxi. Con lo que tienes alcanza para el más barato; junta dinero para los mejores.","To start you need a taxi. Your money only covers the cheapest one; save up for the better ones."
+RENTAL_NOTE_SWITCH,"Puedes cambiar a un taxi mejor pagando su entrada. Llega nuevo y con el tanque lleno.","You can switch to a better taxi by paying its entry fee. It arrives new with a full tank."
+RENTAL_STATS,Velocidad %d %% · Tanque %.0f L · Renta $%s/min,Speed %d %% · Tank %.0f L · Rent $%s/min
+RENTAL_RENT,Alquilar (entrada $%s),Rent (entry fee $%s)
+RENTAL_LOCKED,Entrada $%s · te faltan $%s,Entry fee $%s · you need $%s more
+RENTAL_CURRENT,Es tu taxi actual,This is your current taxi
+RENTAL_IN_DEBT,Paga primero la renta que debes,Pay your overdue rent first
+CAR_COMPACT,Compacto,Compact
+CAR_SEDAN,Sedán,Sedan
+CAR_WAGON,Familiar,Station wagon
+CAR_EXECUTIVE,Ejecutivo,Executive
+CAR_INFO,%s alquilado · renta $%s/min,Rented %s · rent $%s/min
+CAR_DEBT,Debes $%s de renta: se paga sola con tus próximos viajes.,You owe $%s in rent: it is paid automatically from your next rides.
+CAR_AGENCY,Ir a la agencia de alquiler,Go to the rental agency

@@ -107,3 +107,6 @@ signal taxi_broke_down
 ## Se reparó el taxi.
 @warning_ignore("unused_signal")
 signal taxi_repaired
+## Se alquiló un taxi en la agencia (HU-18).
+@warning_ignore("unused_signal")
+signal car_rented(car_id: String)

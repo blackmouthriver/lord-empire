@@ -66,13 +66,13 @@ func test_finished_trip_adds_wear() -> void:
 	var order: Order = _accept_nearby_order()
 	_arrive(order.origin)
 	_arrive(order.destination)
-	assert_float(GameState.wear).is_equal_approx(Config.get_float("wear", "per_trip"), 0.0001)
+	assert_float(GameState.wear).is_equal_approx(Garage.current_spec().wear_per_trip, 0.0001)
 
 
 func test_worn_taxi_breaks_down_mid_ride() -> void:
 	var always: RandomNumberGenerator = RandomNumberGenerator.new()
 	always.seed = 1
-	Garage.restore(0.95, false)
+	Garage.restore("compact", false, 0.0, 0.95, false)
 	Garage.set_rng(always)
 	# Con la probabilidad al 100 % la avería es segura.
 	var chance: float = Config.get_float("wear", "breakdown_chance")
@@ -88,7 +88,7 @@ func test_worn_taxi_breaks_down_mid_ride() -> void:
 
 
 func test_broken_taxi_cannot_accept_orders() -> void:
-	Garage.restore(0.9, true)
+	Garage.restore("compact", false, 0.0, 0.9, true)
 	_clock.advance(Config.get_float("orders", "spawn_interval_s"))
 	Orders.update(_clock.now_unix())
 	var order: Order = GameState.order_board.visible_orders()[0]
@@ -96,7 +96,7 @@ func test_broken_taxi_cannot_accept_orders() -> void:
 
 
 func test_repair_costs_money_and_resets_wear() -> void:
-	Garage.restore(0.5, false)
+	Garage.restore("compact", false, 0.0, 0.5, false)
 	GameState.money = BigNumber.from_float(1000.0)
 	var cost: float = Garage.repair_cost().to_float()
 	assert_float(cost).is_equal(ceilf(0.5 * Config.get_float("wear", "repair_cost")))
@@ -106,14 +106,14 @@ func test_repair_costs_money_and_resets_wear() -> void:
 
 
 func test_repair_needs_money() -> void:
-	Garage.restore(0.5, false)
+	Garage.restore("compact", false, 0.0, 0.5, false)
 	GameState.money = BigNumber.from_float(1.0)
 	assert_bool(Garage.repair()).is_false()
 	assert_bool(Garage.emergency_repair()).is_false()
 
 
 func test_emergency_repair_when_broken_and_broke() -> void:
-	Garage.restore(0.9, true)
+	Garage.restore("compact", false, 0.0, 0.9, true)
 	GameState.money = BigNumber.from_float(0.0)
 	assert_bool(Garage.needs_emergency_repair()).is_true()
 	assert_bool(Garage.emergency_repair()).is_true()

@@ -2,10 +2,13 @@ class_name SaveMigrations
 extends RefCounted
 ## Pasos reales entre versiones del guardado. Cada versión nueva agrega su paso aquí.
 
+## Modelo que reciben las partidas de antes de la agencia de alquiler (v3 -> v4).
+const FIRST_RENTAL: String = "compact"
+
 
 ## Pasos para SaveMigrator: versión de origen -> función que lleva a la siguiente.
 static func steps() -> Dictionary:
-	return {1: v1_to_v2, 2: v2_to_v3}
+	return {1: v1_to_v2, 2: v2_to_v3, 3: v3_to_v4}
 
 
 ## Versión 2 (HU-11): agrega la flotilla, vacía en partidas viejas.
@@ -19,4 +22,19 @@ static func v1_to_v2(payload: Dictionary) -> Dictionary:
 static func v2_to_v3(payload: Dictionary) -> Dictionary:
 	var result: Dictionary = payload.duplicate(true)
 	result["car"] = {"wear": 0.0, "broken": false}
+	return result
+
+
+## Versión 4 (HU-18): el taxi pasa a ser alquilado. Las partidas viejas quedan con el modelo
+## más barato de la agencia (FIRST_RENTAL), sin deuda.
+static func v3_to_v4(payload: Dictionary) -> Dictionary:
+	var result: Dictionary = payload.duplicate(true)
+	var car: Dictionary = {}
+	var stored: Variant = result.get("car")
+	if stored is Dictionary:
+		car = stored
+	car["model"] = FIRST_RENTAL
+	car["owned"] = false
+	car["rent_debt"] = 0.0
+	result["car"] = car
 	return result

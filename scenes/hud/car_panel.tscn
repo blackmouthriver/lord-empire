@@ -16,9 +16,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -310.0
-offset_top = -260.0
+offset_top = -340.0
 offset_right = 310.0
-offset_bottom = 260.0
+offset_bottom = 340.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_car")
@@ -42,6 +42,13 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 40
 horizontal_alignment = 1
 
+[node name="CarInfo" type="Label" parent="Margin/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+autowrap_mode = 3
+
 [node name="CarStatus" type="Label" parent="Margin/Column"]
 unique_name_in_owner = true
 layout_mode = 2
@@ -62,6 +69,12 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 96)
 layout_mode = 2
 theme_override_font_sizes/font_size = 32
+
+[node name="CarAgency" type="Button" parent="Margin/Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
 
 [node name="CarClose" type="Button" parent="Margin/Column"]
 unique_name_in_owner = true

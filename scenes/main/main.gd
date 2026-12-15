@@ -39,6 +39,12 @@ func _ready() -> void:
 			_close_panels()
 			car.open()
 	)
+	var rental: RentalPanel = %RentalPanel
+	car.agency_requested.connect(
+		func() -> void:
+			_close_panels()
+			rental.open()
+	)
 	EventBus.taxi_broke_down.connect(
 		func() -> void:
 			_close_panels()
@@ -70,6 +76,7 @@ func _ready() -> void:
 		# Se volvió a armar la pantalla mientras se esperaba la respuesta del panel.
 		var damaged: SaveDamagedPanel = %SaveDamagedPanel
 		damaged.open()
+	_open_agency_if_no_car()
 
 
 ## Al cambiar el idioma se vuelve a armar la pantalla con los textos nuevos. El estado vive en
@@ -121,6 +128,14 @@ func _on_route_not_found(_node_id: int) -> void:
 
 func _on_player_named(player_name: String) -> void:
 	_show_toast(tr("WELCOME") % player_name)
+	_open_agency_if_no_car()
+
+
+## Sin taxi no se puede trabajar: la agencia se abre hasta que se alquile uno (HU-18).
+func _open_agency_if_no_car() -> void:
+	if Profile.has_name() and not Garage.has_car():
+		var rental: RentalPanel = %RentalPanel
+		rental.open()
 
 
 func _show_toast(text: String, seconds: float = TOAST_SECONDS) -> void:
