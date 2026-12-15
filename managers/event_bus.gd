@@ -125,3 +125,6 @@ signal home_bought(home_id: String)
 ## Se compró un nivel de mejora de la vivienda.
 @warning_ignore("unused_signal")
 signal home_upgraded(track_id: String, level: int)
+## Se terminó o se saltó el prólogo por primera vez (HU-09).
+@warning_ignore("unused_signal")
+signal prologue_seen

@@ -62,6 +62,13 @@ func _ready() -> void:
 			_close_panels()
 			fleet.open()
 	)
+	var prologue: PrologueScreen = %PrologueScreen
+	prologue.finished.connect(_open_agency_if_no_car)
+	profile.story_requested.connect(
+		func() -> void:
+			_close_panels()
+			prologue.open()
+	)
 	var housing: HousingPanel = %HousingPanel
 	level_bar.home_requested.connect(
 		func() -> void:
@@ -88,7 +95,7 @@ func _ready() -> void:
 		# Se volvió a armar la pantalla mientras se esperaba la respuesta del panel.
 		var damaged: SaveDamagedPanel = %SaveDamagedPanel
 		damaged.open()
-	_open_agency_if_no_car()
+	_after_name()
 
 
 ## Al cambiar el idioma se vuelve a armar la pantalla con los textos nuevos. El estado vive en
@@ -122,10 +129,10 @@ func _on_fuel_changed(liters: float) -> void:
 	_fuel_label.text = tr("FUEL_LABEL") % liters
 
 
-## Solo un panel a la vez: al abrir uno se cierran perfil, flotilla y ajustes.
+## Solo un panel a la vez: al abrir uno se cierran los demás.
 func _close_panels() -> void:
 	for panel_name: String in [
-		"ProfilePanel", "CarPanel", "UpgradePanel", "FleetPanel", "SettingsPanel"
+		"ProfilePanel", "CarPanel", "UpgradePanel", "FleetPanel", "HousingPanel", "SettingsPanel"
 	]:
 		var panel: Control = get_node("%" + panel_name)
 		panel.hide()
@@ -142,6 +149,15 @@ func _on_route_not_found(_node_id: int) -> void:
 
 func _on_player_named(player_name: String) -> void:
 	_show_toast(tr("WELCOME") % player_name)
+	_after_name()
+
+
+## Con nombre: primero el prólogo si no se ha visto (HU-09) y después la agencia si falta taxi.
+func _after_name() -> void:
+	if Profile.has_name() and Story.should_show_prologue():
+		var prologue: PrologueScreen = %PrologueScreen
+		prologue.open()
+		return
 	_open_agency_if_no_car()
 
 

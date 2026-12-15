@@ -115,6 +115,7 @@ func snapshot() -> GameSnapshot:
 	shot.owned_homes = GameState.owned_homes.duplicate()
 	shot.home_rent_debt = GameState.home_rent_debt
 	shot.home_upgrades = GameState.home_upgrades.duplicate()
+	shot.prologue_seen = GameState.prologue_seen
 	# Un trabajo a medias se pierde: cada conductor vuelve a donde lo empezó.
 	shot.drivers = Fleet.records()
 	return shot
@@ -132,6 +133,7 @@ func apply(shot: GameSnapshot) -> void:
 	Fleet.restore(shot.fleet_cars, shot.has_hired_before, shot.drivers)
 	Housing.restore(shot.home_id, shot.owned_homes, shot.home_rent_debt, shot.home_upgrades)
 	Profile.restore_name(shot.player_name)
+	Story.restore(shot.prologue_seen)
 
 
 ## El tanque más grande (agencia o taxi propio con todas las mejoras): el guardado no puede

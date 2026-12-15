@@ -1,6 +1,10 @@
 class_name ProfilePanel
 extends PanelContainer
-## Perfil del personaje: nombre, nivel, título, vivienda, carro y apariencia.
+## Perfil del personaje: nombre, nivel, título, vivienda, carro y apariencia, y el botón para
+## volver a ver la historia (HU-09).
+
+## Se pidió volver a ver el prólogo.
+signal story_requested
 
 @onready var _avatar: Avatar = %Avatar
 @onready var _name: Label = %ProfileName
@@ -13,6 +17,8 @@ func _ready() -> void:
 	hide()
 	%ProfileClose.text = tr("CLOSE")
 	%ProfileClose.pressed.connect(hide)
+	%ProfileStory.text = tr("PROFILE_STORY")
+	%ProfileStory.pressed.connect(func() -> void: story_requested.emit())
 	EventBus.xp_changed.connect(func(_level_value: int, _progress: float) -> void: _refresh())
 	EventBus.player_named.connect(func(_player_name: String) -> void: _refresh())
 

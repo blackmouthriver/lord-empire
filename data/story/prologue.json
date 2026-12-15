@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "panels": [
+    {"text_key": "PROLOGUE_1", "color": "#1f3b57"},
+    {"text_key": "PROLOGUE_2", "color": "#5a3d2b"},
+    {"text_key": "PROLOGUE_3", "color": "#4a4a6a"},
+    {"text_key": "PROLOGUE_4", "color": "#5c1f24"},
+    {"text_key": "PROLOGUE_5", "color": "#2f4f3a"},
+    {"text_key": "PROLOGUE_6", "color": "#a37a12"},
+    {"text_key": "PROLOGUE_7", "color": "#22506b"},
+    {"text_key": "PROLOGUE_8", "color": "#6b4a8a"}
+  ]
+}

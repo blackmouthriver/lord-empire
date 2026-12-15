@@ -153,3 +153,15 @@ HOME_UPGRADE_BED,Cama cómoda,Comfy bed
 HOME_UPGRADE_WORKSHOP,Taller en casa,Home workshop
 HOME_EFFECT_XP,Experiencia por viaje: +%d %%,Experience per ride: +%d%%
 HOME_EFFECT_REPAIR,Reparaciones: -%d %%,Repairs: -%d%%
+PROLOGUE_1,"Ciudad de México. Veinte millones de personas y una ciudad que nunca se detiene.","Mexico City. Twenty million people and a city that never stops."
+PROLOGUE_2,"{name} creció viendo a su papá manejar un taxi viejo por estas mismas calles.","{name} grew up watching their father drive an old cab through these same streets."
+PROLOGUE_3,"Su papá soñaba con tener su propia línea de taxis. Nunca juntó lo suficiente.","Their father dreamed of owning his own taxi line. He never saved enough."
+PROLOGUE_4,"Grupo Salgado, la empresa de Víctor Salgado, se quedó con las mejores rutas. Y no siempre jugando limpio.","Grupo Salgado, Víctor Salgado's company, took the best routes. And not always fairly."
+PROLOGUE_5,"Hoy {name} vive en un cuarto alquilado y tiene $50 en el bolsillo.","Today {name} lives in a rented room with $50 in their pocket."
+PROLOGUE_6,"El plan: alquilar un taxi, trabajar duro y jugar limpio.","The plan: rent a cab, work hard and play fair."
+PROLOGUE_7,"Después, comprar su propio carro, contratar conductores y armar una flotilla.","Then buy their own car, hire drivers and build a fleet."
+PROLOGUE_8,"Y algún día, ser el Lord de la ciudad.","And one day, become the Lord of the city."
+PROLOGUE_SKIP,Saltar,Skip
+PROLOGUE_NEXT,Toca para seguir,Tap to continue
+PROLOGUE_START,¡A trabajar!,Let's go!
+PROFILE_STORY,Ver la historia,Watch the story
