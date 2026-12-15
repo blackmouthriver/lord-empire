@@ -636,7 +636,7 @@ Como jugador quiero un garaje con todos los carros que he tenido y los clásicos
 2. 12 carros al lanzamiento; algunos clásicos se ganan en retos y duelos.
 3. Completar una colección da un bono pequeño y lingotes.
 
-#### HU-58 Calificación del servicio · A · 12 h · Sprint 19 · Issue #145
+#### HU-58 Calificación del servicio · A · 12 h · Sprint 19 · Issue #145 · Hecha (PR 159)
 
 Como jugador quiero que cada pasajero califique mi servicio y deje un comentario, para saber qué mejorar y que la reputación dependa de cómo trabajo.
 

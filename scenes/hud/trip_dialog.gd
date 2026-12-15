@@ -1,10 +1,11 @@
 class_name TripDialog
 extends PanelContainer
 ## Diálogo de recoger y dejar al pasajero (HU-59): al llegar al origen, "Recoger a ..." con el
-## tiempo que el pasajero espera; al llegar al destino, "Dejar a ..." con el pago. Solo dibuja
+## tiempo que el pasajero espera; al llegar al destino, "Dejar a ..." con el pago y la
+## calificación del servicio (HU-58). Solo dibuja
 ## y manda Trips.pick_up_passenger(); se arma en código.
 
-const HEIGHT: float = 150.0
+const HEIGHT: float = 190.0
 ## Espacio que deja abajo para el noticiero y el aviso del duelo.
 const BOTTOM_GAP: float = 124.0
 const SIDE_MARGIN: float = 24.0
@@ -18,6 +19,8 @@ var _button: Button
 var _close_in: float = 0.0
 ## Lo que pagó el último viaje (trip_paid llega justo antes de trip_completed).
 var _last_paid: String = ""
+## Estrellas y comentario del último viaje (HU-58; llegan antes del pago).
+var _last_rating: String = ""
 
 
 func _ready() -> void:
@@ -49,6 +52,15 @@ func _ready() -> void:
 	EventBus.trip_at_pickup.connect(func(_trip: Trip) -> void: _show_pickup())
 	EventBus.trip_picked_up.connect(func(_trip: Trip) -> void: hide())
 	EventBus.trip_failed.connect(func(_trip: Trip) -> void: hide())
+	EventBus.trip_rated.connect(
+		func(stars: int, comment_key: String) -> void:
+			_last_rating = (
+				"★".repeat(stars)
+				+ "☆".repeat(ServiceRating.MAX_STARS - stars)
+				+ " "
+				+ tr(comment_key)
+			)
+	)
 	EventBus.trip_paid.connect(
 		func(amount: BigNumber, _at: Vector2) -> void: _last_paid = amount.to_short_string()
 	)
@@ -81,7 +93,7 @@ func _pickup_text(trip: Trip) -> String:
 
 
 func _show_dropoff(trip: Trip) -> void:
-	_label.text = _say("TRIP_PAID", trip.order, [_last_paid])
+	_label.text = _say("TRIP_PAID", trip.order, [_last_paid]) + "\n" + _last_rating
 	_button.text = _say("TRIP_DROP_OFF", trip.order, [])
 	_close_in = Config.get_float("orders", "dropoff_show_s")
 	show()

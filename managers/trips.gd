@@ -10,7 +10,7 @@ extends Node
 
 func _ready() -> void:
 	EventBus.taxi_arrived.connect(_on_taxi_arrived)
-	EventBus.taxi_out_of_fuel.connect(_fail_active_trip)
+	EventBus.taxi_out_of_fuel.connect(_on_out_of_fuel)
 	EventBus.taxi_broke_down.connect(_fail_active_trip)
 	EventBus.order_taken.connect(_on_order_taken)
 	EventBus.sim_ticked.connect(advance)
@@ -137,15 +137,22 @@ func _complete(trip: Trip) -> void:
 	var paid: BigNumber = Fare.payout(trip.order.pay, on_time, late_ratio)
 	GameState.active_trip = null
 	GameState.add_money(paid)
-	var bonus: int = int(Config.get_float("reputation", "on_time_bonus"))
-	var penalty: int = int(Config.get_float("reputation", "late_penalty"))
-	change_reputation(Fare.reputation_delta(on_time, bonus, penalty))
+	# La calificación del servicio (HU-58) es la que mueve la reputación.
+	Ratings.rate_player(trip, on_time, false)
 	EventBus.trip_paid.emit(paid, Driving.taxi_position())
 	EventBus.trip_completed.emit(trip, on_time)
 
 
 ## Comando: el viaje en curso se pierde (por ejemplo, Salgado se llevó al VIP del duelo).
 func cancel_active_trip() -> void:
+	_fail_active_trip()
+
+
+## Sin gasolina con el pasajero a bordo (HU-58): 1 estrella y el viaje se pierde.
+func _on_out_of_fuel() -> void:
+	var trip: Trip = GameState.active_trip
+	if trip != null and trip.phase == Trip.Phase.TO_DESTINATION:
+		Ratings.rate_player(trip, false, true)
 	_fail_active_trip()
 
 

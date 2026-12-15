@@ -582,3 +582,13 @@ TRIP_WAITING_ANY,Un pasajero te espera en la esquina · sube solo en %d s,A pass
 TRIP_PICK_UP_ANY,Recoger al pasajero,Pick up the passenger
 TRIP_PAID_ANY,Llegaste: el pasajero pagó $%s,You arrived: the passenger paid $%s
 TRIP_DROP_OFF_ANY,Dejar al pasajero,Drop off the passenger
+PROFILE_SERVICE,Servicio: %.1f ★ en %d viajes,Service: %.1f ★ over %d trips
+SERVICE_COMMENT_OUT_OF_FUEL,"""¡Me dejaste tirado sin gasolina! No vuelvo a pedir este taxi.""","""You left me stranded without gas! I'm never calling this taxi again."""
+SERVICE_COMMENT_LATE_PICKUP,"""Me tuviste esperando en la esquina un buen rato.""","""You kept me waiting on the corner for quite a while."""
+SERVICE_COMMENT_LATE,"""Llegué tarde por tu culpa.""","""I'm late because of you."""
+SERVICE_COMMENT_UNCOMFORTABLE,"""Llegamos bien, pero el carro es muy incómodo.""","""We got there fine, but the car is really uncomfortable."""
+SERVICE_COMMENT_STARS_1,"""Pésimo servicio.""","""Terrible service."""
+SERVICE_COMMENT_STARS_2,"""Podría ser mucho mejor.""","""It could be a lot better."""
+SERVICE_COMMENT_STARS_3,"""Normal, nada especial.""","""Okay, nothing special."""
+SERVICE_COMMENT_STARS_4,"""Buen viaje, gracias.""","""Good ride, thanks."""
+SERVICE_COMMENT_STARS_5,"""¡Excelente servicio! Rápido y cómodo.""","""Excellent service! Fast and comfortable."""

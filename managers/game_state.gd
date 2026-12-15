@@ -83,6 +83,10 @@ var hq_frozen: bool = false
 var collection_cars: Array[String] = []
 var collection_sets: Array[String] = []
 var collection_challenges: int = 0
+## Calificación del servicio (HU-58): estrellas sumadas y viajes calificados. Solo los cambia
+## Ratings.
+var service_stars: int = 0
+var service_count: int = 0
 ## Panadería (HU-32): estado (BakeryRules.State), deuda del préstamo y segundos sin pagar. Solo
 ## los cambia Business.
 var bakery_state: int = 0

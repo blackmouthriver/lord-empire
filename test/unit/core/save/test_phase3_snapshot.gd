@@ -75,28 +75,28 @@ func test_rentals_round_trip_and_old_saves() -> void:
 
 func test_family_round_trip_and_old_saves() -> void:
 	var shot: GameSnapshot = _snapshot()
-	shot.extra.rosa_last_visit_day = 4
-	shot.extra.rosa_bonus_left_s = 90.0
+	shot.extra.late.rosa_last_visit_day = 4
+	shot.extra.late.rosa_bonus_left_s = 90.0
 	var data: Dictionary = _through_json(shot.to_dict(1000.0))
 	var loaded: GameSnapshot = GameSnapshot.from_dict(data, 0.0)
-	assert_int(loaded.extra.rosa_last_visit_day).is_equal(4)
-	assert_float(loaded.extra.rosa_bonus_left_s).is_equal(90.0)
+	assert_int(loaded.extra.late.rosa_last_visit_day).is_equal(4)
+	assert_float(loaded.extra.late.rosa_bonus_left_s).is_equal(90.0)
 	data.erase("family")
-	assert_int(GameSnapshot.from_dict(data, 0.0).extra.rosa_last_visit_day).is_equal(-1)
+	assert_int(GameSnapshot.from_dict(data, 0.0).extra.late.rosa_last_visit_day).is_equal(-1)
 	data["family"] = {"last_visit_day": "x", "bonus_left_s": 0}
 	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()
 
 
 func test_tricks_round_trip_and_old_saves() -> void:
 	var shot: GameSnapshot = _snapshot()
-	shot.extra.rival_trick = RivalTrick.new(RivalTrick.Kind.LAWSUIT, 1, "fruit")
-	shot.extra.closed_shops = {"gas": 2}
+	shot.extra.late.rival_trick = RivalTrick.new(RivalTrick.Kind.LAWSUIT, 1, "fruit")
+	shot.extra.late.closed_shops = {"gas": 2}
 	var data: Dictionary = _through_json(shot.to_dict(1000.0))
 	var loaded: GameSnapshot = GameSnapshot.from_dict(data, 0.0)
-	assert_int(loaded.extra.rival_trick.kind).is_equal(RivalTrick.Kind.LAWSUIT)
-	assert_int(loaded.extra.closed_shops["gas"]).is_equal(2)
+	assert_int(loaded.extra.late.rival_trick.kind).is_equal(RivalTrick.Kind.LAWSUIT)
+	assert_int(loaded.extra.late.closed_shops["gas"]).is_equal(2)
 	data.erase("tricks")
-	assert_object(GameSnapshot.from_dict(data, 0.0).extra.rival_trick).is_null()
+	assert_object(GameSnapshot.from_dict(data, 0.0).extra.late.rival_trick).is_null()
 	data["tricks"] = {"pending": {"kind": 7}, "closed": {}}
 	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()
 
@@ -114,15 +114,27 @@ func test_frozen_headquarters_round_trip() -> void:
 
 func test_collection_round_trip_and_old_saves() -> void:
 	var shot: GameSnapshot = _snapshot()
-	shot.extra.collection_cars = ["compact", "own_taxi"]
-	shot.extra.collection_sets = ["work"]
-	shot.extra.collection_challenges = 3
+	shot.extra.late.collection_cars = ["compact", "own_taxi"]
+	shot.extra.late.collection_sets = ["work"]
+	shot.extra.late.collection_challenges = 3
 	var data: Dictionary = _through_json(shot.to_dict(1000.0))
 	var loaded: GameSnapshot = GameSnapshot.from_dict(data, 0.0)
-	assert_array(loaded.extra.collection_cars).contains_exactly(["compact", "own_taxi"])
-	assert_array(loaded.extra.collection_sets).contains_exactly(["work"])
-	assert_int(loaded.extra.collection_challenges).is_equal(3)
+	assert_array(loaded.extra.late.collection_cars).contains_exactly(["compact", "own_taxi"])
+	assert_array(loaded.extra.late.collection_sets).contains_exactly(["work"])
+	assert_int(loaded.extra.late.collection_challenges).is_equal(3)
 	data.erase("collection")
-	assert_array(GameSnapshot.from_dict(data, 0.0).extra.collection_cars).is_empty()
+	assert_array(GameSnapshot.from_dict(data, 0.0).extra.late.collection_cars).is_empty()
 	data["collection"] = {"cars": [1], "sets": [], "challenges": 0}
+	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()
+
+
+func test_service_round_trip_and_bad_data() -> void:
+	var shot: GameSnapshot = _snapshot()
+	shot.extra.late.service_stars = 9
+	shot.extra.late.service_count = 2
+	var data: Dictionary = _through_json(shot.to_dict(1000.0))
+	assert_int(GameSnapshot.from_dict(data, 0.0).extra.late.service_stars).is_equal(9)
+	data["service"] = {"stars": 99, "count": 2}
+	assert_int(GameSnapshot.from_dict(data, 0.0).extra.late.service_stars).is_equal(10)
+	data["service"] = {"stars": "x", "count": 2}
 	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()

@@ -313,3 +313,6 @@ signal collection_set_completed(set_id: String)
 ## El taxi del jugador llegó al origen: el pasajero espera a que lo recojan (HU-59).
 @warning_ignore("unused_signal")
 signal trip_at_pickup(trip: Trip)
+## Se calificó el viaje del jugador: stars de 1 a 5 y la clave del comentario (HU-58).
+@warning_ignore("unused_signal")
+signal trip_rated(stars: int, comment_key: String)

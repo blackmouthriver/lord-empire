@@ -55,3 +55,6 @@ func _refresh() -> void:
 	var home_name: String = tr(home.name_key) if home != null else Progress.stage_text("HOME")
 	_home.text = tr("PROFILE_HOME") % home_name
 	_car.text = tr("PROFILE_CAR") % Progress.stage_text("CAR")
+	# Promedio de la calificación del servicio (HU-58).
+	if GameState.service_count > 0:
+		_car.text += "\n" + tr("PROFILE_SERVICE") % [Ratings.average(), GameState.service_count]
