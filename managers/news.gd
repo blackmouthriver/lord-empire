@@ -39,6 +39,8 @@ func start() -> void:
 			if key is String:
 				fillers.append(key)
 	_feed = NewsFeed.new(fillers, int(Config.get_float("news", "max_queued")))
+	_leader = RivalScore.Leader.TIED
+	_rush = false
 
 
 ## Cambia el azar de los titulares de relleno (las pruebas pasan uno con semilla).
