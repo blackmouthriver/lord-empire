@@ -1,0 +1,41 @@
+extends GdUnitTestSuite
+## HU-15: el bot juega con config/balance.json y la primera contratación debe caer dentro de
+## [balance_targets.first_hire_minutes]. Si alguien cambia config/ y rompe la meta, el CI falla.
+## La corrida completa de 30 días con su resumen está en tools/simulate_balance.gd.
+
+
+func _sim() -> BalanceSim:
+	var sections: Dictionary = Config.load_json(Config.BALANCE_PATH)
+	return BalanceSim.new(sections, World.city_graph, World.taxi_start_node, World.gas_stations)
+
+
+func test_first_hire_is_within_target() -> void:
+	var report: BalanceReport = _sim().run(1)
+	var target: Array[int] = Config.get_int_array("balance_targets", "first_hire_minutes")
+	assert_int(report.first_hire_day).is_equal(1)
+	(
+		assert_bool(report.is_first_hire_within(target[0], target[1]))
+		. override_failure_message(
+			(
+				"Primera contratación en el minuto %.1f; meta %d a %d"
+				% [report.first_hire_minutes, target[0], target[1]]
+			)
+		)
+		. is_true()
+	)
+
+
+func test_same_seed_gives_same_result() -> void:
+	var first: BalanceReport = _sim().run(1)
+	var second: BalanceReport = _sim().run(1)
+	assert_float(second.first_hire_minutes).is_equal(first.first_hire_minutes)
+	assert_array(second.money_by_day).is_equal(first.money_by_day)
+	assert_int(second.player_trips).is_equal(first.player_trips)
+
+
+func test_economy_is_not_broken_on_day_one() -> void:
+	var report: BalanceReport = _sim().run(1)
+	assert_int(report.driver_quits).is_equal(0)
+	assert_int(report.player_trips).is_greater(0)
+	assert_int(report.driver_trips).is_greater(0)
+	assert_float(report.money_by_day[0]).is_greater(0.0)

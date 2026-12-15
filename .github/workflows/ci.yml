@@ -41,6 +41,10 @@ jobs:
           echo "GODOT=$PWD/Godot_v${VERSION}_linux.x86_64" >> "$GITHUB_ENV"
       - name: Correr pruebas
         run: bash tools/run_tests.sh
+      - name: Simulación de balance (30 días, HU-15)
+        run: |
+          timeout 600 "$GODOT" --headless --path . -s res://tools/simulate_balance.gd -- "$RUNNER_TEMP/balance.md"
+          cat "$RUNNER_TEMP/balance.md" >> "$GITHUB_STEP_SUMMARY"
       - name: Subir reporte
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

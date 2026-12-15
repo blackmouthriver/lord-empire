@@ -1,0 +1,196 @@
+class_name BalanceSim
+extends RefCounted
+## Simulación de balance: un bot juega muchos días con una estrategia fija y semilla fija,
+## usando las mismas reglas que el juego (tablero de pedidos, DriverBrain, pagos, gasolina,
+## salario del conductor). Sirve para ver en segundos si la economía está rota.
+##
+## Estrategia del bot ([balance_sim] en config/balance.json): juega sessions_per_day sesiones
+## de session_minutes al día; toma el mejor pedido con DriverBrain y rinde
+## player_efficiency; tanquea cuando no le alcanza; compra el segundo carro y contrata en
+## cuanto tiene el dinero. Fuera de las sesiones el conductor trabaja como máximo
+## [economy.offline_max_hours] horas (como las ganancias offline).
+
+const DAY_S: float = 86400.0
+const HOUR_S: float = 3600.0
+
+var report: BalanceReport = BalanceReport.new()
+
+var _config: Dictionary
+var _graph: CityGraph
+var _routes: RouteCache
+var _stations: Array[int]
+var _start_node: int
+var _board: OrderBoard
+var _now: float = 0.0
+var _money: float = 0.0
+var _fuel: float = 0.0
+var _refuel_left: float = 0.0
+var _fuel_blocked: bool = false
+var _player: DriverAgent
+var _driver: DriverAgent = null
+var _contract: DriverContract = null
+var _day: int = 0
+
+
+func _init(config: Dictionary, graph: CityGraph, start_node: int, stations: Array[int]) -> void:
+	_config = config
+	_graph = graph
+	_routes = RouteCache.new(graph)
+	_stations = stations
+	_start_node = start_node
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = int(_value("balance_sim", "seed"))
+	var rules: OrderRules = OrderRules.from_dict(config.get("orders", {}))
+	_board = OrderBoard.new(OrderGenerator.new(graph, rules, rng), rules, 0.0)
+	_money = _value("economy", "start_money")
+	_fuel = _value("fuel", "tank_liters")
+	_player = _new_agent(start_node, _value("balance_sim", "player_efficiency"))
+	# El jugador paga la gasolina al tanquear, no en cada viaje.
+	_player.charge_fuel_per_trip = false
+	_player.accept_filter = _has_fuel_for
+	_player.delivered.connect(func(_net: float) -> void: _on_player_delivered())
+
+
+## Juega days días y devuelve el resumen.
+func run(days: int) -> BalanceReport:
+	var sessions: int = int(_value("balance_sim", "sessions_per_day"))
+	var session_s: float = _value("balance_sim", "session_minutes") * 60.0
+	for day: int in days:
+		_day = day + 1
+		for session: int in sessions:
+			var start: float = day * DAY_S + session * DAY_S / sessions
+			_away_until(start)
+			_play(start + session_s)
+		_away_until((day + 1) * DAY_S)
+		report.money_by_day.append(_money)
+	return report
+
+
+## Juego activo hasta end_time.
+func _play(end_time: float) -> void:
+	var step_s: float = _value("balance_sim", "step_s")
+	while _now < end_time:
+		_step(minf(step_s, end_time - _now), true)
+
+
+## Juego cerrado hasta end_time: solo el conductor trabaja, con tope de horas offline.
+func _away_until(end_time: float) -> void:
+	if _driver != null:
+		var step_s: float = _value("balance_sim", "step_s")
+		var stop: float = minf(end_time, _now + _value("economy", "offline_max_hours") * HOUR_S)
+		while _now < stop and _driver != null:
+			_step(minf(step_s, stop - _now), false)
+	_now = maxf(_now, end_time)
+
+
+func _step(seconds: float, active: bool) -> void:
+	_now += seconds
+	_board.expire(_now)
+	_board.try_spawn(_now)
+	if active:
+		report.active_minutes += seconds / 60.0
+		_advance_player(seconds)
+	if _driver != null:
+		_advance_driver(seconds)
+	report.max_money = maxf(report.max_money, _money)
+
+
+func _advance_player(seconds: float) -> void:
+	if _refuel_left > 0.0:
+		_refuel_left -= seconds
+		return
+	if _player.job == null:
+		_maybe_hire()
+	_fuel_blocked = false
+	_money += _player.advance(seconds, _board, _graph)
+	if _fuel_blocked:
+		_refuel()
+
+
+func _advance_driver(seconds: float) -> void:
+	var payroll: PayrollResult = _contract.charge(_money, seconds)
+	_money -= payroll.paid
+	if payroll.event == PayrollResult.Event.QUIT:
+		report.driver_quits += 1
+		_driver = null
+		_contract = null
+		return
+	_money += _driver.advance(seconds, _board, _graph)
+
+
+## Compra el segundo carro y contrata en cuanto alcanza el dinero.
+func _maybe_hire() -> void:
+	if _driver != null or report.first_hire_day > 0:
+		return
+	var cost: float = _value("fleet", "second_car_cost")
+	if _money < cost:
+		return
+	_money -= cost
+	var grace_s: float = _value("driver", "grace_hours") * HOUR_S
+	_contract = DriverContract.new(_value("driver", "salary_per_hour"), grace_s)
+	_driver = _new_agent(_start_node, _value("driver", "efficiency"))
+	_driver.delivered.connect(func(_net: float) -> void: report.driver_trips += 1)
+	report.first_hire_minutes = report.active_minutes
+	report.first_hire_day = _day
+
+
+func _on_player_delivered() -> void:
+	report.player_trips += 1
+	var blocks: int = _player.job.path.size() - 1
+	_fuel = FuelRules.burn(_fuel, FuelRules.consumption(blocks, _value("fuel", "per_unit")))
+
+
+## Filtro del bot: solo toma un pedido si la gasolina alcanza para recogerlo y llevarlo.
+## Si no alcanza, lo anota para ir a tanquear.
+func _has_fuel_for(pick: DriverPick) -> bool:
+	var pickup_blocks: int = pick.pickup.nodes.size() - 1
+	var trip_blocks: int = pick.trip.nodes.size() - 1
+	var enough: bool = TripRules.is_fuel_enough(
+		_fuel, pickup_blocks, trip_blocks, _value("fuel", "per_unit")
+	)
+	_fuel_blocked = not enough
+	return enough
+
+
+## Va a la gasolinera más cercana, paga y llena el tanque.
+func _refuel() -> void:
+	var best: Route = null
+	for station: int in _stations:
+		var route: Route = _routes.find(_player.node, station)
+		if route.is_found() and (best == null or route.cost < best.cost):
+			best = route
+	if best == null:
+		return
+	var per_unit: float = _value("fuel", "per_unit")
+	_fuel = FuelRules.burn(_fuel, FuelRules.consumption(best.nodes.size() - 1, per_unit))
+	var tank: float = _value("fuel", "tank_liters")
+	_money -= FuelRules.refill_cost(_fuel, tank, _value("fuel", "price_per_liter")).to_float()
+	_money = maxf(_money, 0.0)
+	_fuel = tank
+	_player.place(best.nodes.back())
+	_refuel_left = best.cost * _value("taxi", "seconds_per_unit")
+	report.refuels += 1
+
+
+func _new_agent(start_node: int, efficiency: float) -> DriverAgent:
+	var fuel_cost: float = _value("fuel", "per_unit") * _value("fuel", "price_per_liter")
+	var agent: DriverAgent = (
+		DriverAgent
+		. new(
+			start_node,
+			{
+				"decision_s": _value("driver", "decision_s"),
+				"efficiency": efficiency,
+				"seconds_per_unit": _value("taxi", "seconds_per_unit"),
+				"fuel_cost_per_block": fuel_cost,
+				"late_ratio": _value("orders", "late_pay_ratio"),
+			}
+		)
+	)
+	agent.router = _routes.find
+	return agent
+
+
+func _value(section: String, key: String) -> float:
+	var values: Dictionary = _config.get(section, {})
+	return values.get(key, 0.0)

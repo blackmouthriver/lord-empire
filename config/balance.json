@@ -93,6 +93,14 @@
     "max_money_growth": 1000,
     "money_growth_floor": 1000
   },
+  "balance_sim": {
+    "days": 30,
+    "seed": 20261215,
+    "sessions_per_day": 2,
+    "session_minutes": 15,
+    "player_efficiency": 0.7,
+    "step_s": 1
+  },
   "sim": {
     "ticks_per_second": 10,
     "max_ticks_per_frame": 10

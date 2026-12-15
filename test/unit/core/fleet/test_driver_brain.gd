@@ -70,3 +70,15 @@ func test_evaluate_score_is_net_per_cost() -> void:
 	assert_int(pick.total_blocks()).is_equal(4)
 	assert_float(pick.total_cost()).is_equal(4.0)
 	assert_array(pick.path()).contains_exactly([0, 1, 2, 3, 4])
+
+
+func test_router_replaces_dijkstra() -> void:
+	var calls: Array[int] = [0]
+	var router: Callable = func(from_node: int, to_node: int) -> Route:
+		calls[0] += 1
+		return Dijkstra.find_route(_graph(), from_node, to_node)
+	var pick: DriverPick = DriverBrain.choose(
+		[_order(1, 1, 2, 30.0)], 0, _graph(), FUEL_PER_BLOCK, router
+	)
+	assert_int(pick.order.id).is_equal(1)
+	assert_int(calls[0]).is_equal(2)
