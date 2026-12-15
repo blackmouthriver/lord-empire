@@ -17,6 +17,7 @@ const EFFECT_KEYS: Dictionary[UpgradeTrack.Stat, String] = {
 	UpgradeTrack.Stat.DISPATCH: "UPGRADE_EFFECT_DISPATCH",
 	UpgradeTrack.Stat.DRIVER_SPEED: "UPGRADE_EFFECT_DRIVER_SPEED",
 	UpgradeTrack.Stat.SALARY: "UPGRADE_EFFECT_SALARY",
+	UpgradeTrack.Stat.CENTRAL: "UPGRADE_EFFECT_CENTRAL",
 }
 
 var _buttons: Dictionary[String, Button] = {}
@@ -106,6 +107,8 @@ func _refresh_buttons() -> void:
 func _button_text(track_id: String, check: UpgradeTree.Check) -> String:
 	if check == UpgradeTree.Check.MAXED:
 		return tr("UPGRADE_MAXED")
+	if check == UpgradeTree.Check.NEEDS_LEVEL:
+		return tr("UPGRADE_NEEDS_LEVEL") % _shop.tree().find(track_id).min_level
 	if check == UpgradeTree.Check.LOCKED:
 		var required: UpgradeTrack = _shop.tree().find(_shop.tree().find(track_id).requires)
 		if required != null:

@@ -299,3 +299,6 @@ ZONE_RIVAL,De Salgado · %d contra %d · te faltan %d,Salgado's · %d vs %d · y
 ZONE_FREE,Libre · %d contra %d · te faltan %d,Free · %d vs %d · you need %d
 ZONES_PAID,Tus barrios dejaron $%d,Your areas paid $%d
 SHOW_ON_MAP,Ver en el mapa,Show on map
+COMPANY_CENTRAL,Central de despacho,Dispatch center
+UPGRADE_EFFECT_CENTRAL,Reparte los pedidos; conductores rinden %d %% más,Assigns orders; drivers work %d %% better
+UPGRADE_NEEDS_LEVEL,Necesitas nivel %d,Needs level %d

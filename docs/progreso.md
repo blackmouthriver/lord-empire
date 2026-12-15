@@ -7,10 +7,14 @@ Bitácora del proyecto. Al empezar una sesión se lee "Estado actual"; al termin
 - **Fase:** 0, fundación (15 dic 2026 a 3 ene 2027).
 - **Hecho:** repositorio con estructura, CI en verde, backlog del MVP, documentos de memoria, skills de Claude, prueba de rendimiento lista, modelo económico v1 (`docs/balance/modelo-economico.xlsx`) con todas las metas en OK.
 - **En curso:** sprints 1 a 4 terminados (PR 47 a 73) y sus pruebas manuales pasadas en el motorola edge 30 neo (la agencia de alquiler no se vio en el celular porque la partida ya tenía taxi). Falta repetir todo en el Moto G22. Sprint 5: precios nuevos y barra de nivel en dos filas (PR 75 fusionado), HU-22 Flotilla (PR 76), HU-20 Mejoras del taxi (PR 77) fusionadas; HU-21 Vivienda (PR 78) fusionadas y probadas en el celular.
-- **Siguiente:** fase 2 (Rival), sprints 7 y 8 hechos (HU-23 a HU-27) fase 2 terminada y probada en el celular (13 de 13 pruebas manuales pasaron). Fase 3 refinada: sprints 11 a 14, HU-34 a HU-45; sprint 11 en curso (HU-34 y HU-35 hechas). jhonnatan pidió encadenar los sprints y hacer las pruebas manuales al final de la fase; deja sus sugerencias para el final de todas las fases. F0-05 y F0-06 siguen pendientes.
+- **Siguiente:** fase 2 (Rival), sprints 7 y 8 hechos (HU-23 a HU-27) fase 2 terminada y probada en el celular (13 de 13 pruebas manuales pasaron). Fase 3 refinada: sprints 11 a 14, HU-34 a HU-45; sprint 11 terminado (HU-34 a HU-36); sigue el sprint 12. jhonnatan pidió encadenar los sprints y hacer las pruebas manuales al final de la fase; deja sus sugerencias para el final de todas las fases. F0-05 y F0-06 siguen pendientes.
 - **Bloqueos:** ninguno.
 
 ## Bitácora
+
+### 15 dic 2026 (HU-36 Central de despacho)
+
+- Nueva mejora de la empresa "Central de despacho" ($8.000, pide el convenio de salarios y nivel 30, etapa 4): `UpgradeTrack.min_level` y `UpgradeTree.Check.NEEDS_LEVEL`. `DispatchCenter` en `core/fleet/` pone los pedidos en un `MinHeap` (pago por cuadra y, entre parecidos, el que vence antes con `[dispatch.urgency_weight]`) y le da a cada uno el conductor libre más cercano que alcance a llevarlo a tiempo (distancia en la cuadrícula). Con central los conductores no eligen solos (`DriverAgent.dispatched`) y rinden 15 % más (el paso de la rama). Prueba de rendimiento: 200 pedidos a 5 conductores en menos de 2 ms. Sprint 11 terminado. 606 pruebas.
 
 ### 15 dic 2026 (HU-35 Dominio por zonas)
 

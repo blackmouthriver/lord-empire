@@ -38,3 +38,17 @@ func test_company_bonus_adds_levels() -> void:
 	var levels: Dictionary = {"dispatch": 2, "salary": 1}
 	assert_float(tree.bonus(UpgradeTrack.Stat.DISPATCH, levels)).is_equal_approx(0.2, 0.0001)
 	assert_float(tree.bonus(UpgradeTrack.Stat.SALARY, levels)).is_equal_approx(0.1, 0.0001)
+
+
+func test_central_needs_a_player_level() -> void:
+	var data: Dictionary = _track("central", 0.15, 1)
+	data["min_level"] = 30
+	var track: UpgradeTrack = UpgradeTrack.from_dict(data)
+	assert_int(track.stat).is_equal(UpgradeTrack.Stat.CENTRAL)
+	assert_int(track.min_level).is_equal(30)
+	var tree: UpgradeTree = UpgradeTree.from_list([data])
+	var money: BigNumber = BigNumber.from_float(1000.0)
+	assert_int(tree.check("central", {}, money, 1.0, 29)).is_equal(UpgradeTree.Check.NEEDS_LEVEL)
+	assert_int(tree.check("central", {}, money, 1.0, 30)).is_equal(UpgradeTree.Check.OK)
+	data["min_level"] = -1
+	assert_object(UpgradeTrack.from_dict(data)).is_null()

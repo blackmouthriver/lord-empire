@@ -9,6 +9,8 @@ const HOUR_S: float = 3600.0
 
 ## Mientras se calculan ganancias offline no se avisa de cada viaje.
 var _quiet: bool = false
+## Momento del tablero mientras se calculan ganancias offline; -1 con el juego abierto.
+var _offline_now: float = -1.0
 ## Rutas ya calculadas, compartidas por todos los conductores.
 var _routes: RouteCache = null
 
@@ -125,7 +127,7 @@ func driver_position(index: int) -> Vector2:
 func driver_settings() -> Dictionary:
 	return {
 		"decision_s": Config.get_float("driver", "decision_s"),
-		"efficiency": Config.get_float("driver", "efficiency"),
+		"efficiency": _efficiency(),
 		"seconds_per_unit": _seconds_per_unit(),
 		"fuel_cost_per_block": _fuel_cost_per_block(),
 		"late_ratio": Config.get_float("orders", "late_pay_ratio"),
@@ -136,6 +138,8 @@ func driver_settings() -> Dictionary:
 ## el tablero de pedidos que usan (por omisión el del juego).
 func advance(seconds: float, board: OrderBoard = null) -> void:
 	var orders: OrderBoard = board if board != null else GameState.order_board
+	if Company.has_central():
+		_dispatch(orders)
 	for index: int in range(driver_count() - 1, -1, -1):
 		var driver: FleetDriver = GameState.drivers[index]
 		if not _pay(driver, seconds):
@@ -156,18 +160,22 @@ func work_offline(start_time: float, seconds: float, step_s: float, board: Order
 		elapsed += step
 		board.expire(start_time + elapsed)
 		board.try_spawn(start_time + elapsed)
+		_offline_now = start_time + elapsed
 		advance(step, board)
 	_quiet = false
+	_offline_now = -1.0
 	for driver: FleetDriver in GameState.drivers:
 		driver.walker = null
 		driver.rest_position = _node_position(driver.agent.node)
 
 
-## Lleva las mejoras de la empresa (HU-31) a los conductores que ya trabajan: velocidad y
-## salario.
+## Lleva las mejoras de la empresa (HU-31, HU-36) a los conductores que ya trabajan:
+## velocidad, rendimiento, central de despacho y salario.
 func apply_company() -> void:
 	for driver: FleetDriver in GameState.drivers:
 		driver.agent.seconds_per_unit = _seconds_per_unit()
+		driver.agent.efficiency = _efficiency()
+		driver.agent.dispatched = Company.has_central()
 		driver.contract.salary_per_hour = salary_per_hour()
 
 
@@ -215,6 +223,7 @@ func _new_contract() -> DriverContract:
 func _add_driver(contract: DriverContract, node_id: int) -> void:
 	var agent: DriverAgent = DriverAgent.new(node_id, driver_settings())
 	agent.router = _routes.find
+	agent.dispatched = Company.has_central()
 	# Los pasajeros recurrentes (HU-28) solo viajan con el jugador.
 	agent.order_filter = func(order: Order) -> bool: return not order.is_special()
 	var driver: FleetDriver = FleetDriver.new(contract, agent)
@@ -245,6 +254,40 @@ func _on_agent_delivered(net: float, driver: FleetDriver) -> void:
 	if driver.walker != null:
 		driver.rest_position = driver.walker.position_at(driver.walker.total_cost())
 	EventBus.driver_delivered.emit(amount, driver.rest_position)
+
+
+## Central de despacho (HU-36): reparte los pedidos del tablero entre los conductores libres.
+func _dispatch(board: OrderBoard) -> void:
+	var free: Array[DriverAgent] = []
+	var nodes: Array[int] = []
+	for driver: FleetDriver in GameState.drivers:
+		if driver.agent.job == null:
+			free.append(driver.agent)
+			nodes.append(driver.agent.node)
+	if free.is_empty():
+		return
+	var orders: Array[Order] = []
+	for order: Order in board.visible_orders():
+		if not order.is_special():
+			orders.append(order)
+	var plan: Dictionary[int, Order] = DispatchCenter.assign(
+		orders,
+		nodes,
+		World.city_graph,
+		_offline_now if _offline_now >= 0.0 else Services.clock.now_unix(),
+		_seconds_per_unit(),
+		Config.get_float("dispatch", "urgency_weight")
+	)
+	for index: int in plan:
+		var agent: DriverAgent = free[index]
+		var pick: DriverPick = DriverBrain.evaluate(
+			plan[index], agent.node, World.city_graph, agent.fuel_cost_per_block, agent.router
+		)
+		agent.take(pick, board)
+
+
+func _efficiency() -> float:
+	return minf(Config.get_float("driver", "efficiency") + Company.central_bonus(), 1.0)
 
 
 func _build_walker(path: Array[int]) -> RouteWalker:
