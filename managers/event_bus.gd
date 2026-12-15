@@ -91,6 +91,8 @@ signal fleet_taxi_broke(index: int)
 ## Se reparó o se le cambió una pieza al taxi del conductor index (HU-53).
 @warning_ignore("unused_signal")
 signal fleet_taxi_changed(index: int)
+## El taxi del jugador pasó a manejarlo un conductor (true) o el jugador volvió al volante (HU-54).
+signal chauffeur_changed(active: bool)
 ## Un conductor subió de nivel (HU-52) y ahora pide más salario.
 @warning_ignore("unused_signal")
 signal driver_promoted(driver_name: String, tier: int)

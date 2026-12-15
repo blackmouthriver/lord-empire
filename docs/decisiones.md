@@ -4,6 +4,7 @@ Todas las decisiones del proyecto, la más nueva arriba. Las de arquitectura tie
 
 | Fecha | Decisión | Detalle |
 | --- | --- | --- |
+| 15 dic 2026 | Conductor para mi taxi (HU-54): se abre en la etapa 3 (Dueño de flotilla, nivel 15) con 3 conductores; al volver a manejar sin carro libre, el conductor espera sin cobrar. | Propuesto por Claude, sin confirmar. |
 | 15 dic 2026 | Mantenimiento por taxi (HU-53): motor 0,5 %/viaje ($800), llantas 0,8 % ($300), frenos 0,6 % ($400); reparar $500; offline no hay daños (solo desgaste). | Propuesto por Claude, sin confirmar. |
 | 15 dic 2026 | Candidatos a conductor (HU-52): 4 por día de juego; novato (60 % del salario, rinde −15, −10 % velocidad), con experiencia (como antes), experto (160 %, +15, +15 %); suben con 30 y 80 viajes. | Propuesto por Claude, sin confirmar. |
 | 15 dic 2026 | Más negocios (HU-51): radio, noticiero y centro logístico desde el nivel 30; canal de TV y tecnológica desde el nivel 50. Los efectos de pedidos son para toda la ciudad (no solo el barrio) por ahora. | Propuesto por Claude, sin confirmar. |

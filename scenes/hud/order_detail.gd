@@ -62,6 +62,9 @@ func _show_warning(info: TripPreview) -> void:
 	if info.accept_check == TripRules.AcceptCheck.BUSY:
 		text = tr("ORDER_BUSY")
 		color = ERROR_COLOR
+	elif info.accept_check == TripRules.AcceptCheck.CHAUFFEUR:
+		text = tr("CHAUFFEUR_ORDER_BLOCKED")
+		color = ERROR_COLOR
 	elif info.accept_check == TripRules.AcceptCheck.BROKEN:
 		text = tr("WEAR_BROKEN")
 		color = ERROR_COLOR

@@ -397,3 +397,11 @@ MAINTENANCE_BROKE_TOAST,"El taxi de %s se dañó: repáralo en el taller de la s
 PART_ENGINE,Motor,Engine
 PART_TIRES,Llantas,Tires
 PART_BRAKES,Frenos,Brakes
+CHAUFFEUR_ASSIGN,Poner un conductor en mi taxi,Put a driver in my taxi
+CHAUFFEUR_TAKE_WHEEL,Volver a manejar mi taxi,Drive my taxi again
+CHAUFFEUR_LOCKED,"Conductor para tu taxi: se abre como %s con %d conductores","Driver for your taxi: unlocks as %s with %d drivers"
+CHAUFFEUR_IN_YOUR_TAXI,En tu taxi. %s,In your taxi. %s
+CHAUFFEUR_RESTING,Espera en el garaje (sin carro libre).,Waiting at the garage (no free car).
+CHAUFFEUR_TOAST_ON,%s maneja ahora tu taxi. Tú diriges la empresa.,%s now drives your taxi. You run the company.
+CHAUFFEUR_TOAST_BACK,Volviste al volante de tu taxi.,You are back behind the wheel.
+CHAUFFEUR_ORDER_BLOCKED,Tu taxi lo maneja un conductor. Vuelve a manejar desde la flotilla.,A driver has your taxi. Drive again from the fleet panel.

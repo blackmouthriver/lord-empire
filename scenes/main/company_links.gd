@@ -1,6 +1,6 @@
 class_name CompanyLinks
 extends RefCounted
-## Conexiones de la pantalla principal con la empresa (HU-49 a HU-53): la sede y sus accesos
+## Conexiones de la pantalla principal con la empresa (HU-49 a HU-54): la sede y sus accesos
 ## (flotilla, mejoras, taller) y los avisos de la empresa. Separado de main.gd para que no
 ## pase de 400 líneas.
 
@@ -28,6 +28,14 @@ static func wire(main: Node, close_panels: Callable, toast: Callable) -> void:
 		func(index: int) -> void:
 			var who: String = MaintenancePanel.driver_name(index)
 			toast.call(_tr("MAINTENANCE_BROKE_TOAST") % who, LONG_TOAST_SECONDS)
+	)
+	EventBus.chauffeur_changed.connect(
+		func(active: bool) -> void:
+			if not active:
+				toast.call(_tr("CHAUFFEUR_TOAST_BACK"), TOAST_SECONDS)
+				return
+			var who: String = MaintenancePanel.driver_name(Chauffeur.driver_index())
+			toast.call(_tr("CHAUFFEUR_TOAST_ON") % who, LONG_TOAST_SECONDS)
 	)
 	EventBus.hq_upgraded.connect(
 		func(level: int) -> void:

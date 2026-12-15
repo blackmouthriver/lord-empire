@@ -78,9 +78,10 @@ func has_driver() -> bool:
 	return not GameState.drivers.is_empty()
 
 
-## true si se puede contratar: hay un carro sin conductor.
+## true si se puede contratar: hay un carro de la flotilla sin conductor (HU-54: el que maneja
+## el taxi del jugador o espera en el garaje no ocupa carro).
 func can_hire() -> bool:
-	return FleetRules.has_free_car(GameState.fleet_cars, driver_count())
+	return FleetRules.has_free_car(GameState.fleet_cars, Chauffeur.fleet_drivers())
 
 
 ## Comando: contratar un conductor (HU-52: uno de los candidatos; sin perfil, uno con
@@ -150,12 +151,14 @@ func advance(seconds: float, board: OrderBoard = null) -> void:
 		_dispatch(orders)
 	for index: int in range(driver_count() - 1, -1, -1):
 		var driver: FleetDriver = GameState.drivers[index]
+		if driver.seat == ChauffeurRules.Seat.RESTING:
+			continue
 		if not _pay(driver, seconds):
 			GameState.drivers.remove_at(index)
 			EventBus.driver_left.emit(false)
 			continue
 		# Taxi dañado (HU-53): el conductor cobra pero no trabaja hasta repararlo.
-		if not driver.broken:
+		if driver.works():
 			driver.agent.advance(seconds, orders, World.city_graph)
 
 
@@ -199,6 +202,7 @@ func records() -> Array[DriverRecord]:
 		record.profile = driver.profile.copy()
 		record.wears = driver.wears.duplicate()
 		record.broken = driver.broken
+		record.seat = driver.seat
 		result.append(record)
 	return result
 
@@ -209,8 +213,8 @@ func restore(cars: int, hired_before: bool, saved: Array[DriverRecord]) -> void:
 	GameState.fleet_cars = cars
 	GameState.has_hired_before = hired_before
 	for record: DriverRecord in saved:
-		if not can_hire():
-			break
+		if not Chauffeur.fits(record.seat):
+			continue
 		var contract: DriverContract = _new_contract()
 		var who: DriverProfile = record.profile.copy()
 		who.tier = Recruiting.tiers().clamp_tier(who.tier)
@@ -222,6 +226,7 @@ func restore(cars: int, hired_before: bool, saved: Array[DriverRecord]) -> void:
 		if Maintenance.rules().is_valid_wears(record.wears):
 			added.wears = record.wears.duplicate()
 		added.broken = record.broken
+		added.seat = record.seat as ChauffeurRules.Seat
 		_apply_profile(added)
 
 
@@ -299,7 +304,7 @@ func _dispatch(board: OrderBoard) -> void:
 	var free: Array[DriverAgent] = []
 	var nodes: Array[int] = []
 	for driver: FleetDriver in GameState.drivers:
-		if driver.agent.job == null and not driver.broken:
+		if driver.agent.job == null and driver.works():
 			free.append(driver.agent)
 			nodes.append(driver.agent.node)
 	if free.is_empty():

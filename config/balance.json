@@ -72,6 +72,10 @@
       }
     ]
   },
+  "chauffeur": {
+    "min_stage": 2,
+    "min_drivers": 3
+  },
   "driver": {
     "salary_per_hour": 2400,
     "efficiency": 0.6,

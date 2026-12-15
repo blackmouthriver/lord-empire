@@ -551,7 +551,7 @@ Como dueño quiero mantener cada taxi de la flotilla, para que no se dañen y ri
 2. Una pieza gastada baja la velocidad o sube el riesgo de daño; un taxi dañado se detiene hasta repararlo.
 3. Desde la sede: reparar, cambiar piezas y ver el estado de cada taxi.
 
-#### HU-54 Conductor para mi taxi · A · 10 h · Sprint 15
+#### HU-54 Conductor para mi taxi · A · 10 h · Sprint 15 · Hecha (PR 144)
 
 Como jugador quiero poner un conductor en mi propio taxi después de crecer, para dedicarme a dirigir la empresa.
 
