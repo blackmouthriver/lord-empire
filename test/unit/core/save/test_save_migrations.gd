@@ -91,3 +91,11 @@ func test_v9_to_v10_starts_game_time_at_zero() -> void:
 	var migrated: Dictionary = SaveMigrations.v9_to_v10(original)
 	assert_float(migrated["world"]["game_time_s"]).is_equal(0.0)
 	assert_bool(original.has("world")).is_false()
+
+
+func test_v10_to_v11_starts_without_rewards() -> void:
+	var original: Dictionary = {"version": 10}
+	var migrated: Dictionary = SaveMigrations.v10_to_v11(original)
+	assert_int(migrated["rewards"]["daily_last_day"]).is_equal(-1)
+	assert_int(migrated["rewards"]["gold"]).is_equal(0)
+	assert_bool(original.has("rewards")).is_false()

@@ -55,6 +55,9 @@ var rival_score: RivalScore = RivalScore.new(1.0)
 ## Segundos de juego activo desde que empezó la partida (HU-24): de aquí salen la hora del día
 ## y el clima. Solo lo cambia Weather.
 var game_time_s: float = 0.0
+## Premios (HU-25): racha de la recompensa diaria y lingotes. Solo los cambia Rewards.
+var daily_streak: DailyStreak = DailyStreak.new()
+var gold_bars: int = 0
 
 
 func add_money(amount: BigNumber) -> void:

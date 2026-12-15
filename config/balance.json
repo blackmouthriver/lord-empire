@@ -334,5 +334,32 @@
     "rain_spawn_factor": 0.7,
     "rain_pay_factor": 1.3,
     "rain_time_factor": 1.3
+  },
+  "daily_reward": {
+    "stage_bonus": 1.0,
+    "days": [
+      {
+        "money": 100
+      },
+      {
+        "money": 150
+      },
+      {
+        "money": 200
+      },
+      {
+        "money": 300
+      },
+      {
+        "money": 400
+      },
+      {
+        "money": 600
+      },
+      {
+        "money": 1000,
+        "gold": 5
+      }
+    ]
   }
 }

@@ -146,3 +146,9 @@ signal rain_warning
 ## Empezó o paró la lluvia o la hora pico: las calles cambiaron de peso.
 @warning_ignore("unused_signal")
 signal weather_changed(raining: bool, rush: bool)
+## Cambió la cantidad de lingotes (HU-25).
+@warning_ignore("unused_signal")
+signal gold_changed(total: int)
+## Se reclamó la recompensa diaria del día day de la racha.
+@warning_ignore("unused_signal")
+signal daily_claimed(day: int)

@@ -7,3 +7,9 @@ extends RefCounted
 func now_unix() -> float:
 	push_error("GameClock.now_unix() debe implementarse en una subclase.")
 	return 0.0
+
+
+## Segundos que la hora local va adelante de UTC (negativo en América). Sirve para que el día
+## del juego (recompensa diaria, retos) cambie a medianoche del jugador.
+func utc_offset_s() -> float:
+	return 0.0

@@ -16,6 +16,7 @@ var _toast_serial: int = 0
 @onready var _toast: Label = %Toast
 @onready var _reputation_label: Label = %ReputationLabel
 @onready var _fuel_label: Label = %FuelLabel
+@onready var _today_button: Button = %TodayButton
 
 
 func _ready() -> void:
@@ -87,6 +88,7 @@ func _ready() -> void:
 	EventBus.rain_warning.connect(
 		func() -> void: _show_toast(tr("RAIN_WARNING"), LONG_TOAST_SECONDS)
 	)
+	_connect_today()
 	var settings: SettingsPanel = %SettingsPanel
 	level_bar.settings_requested.connect(
 		func() -> void:
@@ -150,6 +152,7 @@ func _close_panels() -> void:
 		"FleetPanel",
 		"HousingPanel",
 		"RivalPanel",
+		"TodayPanel",
 		"SettingsPanel",
 	]:
 		var panel: Control = get_node("%" + panel_name)
@@ -179,11 +182,37 @@ func _after_name() -> void:
 	_open_agency_if_no_car()
 
 
-## Sin taxi no se puede trabajar: la agencia se abre hasta que se alquile uno (HU-18).
+## Sin taxi no se puede trabajar: la agencia se abre hasta que se alquile uno (HU-18). Con taxi,
+## si hay recompensa diaria sin reclamar se muestra el panel "Hoy" (HU-25).
 func _open_agency_if_no_car() -> void:
-	if Profile.has_name() and not Garage.has_car():
+	if not Profile.has_name():
+		return
+	if not Garage.has_car():
 		var rental: RentalPanel = %RentalPanel
 		rental.open()
+	elif Rewards.can_claim_daily():
+		var today: TodayPanel = %TodayPanel
+		today.open()
+
+
+## Botón "Hoy" de la barra superior: avisa con (!) si hay algo que reclamar.
+func _connect_today() -> void:
+	var today: TodayPanel = %TodayPanel
+	_today_button.pressed.connect(
+		func() -> void:
+			_close_panels()
+			today.open()
+	)
+	EventBus.daily_claimed.connect(
+		func(day: int) -> void:
+			_update_today_button()
+			_show_toast(tr("DAILY_CLAIMED") % day)
+	)
+	_update_today_button()
+
+
+func _update_today_button() -> void:
+	_today_button.text = tr("TODAY_ALERT") if Rewards.can_claim_daily() else tr("TODAY")
 
 
 func _show_toast(text: String, seconds: float = TOAST_SECONDS) -> void:
