@@ -304,3 +304,9 @@ signal tender_started(duration_s: float)
 ## La alcaldía congeló (frozen) o liberó la sede en el capítulo 4 (HU-44).
 @warning_ignore("unused_signal")
 signal hq_frozen_changed(frozen: bool)
+## Llegó el carro id al garaje de colección (HU-45).
+@warning_ignore("unused_signal")
+signal collection_car_added(id: String)
+## Se completó la colección set_id y se pagó su premio (HU-45).
+@warning_ignore("unused_signal")
+signal collection_set_completed(set_id: String)

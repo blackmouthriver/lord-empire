@@ -54,6 +54,10 @@ var rentals_elapsed_s: float = 0.0
 ## Familia (HU-41): último día de visita a doña Rosa y segundos que le quedan a su bono.
 var rosa_last_visit_day: int = -1
 var rosa_bonus_left_s: float = 0.0
+## Garaje de colección (HU-45): carros, colecciones premiadas y retos cumplidos.
+var collection_cars: Array[String] = []
+var collection_sets: Array[String] = []
+var collection_challenges: int = 0
 ## Sede congelada por la alcaldía (HU-44).
 var hq_frozen: bool = false
 ## Trampas de Salgado (HU-42): la que viene (o null) y negocios cerrados (id -> días).
@@ -103,6 +107,11 @@ func write(into: Dictionary) -> void:
 		owned_rentals[id] = rentals[id].to_dict()
 	into["rentals"] = {"owned": owned_rentals, "elapsed_s": rentals_elapsed_s}
 	into["family"] = {"last_visit_day": rosa_last_visit_day, "bonus_left_s": rosa_bonus_left_s}
+	into["collection"] = {
+		"cars": Array(collection_cars),
+		"sets": Array(collection_sets),
+		"challenges": collection_challenges,
+	}
 	into["tricks"] = {
 		"pending": rival_trick.to_dict() if rival_trick != null else null,
 		"closed": closed_shops.duplicate(),
@@ -125,7 +134,35 @@ func read(data: Dictionary) -> bool:
 		and _read_rentals(data.get("rentals"))
 		and _read_family(data.get("family"))
 		and _read_tricks(data.get("tricks"))
+		and _read_collection(data.get("collection"))
 	)
+
+
+## Lee el garaje de colección (HU-45); los guardados de antes no lo traen.
+func _read_collection(raw: Variant) -> bool:
+	if raw == null:
+		return true
+	if not raw is Dictionary:
+		return false
+	var section: Dictionary = raw
+	var cars: Variant = section.get("cars")
+	var sets: Variant = section.get("sets")
+	if (
+		not cars is Array
+		or not sets is Array
+		or not SaveFields.is_number(section.get("challenges"))
+	):
+		return false
+	for id: Variant in cars:
+		if not id is String:
+			return false
+		collection_cars.append(id)
+	for id: Variant in sets:
+		if not id is String:
+			return false
+		collection_sets.append(id)
+	collection_challenges = maxi(int(section["challenges"]), 0)
+	return true
 
 
 ## Lee las trampas de Salgado (HU-42); los guardados de antes no las traen.

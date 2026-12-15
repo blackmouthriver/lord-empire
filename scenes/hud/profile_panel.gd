@@ -7,6 +7,8 @@ extends PanelContainer
 signal story_requested
 ## Se pidió abrir la pantalla de la familia (HU-41).
 signal family_requested
+## Se pidió abrir el garaje de colección (HU-45).
+signal collection_requested
 
 @onready var _avatar: Avatar = %Avatar
 @onready var _name: Label = %ProfileName
@@ -21,21 +23,22 @@ func _ready() -> void:
 	%ProfileClose.pressed.connect(hide)
 	%ProfileStory.text = tr("PROFILE_STORY")
 	%ProfileStory.pressed.connect(func() -> void: story_requested.emit())
-	_add_family_button()
+	_add_button("FAMILY_OPEN", family_requested)
+	_add_button("COLLECTION_OPEN", collection_requested)
 	EventBus.xp_changed.connect(func(_level_value: int, _progress: float) -> void: _refresh())
 	EventBus.player_named.connect(func(_player_name: String) -> void: _refresh())
 
 
-## El botón de la familia se arma en código, justo antes del de la historia.
-func _add_family_button() -> void:
+## Los botones de la familia y del garaje se arman en código, antes del de la historia.
+func _add_button(key: String, pressed_signal: Signal) -> void:
 	var story: Button = %ProfileStory
-	var family: Button = Button.new()
-	family.text = tr("FAMILY_OPEN")
-	family.custom_minimum_size = story.custom_minimum_size
-	family.add_theme_font_size_override("font_size", story.get_theme_font_size("font_size"))
-	family.pressed.connect(func() -> void: family_requested.emit())
-	story.get_parent().add_child(family)
-	story.get_parent().move_child(family, story.get_index())
+	var button: Button = Button.new()
+	button.text = tr(key)
+	button.custom_minimum_size = story.custom_minimum_size
+	button.add_theme_font_size_override("font_size", story.get_theme_font_size("font_size"))
+	button.pressed.connect(func() -> void: pressed_signal.emit())
+	story.get_parent().add_child(button)
+	story.get_parent().move_child(button, story.get_index())
 
 
 ## Abre el perfil con los datos actuales.

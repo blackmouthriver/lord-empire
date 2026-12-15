@@ -162,6 +162,9 @@ func _progression() -> ProgressionSnapshot:
 	extra.company_upgrades = GameState.company_upgrades.duplicate()
 	extra.hq_level = GameState.hq_level
 	extra.hq_frozen = GameState.hq_frozen
+	extra.collection_cars = GameState.collection_cars.duplicate()
+	extra.collection_sets = GameState.collection_sets.duplicate()
+	extra.collection_challenges = GameState.collection_challenges
 	extra.bakery_state = GameState.bakery_state
 	extra.bakery_loan_left = GameState.bakery_loan_left
 	extra.bakery_pending_s = GameState.bakery_pending_s
@@ -204,6 +207,8 @@ func _apply_progression(extra: ProgressionSnapshot) -> void:
 	Rentals.restore(extra.rentals, extra.rentals_elapsed_s)
 	Family.restore(extra.rosa_last_visit_day, extra.rosa_bonus_left_s)
 	Tricks.restore(extra.rival_trick, extra.closed_shops)
+	# Va al final: suma lo que la partida ya ganó (taxi, flotilla, duelos, ciudad).
+	Collection.restore(extra.collection_cars, extra.collection_sets, extra.collection_challenges)
 
 
 ## El tanque más grande (agencia o taxi propio con todas las mejoras): el guardado no puede
