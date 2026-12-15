@@ -319,3 +319,9 @@ signal trip_rated(stars: int, comment_key: String)
 ## Empezó una noticia de la ciudad: tráfico, cierre, marcha o bolsa (HU-60).
 @warning_ignore("unused_signal")
 signal city_event_started(event: CityEvent)
+## Cambió la Influencia (HU-62).
+@warning_ignore("unused_signal")
+signal influence_changed(total: int)
+## Se vendió (sold) o delegó la ciudad y empieza una nueva; gained es la Influencia ganada.
+@warning_ignore("unused_signal")
+signal city_left(sold: bool, gained: int)

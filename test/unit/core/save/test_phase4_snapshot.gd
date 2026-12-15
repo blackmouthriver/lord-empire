@@ -1,0 +1,41 @@
+extends GdUnitTestSuite
+## Pruebas del guardado de la fase 4: prestigio (HU-62).
+
+
+func _through_json(data: Dictionary) -> Dictionary:
+	return JSON.parse_string(JSON.stringify(data))
+
+
+func _snapshot() -> GameSnapshot:
+	var shot: GameSnapshot = GameSnapshot.new()
+	shot.money = BigNumber.from_float(500.0)
+	shot.player_name = "Mateo"
+	shot.level = 30
+	return shot
+
+
+func test_prestige_round_trip() -> void:
+	var shot: GameSnapshot = _snapshot()
+	shot.extra.late.influence = 120
+	shot.extra.late.cities_sold = 1
+	shot.extra.late.cities_delegated = 2
+	shot.extra.late.delegated_income = 75.5
+	var loaded: GameSnapshot = GameSnapshot.from_dict(_through_json(shot.to_dict(1000.0)), 0.0)
+	assert_int(loaded.extra.late.influence).is_equal(120)
+	assert_int(loaded.extra.late.cities_sold).is_equal(1)
+	assert_int(loaded.extra.late.cities_delegated).is_equal(2)
+	assert_float(loaded.extra.late.delegated_income).is_equal(75.5)
+
+
+func test_old_saves_start_without_influence() -> void:
+	var data: Dictionary = _through_json(_snapshot().to_dict(1000.0))
+	data.erase("prestige")
+	assert_int(GameSnapshot.from_dict(data, 0.0).extra.late.influence).is_equal(0)
+
+
+func test_bad_prestige_is_rejected_or_clamped() -> void:
+	var data: Dictionary = _through_json(_snapshot().to_dict(1000.0))
+	data["prestige"] = {"influence": -5, "sold": 0, "delegated": 0, "income": -1}
+	assert_int(GameSnapshot.from_dict(data, 0.0).extra.late.influence).is_equal(0)
+	data["prestige"] = {"influence": "mucha", "sold": 0, "delegated": 0, "income": 0}
+	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()

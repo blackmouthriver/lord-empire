@@ -95,8 +95,11 @@ func _refresh_buttons() -> void:
 	_buy.visible = cars < Fleet.max_cars()
 	_buy.text = tr("FLEET_BUY_CAR") % Fleet.car_cost().to_short_string()
 	_buy.disabled = not Fleet.can_buy_car()
-	_hire.visible = free_cars > 0
+	# Siempre visible: sin carro libre dice qué falta en vez de desaparecer.
+	_hire.disabled = free_cars <= 0 and not _choosing
 	_hire.text = tr("FLEET_BACK") if _choosing else tr("FLEET_HIRE")
+	if _hire.disabled:
+		_hire.text = tr("FLEET_HIRE_NEED_CAR")
 	_refresh_chauffeur()
 
 

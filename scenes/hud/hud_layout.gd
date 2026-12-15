@@ -14,6 +14,9 @@ const NEWS_HEIGHT: float = 56.0
 const NAV_HEIGHT: float = 150.0
 ## Espacio entre una barra y un aviso que flota sobre el mapa.
 const GAP: float = 12.0
+## Píxeles que debe moverse el dedo para que una lista empiece a desplazarse. Sin esto, un
+## temblor del dedo sobre un botón de una lista lo cancela y hay que tocar varias veces.
+const SCROLL_DEADZONE: int = 24
 ## Fondo de las barras: opaco para que se note dónde termina el mapa.
 const BAR_COLOR: Color = Color(0.09, 0.1, 0.14, 1.0)
 
@@ -26,6 +29,12 @@ static func top_height() -> float:
 ## Alto de todo lo que está fijo abajo del mapa.
 static func bottom_height() -> float:
 	return NAV_HEIGHT + NEWS_HEIGHT
+
+
+## Pone la zona muerta de desplazamiento a todas las listas que hay bajo node.
+static func apply_scroll_deadzone(node: Node) -> void:
+	for scroll: Node in node.find_children("*", "ScrollContainer", true, false):
+		(scroll as ScrollContainer).scroll_deadzone = SCROLL_DEADZONE
 
 
 ## Fondo opaco de una barra fija.

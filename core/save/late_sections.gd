@@ -1,7 +1,8 @@
 class_name LateSections
 extends RefCounted
 ## Secciones opcionales del guardado que llegaron al final de la fase 3: familia (HU-41),
-## trampas de Salgado (HU-42), garaje de colección (HU-45) y calificación del servicio (HU-58).
+## trampas de Salgado (HU-42), garaje de colección (HU-45) y calificación del servicio (HU-58);
+## y en la fase 4, el prestigio (HU-62).
 ## Los guardados de antes no las traen y empiezan de cero. Separado de ProgressionSnapshot
 ## para que no pase de 400 líneas.
 
@@ -18,6 +19,11 @@ var closed_shops: Dictionary = {}
 ## Calificación del servicio: estrellas sumadas y viajes calificados.
 var service_stars: int = 0
 var service_count: int = 0
+## Prestigio: Influencia, ciudades vendidas y delegadas, e ingreso por minuto de las delegadas.
+var influence: int = 0
+var cities_sold: int = 0
+var cities_delegated: int = 0
+var delegated_income: float = 0.0
 
 
 ## Agrega sus secciones al diccionario del guardado.
@@ -33,6 +39,12 @@ func write(into: Dictionary) -> void:
 		"closed": closed_shops.duplicate(),
 	}
 	into["service"] = {"stars": service_stars, "count": service_count}
+	into["prestige"] = {
+		"influence": influence,
+		"sold": cities_sold,
+		"delegated": cities_delegated,
+		"income": delegated_income,
+	}
 
 
 ## Lee sus secciones; false si alguna está mal formada.
@@ -42,7 +54,26 @@ func read(data: Dictionary) -> bool:
 		and _read_tricks(data.get("tricks"))
 		and _read_collection(data.get("collection"))
 		and _read_service(data.get("service"))
+		and _read_prestige(data.get("prestige"))
 	)
+
+
+## Lee el prestigio (HU-62); los guardados de antes no lo traen.
+func _read_prestige(raw: Variant) -> bool:
+	if raw == null:
+		return true
+	if not raw is Dictionary:
+		return false
+	var numbers: Dictionary[String, float] = SaveFields.numbers(
+		raw as Dictionary, ["influence", "sold", "delegated", "income"]
+	)
+	if numbers.is_empty():
+		return false
+	influence = maxi(int(numbers["influence"]), 0)
+	cities_sold = maxi(int(numbers["sold"]), 0)
+	cities_delegated = maxi(int(numbers["delegated"]), 0)
+	delegated_income = maxf(numbers["income"], 0.0)
+	return true
 
 
 ## Lee la calificación del servicio (HU-58).

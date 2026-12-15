@@ -195,6 +195,10 @@ func _progression() -> ProgressionSnapshot:
 	extra.late.closed_shops = GameState.closed_shops.duplicate()
 	extra.late.service_stars = GameState.service_stars
 	extra.late.service_count = GameState.service_count
+	extra.late.influence = GameState.influence
+	extra.late.cities_sold = GameState.cities_sold
+	extra.late.cities_delegated = GameState.cities_delegated
+	extra.late.delegated_income = GameState.delegated_income
 	return extra
 
 
@@ -223,6 +227,7 @@ func _apply_progression(extra: ProgressionSnapshot) -> void:
 	# Va al final: suma lo que la partida ya ganó (taxi, flotilla, duelos, ciudad).
 	var late: LateSections = extra.late
 	Ratings.restore(late.service_stars, late.service_count)
+	Prestige.restore(late.influence, late.cities_sold, late.cities_delegated, late.delegated_income)
 	Collection.restore(late.collection_cars, late.collection_sets, late.collection_challenges)
 
 

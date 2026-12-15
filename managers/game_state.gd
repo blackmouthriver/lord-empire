@@ -121,6 +121,13 @@ var rosa_bonus_left_s: float = 0.0
 var rival_trick: RivalTrick = null
 var closed_shops: Dictionary[String, int] = {}
 
+## Prestigio (HU-62): Influencia, ciudades vendidas y delegadas, e ingreso por minuto de las
+## delegadas.
+var influence: int = 0
+var cities_sold: int = 0
+var cities_delegated: int = 0
+var delegated_income: float = 0.0
+
 
 func add_money(amount: BigNumber) -> void:
 	money = money.add(amount)

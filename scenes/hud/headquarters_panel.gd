@@ -2,7 +2,8 @@ class_name HeadquartersPanel
 extends PanelContainer
 ## Panel de la sede de la empresa (HU-49): nivel de la sede, cupos, resumen de ganancias y
 ## salarios, subir de nivel y accesos a la flotilla y a las mejoras de la empresa (con la
-## central de despacho). Solo muestra y manda comandos; se arma en código.
+## central de despacho). Con la ciudad ganada, vender o delegar (HU-62). Solo muestra y manda
+## comandos; se arma en código.
 
 signal fleet_requested
 signal company_requested
@@ -29,6 +30,7 @@ var _income: Label
 var _costs: Label
 var _next: Label
 var _upgrade: Button
+var _prestige: PrestigeBox
 
 
 func _ready() -> void:
@@ -59,6 +61,9 @@ func _ready() -> void:
 	column.add_child(_button(tr("MAINTENANCE_TITLE"), func() -> void: maintenance_requested.emit()))
 	# Bolsa (HU-57): con candado hasta dominar [stocks.cities_needed] ciudades.
 	column.add_child(_button(tr("STOCKS_BUTTON"), func() -> void: stocks_requested.emit()))
+	# Prestigio (HU-62): vender o delegar la ciudad ganada.
+	_prestige = PrestigeBox.new()
+	column.add_child(_prestige)
 	column.add_child(_button(tr("CLOSE"), hide))
 	EventBus.hq_upgraded.connect(func(_level: int) -> void: _refresh_if_open())
 	EventBus.money_changed.connect(func(_total: BigNumber) -> void: _refresh_if_open())
@@ -78,6 +83,7 @@ func _refresh_if_open() -> void:
 
 
 func _refresh() -> void:
+	_prestige.refresh()
 	var rules: HeadquartersRules = Headquarters.rules()
 	var level: int = GameState.hq_level
 	_title.text = tr("HQ_TITLE") % tr(rules.name_key(level))
