@@ -302,3 +302,21 @@ SHOW_ON_MAP,Ver en el mapa,Show on map
 COMPANY_CENTRAL,Central de despacho,Dispatch center
 UPGRADE_EFFECT_CENTRAL,Reparte los pedidos; conductores rinden %d %% más,Assigns orders; drivers work %d %% better
 UPGRADE_NEEDS_LEVEL,Necesitas nivel %d,Needs level %d
+SHOPS,Negocios,Businesses
+SHOPS_TITLE,Negocios,Businesses
+SHOPS_HINT,"Dejan dinero cada minuto de juego. En los niveles 10, 25, 50 y 100 el ingreso se duplica.","They earn money every minute of play. At levels 10, 25, 50 and 100 the income doubles."
+SHOP_FRUIT,Frutería,Fruit stand
+SHOP_FLOWERS,Floristería,Flower shop
+SHOP_TORTILLAS,Tortillería,Tortilla shop
+SHOP_LOCKED,%s · se abre en el nivel %d,%s · opens at level %d
+SHOP_FOR_SALE,%s · deja $%d por minuto,%s · earns $%d per minute
+SHOP_BUY,Comprar %s,Buy %s
+SHOP_OWNED,%s · nivel %d · $%d por minuto,%s · level %d · $%d per minute
+SHOP_NEXT_MILESTONE,En el nivel %d el ingreso se duplica,At level %d the income doubles
+SHOP_UPGRADE,Subir nivel %s,Level up %s
+SHOP_PRICE_LOW,Precio bajo (más clientes),Low price (more customers)
+SHOP_PRICE_NORMAL,Precio normal,Normal price
+SHOP_PRICE_HIGH,Precio alto (más ganancia),High price (more profit)
+SHOP_BAKERY_OPEN,Panadería de Valeria · $%d por minuto,Valeria's bakery · $%d per minute
+SHOP_BAKERY_BURNED,Panadería de Valeria · quemada,Valeria's bakery · burned
+SHOPS_PAID,Tus negocios dejaron $%d,Your businesses paid $%d

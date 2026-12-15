@@ -501,5 +501,55 @@
   },
   "dispatch": {
     "urgency_weight": 0.01
+  },
+  "businesses": {
+    "pay_every_s": 60,
+    "milestones": [
+      10,
+      25,
+      50,
+      100
+    ],
+    "milestone_factor": 2,
+    "max_level": 100,
+    "price_factors": [
+      0.8,
+      1.0,
+      1.25
+    ],
+    "price_reputation": [
+      1,
+      0,
+      -1
+    ],
+    "shops": [
+      {
+        "id": "fruit",
+        "name_key": "SHOP_FRUIT",
+        "cost": 3000,
+        "income_per_minute": 15,
+        "level_cost": 300,
+        "level_growth": 1.15,
+        "unlock_stage": 1
+      },
+      {
+        "id": "flowers",
+        "name_key": "SHOP_FLOWERS",
+        "cost": 6000,
+        "income_per_minute": 25,
+        "level_cost": 600,
+        "level_growth": 1.15,
+        "unlock_stage": 1
+      },
+      {
+        "id": "tortillas",
+        "name_key": "SHOP_TORTILLAS",
+        "cost": 12000,
+        "income_per_minute": 45,
+        "level_cost": 1200,
+        "level_growth": 1.15,
+        "unlock_stage": 1
+      }
+    ]
   }
 }

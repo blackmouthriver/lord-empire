@@ -68,7 +68,7 @@ func reject(order_id: int) -> bool:
 	if order == null:
 		return false
 	GameState.order_board.remove(order_id)
-	_change_reputation(-int(Config.get_float("reputation", "reject_penalty")))
+	change_reputation(-int(Config.get_float("reputation", "reject_penalty")))
 	EventBus.order_rejected.emit(order)
 	return true
 
@@ -102,7 +102,7 @@ func _complete(trip: Trip) -> void:
 	GameState.add_money(paid)
 	var bonus: int = int(Config.get_float("reputation", "on_time_bonus"))
 	var penalty: int = int(Config.get_float("reputation", "late_penalty"))
-	_change_reputation(Fare.reputation_delta(on_time, bonus, penalty))
+	change_reputation(Fare.reputation_delta(on_time, bonus, penalty))
 	EventBus.trip_paid.emit(paid, Driving.taxi_position())
 	EventBus.trip_completed.emit(trip, on_time)
 
@@ -121,7 +121,8 @@ func _fail_active_trip() -> void:
 	EventBus.trip_failed.emit(trip)
 
 
-func _change_reputation(delta: int) -> void:
+## Cambia la reputación en delta dentro de sus límites (también la usan los negocios, HU-37).
+func change_reputation(delta: int) -> void:
 	var minimum: int = int(Config.get_float("reputation", "min"))
 	var maximum: int = int(Config.get_float("reputation", "max"))
 	GameState.reputation = Reputation.apply(GameState.reputation, delta, minimum, maximum)

@@ -143,3 +143,10 @@ func test_v16_to_v17_starts_without_zones() -> void:
 	var migrated: Dictionary = SaveMigrations.v16_to_v17(original)
 	assert_dict(migrated["zones"]["board"]).is_empty()
 	assert_bool(original.has("zones")).is_false()
+
+
+func test_v17_to_v18_starts_without_shops() -> void:
+	var original: Dictionary = {"version": 17}
+	var migrated: Dictionary = SaveMigrations.v17_to_v18(original)
+	assert_dict(migrated["shops"]["owned"]).is_empty()
+	assert_bool(original.has("shops")).is_false()
