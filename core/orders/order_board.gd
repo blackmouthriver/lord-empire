@@ -1,12 +1,13 @@
 class_name OrderBoard
 extends RefCounted
 ## Tablero de pedidos visibles: aparecen cada cierto tiempo, con tope, y vencen.
+## Se guardan en un OrderQueue (heap) para tener siempre primero el de mayor prioridad.
 ##
 ## No lee el reloj: recibe el momento actual (now) en cada llamada.
 
 var _generator: OrderGenerator
 var _rules: OrderRules
-var _orders: Array[Order] = []
+var _orders: OrderQueue = OrderQueue.new()
 var _next_spawn_at: float
 var _next_id: int = 1
 
@@ -29,41 +30,34 @@ func try_spawn(now: float) -> Order:
 	if order == null:
 		return null
 	_next_id += 1
-	_orders.append(order)
+	_orders.insert(order)
 	return order
 
 
 ## Quita los pedidos vencidos y los devuelve.
 func expire(now: float) -> Array[Order]:
 	var expired: Array[Order] = []
-	for order: Order in _orders:
+	for order: Order in _orders.all():
 		if order.is_expired(now):
 			expired.append(order)
 	for order: Order in expired:
-		_orders.erase(order)
+		_orders.remove(order.id)
 	return expired
 
 
 ## Quita un pedido (por ejemplo, al aceptarlo o rechazarlo). false si no estaba.
 func remove(order_id: int) -> bool:
-	var order: Order = find(order_id)
-	if order == null:
-		return false
-	_orders.erase(order)
-	return true
+	return _orders.remove(order_id)
 
 
 ## Busca un pedido visible por id; null si no está.
 func find(order_id: int) -> Order:
-	for order: Order in _orders:
-		if order.id == order_id:
-			return order
-	return null
+	return _orders.find(order_id)
 
 
-## Pedidos visibles, del más viejo al más nuevo.
+## Pedidos visibles, del de mayor prioridad (más pago) al de menor.
 func visible_orders() -> Array[Order]:
-	return _orders.duplicate()
+	return _orders.sorted()
 
 
 ## Cantidad de pedidos visibles.

@@ -4,3 +4,13 @@ MONEY_LABEL,Dinero: $%s,Money: $%s
 DEBUG_BENCHMARK,Prueba de rendimiento,Performance test
 NO_ROUTE,No hay ruta hasta esa esquina,There is no route to that corner
 ORDER_PAY,$%s,$%s
+ORDER_DETAIL_TITLE,Pedido de viaje,Ride request
+ORDER_DETAIL_ROUTE,De %s a %s,From %s to %s
+ORDER_DETAIL_INFO,Pago $%s · Tiempo %d s · %d cuadras,Pay $%s · Time %d s · %d blocks
+ORDER_ACCEPT,Aceptar,Accept
+ORDER_REJECT,Rechazar,Reject
+CLOSE,Cerrar,Close
+ORDER_BUSY,Termina el viaje en curso antes de aceptar otro,Finish your current ride before accepting another
+ORDER_NO_ROUTE_TO_ORIGIN,No hay ruta hasta el pasajero,There is no route to the passenger
+FUEL_WARNING,Cuidado: la gasolina no alcanza para este viaje,Careful: you don't have enough fuel for this ride
+REPUTATION_LABEL,Reputación %d,Reputation %d

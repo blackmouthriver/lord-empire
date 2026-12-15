@@ -1,7 +1,8 @@
 class_name OrdersLayer
 extends Node2D
 ## Dibuja los pedidos visibles: el pasajero en el origen con un anillo de tiempo que se acaba,
-## el pago estimado y una bandera del mismo color en el destino. Arte de relleno.
+## el pago estimado y una bandera del mismo color en el destino. También el viaje aceptado.
+## Arte de relleno.
 
 const PALETTE: Array[Color] = [
 	Color(0.95, 0.3, 0.45),
@@ -9,6 +10,7 @@ const PALETTE: Array[Color] = [
 	Color(0.6, 0.45, 0.95),
 	Color(1.0, 0.55, 0.15),
 ]
+const ACTIVE_COLOR: Color = Color(0.2, 0.75, 1.0)
 const PIN_RADIUS: float = 20.0
 const RING_RADIUS: float = 28.0
 const RING_WIDTH: float = 6.0
@@ -29,12 +31,16 @@ var _orders: Dictionary = {}
 func _ready() -> void:
 	EventBus.order_spawned.connect(_on_order_spawned)
 	EventBus.order_expired.connect(_on_order_removed)
+	EventBus.order_accepted.connect(_on_order_removed)
+	EventBus.order_rejected.connect(_on_order_removed)
+	EventBus.trip_picked_up.connect(_on_trip_changed)
+	EventBus.trip_completed.connect(_on_trip_changed)
 	for order: Order in GameState.order_board.visible_orders():
 		_orders[order.id] = order
 
 
 func _process(_delta: float) -> void:
-	if not _orders.is_empty():
+	if not _orders.is_empty() or GameState.active_trip != null:
 		queue_redraw()
 
 
@@ -48,13 +54,28 @@ func _on_order_removed(order: Order) -> void:
 	queue_redraw()
 
 
+func _on_trip_changed(_trip: Trip, _on_time: bool = true) -> void:
+	queue_redraw()
+
+
 func _draw() -> void:
+	_draw_active_trip()
 	var now: float = Services.clock.now_unix()
 	for order: Order in _orders.values():
 		var color: Color = PALETTE[order.id % PALETTE.size()]
 		_draw_flag(_node_position(order.destination), color)
 		_draw_pin(_node_position(order.origin), color, order.remaining_ratio(now))
 		_draw_pay(_node_position(order.origin), order.pay)
+
+
+## Viaje aceptado: pasajero esperando (sin anillo) y bandera del destino, en color de viaje.
+func _draw_active_trip() -> void:
+	var trip: Trip = GameState.active_trip
+	if trip == null:
+		return
+	_draw_flag(_node_position(trip.order.destination), ACTIVE_COLOR)
+	if trip.phase == Trip.Phase.TO_PICKUP:
+		_draw_pin(_node_position(trip.order.origin), ACTIVE_COLOR, 0.0)
 
 
 func _draw_pin(center: Vector2, color: Color, remaining: float) -> void:

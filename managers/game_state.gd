@@ -1,7 +1,7 @@
 extends Node
 ## Estado único de la partida. Solo los gestores lo cambian, mediante comandos.
 ##
-## Guarda el dinero, la intersección del taxi y los pedidos visibles.
+## Guarda el dinero, el taxi, los pedidos, el viaje en curso, la reputación y la gasolina.
 ## Cada historia de usuario del MVP le agrega lo suyo.
 
 var money: BigNumber = BigNumber.zero()
@@ -9,6 +9,12 @@ var money: BigNumber = BigNumber.zero()
 var taxi_node: int = 0
 ## Pedidos visibles en el mapa. Solo lo cambia el gestor Orders.
 var order_board: OrderBoard = null
+## Viaje en curso; null si el taxi está libre. Solo lo cambia el gestor Trips.
+var active_trip: Trip = null
+## Reputación del taxista (0 a 100). Solo la cambia el gestor Trips.
+var reputation: int = 0
+## Litros de gasolina en el tanque.
+var fuel: float = 0.0
 
 
 func add_money(amount: BigNumber) -> void:

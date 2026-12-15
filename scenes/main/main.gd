@@ -1,5 +1,6 @@
 extends Node
-## Pantalla principal: el barrio, la barra superior de dinero y los avisos cortos.
+## Pantalla principal: el barrio, la barra superior (dinero y reputación), el detalle
+## de pedidos y los avisos cortos.
 
 const DEBUG_BUTTON_MIN_SIZE: Vector2 = Vector2(0.0, 72.0)
 ## Segundos que se ve un aviso corto.
@@ -8,18 +9,25 @@ const TOAST_SECONDS: float = 2.0
 @onready var _money_label: Label = %MoneyLabel
 @onready var _top_row: HBoxContainer = %Row
 @onready var _toast: Label = %Toast
+@onready var _reputation_label: Label = %ReputationLabel
 
 
 func _ready() -> void:
 	EventBus.money_changed.connect(_on_money_changed)
 	_on_money_changed(GameState.money)
 	EventBus.route_not_found.connect(_on_route_not_found)
+	EventBus.reputation_changed.connect(_on_reputation_changed)
+	_on_reputation_changed(GameState.reputation)
 	if OS.is_debug_build():
 		_add_benchmark_button()
 
 
 func _on_money_changed(new_total: BigNumber) -> void:
 	_money_label.text = tr("MONEY_LABEL") % new_total.to_short_string()
+
+
+func _on_reputation_changed(new_value: int) -> void:
+	_reputation_label.text = tr("REPUTATION_LABEL") % new_value
 
 
 func _on_route_not_found(_node_id: int) -> void:
