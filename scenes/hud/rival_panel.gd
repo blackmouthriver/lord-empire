@@ -12,8 +12,12 @@ const BUY_BUTTON_SIZE: Vector2 = Vector2(200, 72)
 ## Color del aviso de trampa (HU-42).
 const TRICK_COLOR: Color = Color(1.0, 0.6, 0.4)
 
+## Vuelve a armar el panel sin perder un toque (ver RefreshGate).
+var _gate: RefreshGate
+
 
 func _ready() -> void:
+	_gate = RefreshGate.attach(self, _refresh)
 	hide()
 	%RivalTitle.text = tr("RIVALS_TITLE")
 	var defeat_days: int = int(Config.get_float("rival", "defeat_days"))
@@ -21,15 +25,15 @@ func _ready() -> void:
 	%ScoreTitle.text = tr("RIVAL_SCORE_TITLE")
 	%RivalClose.text = tr("CLOSE")
 	%RivalClose.pressed.connect(hide)
-	EventBus.rival_score_changed.connect(func(_mine: int, _theirs: int) -> void: _refresh())
-	EventBus.rival_taxis_changed.connect(func(_count: int) -> void: _refresh())
+	EventBus.rival_score_changed.connect(func(_mine: int, _theirs: int) -> void: _gate.request())
+	EventBus.rival_taxis_changed.connect(func(_count: int) -> void: _gate.request())
 	EventBus.zone_owner_changed.connect(
-		func(_district: int, _owner: int, _previous: int) -> void: _refresh()
+		func(_district: int, _owner: int, _previous: int) -> void: _gate.request()
 	)
-	EventBus.rival_defeated.connect(func(_company: int) -> void: _refresh())
-	EventBus.money_changed.connect(func(_total: BigNumber) -> void: _refresh())
-	EventBus.trick_rumor.connect(func(_kind: int) -> void: _refresh())
-	EventBus.trick_landed.connect(func(_kind: int, _defended: bool) -> void: _refresh())
+	EventBus.rival_defeated.connect(func(_company: int) -> void: _gate.request())
+	EventBus.money_changed.connect(func(_total: BigNumber) -> void: _gate.request())
+	EventBus.trick_rumor.connect(func(_kind: int) -> void: _gate.request())
+	EventBus.trick_landed.connect(func(_kind: int, _defended: bool) -> void: _gate.request())
 
 
 ## Abre el panel con los datos al día.

@@ -8,12 +8,16 @@ const CAR_BUTTON_MIN_SIZE: Vector2 = Vector2(0.0, 150.0)
 const CAR_FONT_SIZE: int = 26
 const LINE_BREAK: String = "\n"
 
+## Vuelve a armar el panel sin perder un toque (ver RefreshGate).
+var _gate: RefreshGate
+
 @onready var _list: VBoxContainer = %CarList
 @onready var _close: Button = %RentalClose
 @onready var _note: Label = %RentalNote
 
 
 func _ready() -> void:
+	_gate = RefreshGate.attach(self, _refresh)
 	hide()
 	%RentalTitle.text = tr("RENTAL_TITLE")
 	_close.text = tr("CLOSE")
@@ -29,7 +33,7 @@ func open() -> void:
 
 func _refresh_if_open() -> void:
 	if visible:
-		_refresh()
+		_gate.request()
 
 
 func _refresh() -> void:

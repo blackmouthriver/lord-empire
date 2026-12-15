@@ -7,8 +7,6 @@ extends PanelContainer
 ## puntajes ante la alcaldía. Solo dibuja y manda keep().
 
 const HEIGHT: float = 52.0
-## Espacio que deja abajo para el noticiero.
-const BOTTOM_GAP: float = 60.0
 const FONT_SIZE: int = 26
 const BACKGROUND: Color = Color(0.42, 0.18, 0.55, 0.92)
 
@@ -26,8 +24,9 @@ func _ready() -> void:
 	_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	add_child(_label)
 	set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	offset_top = -BOTTOM_GAP - HEIGHT
-	offset_bottom = -BOTTOM_GAP
+	var gap: float = HudLayout.bottom_height() + HudLayout.GAP
+	offset_top = -gap - HEIGHT
+	offset_bottom = -gap
 	hide()
 
 

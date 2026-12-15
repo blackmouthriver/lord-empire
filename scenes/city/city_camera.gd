@@ -3,7 +3,9 @@ extends Camera2D
 ## Cámara del barrio: arrastrar con un dedo mueve, pellizcar con dos hace zoom y,
 ## mientras el taxi va en camino, lo sigue.
 ##
-## Las reglas (topes de zoom y no salir del mapa) están en core/camera/camera_limits.gd.
+## Las reglas (topes de zoom y no salir del mapa) están en core/camera/camera_limits.gd. El mapa
+## se ve entre las barras fijas de arriba y abajo (HudLayout): la cámara se corre para que
+## ninguna tape el borde del mapa.
 
 var _map_rect: Rect2 = Rect2()
 var _zoom_min: float = 1.0
@@ -101,7 +103,7 @@ func _touch_distance() -> float:
 
 
 func _set_zoom_level(level: float) -> void:
-	var viewport_size: Vector2 = get_viewport_rect().size
+	var viewport_size: Vector2 = _usable_size()
 	var fit: float = CameraLimits.min_zoom_to_fit(viewport_size, _map_rect.size)
 	var clamped: float = CameraLimits.clamp_zoom(level, maxf(_zoom_min, fit), _zoom_max)
 	zoom = Vector2(clamped, clamped)
@@ -109,5 +111,11 @@ func _set_zoom_level(level: float) -> void:
 
 
 func _apply_limits() -> void:
-	var viewport_size: Vector2 = get_viewport_rect().size
-	position = CameraLimits.clamp_center(position, viewport_size, zoom.x, _map_rect)
+	offset = CameraLimits.inset_offset(HudLayout.top_height(), HudLayout.bottom_height(), zoom.x)
+	position = CameraLimits.clamp_center(position, _usable_size(), zoom.x, _map_rect)
+
+
+func _usable_size() -> Vector2:
+	return CameraLimits.usable_size(
+		get_viewport_rect().size, HudLayout.top_height(), HudLayout.bottom_height()
+	)

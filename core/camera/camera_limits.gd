@@ -33,6 +33,19 @@ static func clamp_center(
 	)
 
 
+## Tamaño de la parte de la pantalla donde se ve el mapa: sin las barras fijas de arriba
+## (top) y de abajo (bottom), en píxeles de pantalla.
+static func usable_size(viewport_size: Vector2, top: float, bottom: float) -> Vector2:
+	return Vector2(viewport_size.x, maxf(viewport_size.y - top - bottom, 1.0))
+
+
+## Desplazamiento (Camera2D.offset) para que el centro de la cámara quede en medio de la parte
+## visible del mapa y no en medio de la pantalla, cuando las barras de arriba y abajo miden
+## distinto.
+static func inset_offset(top: float, bottom: float, zoom: float) -> Vector2:
+	return Vector2(0.0, (bottom - top) / 2.0 / zoom)
+
+
 ## Zoom nuevo al pellizcar: cambia en proporción a la distancia entre los dedos.
 static func pinch_zoom(start_zoom: float, start_distance: float, current_distance: float) -> float:
 	if start_distance <= 0.0:

@@ -42,5 +42,11 @@ func rename_slot(from: String, to: String) -> bool:
 	return DirAccess.rename_absolute(_path(from), _path(to)) == OK
 
 
+func remove_slot(slot: String) -> bool:
+	if not has_slot(slot):
+		return true
+	return DirAccess.remove_absolute(_path(slot)) == OK
+
+
 func _path(slot: String) -> String:
 	return _folder + slot

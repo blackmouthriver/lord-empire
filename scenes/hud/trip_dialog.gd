@@ -6,8 +6,8 @@ extends PanelContainer
 ## y manda Trips.pick_up_passenger(); se arma en código.
 
 const HEIGHT: float = 190.0
-## Espacio que deja abajo para el noticiero y el aviso del duelo.
-const BOTTOM_GAP: float = 124.0
+## Espacio que deja sobre las barras de abajo para el aviso del duelo.
+const DUEL_GAP: float = 72.0
 const SIDE_MARGIN: float = 24.0
 const FONT_SIZE: int = 26
 const BUTTON_HEIGHT: float = 64.0
@@ -44,8 +44,9 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
 	offset_left = SIDE_MARGIN
 	offset_right = -SIDE_MARGIN
-	offset_top = -BOTTOM_GAP - HEIGHT
-	offset_bottom = -BOTTOM_GAP
+	var gap: float = HudLayout.bottom_height() + DUEL_GAP
+	offset_top = -gap - HEIGHT
+	offset_bottom = -gap
 	hide()
 	# Por encima de los botones del mapa: recoger al pasajero es lo más urgente.
 	move_to_front.call_deferred()

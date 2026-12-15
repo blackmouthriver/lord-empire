@@ -20,11 +20,9 @@ const HOME_EFFECT_KEYS: Dictionary[UpgradeTrack.Stat, String] = {
 	UpgradeTrack.Stat.REPAIR: "HOME_EFFECT_REPAIR",
 	UpgradeTrack.Stat.DISPATCH: "HOME_EFFECT_OFFICE",
 }
-## Con el panel abierto, los cambios de dinero se reflejan a lo más una vez por segundo.
-const REFRESH_INTERVAL_S: float = 1.0
 
-var _dirty: bool = false
-var _since_refresh: float = 0.0
+## Vuelve a armar el panel sin perder un toque (ver RefreshGate).
+var _gate: RefreshGate
 
 
 func _ready() -> void:
@@ -32,8 +30,9 @@ func _ready() -> void:
 	%HousingTitle.text = tr("HOUSING_TITLE")
 	%HousingClose.text = tr("CLOSE")
 	%HousingClose.pressed.connect(hide)
-	EventBus.money_changed.connect(func(_total: BigNumber) -> void: _dirty = true)
-	EventBus.home_changed.connect(func(_home_id: String) -> void: _dirty = true)
+	_gate = RefreshGate.attach(self, _refresh)
+	EventBus.money_changed.connect(func(_total: BigNumber) -> void: _gate.request())
+	EventBus.home_changed.connect(func(_home_id: String) -> void: _gate.request())
 
 
 ## Abre el panel con los datos actuales.
@@ -42,15 +41,7 @@ func open() -> void:
 	show()
 
 
-func _process(delta: float) -> void:
-	_since_refresh += delta
-	if visible and _dirty and _since_refresh >= REFRESH_INTERVAL_S:
-		_refresh()
-
-
 func _refresh() -> void:
-	_dirty = false
-	_since_refresh = 0.0
 	%HousingInfo.text = _info_text()
 	var list: VBoxContainer = %HousingList
 	for child: Node in list.get_children():

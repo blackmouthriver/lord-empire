@@ -1,7 +1,7 @@
 keys,es,en
 GAME_TITLE,Lord Empire: Taxi Tycoon,Lord Empire: Taxi Tycoon
-MONEY_LABEL,Dinero: $%s,Money: $%s
-DEBUG_BENCHMARK,Prueba de rendimiento,Performance test
+MONEY_LABEL,$%s,$%s
+DEBUG_BENCHMARK,Prueba FPS,FPS test
 NO_ROUTE,No hay ruta hasta esa esquina,There is no route to that corner
 ORDER_PAY,$%s,$%s
 ORDER_DETAIL_TITLE,Pedido de viaje,Ride request
@@ -13,9 +13,9 @@ CLOSE,Cerrar,Close
 ORDER_BUSY,Termina el viaje en curso antes de aceptar otro,Finish your current ride before accepting another
 ORDER_NO_ROUTE_TO_ORIGIN,No hay ruta hasta el pasajero,There is no route to the passenger
 FUEL_WARNING,Cuidado: la gasolina no alcanza para este viaje,Careful: you don't have enough fuel for this ride
-REPUTATION_LABEL,Reputación %d,Reputation %d
+REPUTATION_LABEL,Rep. %d,Rep. %d
 MONEY_GAIN,+$%s,+$%s
-FUEL_LABEL,Gasolina %.1f L,Fuel %.1f L
+FUEL_LABEL,Gas %.1f L,Fuel %.1f L
 GAS_STATION,Estás en la gasolinera,You are at the gas station
 FUEL_NO_MONEY,No te alcanza el dinero para llenar el tanque,You don't have enough money to fill the tank
 FUEL_BUY,Llenar tanque ($%s),Fill tank ($%s)
@@ -606,3 +606,15 @@ STOCK_ANDES_FOODS,Alimentos Andes,Andes Foods
 STOCK_RADIO_SOL,Radio Sol,Radio Sol
 STOCK_LOGIMEX,Logimex,Logimex
 STOCK_SALGADO,Grupo Salgado,Grupo Salgado
+CAR_BUY_BLOCK_NO_RENTAL,Primero alquila un taxi en la agencia.,Rent a taxi at the agency first.
+CAR_BUY_BLOCK_DEBT,Para comprar tu taxi primero paga lo que debes de renta.,Pay your rent debt before buying your own taxi.
+CAR_BUY_BLOCK_TRIP,Para comprar tu taxi termina primero el viaje en curso.,Finish the current trip before buying your own taxi.
+CAR_BUY_BLOCK_MONEY,Aún no te alcanza el dinero para tu propio taxi.,You don't have enough money for your own taxi yet.
+SETTINGS_GAME,Partida,Game
+SETTINGS_PAUSE,Pausa,Pause
+SETTINGS_EXIT,Guardar y salir,Save and exit
+SETTINGS_RESET,Empezar de nuevo,Start over
+SETTINGS_RESET_CONFIRM,"¿Seguro? Se borra toda la partida y el juego se cierra. Toca otra vez para borrar.","Sure? The whole game is erased and the app closes. Tap again to erase."
+SETTINGS_RESET_CANCEL,No borrar,Don't erase
+PAUSE_TITLE,Pausa,Paused
+PAUSE_RESUME,Continuar,Continue

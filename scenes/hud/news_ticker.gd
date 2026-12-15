@@ -3,7 +3,7 @@ extends Control
 ## Cinta del noticiero abajo de la pantalla (HU-27): el titular corre de derecha a izquierda y,
 ## al salir, pide el siguiente a News. Solo dibuja.
 
-const HEIGHT: float = 56.0
+const HEIGHT: float = HudLayout.NEWS_HEIGHT
 const BACKGROUND: Color = Color(0.08, 0.08, 0.1, 0.85)
 const TAG_COLOR: Color = Color(0.85, 0.15, 0.15)
 const TAG_WIDTH: float = 120.0
@@ -17,7 +17,8 @@ var _speed: float
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-	offset_top = -HEIGHT
+	offset_top = -HudLayout.bottom_height()
+	offset_bottom = -HudLayout.NAV_HEIGHT
 	clip_contents = true
 	_speed = Config.get_float("news", "scroll_speed")
 	_label = Label.new()

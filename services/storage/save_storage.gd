@@ -27,3 +27,9 @@ func has_slot(_slot: String) -> bool:
 func rename_slot(_from: String, _to: String) -> bool:
 	push_error("SaveStorage.rename_slot() debe implementarse en una subclase.")
 	return false
+
+
+## Borra la ranura. true si ya no existe.
+func remove_slot(_slot: String) -> bool:
+	push_error("SaveStorage.remove_slot() debe implementarse en una subclase.")
+	return false
