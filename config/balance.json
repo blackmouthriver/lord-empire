@@ -78,5 +78,9 @@
     "reject_penalty": 1,
     "on_time_bonus": 1,
     "late_penalty": 1
+  },
+  "profile": {
+    "name_min_length": 2,
+    "name_max_length": 20
   }
 }
