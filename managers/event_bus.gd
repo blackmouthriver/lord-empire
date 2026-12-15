@@ -73,9 +73,9 @@ signal xp_changed(level: int, progress: float)
 @warning_ignore("unused_signal")
 signal leveled_up(new_level: int, new_stage: bool)
 
-## Se compró el segundo carro (desbloquea contratar).
+## Se compró un carro para la flotilla; cars es cuántos hay ahora (desbloquea contratar).
 @warning_ignore("unused_signal")
-signal second_car_bought
+signal fleet_car_bought(cars: int)
 ## Se contrató un conductor. first_time es true la primera vez en la partida.
 @warning_ignore("unused_signal")
 signal driver_hired(first_time: bool)

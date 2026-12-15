@@ -89,9 +89,9 @@ func test_owner_cannot_go_back_to_renting() -> void:
 	assert_bool(Garage.rent(Garage.catalog().cars()[1].id)).is_false()
 
 
-func test_own_taxi_unlocks_second_car() -> void:
+func test_own_taxi_unlocks_fleet_cars() -> void:
 	var second: float = Config.get_float("fleet", "second_car_cost")
 	GameState.money = BigNumber.from_float(_cost() + second)
-	assert_bool(Fleet.can_buy_second_car()).is_false()
+	assert_bool(Fleet.can_buy_car()).is_false()
 	Garage.buy_own_taxi()
-	assert_bool(Fleet.can_buy_second_car()).is_true()
+	assert_bool(Fleet.can_buy_car()).is_true()

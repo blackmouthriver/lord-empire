@@ -24,12 +24,9 @@ var fuel: float = 0.0
 var stranded: bool = false
 ## Hora (reloj del juego) de la última grúa gratis; -INF si nunca se usó.
 var last_free_tow_at: float = -INF
-## Flotilla. Solo la cambia el gestor Fleet.
-var has_second_car: bool = false
-## Contrato del conductor; null si no hay conductor.
-var driver_contract: DriverContract = null
-## El conductor trabajando (dónde está y su trabajo en curso); null si no hay conductor.
-var driver_agent: DriverAgent = null
+## Flotilla (HU-22): carros para conductores y conductores contratados. Solo la cambia Fleet.
+var fleet_cars: int = 0
+var drivers: Array[FleetDriver] = []
 ## true si alguna vez se contrató un conductor (la primera vez se celebra).
 var has_hired_before: bool = false
 ## Desgaste del taxi del jugador (0 a 1). Solo lo cambia el gestor Garage.

@@ -6,11 +6,15 @@ Bitácora del proyecto. Al empezar una sesión se lee "Estado actual"; al termin
 
 - **Fase:** 0, fundación (15 dic 2026 a 3 ene 2027).
 - **Hecho:** repositorio con estructura, CI en verde, backlog del MVP, documentos de memoria, skills de Claude, prueba de rendimiento lista, modelo económico v1 (`docs/balance/modelo-economico.xlsx`) con todas las metas en OK.
-- **En curso:** sprints 1 a 4 terminados (PR 47 a 73) y sus pruebas manuales pasadas en el motorola edge 30 neo (la agencia de alquiler no se vio en el celular porque la partida ya tenía taxi). Falta repetir todo en el Moto G22. Sprint 5: precios nuevos y barra de nivel en dos filas (en PR), luego HU-22 Flotilla, HU-20 Mejoras del taxi y HU-21 Vivienda.
-- **Siguiente:** HU-22 Flotilla (varios carros y conductores). HU-09 Prólogo pasa al sprint 6. F0-05 y F0-06 siguen pendientes.
+- **En curso:** sprints 1 a 4 terminados (PR 47 a 73) y sus pruebas manuales pasadas en el motorola edge 30 neo (la agencia de alquiler no se vio en el celular porque la partida ya tenía taxi). Falta repetir todo en el Moto G22. Sprint 5: precios nuevos y barra de nivel en dos filas (PR 75 fusionado), HU-22 Flotilla en PR; faltan HU-20 Mejoras del taxi y HU-21 Vivienda.
+- **Siguiente:** HU-20 Mejoras del taxi propio, luego HU-21 Vivienda. HU-09 Prólogo pasa al sprint 6. F0-05 y F0-06 siguen pendientes.
 - **Bloqueos:** ninguno.
 
 ## Bitácora
+
+### 15 dic 2026 (HU-22 Flotilla)
+
+- Varios carros y conductores: `FleetRules` (precio que sube por carro, tope, carro libre), `DriverRecord` y `FleetDriver`. `Fleet` maneja una lista de conductores, cada uno con su contrato y su DriverAgent; comparten un `RouteCache` para que las ganancias offline sean más rápidas. Panel de flotilla con lista de conductores y botón "Despedir" por cada uno; el mapa dibuja todos los taxis de conductores. Guardado versión 5 (la flotilla vieja pasa a la lista). La simulación compra carros con una hora de salario de reserva: llega a 5 conductores el día 3 y el dinero crece unos $90.000 por día, sin sumideros todavía (HU-20 y HU-21 los agregan). 345 pruebas.
 
 ### 15 dic 2026 (pruebas del sprint 4 y precios nuevos)
 

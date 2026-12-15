@@ -302,7 +302,7 @@ Cada épica se divide en historias con criterios completos un mes antes de su fa
 
 ### Sprint 5 (por refinar al cerrar el sprint 4)
 
-#### HU-22 Flotilla: varios carros y conductores · A · 14 h · Sprint 5
+#### HU-22 Flotilla: varios carros y conductores · A · 14 h · Sprint 5 · En PR
 
 Como dueño, quiero comprar varios carros y contratar varios conductores, para que mi empresa crezca. Pedido por jhonnatan el 15 dic (adelanta parte de E3-2).
 

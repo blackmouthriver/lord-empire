@@ -52,9 +52,8 @@ func _seeded() -> RandomNumberGenerator:
 
 func _hire_with_money(money: float) -> void:
 	GameState.money = BigNumber.from_float(money)
-	var grace_s: float = Config.get_float("driver", "grace_hours") * HOUR_S
-	var contract: DriverContract = DriverContract.new(Fleet.salary_per_hour(), grace_s)
-	Fleet.restore(true, true, contract, World.taxi_start_node)
+	var saved: Array[DriverRecord] = [DriverRecord.new(World.taxi_start_node)]
+	Fleet.restore(1, true, saved)
 
 
 func _on_earned(net: float, seconds: float) -> void:

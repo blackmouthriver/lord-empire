@@ -18,6 +18,8 @@ var player_trips: int = 0
 var driver_trips: int = 0
 var refuels: int = 0
 var driver_quits: int = 0
+## Más conductores trabajando a la vez (HU-22).
+var max_drivers: int = 0
 var active_minutes: float = 0.0
 
 
@@ -40,9 +42,10 @@ func to_markdown() -> String:
 		"| Dinero máximo | $%s |" % _money(max_money),
 		"| Minutos de juego activo | %.0f |" % active_minutes,
 		"| Viajes del jugador | %d |" % player_trips,
-		"| Viajes del conductor | %d |" % driver_trips,
 		"| Veces que tanqueó | %d |" % refuels,
-		"| Renuncias del conductor | %d |" % driver_quits,
+		"| Conductores a la vez (máximo) | %d |" % max_drivers,
+		"| Viajes de conductores | %d |" % driver_trips,
+		"| Renuncias de conductores | %d |" % driver_quits,
 		"",
 		"| Día | Dinero al final |",
 		"| --- | --- |",

@@ -1,0 +1,16 @@
+class_name FleetDriver
+extends RefCounted
+## Un conductor contratado en la partida (HU-22): su contrato, su DriverAgent y por dónde va
+## para dibujarlo en el mapa.
+
+var contract: DriverContract
+var agent: DriverAgent
+## Recorrido del viaje en curso para dibujar el taxi; null si está quieto.
+var walker: RouteWalker = null
+## Dónde está quieto cuando no tiene viaje.
+var rest_position: Vector2 = Vector2.ZERO
+
+
+func _init(p_contract: DriverContract, p_agent: DriverAgent) -> void:
+	contract = p_contract
+	agent = p_agent

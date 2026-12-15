@@ -1,37 +1,54 @@
 class_name DriverTaxiView
 extends Node2D
-## Taxi del conductor contratado: se dibuja igual que el del jugador pero de otro color, y
-## sigue la posición que calcula el gestor Fleet. Arte de relleno.
+## Taxis de los conductores contratados (HU-22): se dibujan igual que el del jugador pero de
+## otro color, y siguen las posiciones que calcula el gestor Fleet. Arte de relleno.
 
 const BODY_COLOR: Color = Color(0.2, 0.75, 0.95)
 ## Distancia mínima para cambiar hacia dónde mira (evita temblores cuando está quieto).
 const MIN_TURN_DISTANCE: float = 0.5
 
+var _positions: Array[Vector2] = []
+var _angles: Array[float] = []
+
 
 func _ready() -> void:
-	visible = Fleet.has_driver()
-	position = Fleet.driver_position()
 	EventBus.driver_hired.connect(func(_first_time: bool) -> void: _sync())
 	EventBus.driver_left.connect(func(_fired: bool) -> void: _sync())
+	_sync()
 
 
 func _process(_delta: float) -> void:
-	if not visible:
+	if _positions.size() != Fleet.driver_count():
+		_sync()
+	if _positions.is_empty():
 		return
-	var target: Vector2 = Fleet.driver_position()
-	var step: Vector2 = target - position
-	if step.length() > MIN_TURN_DISTANCE:
-		# El dibujo mira hacia arriba; se gira para mirar hacia donde avanza.
-		rotation = step.angle() + PI / 2.0
-	position = target
+	for index: int in _positions.size():
+		var target: Vector2 = Fleet.driver_position(index)
+		var step: Vector2 = target - _positions[index]
+		if step.length() > MIN_TURN_DISTANCE:
+			# El dibujo mira hacia arriba; se gira para mirar hacia donde avanza.
+			_angles[index] = step.angle() + PI / 2.0
+		_positions[index] = target
+	queue_redraw()
 
 
 func _sync() -> void:
-	visible = Fleet.has_driver()
-	position = Fleet.driver_position()
+	_positions.clear()
+	_angles.clear()
+	for index: int in Fleet.driver_count():
+		_positions.append(Fleet.driver_position(index))
+		_angles.append(0.0)
+	queue_redraw()
 
 
 func _draw() -> void:
+	for index: int in _positions.size():
+		draw_set_transform(_positions[index], _angles[index])
+		_draw_taxi()
+	draw_set_transform(Vector2.ZERO)
+
+
+func _draw_taxi() -> void:
 	var body: Vector2 = TaxiView.BODY_SIZE
 	var front: Vector2 = TaxiView.FRONT_SIZE
 	draw_rect(Rect2(-body / 2.0, body), BODY_COLOR)

@@ -1,12 +1,19 @@
 class_name FleetPanel
 extends PanelContainer
-## Panel de la flotilla: comprar el segundo carro, contratar o despedir al conductor y ver
-## cómo va. Solo envía comandos al gestor Fleet.
+## Panel de la flotilla (HU-22): comprar carros, contratar conductores, ver cómo va cada uno y
+## despedirlos. Solo envía comandos al gestor Fleet.
+
+const ROW_FONT_SIZE: int = 26
+const FIRE_FONT_COLOR: Color = Color(1, 0.55, 0.5)
+const FIRE_BUTTON_SIZE: Vector2 = Vector2(180, 72)
+
+var _row_labels: Array[Label] = []
 
 @onready var _status: Label = %FleetStatus
 @onready var _detail: Label = %FleetDetail
-@onready var _action: Button = %FleetAction
-@onready var _fire: Button = %FleetFire
+@onready var _buy: Button = %FleetAction
+@onready var _hire: Button = %FleetHire
+@onready var _list: VBoxContainer = %DriverList
 
 
 func _ready() -> void:
@@ -14,10 +21,10 @@ func _ready() -> void:
 	%FleetTitle.text = tr("FLEET_TITLE")
 	%FleetClose.text = tr("CLOSE")
 	%FleetClose.pressed.connect(hide)
-	_fire.text = tr("FLEET_FIRE")
-	_action.pressed.connect(_on_action_pressed)
-	_fire.pressed.connect(_on_fire_pressed)
-	EventBus.money_changed.connect(func(_total: BigNumber) -> void: _refresh_if_open())
+	_hire.text = tr("FLEET_HIRE")
+	_buy.pressed.connect(_on_buy_pressed)
+	_hire.pressed.connect(_on_hire_pressed)
+	EventBus.money_changed.connect(func(_total: BigNumber) -> void: _refresh_buttons_if_open())
 	EventBus.driver_left.connect(func(_fired: bool) -> void: _refresh_if_open())
 	EventBus.driver_unpaid.connect(_refresh_if_open)
 
@@ -29,8 +36,10 @@ func open() -> void:
 
 
 func _process(_delta: float) -> void:
-	if visible and Fleet.has_driver():
-		_status.text = _driver_status()
+	if not visible:
+		return
+	for index: int in mini(_row_labels.size(), Fleet.driver_count()):
+		_row_labels[index].text = _driver_row(index)
 
 
 func _refresh_if_open() -> void:
@@ -38,43 +47,89 @@ func _refresh_if_open() -> void:
 		_refresh()
 
 
+func _refresh_buttons_if_open() -> void:
+	if visible:
+		_refresh_buttons()
+
+
 func _refresh() -> void:
-	var salary: String = BigNumber.from_float(Fleet.salary_per_hour()).to_short_string()
-	_fire.visible = Fleet.has_driver()
-	if not GameState.has_second_car:
+	var cars: int = GameState.fleet_cars
+	var drivers: int = Fleet.driver_count()
+	if cars == 0:
 		_status.text = tr("FLEET_ONE_CAR")
-		_detail.text = tr("FLEET_BUY_HINT") if GameState.car_owned else tr("FLEET_NEEDS_OWN")
-		_action.text = tr("FLEET_BUY_CAR") % Fleet.second_car_cost().to_short_string()
-		_action.visible = true
-		_action.disabled = not Fleet.can_buy_second_car()
-	elif not Fleet.has_driver():
-		_status.text = tr("FLEET_NO_DRIVER")
-		_detail.text = tr("FLEET_SALARY") % salary
-		_action.text = tr("FLEET_HIRE")
-		_action.visible = true
-		_action.disabled = not Fleet.can_hire()
 	else:
-		_status.text = _driver_status()
-		_detail.text = tr("FLEET_SALARY") % salary
-		_action.visible = false
+		_status.text = tr("FLEET_SUMMARY") % [cars, Fleet.max_cars(), drivers]
+	_refresh_buttons()
+	_rebuild_rows()
 
 
-func _driver_status() -> String:
-	if Fleet.is_driver_unpaid():
+func _refresh_buttons() -> void:
+	var cars: int = GameState.fleet_cars
+	var free_cars: int = cars - Fleet.driver_count()
+	var salary: String = BigNumber.from_float(Fleet.salary_per_hour()).to_short_string()
+	if not GameState.car_owned:
+		_detail.text = tr("FLEET_NEEDS_OWN")
+	elif free_cars > 0:
+		_detail.text = tr("FLEET_NO_DRIVER") % free_cars + " · " + tr("FLEET_SALARY") % salary
+	elif cars >= Fleet.max_cars():
+		_detail.text = tr("FLEET_MAX_CARS")
+	else:
+		_detail.text = tr("FLEET_BUY_HINT")
+	_buy.visible = cars < Fleet.max_cars()
+	_buy.text = tr("FLEET_BUY_CAR") % Fleet.car_cost().to_short_string()
+	_buy.disabled = not Fleet.can_buy_car()
+	_hire.visible = free_cars > 0
+
+
+func _rebuild_rows() -> void:
+	for child: Node in _list.get_children():
+		child.queue_free()
+	_row_labels.clear()
+	for index: int in Fleet.driver_count():
+		_list.add_child(_new_row(index))
+
+
+func _new_row(index: int) -> HBoxContainer:
+	var row: HBoxContainer = HBoxContainer.new()
+	var label: Label = Label.new()
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.add_theme_font_size_override("font_size", ROW_FONT_SIZE)
+	label.text = _driver_row(index)
+	var fire: Button = Button.new()
+	fire.text = tr("FLEET_FIRE")
+	fire.custom_minimum_size = FIRE_BUTTON_SIZE
+	fire.add_theme_font_size_override("font_size", ROW_FONT_SIZE)
+	fire.add_theme_color_override("font_color", FIRE_FONT_COLOR)
+	fire.pressed.connect(_on_fire_pressed.bind(index))
+	row.add_child(label)
+	row.add_child(fire)
+	_row_labels.append(label)
+	return row
+
+
+func _driver_row(index: int) -> String:
+	return tr("FLEET_DRIVER_ROW") % [index + 1, _driver_status(index)]
+
+
+func _driver_status(index: int) -> String:
+	if Fleet.is_driver_unpaid(index):
 		return tr("FLEET_DRIVER_UNPAID")
-	if Fleet.is_driver_busy():
+	if Fleet.is_driver_busy(index):
 		return tr("FLEET_DRIVER_BUSY")
 	return tr("FLEET_DRIVER_WAITING")
 
 
-func _on_action_pressed() -> void:
-	if not GameState.has_second_car:
-		Fleet.buy_second_car()
-	else:
-		Fleet.hire_driver()
+func _on_buy_pressed() -> void:
+	Fleet.buy_car()
 	_refresh()
 
 
-func _on_fire_pressed() -> void:
-	Fleet.fire_driver()
+func _on_hire_pressed() -> void:
+	Fleet.hire_driver()
+	_refresh()
+
+
+func _on_fire_pressed(index: int) -> void:
+	Fleet.fire_driver(index)
 	_refresh()

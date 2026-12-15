@@ -63,20 +63,23 @@ NEW_GAME,Empezar de nuevo,Start over
 SAVE_RESTORED_BACKUP,"El guardado estaba dañado: se cargó la copia anterior.","The save was damaged: the previous copy was loaded."
 FLEET,Flotilla,Fleet
 FLEET_TITLE,Tu flotilla,Your fleet
-FLEET_ONE_CAR,Tienes un solo taxi.,You have a single cab.
-FLEET_BUY_HINT,"Con un segundo carro puedes contratar a un conductor que gana dinero por ti.","With a second car you can hire a driver who earns money for you."
-FLEET_BUY_CAR,Comprar segundo carro (%s),Buy a second car (%s)
-FLEET_NO_DRIVER,Tu segundo carro está libre.,Your second car is free.
-FLEET_SALARY,Salario del conductor: %s por hora,Driver salary: %s per hour
+FLEET_ONE_CAR,Solo tienes tu taxi.,You only have your own cab.
+FLEET_BUY_HINT,"Compra carros y contrata conductores que ganan dinero por ti.","Buy cars and hire drivers who earn money for you."
+FLEET_BUY_CAR,Comprar un carro (%s),Buy a car (%s)
+FLEET_NO_DRIVER,Carros sin conductor: %d,Cars without a driver: %d
+FLEET_SALARY,Salario de cada conductor: %s por hora,Salary per driver: %s per hour
 FLEET_HIRE,Contratar conductor,Hire a driver
-FLEET_FIRE,Despedir conductor,Fire the driver
-FLEET_DRIVER_BUSY,Tu conductor está llevando un pasajero.,Your driver is carrying a passenger.
-FLEET_DRIVER_WAITING,Tu conductor está buscando pedidos.,Your driver is looking for rides.
-FLEET_DRIVER_UNPAID,"Tu conductor no ha cobrado. Si no le pagas, renunciará.","Your driver has not been paid. If you don't pay, they will quit."
+FLEET_FIRE,Despedir,Fire
+FLEET_DRIVER_BUSY,Lleva un pasajero.,Carrying a passenger.
+FLEET_DRIVER_WAITING,Busca pedidos.,Looking for rides.
+FLEET_DRIVER_UNPAID,"No ha cobrado: si no le pagas, renuncia.","Unpaid: they quit if you don't pay."
+FLEET_SUMMARY,"Carros de la flotilla: %d de %d · Conductores: %d","Fleet cars: %d of %d · Drivers: %d"
+FLEET_MAX_CARS,Llegaste al máximo de carros.,You reached the maximum number of cars.
+FLEET_DRIVER_ROW,Conductor %d: %s,Driver %d: %s
 FIRST_DRIVER_TITLE,¡Primer conductor!,First driver!
 FIRST_DRIVER_SUBTITLE,Ahora ganas dinero aunque no manejes,Now you earn money even when you don't drive
-DRIVER_UNPAID,"No alcanza para el salario de tu conductor. Si sigue sin cobrar, renunciará.","There isn't enough for your driver's salary. If they stay unpaid, they will quit."
-DRIVER_QUIT,Tu conductor renunció porque no le pagaste.,Your driver quit because you didn't pay them.
+DRIVER_UNPAID,"No alcanza para el salario de tus conductores. Si siguen sin cobrar, renunciarán.","There isn't enough for your drivers' salary. If they stay unpaid, they will quit."
+DRIVER_QUIT,Un conductor renunció porque no le pagaste.,A driver quit because you didn't pay them.
 SETTINGS,Ajustes,Settings
 SETTINGS_LANGUAGE,Idioma,Language
 LANGUAGE_ES,Español,Español
