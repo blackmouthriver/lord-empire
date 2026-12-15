@@ -28,11 +28,23 @@ func _ready() -> void:
 	EventBus.player_named.connect(_on_player_named)
 	var level_bar: LevelBar = %LevelBar
 	var profile: ProfilePanel = %ProfilePanel
-	level_bar.profile_requested.connect(profile.open)
+	level_bar.profile_requested.connect(
+		func() -> void:
+			_close_panels()
+			profile.open()
+	)
 	var fleet: FleetPanel = %FleetPanel
-	level_bar.fleet_requested.connect(fleet.open)
+	level_bar.fleet_requested.connect(
+		func() -> void:
+			_close_panels()
+			fleet.open()
+	)
 	var settings: SettingsPanel = %SettingsPanel
-	level_bar.settings_requested.connect(settings.open)
+	level_bar.settings_requested.connect(
+		func() -> void:
+			_close_panels()
+			settings.open()
+	)
 	EventBus.language_changed.connect(_on_language_changed)
 	EventBus.driver_unpaid.connect(
 		func() -> void: _show_toast(tr("DRIVER_UNPAID"), LONG_TOAST_SECONDS)
@@ -78,6 +90,13 @@ func _on_reputation_changed(new_value: int) -> void:
 
 func _on_fuel_changed(liters: float) -> void:
 	_fuel_label.text = tr("FUEL_LABEL") % liters
+
+
+## Solo un panel a la vez: al abrir uno se cierran perfil, flotilla y ajustes.
+func _close_panels() -> void:
+	for panel_name: String in ["ProfilePanel", "FleetPanel", "SettingsPanel"]:
+		var panel: Control = get_node("%" + panel_name)
+		panel.hide()
 
 
 func _on_driver_left(fired: bool) -> void:
