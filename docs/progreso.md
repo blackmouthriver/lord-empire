@@ -7,10 +7,14 @@ Bitácora del proyecto. Al empezar una sesión se lee "Estado actual"; al termin
 - **Fase:** 0, fundación (15 dic 2026 a 3 ene 2027).
 - **Hecho:** repositorio con estructura, CI en verde, backlog del MVP, documentos de memoria, skills de Claude, prueba de rendimiento lista, modelo económico v1 (`docs/balance/modelo-economico.xlsx`) con todas las metas en OK.
 - **En curso:** sprints 1 a 4 terminados (PR 47 a 73) y sus pruebas manuales pasadas en el motorola edge 30 neo (la agencia de alquiler no se vio en el celular porque la partida ya tenía taxi). Falta repetir todo en el Moto G22. Sprint 5: precios nuevos y barra de nivel en dos filas (PR 75 fusionado), HU-22 Flotilla (PR 76), HU-20 Mejoras del taxi (PR 77) fusionadas; HU-21 Vivienda (PR 78) fusionadas y probadas en el celular.
-- **Siguiente:** sprint 6: HU-09 prólogo en PR; luego pulido y puerta del MVP. HU-09 Prólogo pasa al sprint 6. F0-05 y F0-06 siguen pendientes.
+- **Siguiente:** puerta del MVP (revisión con jhonnatan) y repetir las pruebas en el Moto G22. Sprints 1 a 6 terminados. HU-09 Prólogo pasa al sprint 6. F0-05 y F0-06 siguen pendientes.
 - **Bloqueos:** ninguno.
 
 ## Bitácora
+
+### 15 dic 2026 (pruebas del sprint 6)
+
+- Sprint 6 instalado en el celular (commit 593016b) sin errores. Pasaron las pruebas: el prólogo sale después del nombre, tocar avanza, Saltar cierra, "Ver la historia" lo repite y al cerrar y abrir ya no vuelve a salir. El juego se desinstaló dos veces del celular entre instalaciones, sin explicación todavía.
 
 ### 15 dic 2026 (arreglo del prólogo al cargar)
 
