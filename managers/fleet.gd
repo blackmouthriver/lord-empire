@@ -30,14 +30,18 @@ func second_car_cost() -> BigNumber:
 	return BigNumber.from_float(Config.get_float("fleet", "second_car_cost"))
 
 
-## true si se puede comprar el segundo carro ahora.
+## true si se puede comprar el segundo carro ahora: hace falta tener el taxi propio (HU-19).
 func can_buy_second_car() -> bool:
-	return not GameState.has_second_car and GameState.money.is_greater_or_equal(second_car_cost())
+	return (
+		GameState.car_owned
+		and not GameState.has_second_car
+		and GameState.money.is_greater_or_equal(second_car_cost())
+	)
 
 
 ## Comando: comprar el segundo carro. false si ya existe o no alcanza el dinero.
 func buy_second_car() -> bool:
-	if GameState.has_second_car or not GameState.try_spend(second_car_cost()):
+	if not can_buy_second_car() or not GameState.try_spend(second_car_cost()):
 		return false
 	GameState.has_second_car = true
 	EventBus.second_car_bought.emit()

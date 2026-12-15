@@ -110,3 +110,6 @@ signal taxi_repaired
 ## Se alquiló un taxi en la agencia (HU-18).
 @warning_ignore("unused_signal")
 signal car_rented(car_id: String)
+## Se compró el taxi propio y se devolvió el alquilado (HU-19).
+@warning_ignore("unused_signal")
+signal own_taxi_bought

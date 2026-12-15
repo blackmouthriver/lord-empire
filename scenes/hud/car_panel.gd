@@ -21,6 +21,7 @@ func _ready() -> void:
 	_action.pressed.connect(_on_action_pressed)
 	%CarAgency.text = tr("CAR_AGENCY")
 	%CarAgency.pressed.connect(func() -> void: agency_requested.emit())
+	%CarBuy.pressed.connect(_on_buy_pressed)
 	EventBus.money_changed.connect(func(_total: BigNumber) -> void: _refresh_if_open())
 	EventBus.wear_changed.connect(func(_wear: float) -> void: _refresh_if_open())
 
@@ -39,7 +40,13 @@ func _refresh_if_open() -> void:
 func _refresh() -> void:
 	var spec: CarSpec = Garage.current_spec()
 	var rent: String = BigNumber.from_float(spec.rent_per_minute).to_short_string()
-	_info.text = tr("CAR_INFO") % [tr(spec.name_key), rent]
+	_info.text = (
+		tr("CAR_INFO_OWN") if GameState.car_owned else tr("CAR_INFO") % [tr(spec.name_key), rent]
+	)
+	%CarAgency.visible = not GameState.car_owned
+	%CarBuy.visible = not GameState.car_owned
+	%CarBuy.text = tr("CAR_BUY_OWN") % Garage.own_taxi_cost().to_short_string()
+	%CarBuy.disabled = not Garage.can_buy_own_taxi()
 	if GameState.rent_debt > 0.0:
 		_info.text += (
 			"\n" + tr("CAR_DEBT") % BigNumber.from_float(GameState.rent_debt).to_short_string()
@@ -59,6 +66,11 @@ func _refresh() -> void:
 	var cost: BigNumber = Garage.repair_cost()
 	_action.text = tr("WEAR_REPAIR") % cost.to_short_string()
 	_action.disabled = not Garage.can_repair()
+
+
+func _on_buy_pressed() -> void:
+	if Garage.buy_own_taxi():
+		hide()
 
 
 func _on_action_pressed() -> void:

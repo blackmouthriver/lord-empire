@@ -110,3 +110,9 @@ CAR_EXECUTIVE,Ejecutivo,Executive
 CAR_INFO,%s alquilado · renta $%s/min,Rented %s · rent $%s/min
 CAR_DEBT,Debes $%s de renta: se paga sola con tus próximos viajes.,You owe $%s in rent: it is paid automatically from your next rides.
 CAR_AGENCY,Ir a la agencia de alquiler,Go to the rental agency
+CAR_OWN,Mi taxi propio,My own taxi
+CAR_INFO_OWN,Taxi propio: ya no pagas renta.,Your own taxi: no more rent.
+CAR_BUY_OWN,Comprar mi taxi propio ($%s),Buy my own taxi ($%s)
+OWN_TAXI_TITLE,¡Tu propio taxi!,Your own taxi!
+OWN_TAXI_SUBTITLE,Devolviste el alquilado: se acabó la renta,You returned the rental: no more rent
+FLEET_NEEDS_OWN,Primero compra tu taxi propio (en Taxi).,First buy your own taxi (in Taxi).

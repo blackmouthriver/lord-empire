@@ -34,6 +34,7 @@ func _reset_game() -> void:
 	Trips.start()
 	Progress.start()
 	Fleet.start()
+	Garage.start()
 
 
 ## Deja una partida con datos distintos a los de inicio.
@@ -81,8 +82,9 @@ func test_active_trip_is_restored_and_resumed() -> void:
 
 func test_fleet_and_driver_are_restored() -> void:
 	Profile.confirm_name("Mateo Rivas")
+	Garage.restore("own", true, 0.0, 0.0, false)
 	GameState.money = BigNumber.from_float(Config.get_float("fleet", "second_car_cost") + 100.0)
-	Fleet.buy_second_car()
+	assert_bool(Fleet.buy_second_car()).is_true()
 	Fleet.hire_driver()
 	GameState.driver_contract.debt = 12.5
 	_save_and_reset()
@@ -175,3 +177,13 @@ func test_no_autosave_while_disabled() -> void:
 	SaveGame._process(1000.0)
 	SaveGame._notification(Node.NOTIFICATION_WM_CLOSE_REQUEST)
 	assert_bool(_storage.has_slot(SaveGame.MAIN_SLOT)).is_false()
+
+
+func test_own_taxi_is_restored() -> void:
+	Profile.confirm_name("Mateo Rivas")
+	Garage.restore("own", true, 0.0, 0.3, false)
+	_save_and_reset()
+	SaveGame.load_game()
+	assert_bool(GameState.car_owned).is_true()
+	assert_str(GameState.car_id).is_equal("own")
+	assert_float(GameState.wear).is_equal(0.3)

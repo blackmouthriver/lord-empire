@@ -8,6 +8,11 @@ var money_by_day: Array[float] = []
 var first_hire_minutes: float = -1.0
 ## Día (desde 1) de la primera contratación; 0 si nunca.
 var first_hire_day: int = 0
+## Minutos de juego activo hasta comprar el taxi propio (HU-19); -1 si nunca.
+var own_taxi_minutes: float = -1.0
+## Lo que se pagó de renta del taxi alquilado y de reparaciones.
+var rent_paid: float = 0.0
+var repairs: int = 0
 var max_money: float = 0.0
 var player_trips: int = 0
 var driver_trips: int = 0
@@ -28,7 +33,10 @@ func to_markdown() -> String:
 		"",
 		"| Medida | Valor |",
 		"| --- | --- |",
+		"| Taxi propio | %s |" % _own_text(),
 		"| Primera contratación | %s |" % _hire_text(),
+		"| Renta pagada | $%s |" % _money(rent_paid),
+		"| Reparaciones | %d |" % repairs,
 		"| Dinero máximo | $%s |" % _money(max_money),
 		"| Minutos de juego activo | %.0f |" % active_minutes,
 		"| Viajes del jugador | %d |" % player_trips,
@@ -42,6 +50,12 @@ func to_markdown() -> String:
 	for i: int in money_by_day.size():
 		lines.append("| %d | $%s |" % [i + 1, _money(money_by_day[i])])
 	return "\n".join(lines) + "\n"
+
+
+func _own_text() -> String:
+	if own_taxi_minutes < 0.0:
+		return "nunca"
+	return "minuto %.1f de juego activo" % own_taxi_minutes
 
 
 func _hire_text() -> String:
