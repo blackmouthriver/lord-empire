@@ -47,6 +47,18 @@ func _ready() -> void:
 			push(Headline.new("NEWS_RIVAL_BOUGHT", [_rival_name(company)]))
 	)
 	EventBus.city_won.connect(func() -> void: push(Headline.new("NEWS_CITY_WON")))
+	# Trampas de Salgado (HU-42): el rumor avisa antes y luego se cuenta cómo terminó.
+	EventBus.trick_rumor.connect(
+		func(kind: int) -> void: push(Headline.new("NEWS_TRICK_RUMOR_" + _trick_name(kind)))
+	)
+	EventBus.trick_landed.connect(
+		func(kind: int, defended: bool) -> void:
+			push(
+				Headline.new(
+					"NEWS_TRICK_BLOCKED" if defended else "NEWS_TRICK_" + _trick_name(kind)
+				)
+			)
+	)
 	EventBus.rival_bought_shop.connect(
 		func(shop_id: String, company: int) -> void:
 			var shop: String = tr(Shops.catalog.find(shop_id).name_key)
@@ -135,6 +147,10 @@ func _on_zone_owner_changed(district: int, owner: int, previous: int) -> void:
 
 
 ## Nombre de la empresa rival index (HU-55).
+func _trick_name(kind: int) -> String:
+	return RivalTrick.Kind.keys()[clampi(kind, 0, RivalTrick.Kind.size() - 1)]
+
+
 func _rival_name(index: int) -> String:
 	var rival: RivalCompany = Rivals.company(index)
 	return "" if rival == null else tr(rival.name_key)

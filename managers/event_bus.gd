@@ -283,3 +283,12 @@ signal property_tapped(id: String)
 ## Se visitó a doña Rosa: empieza su bono de experiencia (HU-41).
 @warning_ignore("unused_signal")
 signal rosa_visited
+## Llegó el rumor de una trampa de Salgado (HU-42); kind es RivalTrick.Kind.
+@warning_ignore("unused_signal")
+signal trick_rumor(kind: int)
+## El jugador compró la defensa contra la trampa kind.
+@warning_ignore("unused_signal")
+signal trick_defended(kind: int)
+## Cayó la trampa kind; defended dice si la defensa la paró.
+@warning_ignore("unused_signal")
+signal trick_landed(kind: int, defended: bool)

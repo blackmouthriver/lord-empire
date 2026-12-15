@@ -479,3 +479,23 @@ FAMILY_TONO,Toño (primo),Toño (cousin)
 FAMILY_TONO_LINE,"""Tráeme el carro, primo. Te lo dejo como nuevo y te cobro barato.""","""Bring me the car, cuz. I'll make it like new and charge you cheap."""
 FAMILY_TONO_BONUS,Reparaciones -%d %% mientras no tengas taller propio.,Repairs -%d%% while you have no workshop of your own.
 FAMILY_TONO_DONE,Ya tienes taller mecánico: Toño trabaja ahí.,You own a mechanic shop now: Toño works there.
+NEWS_TRICK_RUMOR_FAKE_REVIEWS,Rumor: alguien prepara reseñas falsas contra los taxis de {name}.,Rumor: someone is preparing fake reviews against {name}'s taxis.
+NEWS_TRICK_RUMOR_POACH_DRIVER,Rumor: Grupo Salgado quiere llevarse a un conductor de {name} con más sueldo.,Rumor: Grupo Salgado wants to lure one of {name}'s drivers with a higher salary.
+NEWS_TRICK_RUMOR_LAWSUIT,Rumor: un abogado de Salgado prepara una denuncia contra un negocio de {name}.,Rumor: a Salgado lawyer is preparing a lawsuit against one of {name}'s businesses.
+NEWS_TRICK_FAKE_REVIEWS,Llueven reseñas falsas contra los taxis de {name}: baja su reputación.,Fake reviews flood in against {name}'s taxis: reputation drops.
+NEWS_TRICK_POACH_DRIVER,Un conductor de {name} se pasó a Grupo Salgado.,One of {name}'s drivers switched to Grupo Salgado.
+NEWS_TRICK_LAWSUIT,Una denuncia de Salgado cierra unos días un negocio de {name}.,A Salgado lawsuit shuts one of {name}'s businesses for a few days.
+NEWS_TRICK_BLOCKED,{name} se adelantó y paró la trampa de Víctor Salgado.,{name} saw it coming and stopped Víctor Salgado's trick.
+TRICK_RUMOR_FAKE_REVIEWS,Rumor: reseñas falsas en %d día(s).,Rumor: fake reviews in %d day(s).
+TRICK_RUMOR_POACH_DRIVER,Rumor: Salgado quiere robarte un conductor en %d día(s).,Rumor: Salgado wants to steal a driver in %d day(s).
+TRICK_RUMOR_LAWSUIT,Rumor: denuncia contra tu negocio en %d día(s),Rumor: lawsuit against your business in %d day(s)
+TRICK_DEFEND_FAKE_REVIEWS,Pagar publicidad $%s,Pay for ads $%s
+TRICK_DEFEND_POACH_DRIVER,Bono de lealtad $%s,Loyalty bonus $%s
+TRICK_DEFEND_LAWSUIT,Contratar abogado $%s,Hire a lawyer $%s
+TRICK_DEFENDED,Defensa lista,Defense ready
+TRICK_TOAST_RUMOR,¡Rumor de una trampa de Salgado! Abre Rival para defenderte.,Rumor of a Salgado trick! Open Rival to defend yourself.
+TRICK_TOAST_BLOCKED,Tu defensa paró la trampa de Salgado.,Your defense stopped Salgado's trick.
+TRICK_TOAST_FAKE_REVIEWS,Reseñas falsas: bajó tu reputación.,Fake reviews: your reputation dropped.
+TRICK_TOAST_POACH_DRIVER,Salgado se llevó a uno de tus conductores.,Salgado took one of your drivers.
+TRICK_TOAST_LAWSUIT,Una denuncia cerró uno de tus negocios unos días.,A lawsuit closed one of your businesses for a few days.
+SHOP_CLOSED_LAWSUIT,Cerrado por denuncia: %d día(s),Closed by a lawsuit: %d day(s)

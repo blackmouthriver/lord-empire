@@ -237,6 +237,9 @@ func _owned_text(spec: ShopSpec, level: int) -> String:
 	var text: String = (
 		tr("SHOP_OWNED") % [tr(spec.name_key), level, roundi(Shops.income_per_minute(spec.id))]
 	)
+	# Cerrado por una denuncia de Salgado (HU-42).
+	if Tricks.is_closed(spec.id):
+		text += "\n" + tr("SHOP_CLOSED_LAWSUIT") % GameState.closed_shops[spec.id]
 	var milestone: int = Shops.rules().next_milestone(level)
 	if milestone > 0:
 		text += "\n" + tr("SHOP_NEXT_MILESTONE") % milestone

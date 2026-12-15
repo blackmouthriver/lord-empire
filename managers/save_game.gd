@@ -176,6 +176,8 @@ func _progression() -> ProgressionSnapshot:
 	extra.rentals_elapsed_s = GameState.rentals_elapsed_s
 	extra.rosa_last_visit_day = GameState.rosa_last_visit_day
 	extra.rosa_bonus_left_s = GameState.rosa_bonus_left_s
+	extra.rival_trick = GameState.rival_trick
+	extra.closed_shops = GameState.closed_shops.duplicate()
 	return extra
 
 
@@ -200,6 +202,7 @@ func _apply_progression(extra: ProgressionSnapshot) -> void:
 	RivalShops.restore(extra.rival_shops)
 	Rentals.restore(extra.rentals, extra.rentals_elapsed_s)
 	Family.restore(extra.rosa_last_visit_day, extra.rosa_bonus_left_s)
+	Tricks.restore(extra.rival_trick, extra.closed_shops)
 
 
 ## El tanque más grande (agencia o taxi propio con todas las mejoras): el guardado no puede
