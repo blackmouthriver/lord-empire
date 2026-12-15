@@ -21,6 +21,11 @@ const SHOP_COLORS: Dictionary[String, Color] = {
 	"mechanic": Color(0.4, 0.55, 0.85),
 	"gas": Color(0.95, 0.35, 0.3),
 	"restaurant": Color(0.7, 0.45, 0.9),
+	"radio": Color(0.95, 0.6, 0.2),
+	"newsroom": Color(0.85, 0.85, 0.9),
+	"logistics": Color(0.55, 0.4, 0.25),
+	"tv": Color(0.3, 0.8, 0.85),
+	"tech": Color(0.2, 0.9, 0.6),
 }
 const LOCK_SIZE: Vector2 = Vector2(18.0, 14.0)
 const LOCK_LOOP: float = 7.0

@@ -363,3 +363,16 @@ SHOP_EMPLOYEES,"Empleados: %d de %d (cada uno +%d %% de ingreso, $%d por hora)",
 SHOP_HIRE_EMPLOYEE,Contratar empleado,Hire staff
 SHOP_FIRE_EMPLOYEE,Despedir empleado,Fire staff
 SHOPS_LOST,Tus negocios perdieron $%d,Your businesses lost $%d
+SHOP_RADIO,Estación de radio,Radio station
+SHOP_NEWSROOM,Noticiero,Newsroom
+SHOP_LOGISTICS,Centro logístico,Logistics center
+SHOP_TV,Canal de TV,TV channel
+SHOP_TECH,Empresa tecnológica,Tech company
+SHOP_EFFECT_REPUTATION,Sube tu reputación en cada cobro,Raises your reputation every payout
+SHOP_EFFECT_ORDERS,Pedidos −%d %% de espera,Orders −%d %% waiting time
+SHOP_EFFECT_DISPATCH,Conductores rinden +%d %%,Drivers perform +%d %%
+SHOP_EFFECT_NEWS,Noticias a favor de tu empresa (%d %% de las veces),Good news about your company (%d %% of the time)
+NEWS_OWN_1,Encuesta: los taxis de {name} son los más puntuales,Poll: {name}'s cabs are the most punctual
+NEWS_OWN_2,"{name} crea empleos en toda la ciudad","{name} creates jobs all over the city"
+NEWS_OWN_3,Usuarios prefieren viajar con la empresa de {name},Riders prefer {name}'s company
+NEWS_OWN_4,Expertos: la empresa de {name} es la que más crece,Experts: {name}'s company is the fastest growing

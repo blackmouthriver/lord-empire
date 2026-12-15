@@ -7,10 +7,14 @@ Bitácora del proyecto. Al empezar una sesión se lee "Estado actual"; al termin
 - **Fase:** 0, fundación (15 dic 2026 a 3 ene 2027).
 - **Hecho:** repositorio con estructura, CI en verde, backlog del MVP, documentos de memoria, skills de Claude, prueba de rendimiento lista, modelo económico v1 (`docs/balance/modelo-economico.xlsx`) con todas las metas en OK.
 - **En curso:** sprints 1 a 4 terminados (PR 47 a 73) y sus pruebas manuales pasadas en el motorola edge 30 neo (la agencia de alquiler no se vio en el celular porque la partida ya tenía taxi). Falta repetir todo en el Moto G22. Sprint 5: precios nuevos y barra de nivel en dos filas (PR 75 fusionado), HU-22 Flotilla (PR 76), HU-20 Mejoras del taxi (PR 77) fusionadas; HU-21 Vivienda (PR 78) fusionadas y probadas en el celular.
-- **Siguiente:** fase 2 (Rival), sprints 7 y 8 hechos (HU-23 a HU-27) fase 2 terminada y probada en el celular (13 de 13 pruebas manuales pasaron). Fase 3 refinada: sprints 11 a 14, HU-34 a HU-45; sprint 11 terminado (HU-34 a HU-36); sprint 12 terminado (HU-37 a HU-39). jhonnatan mandó 17 mejoras de estrategia y economía y decidió meterlas en la fase 3: sprints 13 a 16 (HU-46 a HU-57, issues 123 a 134); los sprints 13 y 14 originales pasan a 17 y 18. Sprint 13 terminado (HU-46 a HU-48); sprint 14 en curso (HU-49 y HU-50 hechas). jhonnatan pidió encadenar los sprints y hacer las pruebas manuales al final de la fase; deja sus sugerencias para el final de todas las fases. F0-05 y F0-06 siguen pendientes.
+- **Siguiente:** fase 2 (Rival), sprints 7 y 8 hechos (HU-23 a HU-27) fase 2 terminada y probada en el celular (13 de 13 pruebas manuales pasaron). Fase 3 refinada: sprints 11 a 14, HU-34 a HU-45; sprint 11 terminado (HU-34 a HU-36); sprint 12 terminado (HU-37 a HU-39). jhonnatan mandó 17 mejoras de estrategia y economía y decidió meterlas en la fase 3: sprints 13 a 16 (HU-46 a HU-57, issues 123 a 134); los sprints 13 y 14 originales pasan a 17 y 18. Sprint 13 terminado (HU-46 a HU-48); sprint 14 terminado (HU-49 a HU-51); sigue el sprint 15 (HU-52 a HU-54). jhonnatan pidió encadenar los sprints y hacer las pruebas manuales al final de la fase; deja sus sugerencias para el final de todas las fases. F0-05 y F0-06 siguen pendientes.
 - **Bloqueos:** ninguno.
 
 ## Bitácora
+
+### 15 dic 2026 (HU-51 Más negocios)
+
+- Cinco negocios grandes con edificio en el mapa: radio ($80.000, sube la reputación) en Condesa, noticiero ($120.000, noticias a favor el 50 % de las veces que toca relleno) en Centro, centro logístico ($150.000, pedidos −15 % de espera y conductores +10 %) en Doctores, todos desde la etapa 4 (nivel 30); canal de TV ($200.000, reputación y pedidos −10 %) en Juárez y tecnológica ($300.000, $600/min, subir de nivel ×1,3) en Polanco desde la etapa 5 (nivel 50). `ShopSpec.effects` (varios efectos por negocio). Sprint 14 terminado.
 
 ### 15 dic 2026 (HU-50 Gestión de cada negocio)
 

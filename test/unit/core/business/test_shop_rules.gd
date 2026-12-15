@@ -171,3 +171,16 @@ func test_catalog_validates_employees() -> void:
 	assert_bool(catalog.is_valid_state(state, 50, 1)).is_false()
 	state["fruit"]["employees"] = 1.5
 	assert_bool(catalog.is_valid_state(state, 50, 5)).is_false()
+
+
+func test_spec_reads_several_effects() -> void:
+	var data: Dictionary = _spec_data()
+	data["effects"] = {"orders": 0.15, "dispatch": 0.1}
+	var spec: ShopSpec = ShopSpec.from_dict(data)
+	assert_float(spec.effects["orders"]).is_equal(0.15)
+	var catalog: ShopCatalog = ShopCatalog.from_list([data])
+	assert_float(catalog.effect({"fruit": {}}, "dispatch", 0.9)).is_equal(0.1)
+	data["effects"] = {"orders": 1.5}
+	assert_object(ShopSpec.from_dict(data)).is_null()
+	data["effects"] = "orders"
+	assert_object(ShopSpec.from_dict(data)).is_null()

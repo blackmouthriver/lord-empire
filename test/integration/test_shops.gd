@@ -109,3 +109,43 @@ func test_manager_salary_counts_in_the_books() -> void:
 	)
 	Shops.restore(GameState.shops.duplicate(true), 0.0)
 	assert_str(ShopStaff.manager_of("fruit")).is_equal("kevin")
+
+
+func test_big_businesses_open_late_and_help_the_empire() -> void:
+	var levels: Array[int] = Config.get_int_array("career", "stage_levels")
+	Progress.restore(levels[3], 0.0)
+	assert_bool(Shops.is_unlocked("logistics")).is_true()
+	assert_bool(Shops.is_unlocked("tech")).is_false()
+	Progress.restore(levels[4], 0.0)
+	assert_bool(Shops.is_unlocked("tech")).is_true()
+	GameState.add_money(BigNumber.from_float(1e7))
+	var efficiency: float = Fleet.driver_settings()["efficiency"]
+	assert_bool(Shops.buy("logistics")).is_true()
+	assert_float(Shops.effect("orders")).is_equal_approx(0.15, 0.0001)
+	assert_float(Fleet.driver_settings()["efficiency"]).is_greater(efficiency)
+	assert_bool(Shops.buy("radio")).is_true()
+	assert_bool(Shops.set_price("radio", ShopRules.Price.HIGH)).is_true()
+	var reputation: int = GameState.reputation
+	Shops.advance(Config.get_float("businesses", "pay_every_s"))
+	# Precio alto baja la reputación, pero la radio propia la compensa.
+	assert_int(GameState.reputation).is_greater_equal(reputation)
+
+
+func test_own_newsroom_tells_good_news() -> void:
+	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
+	rng.seed = 51
+	News.start()
+	News.set_rng(rng)
+	GameState.add_money(BigNumber.from_float(1e7))
+	Progress.restore(Config.get_int_array("career", "stage_levels")[3], 0.0)
+	assert_bool(Shops.buy("newsroom")).is_true()
+	var own: Array[String] = []
+	for key: Variant in Config.get_section("news")["own_fillers"]:
+		own.append(tr(str(key)).replace("{name}", GameState.player_name))
+	var seen: int = 0
+	for i: int in 40:
+		var text: String = News.next_text()
+		if own.has(text):
+			seen += 1
+	assert_int(seen).is_greater(0)
+	News.start()

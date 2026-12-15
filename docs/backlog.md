@@ -526,7 +526,7 @@ Como dueño quiero gestionar cada negocio por completo, para decidir cuánto inv
 2. Contratar o despedir empleados: más empleados, más ingreso y más costo.
 3. Precio, nivel y gerente se manejan desde el mismo panel.
 
-#### HU-51 Más negocios · B · 12 h · Sprint 14
+#### HU-51 Más negocios · B · 12 h · Sprint 14 · Hecha (PR 141)
 
 Como jugador quiero comprar empresas grandes (tecnológica, canal de TV, radio, noticiero, centro logístico), para que el imperio se ayude.
 

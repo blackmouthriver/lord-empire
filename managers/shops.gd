@@ -160,6 +160,9 @@ func advance(seconds: float) -> void:
 	for shop_id: String in GameState.shops:
 		total += ShopStaff.ledger(shop_id, GameState.shops_pending_s).net()
 		reputation += _rules.reputation_delta(price(shop_id))
+	# Radio y canal de TV propios (HU-51) suben la reputación en cada cobro.
+	if effect("reputation") > 0.0:
+		reputation += 1
 	GameState.shops_pending_s = 0.0
 	_pay(total)
 	if reputation != 0:

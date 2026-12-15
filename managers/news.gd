@@ -64,9 +64,12 @@ func pending() -> int:
 	return _feed.pending()
 
 
-## Texto del siguiente titular, ya traducido; vacío si no hay ninguno.
+## Texto del siguiente titular, ya traducido; vacío si no hay ninguno. Con noticiero propio
+## (HU-51), a veces sale una noticia a favor en lugar de un relleno.
 func next_text() -> String:
-	var headline: Headline = _feed.next(_rng)
+	var headline: Headline = _own_headline()
+	if headline == null:
+		headline = _feed.next(_rng)
 	if headline == null:
 		return ""
 	var text: String = tr(headline.key).replace("{name}", GameState.player_name)
@@ -111,3 +114,16 @@ func _on_order_taken(_order: Order, company: String, contested: bool) -> void:
 	if not contested:
 		return
 	push(Headline.new("NEWS_RACE_WON" if company == Fleet.COMPANY else "NEWS_RACE_LOST"))
+
+
+## Noticia a favor del noticiero propio (HU-51): solo si no hay noticias en cola y con la
+## probabilidad del efecto "news". null si no toca.
+func _own_headline() -> Headline:
+	var chance: float = Shops.effect("news")
+	if chance <= 0.0 or pending() > 0 or _rng.randf() >= chance:
+		return null
+	var keys: Variant = Config.get_section("news").get("own_fillers", [])
+	if not keys is Array or (keys as Array).is_empty():
+		return null
+	var list: Array = keys
+	return Headline.new(str(list[_rng.randi_range(0, list.size() - 1)]))

@@ -228,10 +228,13 @@ func _owned_text(spec: ShopSpec, level: int) -> String:
 
 ## Efecto en la empresa de los negocios de ciudad (HU-39); vacío si no tiene.
 func _effect_text(spec: ShopSpec) -> String:
-	if spec.effect.is_empty():
-		return ""
-	var key: String = "SHOP_EFFECT_REPAIR" if spec.effect == "repair" else "SHOP_EFFECT_FUEL"
-	return "\n" + tr(key) % roundi(spec.effect_value * 100.0)
+	var text: String = ""
+	for effect_name: String in spec.effects:
+		var line: String = tr("SHOP_EFFECT_" + effect_name.to_upper())
+		if line.contains("%d"):
+			line = line % roundi(spec.effects[effect_name] * 100.0)
+		text += "\n" + line
+	return text
 
 
 func _money(amount: float) -> String:
