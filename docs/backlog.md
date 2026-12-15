@@ -357,7 +357,7 @@ Como jugador quiero ver los taxis de Grupo Salgado peleándome los mismos pedido
 
 Manual: ver los taxis del rival, ver que se llevan un pedido con aviso y revisar el panel.
 
-#### HU-24 Lluvia y hora pico · A · 14 h · Sprint 7
+#### HU-24 Lluvia y hora pico · A · 14 h · Sprint 7 · Hecha (PR 95)
 
 Como jugador quiero que la ciudad cambie con la lluvia y la hora pico, para tener que adaptar mis rutas y aprovechar los mejores momentos.
 

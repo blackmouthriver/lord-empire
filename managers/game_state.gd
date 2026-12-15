@@ -52,6 +52,9 @@ var prologue_seen: bool = false
 ## Rival (HU-23): taxis de Grupo Salgado en la calle y marcador del día. Solo los cambia Rivals.
 var rival_taxis: Array[RivalTaxi] = []
 var rival_score: RivalScore = RivalScore.new(1.0)
+## Segundos de juego activo desde que empezó la partida (HU-24): de aquí salen la hora del día
+## y el clima. Solo lo cambia Weather.
+var game_time_s: float = 0.0
 
 
 func add_money(amount: BigNumber) -> void:

@@ -46,6 +46,10 @@ var _level: int = 1
 var _xp: float = 0.0
 var _rival_personality: RivalPersonality = null
 var _rivals: Array[DriverAgent] = []
+## Clima (HU-24): avanza con el juego activo y cambia calles y pedidos como en el juego.
+var _weather_rules: WeatherRules = null
+var _weather: WeatherState = null
+var _game_time: float = 0.0
 
 
 func _init(config: Dictionary, graph: CityGraph, start_node: int, stations: Array[int]) -> void:
@@ -77,6 +81,9 @@ func _init(config: Dictionary, graph: CityGraph, start_node: int, stations: Arra
 	_player.accept_filter = _has_fuel_for
 	_player.delivered.connect(func(_net: float) -> void: _on_player_delivered())
 	_rival_personality = _load_rival_personality()
+	_weather_rules = WeatherRules.from_dict(config.get("weather", {}))
+	_game_time = _value("weather", "start_hour") / WeatherRules.HOURS_PER_DAY * _day_s()
+	_update_weather()
 
 
 ## Juega days días y devuelve el resumen.
@@ -117,6 +124,10 @@ func _step(seconds: float, active: bool) -> void:
 	_board.try_spawn(_now)
 	if active:
 		report.active_minutes += seconds / 60.0
+		_game_time += seconds
+		_update_weather()
+		if _weather != null and _weather.raining:
+			report.rain_minutes += seconds / 60.0
 		_advance_player(seconds)
 		_advance_rivals(seconds)
 	for index: int in range(_drivers.size() - 1, -1, -1):
@@ -194,8 +205,33 @@ func _hire() -> void:
 		report.first_hire_day = _day
 
 
+## Recalcula el clima y, si cambió, los pesos de las calles y los pedidos (como Weather).
+func _update_weather() -> void:
+	if _weather_rules == null:
+		return
+	var now: WeatherState = WeatherState.at(_game_time, _day_s(), _weather_rules)
+	if not now.differs_from(_weather):
+		_weather = now
+		return
+	_weather = now
+	_graph.apply_street_factors(
+		func(street: Street) -> float:
+			return now.street_factor(
+				_graph.node_grid_position(street.from_id),
+				_graph.node_grid_position(street.to_id),
+				_weather_rules
+			)
+	)
+	_routes.clear()
+	_board.set_conditions(now.order_conditions(_weather_rules))
+
+
+func _day_s() -> float:
+	return _value("housing", "day_minutes") * 60.0
+
+
 func _pay_home_rent(seconds: float) -> void:
-	var day_s: float = _value("housing", "day_minutes") * 60.0
+	var day_s: float = _day_s()
 	var charge: RentCharge = HomeCatalog.charge_rent(
 		_money, _home_debt, _home_rent_per_day, day_s, seconds
 	)

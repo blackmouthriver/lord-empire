@@ -103,3 +103,17 @@ func test_set_edge_weight_changes_both_directions_of_two_way_street() -> void:
 	# No crea calles que no existen.
 	graph.set_edge_weight(0, 2, 1.0)
 	assert_bool(is_inf(graph.edge_weight(0, 2))).is_true()
+
+
+func test_street_factors_scale_from_the_original_weight() -> void:
+	var graph: CityGraph = CityGraph.from_dict(_small_map())
+	graph.apply_street_factors(func(_street: Street) -> float: return 2.0)
+	assert_float(graph.edge_weight(0, 1)).is_equal(2.0)
+	assert_float(graph.edge_weight(1, 0)).is_equal(2.0)
+	assert_float(graph.edge_weight(1, 2)).is_equal(5.0)
+	# Aplicar otra vez no acumula: siempre parte del peso original.
+	graph.apply_street_factors(func(street: Street) -> float: return 3.0 if street.one_way else 1.0)
+	assert_float(graph.edge_weight(0, 1)).is_equal(1.0)
+	assert_float(graph.edge_weight(1, 2)).is_equal(7.5)
+	assert_float(graph.base_weight(1, 2)).is_equal(2.5)
+	assert_bool(is_inf(graph.base_weight(0, 2))).is_true()

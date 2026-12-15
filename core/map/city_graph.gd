@@ -13,6 +13,8 @@ var _adjacency: Dictionary = {}
 var _by_position: Dictionary = {}
 var _streets: Array[Street] = []
 var _errors: Array[String] = []
+## Peso original de cada calle (mismo orden que _streets), para volver a él tras la lluvia.
+var _base_weights: Array[float] = []
 
 
 ## Crea el grafo desde los datos del mapa (claves "nodes" y "edges").
@@ -89,6 +91,24 @@ func neighbors(node_id: int) -> Array[int]:
 	return result
 
 
+## Pone a cada calle su peso original por factor_for.call(calle) (Callable(Street) -> float),
+## por ejemplo lluvia o hora pico (HU-24). Con factor 1 la calle vuelve a su peso original.
+func apply_street_factors(factor_for: Callable) -> void:
+	for i: int in _streets.size():
+		var street: Street = _streets[i]
+		var factor: float = factor_for.call(street)
+		street.weight = _base_weights[i] * maxf(factor, 0.01)
+		_set_adjacency(street)
+
+
+## Peso original de la calle de from_id a to_id; INF si no existe.
+func base_weight(from_id: int, to_id: int) -> float:
+	for i: int in _streets.size():
+		if _street_joins(_streets[i], from_id, to_id):
+			return _base_weights[i]
+	return INF
+
+
 ## Peso de ir de from_id a to_id; INF si no hay calle en ese sentido.
 func edge_weight(from_id: int, to_id: int) -> float:
 	if not _adjacency.has(from_id):
@@ -132,6 +152,7 @@ func _add_street(edge_data: Dictionary) -> void:
 		return
 	var street: Street = Street.new(from_id, to_id, weight, one_way)
 	_streets.append(street)
+	_base_weights.append(weight)
 	_set_adjacency(street)
 
 

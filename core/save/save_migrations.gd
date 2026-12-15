@@ -19,6 +19,7 @@ static func steps() -> Dictionary:
 		6: v6_to_v7,
 		7: v7_to_v8,
 		8: v8_to_v9,
+		9: v9_to_v10,
 	}
 
 
@@ -96,4 +97,12 @@ static func v7_to_v8(payload: Dictionary) -> Dictionary:
 static func v8_to_v9(payload: Dictionary) -> Dictionary:
 	var result: Dictionary = payload.duplicate(true)
 	result["rival"] = {"elapsed_s": 0.0, "player_trips": 0, "rival_trips": 0}
+	return result
+
+
+## Versión 10 (HU-24): tiempo de juego para la hora y el clima; las partidas viejas empiezan
+## el día en cero.
+static func v9_to_v10(payload: Dictionary) -> Dictionary:
+	var result: Dictionary = payload.duplicate(true)
+	result["world"] = {"game_time_s": 0.0}
 	return result

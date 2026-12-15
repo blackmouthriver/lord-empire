@@ -137,3 +137,12 @@ signal rival_score_changed(player_trips: int, rival_trips: int)
 ## Cambió cuántos taxis tiene el rival en la calle.
 @warning_ignore("unused_signal")
 signal rival_taxis_changed(count: int)
+## Cambió la hora del día de juego (HU-24); hour va de 0 a 24.
+@warning_ignore("unused_signal")
+signal game_hour_changed(hour: float)
+## Va a llover pronto (aviso antes del aguacero).
+@warning_ignore("unused_signal")
+signal rain_warning
+## Empezó o paró la lluvia o la hora pico: las calles cambiaron de peso.
+@warning_ignore("unused_signal")
+signal weather_changed(raining: bool, rush: bool)

@@ -23,3 +23,10 @@ func test_find_matches_dijkstra_and_caches() -> void:
 	assert_int(cache.size()).is_equal(1)
 	assert_object(cache.find(0, 2)).is_same(route)
 	assert_int(cache.size()).is_equal(1)
+
+
+func test_clear_forgets_routes() -> void:
+	var cache: RouteCache = RouteCache.new(_graph())
+	cache.find(0, 2)
+	cache.clear()
+	assert_int(cache.size()).is_equal(0)

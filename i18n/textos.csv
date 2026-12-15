@@ -177,3 +177,7 @@ RIVAL_LEADER_TIED,Van empatados.,It's a tie.
 RIVAL_LEADER_PLAYER,¡Le vas ganando a Salgado!,You're beating Salgado!
 RIVAL_LEADER_RIVAL,Salgado va adelante. ¡Apúrate!,Salgado is ahead. Hurry up!
 RIVAL_TOOK_ORDER,Grupo Salgado se llevó un pedido,Salgado Group took an order
+WEATHER_CLOCK,%s · %s,%s · %s
+WEATHER_RAIN,Lluvia,Rain
+WEATHER_RUSH,Hora pico,Rush hour
+RAIN_WARNING,"Va a llover pronto: más pedidos y mejor pagados, pero las calles van lentas.","Rain is coming: more and better-paid orders, but slower streets."
