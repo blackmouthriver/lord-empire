@@ -152,3 +152,9 @@ signal gold_changed(total: int)
 ## Se reclamó la recompensa diaria del día day de la racha.
 @warning_ignore("unused_signal")
 signal daily_claimed(day: int)
+## Cambió el avance o el cobro de los retos del día (HU-26).
+@warning_ignore("unused_signal")
+signal challenges_changed
+## Se cumplió un reto del día (falta cobrarlo).
+@warning_ignore("unused_signal")
+signal challenge_completed(challenge: Challenge)

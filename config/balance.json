@@ -361,5 +361,62 @@
         "gold": 5
       }
     ]
+  },
+  "challenges": {
+    "seed": 31,
+    "per_day": 3,
+    "stage_bonus": 1.0,
+    "list": [
+      {
+        "id": "trips",
+        "kind": "trips",
+        "text_key": "CHALLENGE_TRIPS",
+        "target_min": 8,
+        "target_max": 15,
+        "money": 300
+      },
+      {
+        "id": "rain",
+        "kind": "rain_trips",
+        "text_key": "CHALLENGE_RAIN",
+        "target_min": 2,
+        "target_max": 4,
+        "money": 400
+      },
+      {
+        "id": "on_time",
+        "kind": "on_time_trips",
+        "text_key": "CHALLENGE_ON_TIME",
+        "target_min": 5,
+        "target_max": 10,
+        "money": 300
+      },
+      {
+        "id": "earn",
+        "kind": "earn",
+        "text_key": "CHALLENGE_EARN",
+        "target_min": 500,
+        "target_max": 1500,
+        "money": 250,
+        "gold": 1
+      },
+      {
+        "id": "beat_rival",
+        "kind": "beat_rival",
+        "text_key": "CHALLENGE_BEAT_RIVAL",
+        "target_min": 3,
+        "target_max": 6,
+        "money": 500,
+        "gold": 1
+      },
+      {
+        "id": "drivers",
+        "kind": "driver_trips",
+        "text_key": "CHALLENGE_DRIVERS",
+        "target_min": 10,
+        "target_max": 30,
+        "money": 400
+      }
+    ]
   }
 }

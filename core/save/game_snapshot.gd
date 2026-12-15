@@ -6,7 +6,7 @@ extends RefCounted
 ## Los límites (dinero creíble, gasolina dentro del tanque...) los revisa SaveSanity.
 
 ## Versión actual del formato. Si cambia, se agrega un paso en SaveMigrator.
-const VERSION: int = 11
+const VERSION: int = 12
 
 var saved_at: float = 0.0
 var money: BigNumber = BigNumber.zero()
@@ -52,6 +52,9 @@ var game_time_s: float = 0.0
 var daily_last_day: int = -1
 var daily_streak: int = 0
 var gold_bars: int = 0
+## Retos diarios (HU-26): día y retos como diccionarios ({id, target, progress, claimed}).
+var challenges_day: int = -1
+var challenges: Array[Dictionary] = []
 
 
 ## Diccionario para guardar. now sirve para guardar cuánto lleva el viaje en curso.
@@ -79,7 +82,13 @@ func to_dict(now: float) -> Dictionary:
 		},
 		"world": {"game_time_s": game_time_s},
 		"rewards":
-		{"daily_last_day": daily_last_day, "daily_streak": daily_streak, "gold": gold_bars},
+		{
+			"daily_last_day": daily_last_day,
+			"daily_streak": daily_streak,
+			"gold": gold_bars,
+			"challenges_day": challenges_day,
+			"challenges": challenges.duplicate(true),
+		},
 		"home":
 		{
 			"id": home_id,
@@ -134,16 +143,24 @@ static func from_dict(data: Dictionary, now: float) -> GameSnapshot:
 	return snapshot
 
 
-## Lee la racha diaria y los lingotes (HU-25); false si están mal formados.
+## Lee la racha diaria, los lingotes (HU-25) y los retos (HU-26); false si están mal formados.
+## Cada reto lo revisa después ChallengeCatalog.restore.
 func _read_rewards(rewards: Dictionary) -> bool:
 	var numbers: Dictionary[String, float] = _read_numbers(
-		rewards, ["daily_last_day", "daily_streak", "gold"]
+		rewards, ["daily_last_day", "daily_streak", "gold", "challenges_day"]
 	)
-	if numbers.is_empty():
+	var list: Variant = rewards.get("challenges")
+	if numbers.is_empty() or not list is Array:
 		return false
 	daily_last_day = int(numbers["daily_last_day"])
 	daily_streak = int(numbers["daily_streak"])
 	gold_bars = int(numbers["gold"])
+	challenges_day = int(numbers["challenges_day"])
+	var stored: Array = list
+	for item: Variant in stored:
+		if not item is Dictionary:
+			return false
+		challenges.append(item)
 	return true
 
 

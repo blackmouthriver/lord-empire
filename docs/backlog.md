@@ -375,7 +375,7 @@ Manual: ver la lluvia, el aviso, el taxi más lento y los pedidos que pagan más
 
 Una recompensa al abrir el juego cada día, con racha de 7 días; el día 7 da lingotes (segunda moneda, que por ahora solo se gana). Si el reloj del celular retrocede no se entrega nada. Valores en `[daily_reward]`.
 
-#### HU-26 Retos diarios · A · 10 h · Sprint 8
+#### HU-26 Retos diarios · A · 10 h · Sprint 8 · Hecha (PR 97)
 
 Tres retos al día elegidos con semilla de la fecha (por ejemplo: 10 viajes con lluvia, gánale 5 pedidos a Salgado, 3 viajes a tiempo seguidos), con progreso visible y premio en dinero o lingotes.
 

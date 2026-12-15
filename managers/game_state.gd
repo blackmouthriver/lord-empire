@@ -58,6 +58,10 @@ var game_time_s: float = 0.0
 ## Premios (HU-25): racha de la recompensa diaria y lingotes. Solo los cambia Rewards.
 var daily_streak: DailyStreak = DailyStreak.new()
 var gold_bars: int = 0
+## Retos diarios (HU-26): día de calendario al que pertenecen y los retos. Solo los cambia
+## Challenges.
+var challenges_day: int = -1
+var challenges: Array[Challenge] = []
 
 
 func add_money(amount: BigNumber) -> void:

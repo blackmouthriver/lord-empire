@@ -123,6 +123,9 @@ func snapshot() -> GameSnapshot:
 	shot.daily_last_day = GameState.daily_streak.last_day
 	shot.daily_streak = GameState.daily_streak.streak
 	shot.gold_bars = GameState.gold_bars
+	shot.challenges_day = GameState.challenges_day
+	for challenge: Challenge in GameState.challenges:
+		shot.challenges.append(challenge.to_dict())
 	# Un trabajo a medias se pierde: cada conductor vuelve a donde lo empezó.
 	shot.drivers = Fleet.records()
 	return shot
@@ -142,6 +145,7 @@ func apply(shot: GameSnapshot) -> void:
 	Rivals.restore(shot.rival_elapsed_s, shot.rival_player_trips, shot.rival_trips)
 	Weather.restore(shot.game_time_s)
 	Rewards.restore(shot.daily_last_day, shot.daily_streak, shot.gold_bars)
+	Challenges.restore(shot.challenges_day, shot.challenges)
 	# Antes del nombre: al cargar el nombre, la pantalla decide si muestra el prólogo.
 	Story.restore(shot.prologue_seen)
 	Profile.restore_name(shot.player_name)

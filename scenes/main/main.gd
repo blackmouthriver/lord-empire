@@ -190,7 +190,7 @@ func _open_agency_if_no_car() -> void:
 	if not Garage.has_car():
 		var rental: RentalPanel = %RentalPanel
 		rental.open()
-	elif Rewards.can_claim_daily():
+	elif Rewards.can_claim_daily() or Challenges.has_unclaimed():
 		var today: TodayPanel = %TodayPanel
 		today.open()
 
@@ -208,11 +208,17 @@ func _connect_today() -> void:
 			_update_today_button()
 			_show_toast(tr("DAILY_CLAIMED") % day)
 	)
+	EventBus.challenges_changed.connect(_update_today_button)
+	EventBus.challenge_completed.connect(
+		func(challenge: Challenge) -> void:
+			_show_toast(tr("CHALLENGE_DONE") % (tr(challenge.spec.text_key) % challenge.target))
+	)
 	_update_today_button()
 
 
 func _update_today_button() -> void:
-	_today_button.text = tr("TODAY_ALERT") if Rewards.can_claim_daily() else tr("TODAY")
+	var alert: bool = Rewards.can_claim_daily() or Challenges.has_unclaimed()
+	_today_button.text = tr("TODAY_ALERT") if alert else tr("TODAY")
 
 
 func _show_toast(text: String, seconds: float = TOAST_SECONDS) -> void:

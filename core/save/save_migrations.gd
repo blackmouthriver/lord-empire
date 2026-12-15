@@ -21,6 +21,7 @@ static func steps() -> Dictionary:
 		8: v8_to_v9,
 		9: v9_to_v10,
 		10: v10_to_v11,
+		11: v11_to_v12,
 	}
 
 
@@ -113,4 +114,15 @@ static func v9_to_v10(payload: Dictionary) -> Dictionary:
 static func v10_to_v11(payload: Dictionary) -> Dictionary:
 	var result: Dictionary = payload.duplicate(true)
 	result["rewards"] = {"daily_last_day": -1, "daily_streak": 0, "gold": 0}
+	return result
+
+
+## Versión 12 (HU-26): retos diarios; las partidas viejas los eligen al abrir.
+static func v11_to_v12(payload: Dictionary) -> Dictionary:
+	var result: Dictionary = payload.duplicate(true)
+	var stored: Variant = result.get("rewards")
+	if stored is Dictionary:
+		var rewards: Dictionary = stored
+		rewards["challenges_day"] = -1
+		rewards["challenges"] = []
 	return result
