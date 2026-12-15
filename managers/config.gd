@@ -21,6 +21,18 @@ func get_float(section: String, key: String) -> float:
 	return values[key]
 
 
+## Lista de enteros de balance (por ejemplo, los niveles de cada etapa).
+func get_int_array(section: String, key: String) -> Array[int]:
+	var result: Array[int] = []
+	var values: Dictionary = _balance.get(section, {})
+	var raw: Array = values.get(key, [])
+	for item: float in raw:
+		result.append(roundi(item))
+	if raw.is_empty():
+		push_error("Falta la lista de balance %s.%s" % [section, key])
+	return result
+
+
 ## Sección completa de balance (por ejemplo "orders"); vacía si no existe.
 func get_section(section: String) -> Dictionary:
 	if not _balance.has(section):

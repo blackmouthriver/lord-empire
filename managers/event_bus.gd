@@ -66,3 +66,9 @@ signal player_named(player_name: String)
 ## Pasó un tick fijo de la simulación (tick_seconds es su duración).
 @warning_ignore("unused_signal")
 signal sim_ticked(tick_seconds: float)
+## Cambió la experiencia. progress es la fracción de la barra del nivel (0 a 1).
+@warning_ignore("unused_signal")
+signal xp_changed(level: int, progress: float)
+## Subió de nivel. new_stage es true si además cambió de etapa (título, vivienda, carro).
+@warning_ignore("unused_signal")
+signal leveled_up(new_level: int, new_stage: bool)
