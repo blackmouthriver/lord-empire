@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "chapters": [
+    {
+      "id": "chapter_1",
+      "title_key": "CH1_TITLE",
+      "unlock_level": 3,
+      "beats": [
+        {
+          "after_trips": 0,
+          "panels": [
+            {"text_key": "CH1_1", "color": "#3b2f57"},
+            {"text_key": "CH1_2", "color": "#5c1f24"},
+            {"text_key": "CH1_3", "color": "#22506b"}
+          ]
+        },
+        {
+          "after_trips": 5,
+          "loss_fraction": 0.2,
+          "panels": [
+            {"text_key": "CH1_4", "color": "#1f1f2e"},
+            {"text_key": "CH1_5", "color": "#5c1f24"},
+            {"text_key": "CH1_6", "color": "#4a4a6a"}
+          ]
+        },
+        {
+          "after_trips": 4,
+          "money": 600,
+          "gold": 5,
+          "panels": [
+            {"text_key": "CH1_7", "color": "#2f4f3a"},
+            {"text_key": "CH1_8", "color": "#a37a12"},
+            {"text_key": "CH1_9", "color": "#22506b"}
+          ]
+        }
+      ]
+    }
+  ]
+}

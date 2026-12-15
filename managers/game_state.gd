@@ -66,6 +66,11 @@ var challenges: Array[Challenge] = []
 ## último especial. Solo los cambia Passengers.
 var passenger_progress: Dictionary = {}
 var trips_since_special: int = 0
+## Historia por capítulos (HU-29): capítulo actual, momento dentro de él y viajes desde el
+## último momento. Solo los cambia Chapters.
+var chapter_index: int = 0
+var chapter_beat: int = 0
+var chapter_trips: int = 0
 
 
 func add_money(amount: BigNumber) -> void:

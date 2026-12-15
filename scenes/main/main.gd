@@ -89,6 +89,7 @@ func _ready() -> void:
 		func() -> void: _show_toast(tr("RAIN_WARNING"), LONG_TOAST_SECONDS)
 	)
 	_connect_today()
+	EventBus.chapter_beat_reached.connect(_on_chapter_beat)
 	EventBus.passenger_waiting.connect(
 		func(order: Order) -> void:
 			_show_toast(
@@ -248,3 +249,19 @@ func _add_benchmark_button() -> void:
 		func() -> void: get_tree().change_scene_to_file("res://spikes/rendimiento/benchmark.tscn")
 	)
 	_top_row.add_child(button)
+
+
+## Un momento del capítulo (HU-29): sus viñetas y, abajo, lo que costó la caída o el premio.
+func _on_chapter_beat(chapter_index: int, beat_index: int, lost: float, reward: Reward) -> void:
+	var chapter: Chapter = Chapters.book().chapter(chapter_index)
+	_close_panels()
+	var prologue: PrologueScreen = %PrologueScreen
+	prologue.open_sequence(chapter.beats[beat_index].sequence, tr(chapter.title_key))
+	if lost > 0.0:
+		var amount: String = BigNumber.from_float(lost).to_short_string()
+		_show_toast(tr("CHAPTER_LOSS") % (tr("MONEY_SHORT") % amount), LONG_TOAST_SECONDS)
+	elif not reward.is_empty():
+		var prize: String = tr("MONEY_SHORT") % BigNumber.from_float(reward.money).to_short_string()
+		if reward.gold > 0:
+			prize += " + " + tr("GOLD_SHORT") % reward.gold
+		_show_toast(tr("CHAPTER_REWARD") % prize, LONG_TOAST_SECONDS)

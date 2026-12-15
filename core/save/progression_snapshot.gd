@@ -1,7 +1,8 @@
 class_name ProgressionSnapshot
 extends RefCounted
 ## Parte del guardado que agrega la fase 2 en adelante: marcador del rival (HU-23), tiempo de
-## juego (HU-24), recompensa diaria y lingotes (HU-25), retos (HU-26) y pasajeros (HU-28).
+## juego (HU-24), recompensa diaria y lingotes (HU-25), retos (HU-26), pasajeros (HU-28) y
+## capítulos (HU-29).
 ## GameSnapshot la escribe y la lee dentro del mismo diccionario.
 
 ## Marcador del día contra el rival: segundos del día y viajes de cada empresa.
@@ -20,6 +21,10 @@ var challenges: Array[Dictionary] = []
 ## Pasajeros recurrentes: id -> viajes hechos y viajes desde el último especial.
 var passenger_progress: Dictionary = {}
 var trips_since_special: int = 0
+## Capítulos de la historia (HU-29): capítulo, momento y viajes desde el último momento.
+var chapter_index: int = 0
+var chapter_beat: int = 0
+var chapter_trips: int = 0
 
 
 ## Agrega sus secciones al diccionario del guardado.
@@ -40,6 +45,7 @@ func write(into: Dictionary) -> void:
 	into["passengers"] = {
 		"progress": passenger_progress.duplicate(), "trips_since": trips_since_special
 	}
+	into["chapters"] = {"chapter": chapter_index, "beat": chapter_beat, "trips": chapter_trips}
 
 
 ## Lee sus secciones del guardado; false si alguna falta o está mal formada.
@@ -49,7 +55,23 @@ func read(data: Dictionary) -> bool:
 		return false
 	if not _read_rewards(GameSnapshot.section(data, "rewards")):
 		return false
-	return _read_passengers(GameSnapshot.section(data, "passengers"))
+	if not _read_passengers(GameSnapshot.section(data, "passengers")):
+		return false
+	return _read_chapters(GameSnapshot.section(data, "chapters"))
+
+
+## Lee el avance de los capítulos (HU-29); false si está mal formado. Que tenga sentido lo
+## revisa ChapterBook al cargar.
+func _read_chapters(chapters: Dictionary) -> bool:
+	var numbers: Dictionary[String, float] = SaveFields.numbers(
+		chapters, ["chapter", "beat", "trips"]
+	)
+	if numbers.is_empty():
+		return false
+	chapter_index = int(numbers["chapter"])
+	chapter_beat = int(numbers["beat"])
+	chapter_trips = int(numbers["trips"])
+	return true
 
 
 ## Lee el avance de los pasajeros recurrentes (HU-28); false si está mal formado. Que los ids
