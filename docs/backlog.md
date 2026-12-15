@@ -543,7 +543,7 @@ Como dueño quiero elegir entre varios candidatos a conductor, de novato a exper
 2. Los candidatos cambian cada día de juego.
 3. El conductor guarda su nivel; con viajes puede subir de nivel y pedir más salario.
 
-#### HU-53 Mantenimiento por taxi · A · 12 h · Sprint 15
+#### HU-53 Mantenimiento por taxi · A · 12 h · Sprint 15 · Hecha (PR 143)
 
 Como dueño quiero mantener cada taxi de la flotilla, para que no se dañen y rindan bien.
 

@@ -65,26 +65,7 @@ func _ready() -> void:
 			_close_panels()
 			upgrades.open_for(Company, "COMPANY_TITLE", "COMPANY_HINT")
 	)
-	var hq: HeadquartersPanel = %HeadquartersPanel
-	EventBus.hq_tapped.connect(
-		func() -> void:
-			_close_panels()
-			hq.open()
-	)
-	hq.fleet_requested.connect(
-		func() -> void:
-			_close_panels()
-			fleet.open()
-	)
-	hq.company_requested.connect(
-		func() -> void:
-			_close_panels()
-			upgrades.open_for(Company, "COMPANY_TITLE", "COMPANY_HINT")
-	)
-	EventBus.hq_upgraded.connect(
-		func(level: int) -> void:
-			_show_toast(tr("HQ_UPGRADED") % tr(Headquarters.rules().name_key(level)))
-	)
+	CompanyLinks.wire(self, _close_panels, _show_toast)
 	level_bar.fleet_requested.connect(
 		func() -> void:
 			_close_panels()
@@ -111,11 +92,6 @@ func _ready() -> void:
 	)
 	EventBus.rival_took_order.connect(
 		func(_order: Order) -> void: _show_toast(tr("RIVAL_TOOK_ORDER"))
-	)
-	EventBus.driver_promoted.connect(
-		func(driver_name: String, tier: int) -> void:
-			var tier_name: String = tr(Recruiting.tiers().name_key(tier))
-			_show_toast(tr("DRIVER_PROMOTED") % [driver_name, tier_name], LONG_TOAST_SECONDS)
 	)
 	EventBus.race_lost.connect(
 		func(_order: Order) -> void: _show_toast(tr("RACE_LOST"), LONG_TOAST_SECONDS)
@@ -209,6 +185,7 @@ func _close_panels() -> void:
 		"DistrictsPanel",
 		"BusinessPanel",
 		"HeadquartersPanel",
+		"MaintenancePanel",
 	]:
 		var panel: Control = get_node("%" + panel_name)
 		panel.hide()

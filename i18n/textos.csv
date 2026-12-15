@@ -385,3 +385,15 @@ DRIVER_TIER_2,Experto,Expert
 DRIVER_PROMOTED,"¡%s ahora es %s! Pide más salario.","%s is now %s! They ask for a higher salary."
 NEWS_DRIVER_PROMOTED,Un conductor de {name} ya es %s,One of {name}'s drivers is now %s
 FLEET_DRIVER_N,Conductor %d,Driver %d
+MAINTENANCE_TITLE,Taller de la flotilla,Fleet garage
+MAINTENANCE_HINT,"Cada viaje gasta motor, llantas y frenos. Motor y llantas gastados hacen el taxi más lento; frenos gastados lo pueden dañar.","Every ride wears the engine, tires and brakes. A worn engine and tires slow the cab down; worn brakes can break it."
+MAINTENANCE_EMPTY,Todavía no tienes conductores.,You have no drivers yet.
+MAINTENANCE_TAXI,Taxi de %s,%s's cab
+MAINTENANCE_BROKEN,DAÑADO,BROKEN
+MAINTENANCE_PART,%s %d %%,%s %d %%
+MAINTENANCE_REPAIR,Reparar (%s),Repair (%s)
+MAINTENANCE_REPLACE,Cambiar %s (%s),Replace %s (%s)
+MAINTENANCE_BROKE_TOAST,"El taxi de %s se dañó: repáralo en el taller de la sede.","%s's cab broke down: repair it in the HQ garage."
+PART_ENGINE,Motor,Engine
+PART_TIRES,Llantas,Tires
+PART_BRAKES,Frenos,Brakes

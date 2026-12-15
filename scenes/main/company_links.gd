@@ -1,0 +1,51 @@
+class_name CompanyLinks
+extends RefCounted
+## Conexiones de la pantalla principal con la empresa (HU-49 a HU-53): la sede y sus accesos
+## (flotilla, mejoras, taller) y los avisos de la empresa. Separado de main.gd para que no
+## pase de 400 líneas.
+
+const LONG_TOAST_SECONDS: float = 5.0
+const TOAST_SECONDS: float = 2.0
+
+
+## Conecta los paneles de main con la sede y los avisos de la empresa. close_panels cierra
+## todos los paneles; toast(text, seconds) muestra un aviso.
+static func wire(main: Node, close_panels: Callable, toast: Callable) -> void:
+	var hq: HeadquartersPanel = main.get_node("%HeadquartersPanel")
+	var fleet: FleetPanel = main.get_node("%FleetPanel")
+	var upgrades: UpgradePanel = main.get_node("%UpgradePanel")
+	var maintenance: MaintenancePanel = main.get_node("%MaintenancePanel")
+	EventBus.hq_tapped.connect(_opener(close_panels, hq.open))
+	hq.fleet_requested.connect(_opener(close_panels, fleet.open))
+	hq.maintenance_requested.connect(_opener(close_panels, maintenance.open))
+	hq.company_requested.connect(
+		_opener(
+			close_panels,
+			func() -> void: upgrades.open_for(Company, "COMPANY_TITLE", "COMPANY_HINT")
+		)
+	)
+	EventBus.fleet_taxi_broke.connect(
+		func(index: int) -> void:
+			var who: String = MaintenancePanel.driver_name(index)
+			toast.call(_tr("MAINTENANCE_BROKE_TOAST") % who, LONG_TOAST_SECONDS)
+	)
+	EventBus.hq_upgraded.connect(
+		func(level: int) -> void:
+			var hq_name: String = _tr(Headquarters.rules().name_key(level))
+			toast.call(_tr("HQ_UPGRADED") % hq_name, TOAST_SECONDS)
+	)
+	EventBus.driver_promoted.connect(
+		func(driver_name: String, tier: int) -> void:
+			var tier_name: String = _tr(Recruiting.tiers().name_key(tier))
+			toast.call(_tr("DRIVER_PROMOTED") % [driver_name, tier_name], LONG_TOAST_SECONDS)
+	)
+
+
+static func _opener(close_panels: Callable, open: Callable) -> Callable:
+	return func() -> void:
+		close_panels.call()
+		open.call()
+
+
+static func _tr(key: String) -> String:
+	return TranslationServer.translate(key)
