@@ -83,11 +83,14 @@ func can_hire() -> bool:
 	return FleetRules.has_free_car(GameState.fleet_cars, driver_count())
 
 
-## Comando: contratar un conductor. Empieza en la salida del taxi.
-func hire_driver() -> bool:
+## Comando: contratar un conductor (HU-52: uno de los candidatos; sin perfil, uno con
+## experiencia sin nombre). Empieza en la salida del taxi.
+func hire_driver(profile: DriverProfile = null) -> bool:
 	if not can_hire():
 		return false
-	_add_driver(_new_contract(), World.taxi_start_node)
+	var who: DriverProfile = profile.copy() if profile != null else _default_profile()
+	who.tier = Recruiting.tiers().clamp_tier(who.tier)
+	_add_driver(_new_contract(), World.taxi_start_node, who)
 	var first_time: bool = not GameState.has_hired_before
 	GameState.has_hired_before = true
 	EventBus.driver_hired.emit(first_time)
@@ -178,11 +181,9 @@ func work_offline(start_time: float, seconds: float, step_s: float, board: Order
 ## velocidad, rendimiento, central de despacho, salario y gasolina (HU-39).
 func apply_company() -> void:
 	for driver: FleetDriver in GameState.drivers:
-		driver.agent.seconds_per_unit = _seconds_per_unit()
-		driver.agent.efficiency = _efficiency()
 		driver.agent.dispatched = Company.has_central()
 		driver.agent.fuel_cost_per_block = _fuel_cost_per_block()
-		driver.contract.salary_per_hour = salary_per_hour()
+		_apply_profile(driver)
 
 
 ## Conductores para guardar (lo usa SaveGame).
@@ -190,9 +191,11 @@ func records() -> Array[DriverRecord]:
 	var result: Array[DriverRecord] = []
 	for driver: FleetDriver in GameState.drivers:
 		var contract: DriverContract = driver.contract
-		result.append(
-			DriverRecord.new(driver.agent.node, contract.debt, contract.unpaid_s, contract.warned)
+		var record: DriverRecord = DriverRecord.new(
+			driver.agent.node, contract.debt, contract.unpaid_s, contract.warned
 		)
+		record.profile = driver.profile.copy()
+		result.append(record)
 	return result
 
 
@@ -205,10 +208,12 @@ func restore(cars: int, hired_before: bool, saved: Array[DriverRecord]) -> void:
 		if not can_hire():
 			break
 		var contract: DriverContract = _new_contract()
+		var who: DriverProfile = record.profile.copy()
+		who.tier = Recruiting.tiers().clamp_tier(who.tier)
 		contract.debt = record.debt
 		contract.unpaid_s = record.unpaid_s
 		contract.warned = record.warned
-		_add_driver(contract, record.node)
+		_add_driver(contract, record.node, who)
 
 
 ## Paga el salario de seconds. false si el conductor renunció por no cobrar.
@@ -226,7 +231,7 @@ func _new_contract() -> DriverContract:
 	return DriverContract.new(salary_per_hour(), grace_s)
 
 
-func _add_driver(contract: DriverContract, node_id: int) -> void:
+func _add_driver(contract: DriverContract, node_id: int, profile: DriverProfile) -> void:
 	var agent: DriverAgent = DriverAgent.new(node_id, driver_settings())
 	agent.router = _routes.find
 	agent.dispatched = Company.has_central()
@@ -235,6 +240,8 @@ func _add_driver(contract: DriverContract, node_id: int) -> void:
 	# Los pasajeros recurrentes (HU-28) solo viajan con el jugador.
 	agent.order_filter = func(order: Order) -> bool: return not order.is_special()
 	var driver: FleetDriver = FleetDriver.new(contract, agent)
+	driver.profile = profile
+	_apply_profile(driver)
 	driver.rest_position = _node_position(node_id)
 	agent.took_order.connect(_on_agent_took_order.bind(driver))
 	agent.delivered.connect(_on_agent_delivered.bind(driver))
@@ -259,6 +266,7 @@ func _on_agent_took_order(order: Order, path: Array[int], driver: FleetDriver) -
 func _on_agent_delivered(net: float, driver: FleetDriver) -> void:
 	var amount: BigNumber = BigNumber.from_float(net)
 	GameState.add_money(amount)
+	_count_trip(driver)
 	if _quiet:
 		return
 	if driver.walker != null:
@@ -305,6 +313,33 @@ func _dispatch(board: OrderBoard) -> void:
 			plan[index], agent.node, World.city_graph, agent.fuel_cost_per_block, agent.router
 		)
 		agent.take(pick, board)
+
+
+## Rendimiento, velocidad y salario del conductor según su nivel (HU-52) y la empresa.
+func _apply_profile(driver: FleetDriver) -> void:
+	var tiers: DriverTiers = Recruiting.tiers()
+	var tier: int = driver.profile.tier
+	driver.agent.efficiency = clampf(_efficiency() + tiers.efficiency(tier), 0.05, 1.0)
+	var speed: float = 1.0 + Company.driver_speed_bonus() + tiers.speed(tier)
+	driver.agent.seconds_per_unit = Config.get_float("taxi", "seconds_per_unit") / speed
+	driver.contract.salary_per_hour = salary_per_hour() * tiers.salary_factor(tier)
+
+
+## Un viaje más en su nivel; con los viajes que pide, sube de nivel y pide más salario.
+func _count_trip(driver: FleetDriver) -> void:
+	driver.profile.trips += 1
+	var tier: int = Recruiting.tiers().promoted(driver.profile.tier, driver.profile.trips)
+	if tier == driver.profile.tier:
+		return
+	driver.profile.tier = tier
+	driver.profile.trips = 0
+	_apply_profile(driver)
+	if not _quiet:
+		EventBus.driver_promoted.emit(driver.profile.name, tier)
+
+
+func _default_profile() -> DriverProfile:
+	return DriverProfile.new("", DriverRecord.DEFAULT_TIER)
 
 
 func _efficiency() -> float:

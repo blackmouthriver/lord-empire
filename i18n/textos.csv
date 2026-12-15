@@ -68,14 +68,14 @@ FLEET_BUY_HINT,"Compra carros y contrata conductores que ganan dinero por ti.","
 FLEET_BUY_CAR,Comprar un carro (%s),Buy a car (%s)
 FLEET_NO_DRIVER,Carros sin conductor: %d,Cars without a driver: %d
 FLEET_SALARY,Salario de cada conductor: %s por hora,Salary per driver: %s per hour
-FLEET_HIRE,Contratar conductor,Hire a driver
+FLEET_HIRE,Ver candidatos a conductor,See driver candidates
 FLEET_FIRE,Despedir,Fire
 FLEET_DRIVER_BUSY,Lleva un pasajero.,Carrying a passenger.
 FLEET_DRIVER_WAITING,Busca pedidos.,Looking for rides.
 FLEET_DRIVER_UNPAID,"No ha cobrado: si no le pagas, renuncia.","Unpaid: they quit if you don't pay."
 FLEET_SUMMARY,"Carros de la flotilla: %d de %d · Conductores: %d","Fleet cars: %d of %d · Drivers: %d"
 FLEET_MAX_CARS,Llegaste al máximo de carros: mejora tu sede para tener más cupos.,You reached the maximum number of cars: upgrade your HQ for more slots.
-FLEET_DRIVER_ROW,Conductor %d: %s,Driver %d: %s
+FLEET_DRIVER_ROW,%s (%s): %s,%s (%s): %s
 FIRST_DRIVER_TITLE,¡Primer conductor!,First driver!
 FIRST_DRIVER_SUBTITLE,Ahora ganas dinero aunque no manejes,Now you earn money even when you don't drive
 DRIVER_UNPAID,"No alcanza para el salario de tus conductores. Si siguen sin cobrar, renunciarán.","There isn't enough for your drivers' salary. If they stay unpaid, they will quit."
@@ -376,3 +376,12 @@ NEWS_OWN_1,Encuesta: los taxis de {name} son los más puntuales,Poll: {name}'s c
 NEWS_OWN_2,"{name} crea empleos en toda la ciudad","{name} creates jobs all over the city"
 NEWS_OWN_3,Usuarios prefieren viajar con la empresa de {name},Riders prefer {name}'s company
 NEWS_OWN_4,Expertos: la empresa de {name} es la que más crece,Experts: {name}'s company is the fastest growing
+FLEET_BACK,Volver a mis conductores,Back to my drivers
+FLEET_HIRE_ONE,Contratar,Hire
+FLEET_CANDIDATE,"%s · %s · rinde %d %% · velocidad %+d %% · $%s por hora","%s · %s · %d %% output · speed %+d %% · $%s per hour"
+DRIVER_TIER_0,Novato,Rookie
+DRIVER_TIER_1,Con experiencia,Experienced
+DRIVER_TIER_2,Experto,Expert
+DRIVER_PROMOTED,"¡%s ahora es %s! Pide más salario.","%s is now %s! They ask for a higher salary."
+NEWS_DRIVER_PROMOTED,Un conductor de {name} ya es %s,One of {name}'s drivers is now %s
+FLEET_DRIVER_N,Conductor %d,Driver %d

@@ -20,3 +20,15 @@ func test_bad_data_gives_null() -> void:
 		. is_null()
 	)
 	assert_object(DriverRecord.from_dict({"node": 1, "debt": 0, "unpaid_s": 0})).is_null()
+
+
+func test_record_keeps_the_driver_profile() -> void:
+	var record: DriverRecord = DriverRecord.new(3, 0.0, 0.0, false)
+	record.profile = DriverProfile.new("Memo", 0, 4)
+	var back: DriverRecord = DriverRecord.from_dict(record.to_dict())
+	assert_str(back.profile.name).is_equal("Memo")
+	assert_int(back.profile.trips).is_equal(4)
+	var old: Dictionary = {"node": 3, "debt": 0.0, "unpaid_s": 0.0, "warned": false}
+	assert_int(DriverRecord.from_dict(old).profile.tier).is_equal(DriverRecord.DEFAULT_TIER)
+	old["profile"] = "x"
+	assert_object(DriverRecord.from_dict(old)).is_null()

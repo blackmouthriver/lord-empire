@@ -112,6 +112,11 @@ func _ready() -> void:
 	EventBus.rival_took_order.connect(
 		func(_order: Order) -> void: _show_toast(tr("RIVAL_TOOK_ORDER"))
 	)
+	EventBus.driver_promoted.connect(
+		func(driver_name: String, tier: int) -> void:
+			var tier_name: String = tr(Recruiting.tiers().name_key(tier))
+			_show_toast(tr("DRIVER_PROMOTED") % [driver_name, tier_name], LONG_TOAST_SECONDS)
+	)
 	EventBus.race_lost.connect(
 		func(_order: Order) -> void: _show_toast(tr("RACE_LOST"), LONG_TOAST_SECONDS)
 	)

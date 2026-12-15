@@ -535,7 +535,7 @@ Como jugador quiero comprar empresas grandes (tecnológica, canal de TV, radio, 
 3. Centro logístico: más pedidos y central de despacho más rápida.
 4. Se abren por etapa (`[businesses.*.unlock_stage]`).
 
-#### HU-52 Candidatos a conductor · A · 10 h · Sprint 15
+#### HU-52 Candidatos a conductor · A · 10 h · Sprint 15 · Hecha (PR 142)
 
 Como dueño quiero elegir entre varios candidatos a conductor, de novato a experto, para decidir cuánto pago y cuánto rinden.
 

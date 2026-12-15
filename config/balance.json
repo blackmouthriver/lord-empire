@@ -46,7 +46,54 @@
     "salary_per_hour": 2400,
     "efficiency": 0.6,
     "grace_hours": 1,
-    "decision_s": 5
+    "decision_s": 5,
+    "tiers": [
+      {
+        "name_key": "DRIVER_TIER_0",
+        "efficiency": -0.15,
+        "speed": -0.1,
+        "salary": 0.6,
+        "trips_to_next": 30
+      },
+      {
+        "name_key": "DRIVER_TIER_1",
+        "efficiency": 0.0,
+        "speed": 0.0,
+        "salary": 1.0,
+        "trips_to_next": 80
+      },
+      {
+        "name_key": "DRIVER_TIER_2",
+        "efficiency": 0.15,
+        "speed": 0.15,
+        "salary": 1.6,
+        "trips_to_next": 0
+      }
+    ],
+    "candidates": {
+      "count": 4,
+      "weights": [
+        0.5,
+        0.35,
+        0.15
+      ],
+      "names": [
+        "Rosa",
+        "Toño",
+        "Lupe",
+        "Memo",
+        "Chuy",
+        "Paty",
+        "Beto",
+        "Marisol",
+        "Rigo",
+        "Yesenia",
+        "Jorge",
+        "Carmen",
+        "Nacho",
+        "Elena"
+      ]
+    }
   },
   "xp": {
     "per_trip": 10,

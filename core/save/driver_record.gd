@@ -2,11 +2,16 @@ class_name DriverRecord
 extends RefCounted
 ## Datos guardados de un conductor contratado (HU-22): dónde quedó y cómo va su salario.
 
+## Nivel de los conductores de antes de HU-52 (con experiencia).
+const DEFAULT_TIER: int = 1
+
 var node: int = 0
 ## Salario pendiente y segundos sin cobrar.
 var debt: float = 0.0
 var unpaid_s: float = 0.0
 var warned: bool = false
+## Nombre, nivel y viajes (HU-52); los guardados viejos traen un conductor con experiencia.
+var profile: DriverProfile = DriverProfile.new("", DEFAULT_TIER)
 
 
 func _init(
@@ -20,7 +25,13 @@ func _init(
 
 ## Diccionario para guardar.
 func to_dict() -> Dictionary:
-	return {"node": node, "debt": debt, "unpaid_s": unpaid_s, "warned": warned}
+	return {
+		"node": node,
+		"debt": debt,
+		"unpaid_s": unpaid_s,
+		"warned": warned,
+		"profile": profile.to_dict(),
+	}
 
 
 ## Lee un conductor guardado; null si está mal formado.
@@ -33,4 +44,13 @@ static func from_dict(data: Dictionary) -> DriverRecord:
 	if not warned_value is bool:
 		return null
 	var node_value: float = data["node"]
-	return DriverRecord.new(int(node_value), data["debt"], data["unpaid_s"], warned_value)
+	var record: DriverRecord = DriverRecord.new(
+		int(node_value), data["debt"], data["unpaid_s"], warned_value
+	)
+	var stored: Variant = data.get("profile")
+	if stored == null:
+		return record
+	if not stored is Dictionary:
+		return null
+	record.profile = DriverProfile.from_dict(stored)
+	return record if record.profile != null else null
