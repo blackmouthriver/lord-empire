@@ -461,7 +461,7 @@ Como jugador quiero comprar negocios de barrio (frutería, floristería) además
 3. Una sola decisión por negocio: precio bajo, normal o alto (más clientes o más ganancia).
 4. Pantalla "Negocios" con la lista, el ingreso de cada uno y el botón de subir de nivel. La panadería de la historia aparece ahí.
 
-#### HU-38 Gerentes · A · 10 h · Sprint 12
+#### HU-38 Gerentes · A · 10 h · Sprint 12 · Hecha (PR 122)
 
 Como jugador quiero contratar gerentes para mis negocios, para que sigan produciendo mientras no juego.
 

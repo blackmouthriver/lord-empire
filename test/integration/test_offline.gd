@@ -41,6 +41,7 @@ func _reset() -> void:
 	Trips.start()
 	Progress.start()
 	Fleet.start()
+	Shops.start()
 	Offline.set_rng(_seeded())
 
 
@@ -56,8 +57,8 @@ func _hire_with_money(money: float) -> void:
 	Fleet.restore(1, true, saved)
 
 
-func _on_earned(net: float, seconds: float) -> void:
-	_earned.append([net, seconds])
+func _on_earned(net: float, seconds: float, shops: float) -> void:
+	_earned.append([net, seconds, shops])
 
 
 func test_driver_earns_while_away() -> void:
@@ -119,3 +120,25 @@ func test_loading_a_save_pays_the_time_away() -> void:
 	assert_int(SaveGame.load_game()).is_equal(SaveGame.LoadOutcome.LOADED)
 	assert_int(_earned.size()).is_equal(1)
 	assert_float(GameState.money.to_float()).is_greater(RICH)
+
+
+func test_managed_shops_earn_offline_apart() -> void:
+	GameState.money = BigNumber.from_float(RICH)
+	Progress.restore(Config.get_int_array("career", "stage_levels")[1], 0.0)
+	assert_bool(Shops.buy("fruit")).is_true()
+	assert_bool(Shops.buy("flowers")).is_true()
+	# Sin gerente no se paga nada (y no hay conductores).
+	assert_float(Offline.catch_up(START, START + HOUR_S)).is_equal(0.0)
+	assert_bool(Shops.hire_manager("fruit", "chela")).is_true()
+	assert_bool(Shops.can_hire("flowers", "chela")).is_false()
+	var before: float = GameState.money.to_float()
+	var paid: float = Offline.catch_up(START, START + HOUR_S)
+	var manager: ManagerSpec = Shops.catalog().find_manager("chela")
+	var expected: float = manager.offline_net(Shops.income_per_minute("fruit") * 60.0, HOUR_S)
+	assert_float(paid).is_equal_approx(expected, 0.01)
+	assert_float(GameState.money.to_float() - before).is_equal_approx(expected, 0.01)
+	assert_float(_earned[0][2] as float).is_equal_approx(expected, 0.01)
+	# Jugar activo rinde más que con gerente.
+	assert_float(expected).is_less(Shops.income_per_minute("fruit") * 60.0)
+	assert_bool(Shops.fire_manager("fruit")).is_true()
+	assert_bool(Shops.fire_manager("fruit")).is_false()

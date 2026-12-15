@@ -1,6 +1,7 @@
 extends Node
 ## Gestor de ganancias offline (HU-12): al volver al juego paga lo que el conductor ganó
-## mientras no se jugaba, con tope de [economy.offline_max_hours] horas.
+## mientras no se jugaba, con tope de [economy.offline_max_hours] horas, y lo de los negocios
+## con gerente (HU-38), aparte.
 ##
 ## Usa la misma simulación que el juego activo (Fleet.work_offline con DriverAgent y un tablero
 ## de pedidos propio) en pasos de [economy.offline_step_s] segundos.
@@ -27,15 +28,16 @@ func catch_up(left_at: float, now: float) -> float:
 	if period.clock_rewound:
 		push_warning("La hora del celular retrocedió: no se pagan ganancias offline.")
 		return 0.0
-	if not Fleet.has_driver():
+	if not Fleet.has_driver() and not _has_managers():
 		return 0.0
 	if not period.is_at_least(Config.get_float("economy", "offline_min_seconds")):
 		return 0.0
-	var net: float = simulate(
-		left_at, period.seconds, Config.get_float("economy", "offline_step_s")
-	)
-	EventBus.offline_earned.emit(net, period.seconds)
-	return net
+	var net: float = 0.0
+	if Fleet.has_driver():
+		net = simulate(left_at, period.seconds, Config.get_float("economy", "offline_step_s"))
+	var shops: float = Shops.work_offline(period.seconds)
+	EventBus.offline_earned.emit(net, period.seconds, shops)
+	return net + shops
 
 
 ## Corre seconds de trabajo del conductor desde start_time en pasos de step_s y devuelve el
@@ -44,6 +46,13 @@ func simulate(start_time: float, seconds: float, step_s: float) -> float:
 	var before: float = GameState.money.to_float()
 	Fleet.work_offline(start_time, seconds, step_s, _new_board(start_time))
 	return GameState.money.to_float() - before
+
+
+func _has_managers() -> bool:
+	for shop_id: String in GameState.shops:
+		if not Shops.manager_of(shop_id).is_empty():
+			return true
+	return false
 
 
 func _new_board(start_time: float) -> OrderBoard:

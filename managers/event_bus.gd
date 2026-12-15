@@ -97,7 +97,7 @@ signal language_changed(code: String)
 ## Se pagaron ganancias offline: net es lo que dejó el conductor menos su salario (puede ser
 ## negativo) y seconds el tiempo pagado.
 @warning_ignore("unused_signal")
-signal offline_earned(net: float, seconds: float)
+signal offline_earned(net: float, seconds: float, shops: float)
 ## Cambió el desgaste del taxi del jugador (0 a 1).
 @warning_ignore("unused_signal")
 signal wear_changed(wear: float)

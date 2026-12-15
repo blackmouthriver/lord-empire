@@ -18,6 +18,8 @@ const LOCKED_COLOR: Color = Color(0.65, 0.65, 0.7)
 const PRICE_KEYS: Array[String] = ["SHOP_PRICE_LOW", "SHOP_PRICE_NORMAL", "SHOP_PRICE_HIGH"]
 
 var _rows: VBoxContainer
+## Negocio con la lista de gerentes abierta (HU-38); vacío si ninguno.
+var _expanded: String = ""
 
 
 func _ready() -> void:
@@ -110,7 +112,42 @@ func _shop_row(spec: ShopSpec) -> VBoxContainer:
 	buttons.add_child(
 		_button(tr(PRICE_KEYS[price]), func() -> void: Shops.set_price(spec.id, next))
 	)
+	_add_manager_rows(row, spec.id)
 	return row
+
+
+## Gerente del negocio (HU-38): quién es y, con la lista abierta, contratar o despedir.
+func _add_manager_rows(row: VBoxContainer, shop_id: String) -> void:
+	var manager: ManagerSpec = Shops.catalog().find_manager(Shops.manager_of(shop_id))
+	var status: String = tr("SHOP_NO_MANAGER")
+	if manager != null:
+		status = tr("SHOP_MANAGER") % tr(manager.name_key)
+	row.add_child(_label(status, SMALL_SIZE, LOCKED_COLOR))
+	row.add_child(_button(tr("SHOP_MANAGERS"), func() -> void: _toggle(shop_id)))
+	if _expanded != shop_id:
+		return
+	if manager != null:
+		row.add_child(_button(tr("SHOP_FIRE_MANAGER"), func() -> void: Shops.fire_manager(shop_id)))
+		return
+	for option: ManagerSpec in Shops.catalog().managers():
+		var text: String = (
+			tr("SHOP_HIRE_MANAGER")
+			% [
+				tr(option.name_key),
+				roundi(option.skill * 100.0),
+				roundi(option.salary_per_hour),
+				_money(option.hire_cost)
+			]
+		)
+		var hire: Button = _button(text, func() -> void: Shops.hire_manager(shop_id, option.id))
+		hire.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		hire.disabled = not Shops.can_hire(shop_id, option.id)
+		row.add_child(hire)
+
+
+func _toggle(shop_id: String) -> void:
+	_expanded = "" if _expanded == shop_id else shop_id
+	_refresh()
 
 
 func _owned_text(spec: ShopSpec, level: int) -> String:
