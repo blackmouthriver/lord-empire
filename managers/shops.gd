@@ -5,7 +5,8 @@ extends Node
 ##
 ## Flujo: escena -> comando -> Shops -> GameState -> EventBus; sim_ticked -> advance().
 
-var _catalog: ShopCatalog = null
+## Catálogo de negocios y gerentes (solo lectura para las escenas).
+var catalog: ShopCatalog = null
 var _rules: ShopRules = null
 
 
@@ -13,7 +14,7 @@ func _ready() -> void:
 	var section: Dictionary = Config.get_section("businesses")
 	var list: Variant = section.get("shops", [])
 	var managers: Variant = section.get("managers", [])
-	_catalog = ShopCatalog.from_list(
+	catalog = ShopCatalog.from_list(
 		list if list is Array else [], managers if managers is Array else []
 	)
 	_rules = ShopRules.from_dict(section)
@@ -32,7 +33,7 @@ func start() -> void:
 ## Carga los negocios de una partida guardada (lo usa SaveGame). Datos raros vuelven a cero.
 func restore(state: Dictionary, pending_s: float) -> void:
 	start()
-	if _rules != null and _catalog.is_valid_state(state, _rules.max_level):
+	if _rules != null and catalog.is_valid_state(state, _rules.max_level):
 		for shop_id: Variant in state:
 			var entry: Dictionary = state[shop_id]
 			GameState.shops[str(shop_id)] = {
@@ -43,11 +44,6 @@ func restore(state: Dictionary, pending_s: float) -> void:
 	GameState.shops_pending_s = clampf(pending_s, 0.0, _pay_every_s())
 
 
-## Catálogo de negocios.
-func catalog() -> ShopCatalog:
-	return _catalog
-
-
 ## Reglas de los negocios.
 func rules() -> ShopRules:
 	return _rules
@@ -55,13 +51,23 @@ func rules() -> ShopRules:
 
 ## true si la etapa del jugador ya abre ese negocio.
 func is_unlocked(shop_id: String) -> bool:
-	var spec: ShopSpec = _catalog.find(shop_id)
+	var spec: ShopSpec = catalog.find(shop_id)
 	return spec != null and Progress.stage() >= spec.unlock_stage
 
 
 ## Nivel del negocio; 0 si no se ha comprado.
 func level(shop_id: String) -> int:
 	return int(GameState.shops.get(shop_id, {}).get("level", 0))
+
+
+## Efecto de los negocios comprados (HU-39): "repair" abarata reparaciones y desgaste, "fuel"
+## la gasolina. 0 si no hay.
+func effect(effect_name: String) -> float:
+	if catalog == null:
+		return 0.0
+	return catalog.effect(
+		GameState.shops, effect_name, Config.get_float("businesses", "max_effect")
+	)
 
 
 ## Precio elegido para el negocio.
@@ -74,7 +80,7 @@ func price(shop_id: String) -> ShopRules.Price:
 
 ## true si se puede comprar ahora (abierto, sin comprar y con dinero).
 func can_buy(shop_id: String) -> bool:
-	var spec: ShopSpec = _catalog.find(shop_id)
+	var spec: ShopSpec = catalog.find(shop_id)
 	return (
 		spec != null
 		and is_unlocked(shop_id)
@@ -87,7 +93,7 @@ func can_buy(shop_id: String) -> bool:
 func buy(shop_id: String) -> bool:
 	if not can_buy(shop_id):
 		return false
-	if not GameState.try_spend(BigNumber.from_float(_catalog.find(shop_id).cost)):
+	if not GameState.try_spend(BigNumber.from_float(catalog.find(shop_id).cost)):
 		return false
 	GameState.shops[shop_id] = {"level": 1, "price": ShopRules.Price.NORMAL, "manager": ""}
 	EventBus.shop_bought.emit(shop_id)
@@ -96,7 +102,7 @@ func buy(shop_id: String) -> bool:
 
 ## Precio de subir de nivel; 0 si no se ha comprado.
 func upgrade_cost(shop_id: String) -> float:
-	var spec: ShopSpec = _catalog.find(shop_id)
+	var spec: ShopSpec = catalog.find(shop_id)
 	if spec == null or level(shop_id) == 0:
 		return 0.0
 	return _rules.upgrade_cost(spec, level(shop_id))
@@ -134,7 +140,7 @@ func set_price(shop_id: String, new_price: ShopRules.Price) -> bool:
 
 ## Ingreso por minuto de un negocio con su nivel y precio actuales.
 func income_per_minute(shop_id: String) -> float:
-	var spec: ShopSpec = _catalog.find(shop_id)
+	var spec: ShopSpec = catalog.find(shop_id)
 	if spec == null:
 		return 0.0
 	return _rules.income(spec, level(shop_id), price(shop_id), 60.0)
@@ -150,7 +156,7 @@ func advance(seconds: float) -> void:
 	var total: float = 0.0
 	var reputation: int = 0
 	for shop_id: String in GameState.shops:
-		var spec: ShopSpec = _catalog.find(shop_id)
+		var spec: ShopSpec = catalog.find(shop_id)
 		total += _rules.income(spec, level(shop_id), price(shop_id), GameState.shops_pending_s)
 		reputation += _rules.reputation_delta(price(shop_id))
 	GameState.shops_pending_s = 0.0
@@ -167,7 +173,7 @@ func manager_of(shop_id: String) -> String:
 
 ## true si se puede contratar a ese gerente para ese negocio (comprado, gerente libre, dinero).
 func can_hire(shop_id: String, manager_id: String) -> bool:
-	var manager: ManagerSpec = _catalog.find_manager(manager_id)
+	var manager: ManagerSpec = catalog.find_manager(manager_id)
 	if manager == null or level(shop_id) == 0 or not manager_of(shop_id).is_empty():
 		return false
 	for other: String in GameState.shops:
@@ -180,7 +186,7 @@ func can_hire(shop_id: String, manager_id: String) -> bool:
 func hire_manager(shop_id: String, manager_id: String) -> bool:
 	if not can_hire(shop_id, manager_id):
 		return false
-	var cost: float = _catalog.find_manager(manager_id).hire_cost
+	var cost: float = catalog.find_manager(manager_id).hire_cost
 	if not GameState.try_spend(BigNumber.from_float(cost)):
 		return false
 	GameState.shops[shop_id]["manager"] = manager_id
@@ -202,10 +208,10 @@ func fire_manager(shop_id: String) -> bool:
 func work_offline(seconds: float) -> float:
 	var net: float = 0.0
 	for shop_id: String in GameState.shops:
-		var manager: ManagerSpec = _catalog.find_manager(manager_of(shop_id))
+		var manager: ManagerSpec = catalog.find_manager(manager_of(shop_id))
 		if manager == null:
 			continue
-		var spec: ShopSpec = _catalog.find(shop_id)
+		var spec: ShopSpec = catalog.find(shop_id)
 		net += manager.offline_net(
 			_rules.income(spec, level(shop_id), price(shop_id), seconds), seconds
 		)

@@ -549,6 +549,37 @@
         "level_cost": 1200,
         "level_growth": 1.15,
         "unlock_stage": 1
+      },
+      {
+        "id": "mechanic",
+        "name_key": "SHOP_MECHANIC",
+        "cost": 25000,
+        "income_per_minute": 60,
+        "level_cost": 2500,
+        "level_growth": 1.15,
+        "unlock_stage": 2,
+        "effect": "repair",
+        "effect_value": 0.25
+      },
+      {
+        "id": "gas",
+        "name_key": "SHOP_GAS",
+        "cost": 40000,
+        "income_per_minute": 80,
+        "level_cost": 4000,
+        "level_growth": 1.15,
+        "unlock_stage": 2,
+        "effect": "fuel",
+        "effect_value": 0.2
+      },
+      {
+        "id": "restaurant",
+        "name_key": "SHOP_RESTAURANT",
+        "cost": 60000,
+        "income_per_minute": 150,
+        "level_cost": 6000,
+        "level_growth": 1.15,
+        "unlock_stage": 3
       }
     ],
     "managers": [
@@ -572,7 +603,22 @@
         "hire_cost": 300,
         "salary_per_hour": 30,
         "skill": 0.5
+      },
+      {
+        "id": "lupita",
+        "name_key": "MANAGER_LUPITA",
+        "hire_cost": 1500,
+        "salary_per_hour": 90,
+        "skill": 0.8
+      },
+      {
+        "id": "ramon",
+        "name_key": "MANAGER_RAMON",
+        "hire_cost": 500,
+        "salary_per_hour": 45,
+        "skill": 0.6
       }
-    ]
+    ],
+    "max_effect": 0.9
   }
 }

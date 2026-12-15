@@ -55,7 +55,9 @@ func is_at_gas_station() -> bool:
 ## Lo que cuesta llenar el tanque ahora.
 func refill_cost() -> BigNumber:
 	return FuelRules.refill_cost(
-		GameState.fuel, _tank(), Config.get_float("fuel", "price_per_liter")
+		GameState.fuel,
+		_tank(),
+		Config.get_float("fuel", "price_per_liter") * (1.0 - Shops.effect("fuel"))
 	)
 
 

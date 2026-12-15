@@ -57,3 +57,23 @@ func test_restore_keeps_valid_shops_only() -> void:
 	assert_int(Shops.price("fruit")).is_equal(ShopRules.Price.HIGH)
 	Shops.restore({"fruit": {"level": 4, "price": 9}}, 10.0)
 	assert_int(Shops.level("fruit")).is_equal(0)
+
+
+func test_city_shops_open_later_and_help_the_company() -> void:
+	var levels: Array[int] = Config.get_int_array("career", "stage_levels")
+	assert_bool(Shops.is_unlocked("mechanic")).is_false()
+	Progress.restore(levels[2], 0.0)
+	assert_bool(Shops.is_unlocked("mechanic")).is_true()
+	assert_bool(Shops.is_unlocked("restaurant")).is_false()
+	Progress.restore(levels[3], 0.0)
+	assert_bool(Shops.is_unlocked("restaurant")).is_true()
+	GameState.wear = 0.5
+	var repair: float = Garage.repair_cost().to_float()
+	var fuel: float = Fleet.driver_settings()["fuel_cost_per_block"]
+	assert_bool(Shops.buy("mechanic")).is_true()
+	assert_bool(Shops.buy("gas")).is_true()
+	assert_float(Shops.effect("repair")).is_equal(0.25)
+	assert_float(Garage.repair_cost().to_float()).is_equal_approx(repair * 0.75, 0.01)
+	assert_float(Fleet.driver_settings()["fuel_cost_per_block"]).is_equal_approx(fuel * 0.8, 0.0001)
+	assert_float(Shops.effect("nada")).is_equal(0.0)
+	GameState.wear = 0.0

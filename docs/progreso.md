@@ -7,10 +7,15 @@ Bitácora del proyecto. Al empezar una sesión se lee "Estado actual"; al termin
 - **Fase:** 0, fundación (15 dic 2026 a 3 ene 2027).
 - **Hecho:** repositorio con estructura, CI en verde, backlog del MVP, documentos de memoria, skills de Claude, prueba de rendimiento lista, modelo económico v1 (`docs/balance/modelo-economico.xlsx`) con todas las metas en OK.
 - **En curso:** sprints 1 a 4 terminados (PR 47 a 73) y sus pruebas manuales pasadas en el motorola edge 30 neo (la agencia de alquiler no se vio en el celular porque la partida ya tenía taxi). Falta repetir todo en el Moto G22. Sprint 5: precios nuevos y barra de nivel en dos filas (PR 75 fusionado), HU-22 Flotilla (PR 76), HU-20 Mejoras del taxi (PR 77) fusionadas; HU-21 Vivienda (PR 78) fusionadas y probadas en el celular.
-- **Siguiente:** fase 2 (Rival), sprints 7 y 8 hechos (HU-23 a HU-27) fase 2 terminada y probada en el celular (13 de 13 pruebas manuales pasaron). Fase 3 refinada: sprints 11 a 14, HU-34 a HU-45; sprint 11 terminado (HU-34 a HU-36); sprint 12 en curso (HU-37 y HU-38 hechas). jhonnatan mandó 17 mejoras de estrategia y economía y decidió meterlas en la fase 3: van 4 sprints nuevos después del sprint 12. jhonnatan pidió encadenar los sprints y hacer las pruebas manuales al final de la fase; deja sus sugerencias para el final de todas las fases. F0-05 y F0-06 siguen pendientes.
+- **Siguiente:** fase 2 (Rival), sprints 7 y 8 hechos (HU-23 a HU-27) fase 2 terminada y probada en el celular (13 de 13 pruebas manuales pasaron). Fase 3 refinada: sprints 11 a 14, HU-34 a HU-45; sprint 11 terminado (HU-34 a HU-36); sprint 12 terminado (HU-37 a HU-39). jhonnatan mandó 17 mejoras de estrategia y economía y decidió meterlas en la fase 3: sprints 13 a 16 (HU-46 a HU-57, issues 123 a 134); los sprints 13 y 14 originales pasan a 17 y 18. Sigue el sprint 13. jhonnatan pidió encadenar los sprints y hacer las pruebas manuales al final de la fase; deja sus sugerencias para el final de todas las fases. F0-05 y F0-06 siguen pendientes.
 - **Bloqueos:** ninguno.
 
 ## Bitácora
+
+### 15 dic 2026 (HU-39 Negocios de ciudad y backlog de las mejoras)
+
+- Taller mecánico ($25.000, reparaciones y desgaste −25 %) y gasolinera ($40.000, gasolina −20 % para el jugador y sus conductores) desde la etapa 3 (nivel 15); restaurante ($60.000, $150/min) desde la etapa 4 (nivel 30). `ShopCatalog.effect` con tope `[businesses.max_effect]`; `Shops.effect()`. Dos gerentes más (Lupita y Don Ramón). Sprint 12 terminado. 623 pruebas.
+- Backlog: épicas E3-6 a E3-9 y historias HU-46 a HU-57 con las mejoras de jhonnatan; issues 123 a 134.
 
 ### 15 dic 2026 (HU-38 Gerentes y mejoras de jhonnatan)
 

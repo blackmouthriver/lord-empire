@@ -16,7 +16,7 @@ Fuente única de las historias de usuario. Cada historia tiene su issue en GitHu
 | Fase 0: Fundación | Fase 0 | F0-01 a F0-06 | 22 |
 | Fase 1: MVP | Fase 1 - MVP | HU-01 a HU-21 | 204 |
 | Fase 2: Rival | Fase 2 - Rival | HU-23 a HU-33 (sprints 7 a 10) | 118 |
-| Fase 3: Empresa | Fase 3 - Empresa | HU-34 a HU-45 (sprints 11 a 14) | 132 |
+| Fase 3: Empresa | Fase 3 - Empresa | HU-34 a HU-57 (sprints 11 a 18) | 264 |
 | Fase 4: Monetización | Fase 4 - Monetizar | Épicas E4-x (se refinan en julio) | — |
 
 ---
@@ -409,7 +409,7 @@ Guerra de precios en tu barrio contra Salgado durante un fin de semana de juego.
 
 ### Fase 3: Empresa (mayo a julio)
 
-Refinada el 15 dic 2026, con la fase 2 terminada y sus pruebas manuales pasadas. Las épicas E3-1 a E3-5 quedan en 12 historias y 4 sprints. El arte final en caricatura (E3-5) lo hace jhonnatan aparte; el código deja los lugares listos para cambiar las imágenes.
+Refinada el 15 dic 2026, con la fase 2 terminada y sus pruebas manuales pasadas. Las épicas E3-1 a E3-5 quedan en 12 historias y 4 sprints. El mismo día jhonnatan mandó 17 mejoras para volverlo un juego de economía y estrategia (lucha económica y hegemónica) y decidió meterlas en esta fase: épicas E3-6 a E3-9, historias HU-46 a HU-57, sprints 13 a 16. Los sprints 13 y 14 originales pasan a ser el 17 y el 18. El arte final en caricatura (E3-5) lo hace jhonnatan aparte; el código deja los lugares listos para cambiar las imágenes.
 
 | Épica | Historias |
 | --- | --- |
@@ -418,13 +418,21 @@ Refinada el 15 dic 2026, con la fase 2 terminada y sus pruebas manuales pasadas.
 | E3-3 Negocios y propiedades | HU-37, HU-38, HU-39, HU-40 |
 | E3-4 Familia y trampas | HU-41, HU-42 |
 | E3-5 Historia y arte | HU-43, HU-44, HU-45 |
+| E3-6 Mapa estratégico | HU-46, HU-47, HU-48 |
+| E3-7 Sede y negocios gestionables | HU-49, HU-50, HU-51 |
+| E3-8 Flotilla de verdad | HU-52, HU-53, HU-54 |
+| E3-9 Hegemonía | HU-55, HU-56, HU-57 |
 
 | Sprint | Historias | Horas |
 | --- | --- | --- |
 | 11 | HU-34 Barrios de la ciudad, HU-35 Dominio por zonas, HU-36 Central de despacho | 34 |
 | 12 | HU-37 Negocios de barrio, HU-38 Gerentes, HU-39 Negocios de ciudad | 32 |
-| 13 | HU-40 Propiedades para arrendar, HU-41 Familia, HU-42 Trampas de Salgado | 32 |
-| 14 | HU-43 Capítulo 3 y su duelo, HU-44 Capítulo 4 y su duelo, HU-45 Garaje de colección | 34 |
+| 13 | HU-46 Rutas visibles, HU-47 Pasajero en disputa, HU-48 Negocios en el mapa | 34 |
+| 14 | HU-49 Sede de la empresa, HU-50 Gestión de cada negocio, HU-51 Más negocios | 34 |
+| 15 | HU-52 Candidatos a conductor, HU-53 Mantenimiento por taxi, HU-54 Conductor para mi taxi | 32 |
+| 16 | HU-55 Más rivales, HU-56 Vencer y comprar rivales, HU-57 Vivienda con efectos y bolsa bloqueada | 34 |
+| 17 | HU-40 Propiedades para arrendar, HU-41 Familia, HU-42 Trampas de Salgado | 32 |
+| 18 | HU-43 Capítulo 3 y su duelo, HU-44 Capítulo 4 y su duelo, HU-45 Garaje de colección | 34 |
 
 #### HU-34 Barrios de la ciudad · A · 10 h · Sprint 11 · Hecha (PR 118)
 
@@ -469,7 +477,7 @@ Como jugador quiero contratar gerentes para mis negocios, para que sigan produci
 2. Cada gerente tiene salario y habilidad; un mal gerente rinde menos que jugar activo.
 3. Las ganancias offline muestran lo de los negocios aparte.
 
-#### HU-39 Negocios de ciudad · B · 10 h · Sprint 12
+#### HU-39 Negocios de ciudad · B · 10 h · Sprint 12 · Hecha (PR 135)
 
 Como jugador quiero negocios de ciudad (taller mecánico, gasolinera, restaurante) con efectos en mi empresa, para que todo el imperio se ayude.
 
@@ -478,7 +486,104 @@ Como jugador quiero negocios de ciudad (taller mecánico, gasolinera, restaurant
 3. Restaurante: más ingreso, sin efecto especial.
 4. Se abren desde la etapa 3 y 4 (`[businesses.*.unlock_stage]`).
 
-#### HU-40 Propiedades para arrendar · B · 12 h · Sprint 13
+#### HU-46 Rutas visibles de flotilla y rivales · A · 10 h · Sprint 13
+
+Como dueño de una empresa quiero ver la ruta y el pasajero de cada taxi de mi flotilla y de los rivales, para entender qué hace cada uno.
+
+1. Cada taxi de la flotilla dibuja su ruta como el taxi del jugador: hacia el pasajero y luego al destino, con los dos puntos marcados.
+2. Los taxis rivales también muestran su ruta y su pasajero, con el color de su empresa.
+3. Un botón muestra u oculta las rutas para no llenar el mapa.
+
+#### HU-47 Pasajero en disputa · A · 12 h · Sprint 13
+
+Como jugador quiero ver cuándo dos empresas van por el mismo pasajero, para saber quién lo toma primero y reaccionar.
+
+1. Ir por un pasajero ya no lo quita del tablero: lo toma quien llega primero a recogerlo.
+2. El punto en disputa se marca en el mapa con las rutas de los que van por él y el tiempo estimado de cada uno.
+3. Quien pierde la carrera queda libre y busca otro pedido; el noticiero cuenta las carreras ganadas.
+
+#### HU-48 Negocios en el mapa · A · 12 h · Sprint 13
+
+Como jugador quiero ver mis negocios y los que puedo comprar en el mapa, para gestionarlos tocándolos.
+
+1. Cada negocio (incluida la panadería de Valeria) tiene un edificio en una manzana de su barrio.
+2. Los que no he comprado se ven con candado y su precio; los propios, con su color y nivel.
+3. Tocar un edificio abre su panel: comprar si está libre, gestionarlo si es mío.
+
+#### HU-49 Sede de la empresa · A · 12 h · Sprint 14
+
+Como fundador quiero una sede en el mapa que crezca de garaje a gran empresa, para gestionar todo desde ahí.
+
+1. La sede aparece al contratar el primer conductor, como un garaje; sube de nivel (garaje, oficina, edificio, torre) con dinero y metas.
+2. Cada nivel abre mejoras de la empresa y más cupos de taxis.
+3. Tocar la sede abre la gestión: mejoras de la empresa, flotilla, central de despacho y resumen de ganancias.
+
+#### HU-50 Gestión de cada negocio · A · 10 h · Sprint 14
+
+Como dueño quiero gestionar cada negocio por completo, para decidir cuánto invierto y cuánto gano.
+
+1. Panel por negocio con ingresos, costos (empleados, gerente, insumos) y ganancia por día de juego.
+2. Contratar o despedir empleados: más empleados, más ingreso y más costo.
+3. Precio, nivel y gerente se manejan desde el mismo panel.
+
+#### HU-51 Más negocios · B · 12 h · Sprint 14
+
+Como jugador quiero comprar empresas grandes (tecnológica, canal de TV, radio, noticiero, centro logístico), para que el imperio se ayude.
+
+1. Tecnológica: mucho ingreso, cara de subir.
+2. Canal de TV, radio y noticiero: suben la reputación y los pedidos del barrio; el noticiero propio cuenta más noticias a favor.
+3. Centro logístico: más pedidos y central de despacho más rápida.
+4. Se abren por etapa (`[businesses.*.unlock_stage]`).
+
+#### HU-52 Candidatos a conductor · A · 10 h · Sprint 15
+
+Como dueño quiero elegir entre varios candidatos a conductor, de novato a experto, para decidir cuánto pago y cuánto rinden.
+
+1. Al contratar se muestran 3 a 5 candidatos con nombre, nivel (novato, con experiencia, experto), rendimiento, velocidad y salario por contrato.
+2. Los candidatos cambian cada día de juego.
+3. El conductor guarda su nivel; con viajes puede subir de nivel y pedir más salario.
+
+#### HU-53 Mantenimiento por taxi · A · 12 h · Sprint 15
+
+Como dueño quiero mantener cada taxi de la flotilla, para que no se dañen y rindan bien.
+
+1. Cada taxi tiene desgaste y piezas (motor, llantas, frenos) que se gastan con los viajes.
+2. Una pieza gastada baja la velocidad o sube el riesgo de daño; un taxi dañado se detiene hasta repararlo.
+3. Desde la sede: reparar, cambiar piezas y ver el estado de cada taxi.
+
+#### HU-54 Conductor para mi taxi · A · 10 h · Sprint 15
+
+Como jugador quiero poner un conductor en mi propio taxi después de crecer, para dedicarme a dirigir la empresa.
+
+1. Se abre con metas (etapa y número de conductores en `config`).
+2. Un conductor contratado maneja el taxi del jugador y busca pedidos solo.
+3. El jugador puede volver a manejar cuando quiera.
+
+#### HU-55 Más rivales · A · 12 h · Sprint 16
+
+Como jugador quiero competir contra varias empresas además de Grupo Salgado, para que la ciudad sea una lucha de verdad.
+
+1. Dos empresas rivales más con nombre, color y personalidad (agresiva, prudente) en `config`.
+2. El dominio por zonas y el marcador cuentan a todas las empresas.
+3. El noticiero y el panel de rivales muestran a cada una.
+
+#### HU-56 Vencer y comprar rivales · A · 12 h · Sprint 16
+
+Como jugador quiero saber cuándo vencí a un rival y poder comprar su empresa, para ganar la hegemonía de la ciudad.
+
+1. Un rival queda vencido si no controla ningún barrio durante `[rivals.defeat_days]` días de juego.
+2. A un rival vencido se le puede comprar la empresa: sus taxis y sus barrios pasan a mí.
+3. Dominar todos los barrios gana la ciudad (meta de la fase).
+
+#### HU-57 Vivienda con efectos y bolsa bloqueada · B · 10 h · Sprint 16
+
+Como jugador quiero que donde vivo y lo que tengo en casa me ayude o me perjudique, y ver la bolsa como meta futura.
+
+1. El barrio de la vivienda da efectos (cerca de la sede: menos tiempo muerto; barrio dominado por un rival: menos reputación).
+2. Los objetos de la casa (cama, taller, oficina en casa) dan bonos; una casa descuidada da efectos negativos.
+3. Botón "Bolsa" con candado: "Domina 2 ciudades para salir a bolsa y comprar acciones".
+
+#### HU-40 Propiedades para arrendar · B · 12 h · Sprint 17
 
 Como jugador quiero comprar apartamentos, casas y edificios para arrendarlos, para tener otra fuente de ingreso pasivo.
 
@@ -487,7 +592,7 @@ Como jugador quiero comprar apartamentos, casas y edificios para arrendarlos, pa
 3. Eventos de inquilinos con una decisión pequeña (no paga, daño, quiere renovar).
 4. Plusvalía: cerca de barrios dominados la propiedad vale más al venderla.
 
-#### HU-41 Familia · B · 10 h · Sprint 13
+#### HU-41 Familia · B · 10 h · Sprint 17
 
 Como jugador quiero que la familia de Mateo (doña Rosa, Valeria y el primo Toño) me ayude, para que la historia se sienta en el juego.
 
@@ -496,7 +601,7 @@ Como jugador quiero que la familia de Mateo (doña Rosa, Valeria y el primo Toñ
 3. El primo Toño hace reparaciones más baratas antes de tener taller propio.
 4. Una pantalla "Familia" con cada uno, su bono y su diálogo.
 
-#### HU-42 Trampas de Salgado · A · 12 h · Sprint 13
+#### HU-42 Trampas de Salgado · A · 12 h · Sprint 17
 
 Como jugador quiero que Salgado me haga trampas que pueda ver venir y defender, para que el rival se sienta peligroso pero justo.
 
@@ -505,15 +610,15 @@ Como jugador quiero que Salgado me haga trampas que pueda ver venir y defender, 
 3. Cada trampa tiene una defensa que el jugador puede comprar o activar a tiempo (publicidad, bono de lealtad, abogado).
 4. Ninguna trampa quita más de una parte de lo que tiene el jugador.
 
-#### HU-43 Capítulo 3 "La flotilla" y su duelo · A · 12 h · Sprint 14
+#### HU-43 Capítulo 3 "La flotilla" y su duelo · A · 12 h · Sprint 18
 
 Escenas del capítulo 3: contrata a sus primeros conductores, Salgado le roba a sus dos mejores y Valeria lo convence de no rendirse. Duelo: retener a su equipo mientras Salgado ofrece más.
 
-#### HU-44 Capítulo 4 "La empresa" y su duelo · A · 12 h · Sprint 14
+#### HU-44 Capítulo 4 "La empresa" y su duelo · A · 12 h · Sprint 18
 
 Escenas del capítulo 4: funda Rivas Movilidad y pelea barrios; Salgado lo acusa ante la alcaldía y le congelan una sede; un abogado y su reputación lo absuelven. Duelo: licitación de la alcaldía por el transporte del aeropuerto.
 
-#### HU-45 Garaje de colección · B · 10 h · Sprint 14
+#### HU-45 Garaje de colección · B · 10 h · Sprint 18
 
 Como jugador quiero un garaje con todos los carros que he tenido y los clásicos que gano, para ver cómo creció mi personaje.
 
