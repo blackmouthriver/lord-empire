@@ -15,7 +15,7 @@ Fuente única de las historias de usuario. Cada historia tiene su issue en GitHu
 | --- | --- | --- | --- |
 | Fase 0: Fundación | Fase 0 | F0-01 a F0-06 | 22 |
 | Fase 1: MVP | Fase 1 - MVP | HU-01 a HU-21 | 204 |
-| Fase 2: Rival | Fase 2 - Rival | Épicas E2-x (se refinan en marzo) | — |
+| Fase 2: Rival | Fase 2 - Rival | HU-23 a HU-33 (sprints 7 a 10) | 118 |
 | Fase 3: Empresa | Fase 3 - Empresa | Épicas E3-x (se refinan en abril) | — |
 | Fase 4: Monetización | Fase 4 - Monetizar | Épicas E4-x (se refinan en julio) | — |
 
@@ -331,15 +331,81 @@ Como personaje, quiero ver dónde vivo, pagar mi renta y mudarme a algo mejor, p
 4. **Dado** mi vivienda, **entonces** puedo comprarle mejoras que dan bonos pequeños (por ejemplo, descanso que da más experiencia).
 5. **Dado** el perfil, **entonces** la vivienda que se muestra es la real y no solo el texto de la etapa.
 
-### Fase 2: Rival (marzo y abril)
+### Fase 2: Rival
 
-| Épica | Historias candidatas |
-| --- | --- |
-| E2-1 Grupo Salgado como rival | IA con árbol de decisión y personalidad; compite por los mismos pedidos; taxis del rival en el mapa |
-| E2-2 Mapa vivo | Lluvia con partículas y pesos de calle; hora pico; recálculo de rutas |
-| E2-3 Árbol de mejoras | Mejoras de la empresa con requisito padre (las del taxi propio se adelantan a HU-20) |
-| E2-4 Volver cada día | Recompensa diaria con racha de 7 días; retos diarios |
-| E2-5 Historia | Capítulos 1 y 2; jefe del capítulo 1; pasajeros recurrentes (primeros dos) |
+Refinada el 15 dic 2026 a pedido de jhonnatan, que prefiere seguir con la implementación y dejar sus sugerencias para el final de todas las fases. Las épicas E2-1 a E2-5 quedan en 11 historias y 4 sprints.
+
+| Sprint | Historias | Horas |
+| --- | --- | --- |
+| 7 | HU-23 Grupo Salgado en la calle, HU-24 Lluvia y hora pico | 28 |
+| 8 | HU-25 Recompensa diaria, HU-26 Retos diarios, HU-27 Noticiero | 26 |
+| 9 | HU-28 Pasajeros recurrentes, HU-29 Capítulo 1, HU-30 Duelo del capítulo 1 | 32 |
+| 10 | HU-31 Mejoras de la empresa, HU-32 Capítulo 2, HU-33 Duelo del capítulo 2 | 32 |
+
+#### HU-23 Grupo Salgado en la calle · A · 14 h · Sprint 7 · Hecha (PR 94)
+
+Como jugador quiero ver los taxis de Grupo Salgado peleándome los mismos pedidos, para sentir que tengo un rival y apurarme.
+
+1. Después del prólogo aparecen taxis de Grupo Salgado en el mapa, con un color propio. La cantidad depende de la etapa del jugador (`[rival.taxis_by_stage]`).
+2. Los taxis del rival deciden con la misma regla que los conductores (`DriverAgent` y `DriverBrain`), con una personalidad: agresivo (decide rápido, toma cualquier viaje) o conservador (solo viajes largos). Salgado en Ciudad de México es agresivo.
+3. Juego limpio para el jugador: el rival solo mira pedidos con al menos `[rival.min_order_age_s]` segundos en el tablero, así el jugador siempre los ve primero.
+4. Cuando el rival se lleva un pedido, desaparece del tablero y sale un aviso corto.
+5. Un panel "Rival" muestra los viajes de hoy de Rivas y de Salgado.
+6. Con el juego cerrado el rival no existe: las ganancias offline no cambian.
+7. La simulación de balance incluye al rival y la primera contratación sigue entre 25 y 40 minutos.
+8. Se guardan los viajes del día de cada empresa; las posiciones del rival no (vuelve a su base al cargar).
+
+Manual: ver los taxis del rival, ver que se llevan un pedido con aviso y revisar el panel.
+
+#### HU-24 Lluvia y hora pico · A · 14 h · Sprint 7
+
+Como jugador quiero que la ciudad cambie con la lluvia y la hora pico, para tener que adaptar mis rutas y aprovechar los mejores momentos.
+
+1. El día de juego (`[housing.day_minutes]`) tiene una hora visible en el HUD y franjas de hora pico (`[weather.rush_hours]`).
+2. Llueve en episodios elegidos con semilla (`[weather.rain_*]`); el HUD avisa antes de que empiece.
+3. El peso de cada calle es distancia × f_tráfico × f_clima: con lluvia o en hora pico el taxi va más lento y las rutas se calculan con los pesos nuevos.
+4. Con lluvia salen más pedidos y pagan más (`[weather.rain_spawn_factor]`, `[weather.rain_pay_factor]`).
+5. Lluvia con partículas de CPU (renderizador Compatibility) y un tono más oscuro; ícono de clima en el HUD.
+6. Conductores y rival usan los mismos pesos.
+7. El clima no se guarda: se calcula del día y la semilla, así no se puede forzar la lluvia cambiando el guardado.
+
+Manual: ver la lluvia, el aviso, el taxi más lento y los pedidos que pagan más; mirar que no se trabe en el celular.
+
+#### HU-25 Recompensa diaria con racha · A · 8 h · Sprint 8
+
+Una recompensa al abrir el juego cada día, con racha de 7 días; el día 7 da lingotes (segunda moneda, que por ahora solo se gana). Si el reloj del celular retrocede no se entrega nada. Valores en `[daily_reward]`.
+
+#### HU-26 Retos diarios · A · 10 h · Sprint 8
+
+Tres retos al día elegidos con semilla de la fecha (por ejemplo: 10 viajes con lluvia, gánale 5 pedidos a Salgado, 3 viajes a tiempo seguidos), con progreso visible y premio en dinero o lingotes.
+
+#### HU-27 Noticiero de la ciudad · B · 8 h · Sprint 8
+
+Cinta de titulares abajo de la pantalla: lluvia que viene, hora pico, rumores de Salgado y logros del jugador. Textos en `i18n/textos.csv`.
+
+#### HU-28 Pasajeros recurrentes · A · 12 h · Sprint 9
+
+Don Aurelio y Camila aparecen como pedidos con estrella; cada uno tiene 3 viajes especiales con diálogo y una recompensa al terminar su historia.
+
+#### HU-29 Capítulo 1 "El taxi alquilado" · A · 10 h · Sprint 9
+
+Escenas del capítulo 1 con su caída (le roban el taxi en una carrera) y cómo se levanta (un cliente agradecido lo ayuda). La caída nunca quita más de una parte de lo que tiene el jugador.
+
+#### HU-30 Duelo del capítulo 1 · A · 10 h · Sprint 9
+
+Carrera por el pasajero VIP: llevarlo antes que el taxi de Salgado, con tiempo límite y recompensa grande.
+
+#### HU-31 Mejoras de la empresa · A · 12 h · Sprint 10
+
+Árbol de mejoras de la empresa con requisito padre (despacho más rápido, conductores más rápidos, salarios más bajos), con el mismo `UpgradeTree` del taxi.
+
+#### HU-32 Capítulo 2 "Mi propio carro" · B · 12 h · Sprint 10
+
+Escenas del capítulo 2: la panadería con la hermana (primer negocio simple), el incendio y el seguro o el préstamo.
+
+#### HU-33 Duelo del capítulo 2 · B · 10 h · Sprint 10
+
+Guerra de precios en tu barrio contra Salgado durante un fin de semana de juego.
 
 ### Fase 3: Empresa (mayo a julio)
 

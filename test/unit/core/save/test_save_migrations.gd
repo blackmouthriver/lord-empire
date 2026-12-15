@@ -76,3 +76,11 @@ func test_v7_to_v8_marks_the_prologue_as_seen() -> void:
 	var migrated: Dictionary = SaveMigrations.v7_to_v8(original)
 	assert_bool(migrated["story"]["prologue_seen"]).is_true()
 	assert_bool(original.has("story")).is_false()
+
+
+func test_v8_to_v9_starts_the_rival_score_at_zero() -> void:
+	var original: Dictionary = {"version": 8, "level": 4}
+	var migrated: Dictionary = SaveMigrations.v8_to_v9(original)
+	assert_int(migrated["rival"]["player_trips"]).is_equal(0)
+	assert_int(migrated["rival"]["rival_trips"]).is_equal(0)
+	assert_bool(original.has("rival")).is_false()

@@ -7,10 +7,14 @@ Bitácora del proyecto. Al empezar una sesión se lee "Estado actual"; al termin
 - **Fase:** 0, fundación (15 dic 2026 a 3 ene 2027).
 - **Hecho:** repositorio con estructura, CI en verde, backlog del MVP, documentos de memoria, skills de Claude, prueba de rendimiento lista, modelo económico v1 (`docs/balance/modelo-economico.xlsx`) con todas las metas en OK.
 - **En curso:** sprints 1 a 4 terminados (PR 47 a 73) y sus pruebas manuales pasadas en el motorola edge 30 neo (la agencia de alquiler no se vio en el celular porque la partida ya tenía taxi). Falta repetir todo en el Moto G22. Sprint 5: precios nuevos y barra de nivel en dos filas (PR 75 fusionado), HU-22 Flotilla (PR 76), HU-20 Mejoras del taxi (PR 77) fusionadas; HU-21 Vivienda (PR 78) fusionadas y probadas en el celular.
-- **Siguiente:** puerta del MVP (revisión con jhonnatan) y repetir las pruebas en el Moto G22. Sprints 1 a 6 terminados. HU-09 Prólogo pasa al sprint 6. F0-05 y F0-06 siguen pendientes.
+- **Siguiente:** fase 2 (Rival), sprints 7 a 10 seguidos (HU-23 a HU-33). jhonnatan pidió encadenar los sprints y hacer las pruebas manuales al final de la fase; deja sus sugerencias para el final de todas las fases. F0-05 y F0-06 siguen pendientes.
 - **Bloqueos:** ninguno.
 
 ## Bitácora
+
+### 15 dic 2026 (HU-23 Grupo Salgado en la calle)
+
+- Fase 2 refinada en `docs/backlog.md` (HU-23 a HU-33, sprints 7 a 10, issues 83 a 93). `RivalPersonality`, `RivalScore` y `RivalRules` en `core/rival/`; `DriverAgent.order_filter`; `MapPaths` compartido con Fleet. Autoload `Rivals`: taxis morados de Grupo Salgado (1, 1, 2, 2, 3, 3 por etapa) que salen después del prólogo, solo miran pedidos con 8 s en el tablero, avisan al llevarse uno y llevan el marcador del día (día de juego de 10 min). Botón y panel "Rival". Guardado versión 9. La simulación incluye al rival: taxi propio minuto 17,1 y primera contratación minuto 37,8 (meta 25 a 40); Salgado hace 511 viajes en 30 días. 440 pruebas.
 
 ### 15 dic 2026 (pruebas del sprint 6)
 

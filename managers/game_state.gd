@@ -49,6 +49,9 @@ var home_rent_debt: float = 0.0
 var home_upgrades: Dictionary = {}
 ## Historia (HU-09): si ya se vio el prólogo. Solo la cambia Story.
 var prologue_seen: bool = false
+## Rival (HU-23): taxis de Grupo Salgado en la calle y marcador del día. Solo los cambia Rivals.
+var rival_taxis: Array[RivalTaxi] = []
+var rival_score: RivalScore = RivalScore.new(1.0)
 
 
 func add_money(amount: BigNumber) -> void:

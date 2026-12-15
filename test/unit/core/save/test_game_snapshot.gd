@@ -179,3 +179,19 @@ func test_prologue_mark_round_trip_and_bad_type() -> void:
 	assert_bool(GameSnapshot.from_dict(data, 0.0).prologue_seen).is_true()
 	data["story"]["prologue_seen"] = "sí"
 	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()
+
+
+func test_rival_score_round_trip_and_bad_type() -> void:
+	var shot: GameSnapshot = _snapshot()
+	shot.rival_elapsed_s = 90.0
+	shot.rival_player_trips = 2
+	shot.rival_trips = 7
+	var data: Dictionary = _through_json(shot.to_dict(1000.0))
+	var loaded: GameSnapshot = GameSnapshot.from_dict(data, 0.0)
+	assert_float(loaded.rival_elapsed_s).is_equal(90.0)
+	assert_int(loaded.rival_player_trips).is_equal(2)
+	assert_int(loaded.rival_trips).is_equal(7)
+	data["rival"]["rival_trips"] = "muchos"
+	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()
+	data.erase("rival")
+	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()

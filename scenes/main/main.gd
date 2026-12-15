@@ -75,6 +75,15 @@ func _ready() -> void:
 			_close_panels()
 			housing.open()
 	)
+	var rival: RivalPanel = %RivalPanel
+	level_bar.rival_requested.connect(
+		func() -> void:
+			_close_panels()
+			rival.open()
+	)
+	EventBus.rival_took_order.connect(
+		func(_order: Order) -> void: _show_toast(tr("RIVAL_TOOK_ORDER"))
+	)
 	var settings: SettingsPanel = %SettingsPanel
 	level_bar.settings_requested.connect(
 		func() -> void:
@@ -132,7 +141,13 @@ func _on_fuel_changed(liters: float) -> void:
 ## Solo un panel a la vez: al abrir uno se cierran los demás.
 func _close_panels() -> void:
 	for panel_name: String in [
-		"ProfilePanel", "CarPanel", "UpgradePanel", "FleetPanel", "HousingPanel", "SettingsPanel"
+		"ProfilePanel",
+		"CarPanel",
+		"UpgradePanel",
+		"FleetPanel",
+		"HousingPanel",
+		"RivalPanel",
+		"SettingsPanel",
 	]:
 		var panel: Control = get_node("%" + panel_name)
 		panel.hide()

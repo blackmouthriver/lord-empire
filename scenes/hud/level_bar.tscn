@@ -61,6 +61,13 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 24
 
+[node name="RivalButton" type="Button" parent="Column/Buttons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+
 [node name="ProfileButton" type="Button" parent="Column/Buttons"]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 64)

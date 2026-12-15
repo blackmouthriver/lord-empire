@@ -279,5 +279,31 @@
   },
   "story": {
     "prologue_max_panels": 8
+  },
+  "rival": {
+    "company_key": "RIVAL_SALGADO",
+    "personality": "aggressive",
+    "base_node": 53,
+    "taxis_by_stage": [
+      1,
+      1,
+      2,
+      2,
+      3,
+      3
+    ],
+    "min_order_age_s": 8,
+    "personalities": {
+      "aggressive": {
+        "decision_s": 3,
+        "efficiency": 0.5,
+        "min_distance": 0
+      },
+      "conservative": {
+        "decision_s": 6,
+        "efficiency": 0.6,
+        "min_distance": 6
+      }
+    }
   }
 }
