@@ -27,6 +27,16 @@ func is_finished(progress: float) -> bool:
 	return progress >= total_cost()
 
 
+## Cantidad de puntos de la ruta.
+func point_count() -> int:
+	return _points.size()
+
+
+## Punto number index de la ruta; Vector2.ZERO si no existe.
+func point(index: int) -> Vector2:
+	return _points[index] if index >= 0 and index < _points.size() else Vector2.ZERO
+
+
 ## Costo acumulado desde el inicio hasta el punto point_index.
 func cost_to_point(point_index: int) -> float:
 	return _cumulative[point_index]
@@ -38,17 +48,6 @@ func segment_index_at(progress: float) -> int:
 		if progress < _cumulative[i + 1]:
 			return i
 	return maxi(_costs.size() - 1, 0)
-
-
-## Cuadras recorridas con ese avance (tramo entero + fracción del actual), sin importar el
-## largo dibujado del tramo ni su costo: la gasolina se gasta por cuadra.
-func blocks_at(progress: float) -> float:
-	if _costs.is_empty() or progress <= 0.0:
-		return 0.0
-	if is_finished(progress):
-		return float(_costs.size())
-	var index: int = segment_index_at(progress)
-	return index + (progress - _cumulative[index]) / _costs[index]
 
 
 ## Posición en el mundo con ese avance, interpolada dentro del tramo.

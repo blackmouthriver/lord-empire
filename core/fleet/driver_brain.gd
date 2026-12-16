@@ -38,7 +38,7 @@ static func evaluate(
 	if not pickup.is_found() or not trip.is_found():
 		return null
 	var pick: DriverPick = DriverPick.new(order, pickup, trip, 0.0)
-	var net: float = order.pay.to_float() - fuel_cost_per_block * pick.total_blocks()
+	var net: float = order.pay.to_float() - fuel_cost_per_block * pick.total_blocks(graph)
 	pick.score = net / maxf(pick.total_cost(), 1.0)
 	return pick
 

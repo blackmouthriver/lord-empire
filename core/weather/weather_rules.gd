@@ -11,9 +11,8 @@ var seed: int = 0
 var rush_hours: Array[Vector2] = []
 ## Multiplicador del peso de las avenidas en hora pico.
 var rush_factor: float = 1.0
-## Columnas y filas de la cuadrícula que son avenidas (las que se llenan en hora pico).
-var avenue_columns: Array[int] = []
-var avenue_rows: Array[int] = []
+## Clases de calle que son avenidas (las que se llenan en hora pico): motorway, trunk, primary…
+var avenue_kinds: Array[String] = []
 ## Probabilidad de que llueva un día y duración del aguacero en horas.
 var rain_chance: float = 0.0
 var rain_min_hours: float = 0.0
@@ -75,11 +74,9 @@ func is_valid() -> bool:
 	return rain_min_hours > 0.0 and rain_max_hours >= rain_min_hours
 
 
-## true si la calle entre from_cell y to_cell va por una avenida (la calle entera está sobre ella).
-func is_avenue_street(from_cell: Vector2i, to_cell: Vector2i) -> bool:
-	if from_cell.x == to_cell.x:
-		return from_cell.x in avenue_columns
-	return from_cell.y == to_cell.y and from_cell.y in avenue_rows
+## true si una calle de esa clase es avenida (se llena en hora pico).
+func is_avenue_street(kind: String) -> bool:
+	return kind in avenue_kinds
 
 
 ## true si hour cae en una franja de hora pico.
@@ -92,9 +89,8 @@ func is_rush_hour(hour: float) -> bool:
 
 func _read_lists(data: Dictionary) -> bool:
 	var bands: Variant = data.get("rush_hours")
-	var columns: Variant = data.get("avenue_columns")
-	var rows: Variant = data.get("avenue_rows")
-	if not bands is Array or not columns is Array or not rows is Array:
+	var kinds: Variant = data.get("avenue_kinds")
+	if not bands is Array or not kinds is Array:
 		return false
 	var band_list: Array = bands
 	for band: Variant in band_list:
@@ -108,13 +104,8 @@ func _read_lists(data: Dictionary) -> bool:
 		if start < 0.0 or end > HOURS_PER_DAY or end <= start:
 			return false
 		rush_hours.append(Vector2(start, end))
-	return _read_ints(columns, avenue_columns) and _read_ints(rows, avenue_rows)
-
-
-static func _read_ints(source: Array, target: Array[int]) -> bool:
-	for value: Variant in source:
-		if not (value is float or value is int):
+	for kind: Variant in kinds:
+		if not kind is String:
 			return false
-		var number: float = value
-		target.append(int(number))
+		avenue_kinds.append(kind)
 	return true

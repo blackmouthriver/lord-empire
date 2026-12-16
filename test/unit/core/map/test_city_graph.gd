@@ -18,13 +18,13 @@ func _small_map() -> Dictionary:
 	}
 
 
-func test_loads_nodes_with_grid_positions() -> void:
+func test_loads_nodes_with_positions() -> void:
 	var graph: CityGraph = CityGraph.from_dict(_small_map())
 	assert_bool(graph.is_valid()).is_true()
 	assert_int(graph.node_count()).is_equal(3)
 	assert_bool(graph.has_node(2)).is_true()
 	assert_bool(graph.has_node(7)).is_false()
-	assert_that(graph.node_grid_position(2)).is_equal(Vector2i(1, 1))
+	assert_that(graph.node_position(2)).is_equal(Vector2(1, 1))
 	assert_array(graph.node_ids()).contains_exactly([0, 1, 2])
 
 
@@ -83,13 +83,32 @@ func test_missing_sections_are_invalid() -> void:
 func test_unknown_node_has_no_neighbors() -> void:
 	var graph: CityGraph = CityGraph.from_dict(_small_map())
 	assert_array(graph.neighbors(42)).is_empty()
-	assert_that(graph.node_grid_position(42)).is_equal(Vector2i(-1, -1))
+	assert_that(graph.node_position(42)).is_equal(Vector2.ZERO)
 
 
-func test_node_at_finds_intersection_by_grid_position() -> void:
+func test_nearest_node_finds_the_closest_crossing() -> void:
 	var graph: CityGraph = CityGraph.from_dict(_small_map())
-	assert_int(graph.node_at(Vector2i(1, 1))).is_equal(2)
-	assert_int(graph.node_at(Vector2i(4, 4))).is_equal(CityGraph.NO_NODE)
+	assert_int(graph.nearest_node(Vector2(0.9, 1.2))).is_equal(2)
+	assert_int(graph.nearest_node(Vector2(-5, 0))).is_equal(0)
+	assert_int(CityGraph.from_dict({"nodes": [], "edges": []}).nearest_node(Vector2.ZERO)).is_equal(
+		CityGraph.NO_NODE
+	)
+
+
+func test_streets_keep_shape_kind_and_name() -> void:
+	var data: Dictionary = _small_map()
+	data["edges"][0]["points"] = [[0, 0], [0.5, -1], [1, 0]]
+	data["edges"][0]["kind"] = "primary"
+	data["edges"][0]["name"] = "Reforma"
+	data["edges"][1]["name"] = "Florencia"
+	var graph: CityGraph = CityGraph.from_dict(data)
+	var street: Street = graph.street_between(1, 0)
+	assert_int(street.points.size()).is_equal(3)
+	assert_that(street.points_from(1)[0]).is_equal(Vector2(1, 0))
+	assert_bool(street.is_avenue()).is_true()
+	assert_float(graph.street_between(1, 2).length()).is_equal(1.0)
+	assert_object(graph.street_between(2, 1)).is_null()
+	assert_array(graph.street_names_at(1)).contains_exactly(["Reforma", "Florencia"])
 
 
 func test_set_edge_weight_changes_both_directions_of_two_way_street() -> void:
@@ -117,3 +136,14 @@ func test_street_factors_scale_from_the_original_weight() -> void:
 	assert_float(graph.edge_weight(1, 2)).is_equal(7.5)
 	assert_float(graph.base_weight(1, 2)).is_equal(2.5)
 	assert_bool(is_inf(graph.base_weight(0, 2))).is_true()
+
+
+func test_path_blocks_follows_street_shapes() -> void:
+	var data: Dictionary = _small_map()
+	data["block_px"] = 0.5
+	data["edges"][1]["points"] = [[1, 0], [3, 0], [1, 1]]
+	var graph: CityGraph = CityGraph.from_dict(data)
+	# 0→1 mide 1 (2 cuadras); 1→2 sigue la forma: 2 + √5 ≈ 4.24 (8.47 cuadras).
+	assert_int(graph.path_blocks([0, 1] as Array[int])).is_equal(2)
+	assert_int(graph.path_blocks([0, 1, 2] as Array[int])).is_equal(10)
+	assert_int(graph.path_blocks([0] as Array[int])).is_equal(0)

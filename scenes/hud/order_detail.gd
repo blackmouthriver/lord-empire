@@ -4,7 +4,6 @@ extends PanelContainer
 ##
 ## Solo muestra y envía comandos al gestor Trips; nunca cambia el estado.
 
-const COLUMN_LETTERS: String = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 const WARNING_COLOR: Color = Color(1.0, 0.75, 0.3)
 const ERROR_COLOR: Color = Color(1.0, 0.45, 0.45)
 
@@ -95,11 +94,15 @@ func _on_order_gone(order: Order) -> void:
 		hide()
 
 
-## Nombre corto de una esquina con su barrio (HU-34): letra de la columna y número de la fila,
-## por ejemplo "D9 (Roma)".
+## Nombre de una esquina con su barrio (HU-34): las dos calles que se cruzan, por ejemplo
+## "Insurgentes y Álvaro Obregón (Roma)" (HU-74).
 func _corner_name(node_id: int) -> String:
-	var cell: Vector2i = World.city_graph.node_grid_position(node_id)
-	var corner: String = "%s%d" % [COLUMN_LETTERS[cell.x % COLUMN_LETTERS.length()], cell.y + 1]
+	var names: Array[String] = World.city_graph.street_names_at(node_id)
+	var corner: String = tr("ORDER_CORNER_UNKNOWN")
+	if names.size() >= 2:
+		corner = tr("ORDER_CORNER_STREETS") % [names[0], names[1]]
+	elif names.size() == 1:
+		corner = names[0]
 	var district: District = World.district_of_node(node_id)
 	if district == null:
 		return corner

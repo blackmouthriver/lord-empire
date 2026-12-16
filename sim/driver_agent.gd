@@ -87,12 +87,12 @@ func try_take(board: OrderBoard, graph: CityGraph) -> bool:
 		if not order_filter.is_valid() or order_filter.call(order):
 			orders.append(order)
 	var pick: DriverPick = DriverBrain.choose(orders, node, graph, fuel_cost_per_block, router)
-	return take(pick, board)
+	return take(pick, board, graph)
 
 
 ## Toma el pedido elegido (por él mismo o por la central). false si es null, no conviene o ya
-## no está en el tablero.
-func take(pick: DriverPick, board: OrderBoard) -> bool:
+## no está en el tablero. Con graph, la gasolina se cobra por las cuadras reales del recorrido.
+func take(pick: DriverPick, board: OrderBoard, graph: CityGraph = null) -> bool:
 	if pick == null or pick.score <= 0.0 or job != null:
 		return false
 	if accept_filter.is_valid() and not accept_filter.call(pick):
@@ -105,6 +105,8 @@ func take(pick: DriverPick, board: OrderBoard) -> bool:
 	var drive_s: float = pick.total_cost() * seconds_per_unit
 	var rest_s: float = DriverJob.rest_for(drive_s + decision_s, efficiency)
 	job = DriverJob.new(pick.order, pick.path(), drive_s, rest_s)
+	if graph != null:
+		job.blocks = pick.total_blocks(graph)
 	if race_mode:
 		job.wait_pickup(pick.pickup.cost * seconds_per_unit)
 	took_order.emit(pick.order, pick.path())
@@ -132,7 +134,7 @@ func net_for(finished: DriverJob) -> float:
 	var pay: float = Fare.payout(finished.order.pay, not finished.is_late(), late_ratio).to_float()
 	if not charge_fuel_per_trip:
 		return pay
-	var fuel: float = fuel_cost_per_block * (finished.path.size() - 1)
+	var fuel: float = fuel_cost_per_block * finished.path_blocks()
 	return maxf(pay - fuel, 0.0)
 
 

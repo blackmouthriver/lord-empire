@@ -21,23 +21,22 @@ func _ready() -> void:
 	EventBus.rental_event.connect(func(_id: String, _event: int) -> void: queue_redraw())
 
 
-## Rectángulo del edificio de la propiedad en la esquina node_id (arriba a la derecha).
-static func building_rect(node_id: int) -> Rect2:
-	var cell: Vector2i = World.city_graph.node_grid_position(node_id)
-	return World.city_layout.place_in_block(cell, BUILDING_SIZE, Vector2(1.0, 0.0), CORNER_GAP)
+## Rectángulo del edificio de la propiedad, en el lote libre más cercano a su esquina.
+static func building_rect(info: RentalSpec) -> Rect2:
+	return BuildingSpots.rect("rental:" + info.id, info.node, BUILDING_SIZE)
 
 
 ## Propiedad cuyo edificio está en world_position; vacío si no hay ninguna.
 static func property_at(world_position: Vector2) -> String:
 	for info: RentalSpec in Rentals.specs():
-		if building_rect(info.node).grow(CORNER_GAP).has_point(world_position):
+		if building_rect(info).grow(CORNER_GAP).has_point(world_position):
 			return info.id
 	return ""
 
 
 func _draw() -> void:
 	for info: RentalSpec in Rentals.specs():
-		var rect: Rect2 = building_rect(info.node)
+		var rect: Rect2 = building_rect(info)
 		var property: RentalProperty = Rentals.owned(info.id)
 		draw_rect(rect, OWNED_COLOR if property != null else FOR_SALE_COLOR)
 		_draw_windows(rect)

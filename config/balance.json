@@ -9,6 +9,8 @@
     "expire_s": 30,
     "time_limit_base_s": 10,
     "time_limit_per_unit_s": 2.5,
+    "spawn_radius_blocks": 6,
+    "max_trip_blocks": 9,
     "pickup_wait_s": 8,
     "dropoff_show_s": 4
   },
@@ -340,42 +342,42 @@
       {
         "id": "room",
         "name_key": "STAGE_HOME_1",
-        "node": 66,
+        "node": 109,
         "rent_per_day": 40,
         "buy_cost": 0
       },
       {
         "id": "small_apartment",
         "name_key": "STAGE_HOME_2",
-        "node": 40,
+        "node": 885,
         "rent_per_day": 150,
         "buy_cost": 12000
       },
       {
         "id": "view_apartment",
         "name_key": "STAGE_HOME_3",
-        "node": 96,
+        "node": 601,
         "rent_per_day": 400,
         "buy_cost": 35000
       },
       {
         "id": "house",
         "name_key": "STAGE_HOME_4",
-        "node": 19,
+        "node": 281,
         "rent_per_day": 900,
         "buy_cost": 90000
       },
       {
         "id": "penthouse",
         "name_key": "STAGE_HOME_5",
-        "node": 123,
+        "node": 221,
         "rent_per_day": 0,
         "buy_cost": 300000
       },
       {
         "id": "mansion",
         "name_key": "STAGE_HOME_6",
-        "node": 133,
+        "node": 958,
         "rent_per_day": 0,
         "buy_cost": 1000000
       }
@@ -429,7 +431,7 @@
         "id": "salgado",
         "name_key": "RIVAL_SALGADO",
         "color": "#8c33bf",
-        "base_node": 53,
+        "base_node": 987,
         "personality": "aggressive",
         "taxis_by_stage": [
           1,
@@ -445,7 +447,7 @@
         "id": "halcon",
         "name_key": "RIVAL_HALCON",
         "color": "#e08a1e",
-        "base_node": 118,
+        "base_node": 861,
         "personality": "conservative",
         "taxis_by_stage": [
           0,
@@ -461,7 +463,7 @@
         "id": "valle",
         "name_key": "RIVAL_VALLE",
         "color": "#2a9d8f",
-        "base_node": 79,
+        "base_node": 39,
         "personality": "balanced",
         "taxis_by_stage": [
           0,
@@ -511,11 +513,10 @@
       ]
     ],
     "rush_factor": 2.5,
-    "avenue_columns": [
-      4
-    ],
-    "avenue_rows": [
-      8
+    "avenue_kinds": [
+      "motorway",
+      "trunk",
+      "primary"
     ],
     "rain_chance": 0.6,
     "rain_min_hours": 2,
@@ -660,7 +661,7 @@
     "urgency_weight": 0.01
   },
   "headquarters": {
-    "node": 58,
+    "node": 640,
     "levels": [
       {
         "name_key": "HQ_GARAGE",
@@ -694,7 +695,7 @@
   },
   "businesses": {
     "pay_every_s": 60,
-    "bakery_node": 69,
+    "bakery_node": 583,
     "milestones": [
       10,
       25,
@@ -725,7 +726,7 @@
         "level_cost": 300,
         "level_growth": 1.15,
         "unlock_stage": 1,
-        "node": 55,
+        "node": 1008,
         "employee_salary": 120
       },
       {
@@ -736,7 +737,7 @@
         "level_cost": 600,
         "level_growth": 1.15,
         "unlock_stage": 1,
-        "node": 24,
+        "node": 854,
         "employee_salary": 200
       },
       {
@@ -747,7 +748,7 @@
         "level_cost": 1200,
         "level_growth": 1.15,
         "unlock_stage": 1,
-        "node": 100,
+        "node": 135,
         "employee_salary": 360
       },
       {
@@ -758,7 +759,7 @@
         "level_cost": 2500,
         "level_growth": 1.15,
         "unlock_stage": 2,
-        "node": 120,
+        "node": 662,
         "effect": "repair",
         "effect_value": 0.25,
         "employee_salary": 480
@@ -771,7 +772,7 @@
         "level_cost": 4000,
         "level_growth": 1.15,
         "unlock_stage": 2,
-        "node": 104,
+        "node": 498,
         "effect": "fuel",
         "effect_value": 0.2,
         "employee_salary": 640
@@ -784,7 +785,7 @@
         "level_cost": 6000,
         "level_growth": 1.15,
         "unlock_stage": 3,
-        "node": 11,
+        "node": 357,
         "employee_salary": 1200
       },
       {
@@ -795,7 +796,7 @@
         "level_cost": 8000,
         "level_growth": 1.15,
         "unlock_stage": 3,
-        "node": 74,
+        "node": 414,
         "effects": {
           "reputation": 0.2
         },
@@ -809,7 +810,7 @@
         "level_cost": 12000,
         "level_growth": 1.15,
         "unlock_stage": 3,
-        "node": 97,
+        "node": 364,
         "effects": {
           "news": 0.5
         },
@@ -823,7 +824,7 @@
         "level_cost": 15000,
         "level_growth": 1.15,
         "unlock_stage": 3,
-        "node": 128,
+        "node": 55,
         "effects": {
           "orders": 0.15,
           "dispatch": 0.1
@@ -838,7 +839,7 @@
         "level_cost": 20000,
         "level_growth": 1.15,
         "unlock_stage": 4,
-        "node": 32,
+        "node": 972,
         "effects": {
           "reputation": 0.3,
           "orders": 0.1
@@ -853,7 +854,7 @@
         "level_cost": 60000,
         "level_growth": 1.3,
         "unlock_stage": 4,
-        "node": 21,
+        "node": 589,
         "employee_salary": 4800
       }
     ],
@@ -904,7 +905,7 @@
       {
         "id": "loft_juarez",
         "name_key": "PROPERTY_LOFT",
-        "node": 44,
+        "node": 609,
         "cost": 25000,
         "rent_per_day": 600,
         "services_per_day": 120
@@ -912,7 +913,7 @@
       {
         "id": "house_condesa",
         "name_key": "PROPERTY_HOUSE",
-        "node": 86,
+        "node": 720,
         "cost": 60000,
         "rent_per_day": 1400,
         "services_per_day": 250
@@ -920,7 +921,7 @@
       {
         "id": "building_roma",
         "name_key": "PROPERTY_BUILDING",
-        "node": 113,
+        "node": 546,
         "cost": 200000,
         "rent_per_day": 4500,
         "services_per_day": 800

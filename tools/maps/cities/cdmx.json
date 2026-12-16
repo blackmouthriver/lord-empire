@@ -1,0 +1,277 @@
+{
+ "id": "cdmx",
+ "release": "2026-11-18.0",
+ "bbox": [
+  -99.2,
+  19.405,
+  -99.13,
+  19.44
+ ],
+ "classes": {
+  "motorway": 0.55,
+  "trunk": 0.6,
+  "primary": 0.75,
+  "secondary": 0.9,
+  "tertiary": 1.0
+ },
+ "px_per_m": 1.2,
+ "block_m": 150,
+ "merge_m": 28,
+ "stub_m": 90,
+ "lot_spacing_m": 62,
+ "lot_clearance_m": 28,
+ "districts": [
+  {
+   "id": "polanco",
+   "name_key": "DISTRICT_POLANCO",
+   "center": [
+    -99.19,
+    19.434
+   ],
+   "color": "#4f8ff7"
+  },
+  {
+   "id": "juarez",
+   "name_key": "DISTRICT_JUAREZ",
+   "center": [
+    -99.161,
+    19.427
+   ],
+   "color": "#f7b34f"
+  },
+  {
+   "id": "condesa",
+   "name_key": "DISTRICT_CONDESA",
+   "center": [
+    -99.175,
+    19.4115
+   ],
+   "color": "#5fd07a"
+  },
+  {
+   "id": "roma",
+   "name_key": "DISTRICT_ROMA",
+   "center": [
+    -99.16,
+    19.4135
+   ],
+   "color": "#e46fb3"
+  },
+  {
+   "id": "doctores",
+   "name_key": "DISTRICT_DOCTORES",
+   "center": [
+    -99.146,
+    19.415
+   ],
+   "color": "#a07cf0"
+  },
+  {
+   "id": "centro",
+   "name_key": "DISTRICT_CENTRO",
+   "center": [
+    -99.1395,
+    19.433
+   ],
+   "color": "#f06b5a"
+  }
+ ],
+ "landmarks": [
+  {
+   "id": "chapultepec",
+   "name_key": "LANDMARK_CHAPULTEPEC",
+   "texture": "castle",
+   "at": [
+    -99.1819,
+    19.4204
+   ],
+   "size_m": 150
+  },
+  {
+   "id": "bellas_artes",
+   "name_key": "LANDMARK_BELLAS_ARTES",
+   "texture": "bellas_artes",
+   "at": [
+    -99.1412,
+    19.4352
+   ],
+   "size_m": 110
+  },
+  {
+   "id": "zocalo",
+   "name_key": "LANDMARK_ZOCALO",
+   "texture": "zocalo",
+   "at": [
+    -99.1332,
+    19.4326
+   ],
+   "size_m": 150
+  }
+ ],
+ "glorietas": [
+  {
+   "id": "angel",
+   "name_key": "LANDMARK_ANGEL",
+   "texture": "angel",
+   "at": [
+    -99.16768,
+    19.42698
+   ],
+   "size_m": 45
+  }
+ ],
+ "places": {
+  "housing.homes[0].node": [
+   -99.1722,
+   19.4115
+  ],
+  "housing.homes[1].node": [
+   -99.182,
+   19.4292
+  ],
+  "housing.homes[2].node": [
+   -99.14163,
+   19.43883
+  ],
+  "housing.homes[3].node": [
+   -99.194,
+   19.434
+  ],
+  "housing.homes[4].node": [
+   -99.14163,
+   19.43183
+  ],
+  "housing.homes[5].node": [
+   -99.13737,
+   19.4295
+  ],
+  "rival.companies[0].base_node": [
+   -99.154,
+   19.4203
+  ],
+  "rival.companies[1].base_node": [
+   -99.1484,
+   19.41333
+  ],
+  "rival.companies[2].base_node": [
+   -99.158,
+   19.4101
+  ],
+  "headquarters.node": [
+   -99.1694,
+   19.4141
+  ],
+  "businesses.bakery_node": [
+   -99.162,
+   19.4135
+  ],
+  "businesses.shops[0].node": [
+   -99.1778,
+   19.4141
+  ],
+  "businesses.shops[1].node": [
+   -99.16375,
+   19.427
+  ],
+  "businesses.shops[2].node": [
+   -99.1484,
+   19.42
+  ],
+  "businesses.shops[3].node": [
+   -99.1436,
+   19.41333
+  ],
+  "businesses.shops[4].node": [
+   -99.14587,
+   19.4365
+  ],
+  "businesses.shops[5].node": [
+   -99.19,
+   19.4364
+  ],
+  "businesses.shops[6].node": [
+   -99.175,
+   19.4089
+  ],
+  "businesses.shops[7].node": [
+   -99.13737,
+   19.43883
+  ],
+  "businesses.shops[8].node": [
+   -99.146,
+   19.41
+  ],
+  "businesses.shops[9].node": [
+   -99.16925,
+   19.425
+  ],
+  "businesses.shops[10].node": [
+   -99.186,
+   19.434
+  ],
+  "properties.list[0].node": [
+   -99.15275,
+   19.423
+  ],
+  "properties.list[1].node": [
+   -99.166,
+   19.4067
+  ],
+  "properties.list[2].node": [
+   -99.14587,
+   19.43417
+  ],
+  "map.taxi_start": [
+   -99.1694,
+   19.4089
+  ],
+  "map.gas_stations[00]": [
+   -99.17,
+   19.4105
+  ],
+  "map.gas_stations[01]": [
+   -99.191,
+   19.411
+  ],
+  "map.gas_stations[02]": [
+   -99.157,
+   19.411
+  ],
+  "map.gas_stations[03]": [
+   -99.14,
+   19.411
+  ],
+  "map.gas_stations[04]": [
+   -99.191,
+   19.423
+  ],
+  "map.gas_stations[05]": [
+   -99.174,
+   19.423
+  ],
+  "map.gas_stations[06]": [
+   -99.157,
+   19.423
+  ],
+  "map.gas_stations[07]": [
+   -99.14,
+   19.423
+  ],
+  "map.gas_stations[08]": [
+   -99.191,
+   19.434
+  ],
+  "map.gas_stations[09]": [
+   -99.174,
+   19.434
+  ],
+  "map.gas_stations[10]": [
+   -99.157,
+   19.434
+  ],
+  "map.gas_stations[11]": [
+   -99.14,
+   19.434
+  ]
+ }
+}

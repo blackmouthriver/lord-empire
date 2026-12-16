@@ -61,17 +61,16 @@ static func corners() -> Dictionary[String, int]:
 	return result
 
 
-## Rectángulo del edificio en la manzana que queda abajo a la derecha de la esquina node_id.
-static func building_rect(node_id: int) -> Rect2:
-	var cell: Vector2i = World.city_graph.node_grid_position(node_id)
-	return World.city_layout.place_in_block(cell, BUILDING_SIZE, Vector2.ONE, STREET_GAP)
+## Rectángulo del edificio del negocio shop_id, en el lote libre más cercano a su esquina node_id.
+static func building_rect(shop_id: String, node_id: int) -> Rect2:
+	return BuildingSpots.rect("shop:" + shop_id, node_id, BUILDING_SIZE)
 
 
 ## Negocio cuyo edificio está en world_position; vacío si no hay ninguno.
 static func shop_at(world_position: Vector2) -> String:
 	var all: Dictionary[String, int] = corners()
 	for shop_id: String in all:
-		if building_rect(all[shop_id]).grow(STREET_GAP).has_point(world_position):
+		if building_rect(shop_id, all[shop_id]).grow(STREET_GAP).has_point(world_position):
 			return shop_id
 	return ""
 
@@ -79,7 +78,7 @@ static func shop_at(world_position: Vector2) -> String:
 func _draw() -> void:
 	var all: Dictionary[String, int] = corners()
 	for shop_id: String in all:
-		var rect: Rect2 = building_rect(all[shop_id])
+		var rect: Rect2 = building_rect(shop_id, all[shop_id])
 		if shop_id == BAKERY_ID:
 			_draw_bakery(rect)
 			_draw_sign(rect, tr(BAKERY_SIGN_KEY))

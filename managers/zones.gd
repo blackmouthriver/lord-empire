@@ -97,11 +97,11 @@ func _count(node_id: int, rival: int) -> void:
 func _district_of(node_id: int) -> int:
 	if not World.city_graph.has_node(node_id):
 		return DistrictMap.NO_DISTRICT
-	return World.district_map.index_at(World.city_graph.node_grid_position(node_id))
+	return World.district_map.index_at(World.city_graph.node_position(node_id))
 
 
 func _node_at(world_position: Vector2) -> int:
-	return World.city_graph.node_at(World.city_layout.world_to_grid(world_position))
+	return World.city_graph.nearest_node(world_position)
 
 
 func _owners() -> PackedInt32Array:

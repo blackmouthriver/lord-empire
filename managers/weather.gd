@@ -99,9 +99,6 @@ func refresh_streets() -> void:
 
 
 func _factor_for(street: Street) -> float:
-	var graph: CityGraph = World.city_graph
-	var weather: float = _state.street_factor(
-		graph.node_grid_position(street.from_id), graph.node_grid_position(street.to_id), _rules
-	)
+	var weather: float = _state.street_factor(street.kind, _rules)
 	# Tráfico y cierres de las noticias de la ciudad (HU-60).
 	return weather * CityNews.street_factor(street)

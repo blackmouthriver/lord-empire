@@ -22,7 +22,7 @@ func after_test() -> void:
 
 func _home_district() -> int:
 	var node: int = Housing.current_home().node
-	return World.district_map.index_at(World.city_graph.node_grid_position(node))
+	return World.district_map.index_at(World.city_graph.node_position(node))
 
 
 func test_own_district_raises_reputation_each_day() -> void:

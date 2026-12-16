@@ -91,7 +91,7 @@ func _advance_until_stopped() -> void:
 
 
 func _world_of(node_id: int) -> Vector2:
-	return World.city_layout.grid_to_world(World.city_graph.node_grid_position(node_id))
+	return World.city_graph.node_position(node_id)
 
 
 func _on_route(points: PackedVector2Array) -> void:

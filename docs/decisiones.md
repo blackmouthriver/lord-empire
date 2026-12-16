@@ -4,6 +4,7 @@ Todas las decisiones del proyecto, la más nueva arriba. Las de arquitectura tie
 
 | Fecha | Decisión | Detalle |
 | --- | --- | --- |
+| 16 dic 2026 | Mapas con calles reales de OpenStreetMap (ADR 0007): CDMX con Polanco, Juárez, Roma, Condesa y Centro. Pedidos a no más de 6 cuadras del taxi y viajes de hasta 9 cuadras en línea recta; 12 gasolineras repartidas por el mapa. Reemplaza al mapa inclinado del PR 190. | jhonnatan (mapa real) / Claude (valores, sin confirmar) |
 | 16 dic 2026 | El mapa deja de ser cuadrícula perfecta: cada intersección tiene un desplazamiento fijo en el JSON del mapa (mismas conexiones, la IA no cambia). Río en una fila de manzanas con puentes; la gasolina se cobra por cuadra recorrida. | jhonnatan / Claude |
 | 16 dic 2026 | Mapa con cara de CDMX sin cambiar la cuadrícula: lugares (Chapultepec, Ángel, Bellas Artes, Zócalo) ocupan manzanas libres y las avenidas con peso menor se dibujan anchas con camellón (Reforma, Insurgentes). Lugares y avenidas en data/city/landmarks.json. | Claude (propuesto) |
 | 16 dic 2026 | Avatar del jugador (hombre o mujer, varios para cambiar en el Perfil) como HU-81 en el sprint 22, con la referencia de personajes de jhonnatan. Relleno de manzanas elegido por posición (sin azar) para que el mapa se vea igual siempre. | jhonnatan / Claude |

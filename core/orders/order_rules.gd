@@ -9,6 +9,11 @@ var max_visible: int = 0
 var expire_s: float = 0.0
 var time_limit_base_s: float = 0.0
 var time_limit_per_unit_s: float = 0.0
+## Los pedidos salen a no más de estas cuadras (en línea recta) del taxi del jugador; 0 = toda
+## la ciudad (HU-74, mapa real).
+var spawn_radius_blocks: float = 0.0
+## Un viaje no va más lejos que estas cuadras en línea recta; 0 = sin tope.
+var max_trip_blocks: float = 0.0
 
 
 ## Crea las reglas desde la sección "orders" de la configuración.
@@ -21,6 +26,8 @@ static func from_dict(data: Dictionary) -> OrderRules:
 	rules.expire_s = data.get("expire_s", 0.0)
 	rules.time_limit_base_s = data.get("time_limit_base_s", 0.0)
 	rules.time_limit_per_unit_s = data.get("time_limit_per_unit_s", 0.0)
+	rules.spawn_radius_blocks = data.get("spawn_radius_blocks", 0.0)
+	rules.max_trip_blocks = data.get("max_trip_blocks", 0.0)
 	return rules
 
 

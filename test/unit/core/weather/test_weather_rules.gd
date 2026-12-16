@@ -13,7 +13,7 @@ func test_reads_config() -> void:
 	assert_int(rules.seed).is_equal(7)
 	assert_int(rules.rush_hours.size()).is_equal(2)
 	assert_float(rules.rush_factor).is_equal(2.5)
-	assert_array(rules.avenue_columns).contains_exactly([4])
+	assert_array(rules.avenue_kinds).contains_exactly(["trunk", "primary"])
 	assert_float(rules.rain_pay_factor).is_equal(1.3)
 
 
@@ -26,7 +26,7 @@ func test_rejects_bad_config() -> void:
 	bad["rain_factor"] = 0
 	assert_object(WeatherRules.from_dict(bad)).is_null()
 	bad = _data()
-	bad["avenue_rows"] = ["ocho"]
+	bad["avenue_kinds"] = [8]
 	assert_object(WeatherRules.from_dict(bad)).is_null()
 	bad = _data()
 	bad["rain_max_hours"] = 1
@@ -50,7 +50,5 @@ func test_rush_hour_bands() -> void:
 
 func test_avenue_streets() -> void:
 	var rules: WeatherRules = WeatherRules.from_dict(_data())
-	assert_bool(rules.is_avenue_street(Vector2i(4, 2), Vector2i(4, 3))).is_true()
-	assert_bool(rules.is_avenue_street(Vector2i(4, 2), Vector2i(5, 2))).is_false()
-	assert_bool(rules.is_avenue_street(Vector2i(1, 8), Vector2i(2, 8))).is_true()
-	assert_bool(rules.is_avenue_street(Vector2i(1, 7), Vector2i(1, 8))).is_false()
+	assert_bool(rules.is_avenue_street("primary")).is_true()
+	assert_bool(rules.is_avenue_street("tertiary")).is_false()

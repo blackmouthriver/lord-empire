@@ -161,9 +161,7 @@ func test_score_resets_with_a_new_day() -> void:
 func test_taxi_position_is_on_the_map() -> void:
 	Rivals.advance(0.1)
 	var base: int = Rivals.company(0).base_node
-	var expected: Vector2 = World.city_layout.grid_to_world(
-		World.city_graph.node_grid_position(base)
-	)
+	var expected: Vector2 = World.city_graph.node_position(base)
 	assert_vector(Rivals.taxi_position(0)).is_equal(expected)
 	assert_vector(Rivals.taxi_position(99)).is_equal(expected)
 

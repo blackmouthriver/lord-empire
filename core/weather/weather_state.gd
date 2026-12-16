@@ -41,11 +41,11 @@ static func rain_for_day(day: int, rules: WeatherRules) -> Vector2:
 	return Vector2(start, start + length)
 
 
-## Multiplicador del peso de una calle entre las celdas from_cell y to_cell: lluvia en todas
-## y hora pico solo en las avenidas (la calle entera está sobre la avenida).
-func street_factor(from_cell: Vector2i, to_cell: Vector2i, rules: WeatherRules) -> float:
+## Multiplicador del peso de una calle de clase kind: lluvia en todas y, en hora pico, también
+## las avenidas.
+func street_factor(kind: String, rules: WeatherRules) -> float:
 	var factor: float = rules.rain_factor if raining else 1.0
-	if rush and rules.is_avenue_street(from_cell, to_cell):
+	if rush and rules.is_avenue_street(kind):
 		factor *= rules.rush_factor
 	return factor
 

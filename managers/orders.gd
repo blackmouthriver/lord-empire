@@ -40,6 +40,7 @@ func take(order_id: int, company: String) -> bool:
 ## Vence los pedidos viejos y crea uno nuevo si ya toca.
 func update(now: float) -> void:
 	var board: OrderBoard = GameState.order_board
+	board.set_focus(Driving.current_node())
 	for order: Order in board.expire(now):
 		EventBus.order_expired.emit(order)
 	var spawned: Order = board.try_spawn(now)

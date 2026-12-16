@@ -54,7 +54,7 @@ func _on_day_ended() -> void:
 
 
 func _area(node_id: int) -> HomeEffects.Area:
-	var district: int = World.district_map.index_at(World.city_graph.node_grid_position(node_id))
+	var district: int = World.district_map.index_at(World.city_graph.node_position(node_id))
 	var owner: int = Zones.board().owner(district)
 	if owner == ZoneBoard.Owner.PLAYER:
 		return HomeEffects.Area.MINE
@@ -63,8 +63,10 @@ func _area(node_id: int) -> HomeEffects.Area:
 	return HomeEffects.Area.FREE
 
 
+## Posición del cruce en cuadras (para medir qué tan cerca está la casa de la sede).
 func _cell(node_id: int) -> Vector2i:
-	return World.city_graph.node_grid_position(node_id)
+	var blocks: Vector2 = World.city_graph.node_position(node_id) / World.city_layout.block_px
+	return Vector2i(blocks.round())
 
 
 func _settings() -> Dictionary:

@@ -211,7 +211,7 @@ func _wants(order: Order, personality_now: RivalPersonality) -> bool:
 
 
 func _on_took_order(order: Order, path: Array[int], taxi: RivalTaxi) -> void:
-	taxi.walker = MapPaths.build_walker(World.city_graph, World.city_layout, path)
+	taxi.walker = MapPaths.build_walker(World.city_graph, path)
 	EventBus.rival_took_order.emit(order, taxi.company)
 
 
@@ -248,4 +248,4 @@ func _seconds_per_unit() -> float:
 
 
 func _node_position(node_id: int) -> Vector2:
-	return MapPaths.node_position(World.city_graph, World.city_layout, node_id)
+	return MapPaths.node_position(World.city_graph, node_id)

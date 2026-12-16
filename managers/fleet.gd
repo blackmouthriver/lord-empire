@@ -329,7 +329,7 @@ func _dispatch(board: OrderBoard) -> void:
 		var pick: DriverPick = DriverBrain.evaluate(
 			plan[index], agent.node, World.city_graph, agent.fuel_cost_per_block, agent.router
 		)
-		agent.take(pick, board)
+		agent.take(pick, board, World.city_graph)
 
 
 ## Rendimiento, velocidad y salario del conductor según su nivel (HU-52) y la empresa.
@@ -372,7 +372,7 @@ func _efficiency() -> float:
 
 
 func _build_walker(path: Array[int]) -> RouteWalker:
-	return MapPaths.build_walker(World.city_graph, World.city_layout, path)
+	return MapPaths.build_walker(World.city_graph, path)
 
 
 func _fuel_cost_per_block() -> float:
@@ -388,4 +388,4 @@ func _seconds_per_unit() -> float:
 
 
 func _node_position(node_id: int) -> Vector2:
-	return MapPaths.node_position(World.city_graph, World.city_layout, node_id)
+	return MapPaths.node_position(World.city_graph, node_id)

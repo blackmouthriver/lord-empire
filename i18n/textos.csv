@@ -676,3 +676,6 @@ LANDMARK_ANGEL,Ángel,Angel
 LANDMARK_BELLAS_ARTES,Bellas Artes,Bellas Artes
 LANDMARK_ZOCALO,Zócalo,Zócalo
 RIVER_PIEDAD,Río de la Piedad,Piedad River
+ORDER_CORNER_STREETS,%s y %s,%s & %s
+ORDER_CORNER_UNKNOWN,Una esquina,A corner
+SETTINGS_MAP_CREDITS,"Mapa: © colaboradores de OpenStreetMap (ODbL), vía Overture Maps","Map: © OpenStreetMap contributors (ODbL), via Overture Maps"

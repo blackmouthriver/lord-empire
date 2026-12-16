@@ -23,11 +23,9 @@ func _ready() -> void:
 
 
 func _draw() -> void:
-	var layout: CityLayout = World.city_layout
 	var footprint: Vector2 = HOUSE_SIZE + Vector2(0.0, ROOF_HEIGHT)
 	for home: HomeSpec in Housing.catalog().homes():
-		var cell: Vector2i = World.city_graph.node_grid_position(home.node)
-		var spot: Rect2 = layout.place_in_block(cell, footprint, Vector2.ZERO, CORNER_GAP)
+		var spot: Rect2 = BuildingSpots.rect("home:" + home.id, home.node, footprint)
 		var top_left: Vector2 = spot.position + Vector2(0.0, ROOF_HEIGHT)
 		_draw_house(top_left, _color_for(home))
 		if home.id == GameState.home_id:

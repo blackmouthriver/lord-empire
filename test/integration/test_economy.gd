@@ -43,8 +43,10 @@ func test_driving_one_block_uses_fuel_per_unit() -> void:
 	var target: int = World.city_graph.neighbors(start)[0]
 	Driving.request_drive_to(target)
 	_drive_until_stopped()
+	var street: Street = World.city_graph.street_between(start, target)
+	var blocks: float = World.city_layout.blocks(street.length())
 	var expected: float = (
-		Config.get_float("fuel", "tank_liters") - Config.get_float("fuel", "per_unit")
+		Config.get_float("fuel", "tank_liters") - Config.get_float("fuel", "per_unit") * blocks
 	)
 	assert_float(GameState.fuel).is_equal_approx(expected, 0.0001)
 
