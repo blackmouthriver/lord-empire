@@ -54,6 +54,8 @@ func _ready() -> void:
 	EventBus.shop_changed.connect(func(_id: String) -> void: _refresh_if_open())
 	EventBus.shop_bought.connect(func(_id: String) -> void: _refresh_if_open())
 	EventBus.rival_bought_shop.connect(func(_id: String, _company: int) -> void: _refresh_if_open())
+	EventBus.game_hour_changed.connect(func(_hour: float) -> void: _refresh_if_open())
+	EventBus.shops_paid.connect(func(_total: float) -> void: _refresh_if_open())
 
 
 ## Muestra la lista de negocios.
@@ -128,6 +130,7 @@ func _shop_row(spec: ShopSpec) -> VBoxContainer:
 		row.add_child(buy)
 		return row
 	row.add_child(_label(_owned_text(spec, level) + _effect_text(spec), TEXT_SIZE, OWNED_COLOR))
+	row.add_child(_label(_demand_text(spec.id), SMALL_SIZE, Color.WHITE))
 	var buttons: HBoxContainer = HBoxContainer.new()
 	buttons.add_theme_constant_override("separation", 12)
 	row.add_child(buttons)
@@ -202,10 +205,13 @@ func _add_books_rows(row: VBoxContainer, shop_id: String) -> void:
 			roundi(books.supplies),
 			roundi(books.staff),
 			roundi(books.manager),
+			roundi(books.rent),
 			roundi(books.net())
 		]
 	)
 	row.add_child(_label(text, SMALL_SIZE, OWNED_COLOR if books.net() >= 0.0 else LOSS_COLOR))
+	row.add_child(_label(tr("SHOP_HISTORY"), SMALL_SIZE, LOCKED_COLOR))
+	row.add_child(ProfitChart.new(GameState.shop_history.series(shop_id)))
 	var spec: ShopSpec = Shops.catalog.find(shop_id)
 	var staff: String = (
 		tr("SHOP_EMPLOYEES")
@@ -248,6 +254,22 @@ func _owned_text(spec: ShopSpec, level: int) -> String:
 	if milestone > 0:
 		text += "\n" + tr("SHOP_NEXT_MILESTONE") % milestone
 	return text
+
+
+## Demanda de ahora (HU-80): el total y de dónde sale (barrio, competencia, hora y noticias).
+func _demand_text(shop_id: String) -> String:
+	var parts: Dictionary = Shops.demand_parts(shop_id)
+	return (
+		tr("SHOP_DEMAND")
+		% [
+			roundi(Shops.demand(shop_id) * 100.0),
+			roundi(parts["turf"] * 100.0),
+			roundi(parts["competition"] * 100.0),
+			parts["competitors"],
+			roundi(parts["hour"] * 100.0),
+			roundi(parts["news"] * 100.0),
+		]
+	)
 
 
 ## Efecto en la empresa de los negocios de ciudad (HU-39); vacío si no tiene.

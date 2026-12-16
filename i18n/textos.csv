@@ -363,7 +363,7 @@ HQ_MAXED,Tu sede ya es la más grande,Your HQ is already the biggest
 HQ_UPGRADED,¡Tu sede ahora es %s!,Your HQ is now a %s!
 UPGRADE_NEEDS_HQ,Necesitas sede: %s,Needs HQ: %s
 NEWS_HQ_UPGRADED,{name} estrena sede: %s,{name} opens a new HQ: %s
-SHOP_BOOKS,"Por día de juego: ingreso $%d · insumos −$%d · empleados −$%d · gerente −$%d · ganancia $%d","Per game day: income $%d · supplies −$%d · staff −$%d · manager −$%d · profit $%d"
+SHOP_BOOKS,"Por día de juego a esta hora: ingreso $%d · insumos −$%d · empleados −$%d · gerente −$%d · arriendo −$%d · ganancia $%d","Per game day at this hour: income $%d · supplies −$%d · staff −$%d · manager −$%d · rent −$%d · profit $%d"
 SHOP_EMPLOYEES,"Empleados: %d de %d (cada uno +%d %% de ingreso, $%d por hora)","Staff: %d of %d (each +%d %% income, $%d per hour)"
 SHOP_HIRE_EMPLOYEE,Contratar empleado,Hire staff
 SHOP_FIRE_EMPLOYEE,Despedir empleado,Fire staff
@@ -764,3 +764,5 @@ RIVAL_STATE_BOUGHT,Comprada: ahora es parte de tu empresa.,Bought: now part of y
 RIVAL_STATE_DEFEATED,Vencida: salió de la calle.,Defeated: off the streets.
 RIVAL_STATE_SOON,Todavía no llega a la ciudad.,Not in the city yet.
 RIVAL_STATE_ACTIVE,%d viajes hoy,%d trips today
+SHOP_DEMAND,Demanda %d%%: barrio %d%% · competencia %d%% (%d rivales cerca) · hora %d%% · noticias %d%%,Demand %d%%: district %d%% · competition %d%% (%d rivals nearby) · hour %d%% · news %d%%
+SHOP_HISTORY,Ganancia por día (la última barra es hoy):,Profit per day (the last bar is today):

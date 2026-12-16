@@ -765,7 +765,7 @@ Como jugador quiero ver cuándo se fundó mi empresa y las de los rivales, para 
 2. Cada rival tiene fecha de fundación y aparece en el mapa con su sede; las nuevas (si llegan) se anuncian en las noticias.
 3. La ficha de cada empresa muestra fundación, barrios, negocios, carros y valor.
 
-#### HU-80 Economía de los negocios · A · 12 h · Sprint 24 · Issue #183
+#### HU-80 Economía de los negocios · A · 12 h · Sprint 24 · Issue #183 · Hecha (PR 193)
 
 Como jugador quiero que los negocios sean una decisión de economía interesante, no solo comprar y esperar.
 

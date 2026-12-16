@@ -734,7 +734,8 @@
         "level_growth": 1.15,
         "unlock_stage": 1,
         "node": 1008,
-        "employee_salary": 120
+        "employee_salary": 120,
+        "peak": "morning"
       },
       {
         "id": "flowers",
@@ -745,7 +746,8 @@
         "level_growth": 1.15,
         "unlock_stage": 1,
         "node": 854,
-        "employee_salary": 200
+        "employee_salary": 200,
+        "peak": "midday"
       },
       {
         "id": "tortillas",
@@ -756,7 +758,8 @@
         "level_growth": 1.15,
         "unlock_stage": 1,
         "node": 135,
-        "employee_salary": 360
+        "employee_salary": 360,
+        "peak": "morning"
       },
       {
         "id": "mechanic",
@@ -793,7 +796,8 @@
         "level_growth": 1.15,
         "unlock_stage": 3,
         "node": 357,
-        "employee_salary": 1200
+        "employee_salary": 1200,
+        "peak": "evening"
       },
       {
         "id": "radio",
@@ -851,7 +855,8 @@
           "reputation": 0.3,
           "orders": 0.1
         },
-        "employee_salary": 2000
+        "employee_salary": 2000,
+        "peak": "evening"
       },
       {
         "id": "tech",
@@ -902,7 +907,44 @@
         "skill": 0.6
       }
     ],
-    "max_effect": 0.9
+    "max_effect": 0.9,
+    "rent_ratio_per_hour": 0.005,
+    "history_days": 7,
+    "payback_hours": [
+      3,
+      24
+    ],
+    "demand": {
+      "turf_factors": [
+        1.0,
+        1.2,
+        0.8
+      ],
+      "competitor_penalty": 0.15,
+      "price_sensitivity": [
+        0.5,
+        1.0,
+        2.0
+      ],
+      "min_competition": 0.5,
+      "peak_factor": 1.35,
+      "off_peak_factor": 0.85,
+      "protest_factor": 0.6,
+      "peaks": {
+        "morning": [
+          6,
+          12
+        ],
+        "midday": [
+          12,
+          16
+        ],
+        "evening": [
+          18,
+          23
+        ]
+      }
+    }
   },
   "stocks": {
     "cities_needed": 2

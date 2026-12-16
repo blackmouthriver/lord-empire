@@ -9,6 +9,9 @@ extends Node
 ## Catálogo de negocios y gerentes (solo lectura para las escenas).
 var catalog: ShopCatalog = null
 var _rules: ShopRules = null
+var _demand: ShopDemand = null
+## Negocio -> barrio donde está (se calcula una vez).
+var _districts: Dictionary[String, int] = {}
 
 
 func _ready() -> void:
@@ -19,9 +22,14 @@ func _ready() -> void:
 		list if list is Array else [], managers if managers is Array else []
 	)
 	_rules = ShopRules.from_dict(section)
-	if _rules == null:
+	var demand_data: Variant = section.get("demand", {})
+	_demand = ShopDemand.from_dict(demand_data if demand_data is Dictionary else {})
+	if _rules == null or _demand == null:
 		push_error("La sección [businesses] de config no es válida.")
 	EventBus.sim_ticked.connect(advance)
+	EventBus.city_day_ended.connect(
+		func() -> void: GameState.shop_history.end_day(int(_history_days()))
+	)
 	start()
 
 
@@ -29,6 +37,12 @@ func _ready() -> void:
 func start() -> void:
 	GameState.shops = {}
 	GameState.shops_pending_s = 0.0
+	GameState.shop_history = ShopHistory.new()
+
+
+## Carga la ganancia por día guardada (lo usa SaveGame).
+func restore_history(history: ShopHistory) -> void:
+	GameState.shop_history = history if history != null else ShopHistory.new()
 
 
 ## Carga los negocios de una partida guardada (lo usa SaveGame). Datos raros vuelven a cero.
@@ -146,7 +160,67 @@ func income_per_minute(shop_id: String) -> float:
 	var spec: ShopSpec = catalog.find(shop_id)
 	if spec == null:
 		return 0.0
-	return _rules.income(spec, level(shop_id), price(shop_id), 60.0, ShopStaff.employees(shop_id))
+	return _rules.income(
+		spec, level(shop_id), price(shop_id), 60.0, ShopStaff.employees(shop_id), demand(shop_id)
+	)
+
+
+## Reglas de la demanda (HU-80).
+func demand_rules() -> ShopDemand:
+	return _demand
+
+
+## Demanda del negocio ahora (HU-80): barrio × competencia × hora × noticias. Con
+## with_hour = false usa el promedio del día (para el trabajo offline).
+func demand(shop_id: String, with_hour: bool = true) -> float:
+	var parts: Dictionary = demand_parts(shop_id, with_hour)
+	return parts["turf"] * parts["competition"] * parts["hour"] * parts["news"]
+
+
+## Cada parte de la demanda del negocio, para mostrarla: "turf", "competition", "hour" y "news"
+## (factores) y "competitors" (negocios rivales en su barrio).
+func demand_parts(shop_id: String, with_hour: bool = true) -> Dictionary:
+	var spec: ShopSpec = catalog.find(shop_id)
+	var parts: Dictionary = {
+		"turf": 1.0, "competition": 1.0, "hour": 1.0, "news": 1.0, "competitors": 0
+	}
+	if spec == null or _demand == null:
+		return parts
+	var district: int = _district_of(shop_id)
+	parts["turf"] = _demand.turf_factor(_turf(district))
+	parts["competitors"] = _competitors(shop_id)
+	parts["competition"] = _demand.competition_factor(parts["competitors"], price(shop_id))
+	parts["hour"] = (
+		_demand.hour_factor(spec.peak, Weather.state().hour)
+		if with_hour
+		else _demand.day_factor(spec.peak)
+	)
+	parts["news"] = _demand.news_factor(district >= 0 and CityNews.is_protest(district))
+	return parts
+
+
+## Barrio donde está el negocio; DistrictMap.NO_DISTRICT si no sale en el mapa.
+func _district_of(shop_id: String) -> int:
+	if _districts.has(shop_id):
+		return _districts[shop_id]
+	var spec: ShopSpec = catalog.find(shop_id)
+	var district: int = DistrictMap.NO_DISTRICT
+	if spec != null and World.city_graph.has_node(spec.node):
+		district = World.district_map.index_at(World.city_graph.node_position(spec.node))
+	_districts[shop_id] = district
+	return district
+
+
+## Negocios de empresas rivales en el mismo barrio (la competencia).
+func _competitors(shop_id: String) -> int:
+	var district: int = _district_of(shop_id)
+	if district == DistrictMap.NO_DISTRICT:
+		return 0
+	var count: int = 0
+	for other: String in GameState.rival_shops:
+		if other != shop_id and _district_of(other) == district:
+			count += 1
+	return count
 
 
 ## Avanza seconds de juego: cada pay_every_s cobra lo de todos los negocios.
@@ -162,7 +236,9 @@ func advance(seconds: float) -> void:
 		# Un negocio cerrado por denuncia (HU-42) no gana ni cobra estos días.
 		if Tricks.is_closed(shop_id):
 			continue
-		total += ShopStaff.ledger(shop_id, GameState.shops_pending_s).net()
+		var net: float = ShopStaff.ledger(shop_id, GameState.shops_pending_s).net()
+		GameState.shop_history.add(shop_id, net)
+		total += net
 		reputation += _rules.reputation_delta(price(shop_id))
 	# Radio y canal de TV propios (HU-51) suben la reputación en cada cobro.
 	if effect("reputation") > 0.0:
@@ -182,7 +258,7 @@ func work_offline(seconds: float) -> float:
 		var manager: ManagerSpec = catalog.find_manager(ShopStaff.manager_of(shop_id))
 		if manager == null or Tricks.is_closed(shop_id):
 			continue
-		var books: ShopLedger = ShopStaff.ledger(shop_id, seconds)
+		var books: ShopLedger = ShopStaff.ledger(shop_id, seconds, false)
 		# offline_net ya descuenta el salario del gerente.
 		net += manager.offline_net(books.net() + books.manager, seconds)
 	return _pay(net)
@@ -197,6 +273,19 @@ func _pay(net: float) -> float:
 	if cost > 0.0:
 		GameState.try_spend(BigNumber.from_float(cost))
 	return -cost
+
+
+func _turf(district: int) -> ShopDemand.Turf:
+	var owner_value: int = Zones.board().owner(district)
+	if owner_value == ZoneBoard.Owner.PLAYER:
+		return ShopDemand.Turf.PLAYER
+	if ZoneBoard.rival_of(owner_value) >= 0:
+		return ShopDemand.Turf.RIVAL
+	return ShopDemand.Turf.FREE
+
+
+func _history_days() -> float:
+	return Config.get_float("businesses", "history_days")
 
 
 func _pay_every_s() -> float:
