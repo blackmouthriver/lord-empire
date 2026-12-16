@@ -26,6 +26,8 @@ from shapely.geometry import LineString, Point, Polygon, box
 from shapely.ops import unary_union
 from shapely.strtree import STRtree
 
+from safe_paths import safe_path
+
 PARK_CLASSES = {"park", "garden", "grass", "pitch", "playground", "zoo", "forest", "golf_course"}
 MAX_PARK_M2 = 4_000_000
 WATER_CLASSES = {"water", "pond", "lake", "river", "reservoir", "basin", "canal", "reflecting_pool"}
@@ -465,10 +467,10 @@ def _places(city, projector, nodes, scale):
 
 
 if __name__ == "__main__":
-    with open(sys.argv[1], encoding="utf-8") as handle:
+    with open(safe_path(sys.argv[1]), encoding="utf-8") as handle:
         config = json.load(handle)
-    result = build(config, sys.argv[2])
-    with open(sys.argv[3], "w", encoding="utf-8") as handle:
+    result = build(config, safe_path(sys.argv[2]))
+    with open(safe_path(sys.argv[3]), "w", encoding="utf-8") as handle:
         json.dump(result, handle, ensure_ascii=False, separators=(",", ":"))
         handle.write("\n")
     print("cruces", len(result["nodes"]), "calles", len(result["edges"]), "lotes", len(result["lots"]))

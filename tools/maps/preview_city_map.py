@@ -8,6 +8,8 @@ import sys
 
 from PIL import Image, ImageDraw
 
+from safe_paths import safe_path
+
 GROUND = (110, 165, 90)
 PARK = (86, 160, 70)
 WATER = (80, 160, 220)
@@ -41,6 +43,6 @@ def render(data, scale):
 
 
 if __name__ == "__main__":
-    with open(sys.argv[1], encoding="utf-8") as handle:
+    with open(safe_path(sys.argv[1]), encoding="utf-8") as handle:
         city = json.load(handle)
-    render(city, float(sys.argv[3]) if len(sys.argv) > 3 else 0.2).save(sys.argv[2])
+    render(city, float(sys.argv[3]) if len(sys.argv) > 3 else 0.2).save(safe_path(sys.argv[2]))

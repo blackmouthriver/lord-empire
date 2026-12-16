@@ -10,6 +10,8 @@ import json
 import re
 import sys
 
+from safe_paths import safe_path
+
 STEP = re.compile(r"([a-z_]+)(?:\[(\d+)\])?")
 
 
@@ -30,10 +32,10 @@ def apply(places, config):
 
 
 if __name__ == "__main__":
-    with open(sys.argv[1], encoding="utf-8") as handle:
+    with open(safe_path(sys.argv[1]), encoding="utf-8") as handle:
         city = json.load(handle)
-    with open(sys.argv[2], encoding="utf-8") as handle:
+    with open(safe_path(sys.argv[2]), encoding="utf-8") as handle:
         balance = json.load(handle)
     apply(city["places"], balance)
-    with open(sys.argv[2], "w", encoding="utf-8") as handle:
+    with open(safe_path(sys.argv[2]), "w", encoding="utf-8") as handle:
         handle.write(json.dumps(balance, indent=2, ensure_ascii=False) + "\n")

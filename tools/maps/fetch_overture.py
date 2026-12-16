@@ -16,6 +16,8 @@ import pyarrow.dataset as ds
 import pyarrow.fs as pfs
 import pyarrow.parquet as pq
 
+from safe_paths import safe_path
+
 BUCKET = "overturemaps-us-west-2/release/{release}/theme={theme}/type={type}/"
 KINDS = [("transportation", "segment"), ("base", "land_use"), ("base", "water")]
 COLUMNS = ["id", "geometry", "names", "class", "subtype", "connectors", "access_restrictions"]
@@ -52,5 +54,5 @@ def fetch(city: dict, out_dir: str) -> None:
 
 
 if __name__ == "__main__":
-    with open(sys.argv[1], encoding="utf-8") as handle:
-        fetch(json.load(handle), sys.argv[2])
+    with open(safe_path(sys.argv[1]), encoding="utf-8") as handle:
+        fetch(json.load(handle), safe_path(sys.argv[2]))
