@@ -4,6 +4,7 @@ Todas las decisiones del proyecto, la más nueva arriba. Las de arquitectura tie
 
 | Fecha | Decisión | Detalle |
 | --- | --- | --- |
+| 16 dic 2026 | Avatar del jugador (hombre o mujer, varios para cambiar en el Perfil) como HU-81 en el sprint 22, con la referencia de personajes de jhonnatan. Relleno de manzanas elegido por posición (sin azar) para que el mapa se vea igual siempre. | jhonnatan / Claude |
 | 16 dic 2026 | Lingotes (HU-64): reparar ya 3, llenar tanque 2, hora offline extra 10 con crecimiento 1,5 y tope 6 h, pinturas 5 a 15 (solo cosméticas). No se incluyó "terminar ya una mejora" porque la sede y la casa mejoran al instante. | Propuesto por Claude, sin confirmar. |
 | 15 dic 2026 | Pulido visual (HU-75, HU-76, HU-74) pasa al sprint 21, antes del pase y los logros, con las referencias de arte de jhonnatan. Las calles siguen en cuadrícula (la IA se mueve por esquinas). | Propuesto por Claude tras las referencias de jhonnatan. |
 | 16 dic 2026 | Bonos de Influencia (HU-63): tarifa +5 % por nivel, sueldos -4 % por nivel, +1 h offline por nivel, +$1.000 de capital inicial por nivel; 10 niveles; costo base 10/10/15/5 de Influencia, crecimiento 1,5. | Propuesto por Claude, sin confirmar. |

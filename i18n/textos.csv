@@ -666,3 +666,6 @@ PAINT_GREEN,Verde,Green
 PAINT_BLUE,Azul,Blue
 PAINT_BLACK,Negro ejecutivo,Executive black
 PAINT_GOLD,Dorado,Gold
+MAP_GAS,GASOLINA,GAS
+MAP_BAKERY,Panadería,Bakery
+HQ_SIGN,Taxis %s,%s Taxis

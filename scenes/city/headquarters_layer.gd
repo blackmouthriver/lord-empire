@@ -17,6 +17,10 @@ const WINDOW_STEP: Vector2 = Vector2(26.0, 22.0)
 const DOOR_SIZE: Vector2 = Vector2(40.0, 28.0)
 const LABEL_FONT_SIZE: int = 24
 const LABEL_OUTLINE: int = 6
+## Letrero con el nombre de la empresa en la fachada (HU-76).
+const SIGN_HEIGHT: float = 18.0
+const SIGN_FONT_SIZE: int = 13
+const SIGN_COLOR: Color = Color(1.0, 0.8, 0.1)
 
 
 func _ready() -> void:
@@ -49,7 +53,7 @@ func _draw() -> void:
 	draw_rect(rect, OUTLINE_COLOR, false, 3.0)
 	var door: Vector2 = Vector2(rect.get_center().x - DOOR_SIZE.x / 2.0, rect.end.y - DOOR_SIZE.y)
 	draw_rect(Rect2(door, DOOR_SIZE), DOOR_COLOR)
-	var top: float = rect.position.y + WINDOW_STEP.y / 2.0
+	var top: float = rect.position.y + SIGN_HEIGHT + WINDOW_STEP.y / 4.0
 	var x: float = rect.position.x + (WIDTH - 3.0 * WINDOW_STEP.x) / 2.0 + WINDOW_STEP.x / 2.0
 	var y: float = top
 	while y + WINDOW_SIZE.y < door.y - 4.0:
@@ -57,6 +61,7 @@ func _draw() -> void:
 			var at: Vector2 = Vector2(x + column * WINDOW_STEP.x - WINDOW_SIZE.x / 2.0, y)
 			draw_rect(Rect2(at, WINDOW_SIZE), WINDOW_COLOR)
 		y += WINDOW_STEP.y
+	_draw_company_sign(rect)
 	var font: Font = ThemeDB.fallback_font
 	var text: String = tr(Headquarters.rules().name_key(GameState.hq_level))
 	var label_at: Vector2 = Vector2(rect.position.x, rect.position.y - 8.0)
@@ -65,3 +70,14 @@ func _draw() -> void:
 		font, label_at, text, align, WIDTH, LABEL_FONT_SIZE, LABEL_OUTLINE, OUTLINE_COLOR
 	)
 	draw_string(font, label_at, text, align, WIDTH, LABEL_FONT_SIZE)
+
+
+func _draw_company_sign(rect: Rect2) -> void:
+	var sign_rect: Rect2 = Rect2(rect.position, Vector2(rect.size.x, SIGN_HEIGHT))
+	draw_rect(sign_rect, SIGN_COLOR)
+	draw_rect(sign_rect, OUTLINE_COLOR, false, 2.0)
+	var owner_name: String = GameState.player_name if not GameState.player_name.is_empty() else "?"
+	var text: String = tr("HQ_SIGN") % owner_name
+	var font: Font = ThemeDB.fallback_font
+	var at: Vector2 = Vector2(rect.position.x, rect.position.y + SIGN_HEIGHT - 4.0)
+	draw_string(font, at, text, HORIZONTAL_ALIGNMENT_CENTER, WIDTH, SIGN_FONT_SIZE, OUTLINE_COLOR)

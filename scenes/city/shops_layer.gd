@@ -3,13 +3,13 @@ extends Node2D
 ## Negocios en el mapa (HU-48): un edificio por negocio en una manzana de su barrio, incluida
 ## la panadería de Valeria. Los que no son del jugador van en gris con candado y su precio
 ## (o el nivel que piden); los propios, con su color y su nivel. Tocar uno abre su panel.
-## Arte de relleno.
+## Cada edificio lleva techo del color del dueño, fachada con toldo y letrero con su nombre
+## (HU-76; texturas en `assets/art/buildings`).
 
 const BAKERY_ID: String = "bakery"
 const BUILDING_SIZE: Vector2 = Vector2(100.0, 80.0)
 ## Separación desde la calle hacia adentro de la manzana.
 const STREET_GAP: float = 12.0
-const AWNING_HEIGHT: float = 14.0
 const LOCKED_COLOR: Color = Color(0.55, 0.55, 0.6)
 const BURNED_COLOR: Color = Color(0.25, 0.22, 0.22)
 const OUTLINE_COLOR: Color = Color(0.1, 0.1, 0.12)
@@ -32,6 +32,12 @@ const LOCK_LOOP: float = 7.0
 const LOCK_COLOR: Color = Color(0.95, 0.85, 0.3)
 const LABEL_FONT_SIZE: int = 26
 const LABEL_OUTLINE: int = 6
+## Letrero de la fachada, en fracción del edificio (debe coincidir con shop_front.svg).
+const SIGN_RECT: Rect2 = Rect2(0.14, 0.35, 0.72, 0.225)
+const SIGN_FONT_SIZE: int = 14
+const SIGN_MIN_FONT_SIZE: int = 8
+const SIGN_TEXT_COLOR: Color = Color(0.11, 0.12, 0.15)
+const BAKERY_SIGN_KEY: String = "MAP_BAKERY"
 
 
 func _ready() -> void:
@@ -76,8 +82,11 @@ func _draw() -> void:
 		var rect: Rect2 = building_rect(all[shop_id])
 		if shop_id == BAKERY_ID:
 			_draw_bakery(rect)
+			_draw_sign(rect, tr(BAKERY_SIGN_KEY))
 		else:
-			_draw_shop(rect, Shops.catalog.find(shop_id))
+			var spec: ShopSpec = Shops.catalog.find(shop_id)
+			_draw_shop(rect, spec)
+			_draw_sign(rect, tr(spec.name_key))
 
 
 func _draw_shop(rect: Rect2, spec: ShopSpec) -> void:
@@ -114,10 +123,24 @@ func _draw_bakery(rect: Rect2) -> void:
 
 
 func _draw_building(rect: Rect2, color: Color) -> void:
-	draw_rect(rect, color)
-	draw_rect(rect, OUTLINE_COLOR, false, 3.0)
-	var awning: Rect2 = Rect2(rect.position, Vector2(rect.size.x, AWNING_HEIGHT))
-	draw_rect(awning, color.darkened(0.35))
+	draw_texture_rect(StreetArt.texture("buildings/shop_roof"), rect, false, color)
+	draw_texture_rect(StreetArt.texture("buildings/shop_front"), rect, false)
+
+
+## Nombre del negocio en el letrero blanco de la fachada; achica la letra si no cabe.
+func _draw_sign(rect: Rect2, text: String) -> void:
+	var font: Font = ThemeDB.fallback_font
+	var box: Rect2 = Rect2(
+		rect.position + SIGN_RECT.position * rect.size, SIGN_RECT.size * rect.size
+	)
+	var size: int = SIGN_FONT_SIZE
+	while (
+		size > SIGN_MIN_FONT_SIZE and font.get_string_size(text, 0, -1, size).x > box.size.x - 4.0
+	):
+		size -= 1
+	var baseline: float = box.get_center().y + font.get_ascent(size) / 2.0 - 1.0
+	var at: Vector2 = Vector2(box.position.x, baseline)
+	draw_string(font, at, text, HORIZONTAL_ALIGNMENT_CENTER, box.size.x, size, SIGN_TEXT_COLOR)
 
 
 func _draw_lock(rect: Rect2) -> void:

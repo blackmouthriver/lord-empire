@@ -2,26 +2,26 @@ class_name CityMapView
 extends Node2D
 ## Dibuja el barrio a partir de World: suelo, manzanas, calles, sentidos e intersecciones.
 ##
-## Arte de relleno: rectángulos y líneas. Se dibuja una sola vez; Godot guarda el resultado.
+## Manzanas con casas, edificios, torres y parques (HU-76, BlockArt). Se dibuja una sola vez;
+## Godot guarda el resultado.
 
 const GROUND_COLOR: Color = Color(0.36, 0.55, 0.32)
-const BLOCK_COLOR: Color = Color(0.86, 0.78, 0.64)
-const ROOF_COLOR: Color = Color(0.72, 0.42, 0.33)
 const STREET_COLOR: Color = Color(0.25, 0.26, 0.3)
 const AVENUE_COLOR: Color = Color(0.32, 0.33, 0.38)
 const LANE_COLOR: Color = Color(0.95, 0.85, 0.3)
 const INTERSECTION_COLOR: Color = Color(0.3, 0.31, 0.35)
 const ARROW_COLOR: Color = Color(1.0, 1.0, 1.0, 0.85)
-## Parte de la manzana que ocupa el techo del edificio de relleno.
-const ROOF_INSET_RATIO: float = 0.18
 ## Peso por debajo del cual una calle se dibuja como avenida (más rápida).
 const AVENUE_WEIGHT: float = 1.0
 const LANE_WIDTH: float = 3.0
 const ARROW_SIZE: float = 12.0
-const STATION_SIZE: Vector2 = Vector2(64.0, 64.0)
-const STATION_COLOR: Color = Color(0.85, 0.15, 0.15)
-const PUMP_SIZE: Vector2 = Vector2(22.0, 34.0)
-const PUMP_COLOR: Color = Color(1.0, 1.0, 1.0)
+const STATION_SIZE: Vector2 = Vector2(110.0, 110.0)
+const STATION_GAP: float = 6.0
+## Dónde va el texto del letrero dentro de la gasolinera (proporción del ancho).
+const STATION_SIGN_OFFSET: Vector2 = Vector2(0.23, 0.39)
+const STATION_SIGN_WIDTH: float = 0.54
+const SIGN_FONT_SIZE: int = 15
+const GAS_SIGN_KEY: String = "MAP_GAS"
 
 
 func _draw() -> void:
@@ -34,10 +34,28 @@ func _draw() -> void:
 
 
 func _draw_blocks(layout: CityLayout) -> void:
+	var occupied: Dictionary[Vector2i, bool] = _occupied_cells()
+	var half_street: Vector2 = Vector2(layout.street_width, layout.street_width) / 2.0
 	for block: Rect2 in layout.block_rects():
-		draw_rect(block, BLOCK_COLOR)
-		var inset: float = block.size.x * ROOF_INSET_RATIO
-		draw_rect(block.grow(-inset), ROOF_COLOR)
+		var cell: Vector2i = layout.world_to_grid(block.position - half_street)
+		BlockArt.draw_block(self, block, cell, occupied.has(cell))
+
+
+## Celdas cuya manzana (abajo a la derecha de la esquina) tiene un edificio del juego: negocio,
+## casa, propiedad, sede o gasolinera. Esas no llevan relleno para no taparlos.
+func _occupied_cells() -> Dictionary[Vector2i, bool]:
+	var nodes: Array[int] = []
+	nodes.append_array(ShopsLayer.corners().values())
+	nodes.append_array(World.gas_stations)
+	nodes.append(Headquarters.node())
+	for home: HomeSpec in Housing.catalog().homes():
+		nodes.append(home.node)
+	for info: RentalSpec in Rentals.specs():
+		nodes.append(info.node)
+	var cells: Dictionary[Vector2i, bool] = {}
+	for node_id: int in nodes:
+		cells[World.city_graph.node_grid_position(node_id)] = true
+	return cells
 
 
 func _draw_streets(layout: CityLayout) -> void:
@@ -71,11 +89,17 @@ func _draw_intersections(layout: CityLayout) -> void:
 		)
 
 
-## Gasolinera de relleno: cuadro rojo con una bomba blanca, en la esquina de la manzana.
+## Gasolinera (HU-76): techo con letrero, bombas y franja de color, en la esquina de la manzana.
 func _draw_gas_stations(layout: CityLayout) -> void:
 	var corner_offset: Vector2 = Vector2(layout.street_width, layout.street_width) / 2.0
+	var font: Font = ThemeDB.fallback_font
 	for station: int in World.gas_stations:
 		var center: Vector2 = layout.grid_to_world(World.city_graph.node_grid_position(station))
-		var box: Rect2 = Rect2(center + corner_offset, STATION_SIZE)
-		draw_rect(box, STATION_COLOR)
-		draw_rect(Rect2(box.get_center() - PUMP_SIZE / 2.0, PUMP_SIZE), PUMP_COLOR)
+		var box: Rect2 = Rect2(
+			center + corner_offset + Vector2(STATION_GAP, STATION_GAP), STATION_SIZE
+		)
+		draw_texture_rect(StreetArt.texture("buildings/gas_station"), box, false)
+		var at: Vector2 = box.position + STATION_SIGN_OFFSET * box.size.x
+		var width: float = box.size.x * STATION_SIGN_WIDTH
+		var align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_CENTER
+		draw_string(font, at, tr(GAS_SIGN_KEY), align, width, SIGN_FONT_SIZE, Color.WHITE)
