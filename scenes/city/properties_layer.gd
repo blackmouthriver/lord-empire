@@ -9,11 +9,10 @@ const BUILDING_SIZE: Vector2 = Vector2(56.0, 84.0)
 const CORNER_GAP: float = 14.0
 const OWNED_COLOR: Color = Color(0.45, 0.85, 0.5)
 const FOR_SALE_COLOR: Color = Color(0.7, 0.7, 0.76)
-const WINDOW_COLOR: Color = Color(0.25, 0.3, 0.4)
-const WINDOW_SIZE: Vector2 = Vector2(10.0, 10.0)
-const WINDOW_GAP: float = 8.0
 const EVENT_COLOR: Color = Color(1.0, 0.6, 0.2)
 const EVENT_RADIUS: float = 12.0
+## Parte del alto del edificio que es su piso; lo demás es la fachada que se ve.
+const FOOTPRINT_RATIO: float = 0.45
 
 
 func _ready() -> void:
@@ -26,6 +25,16 @@ static func building_rect(info: RentalSpec) -> Rect2:
 	return BuildingSpots.rect("rental:" + info.id, info.node, BUILDING_SIZE)
 
 
+## Piso del edificio: la parte de abajo del rectángulo; el resto es su fachada (perspectiva).
+static func _footprint(rect: Rect2) -> Rect2:
+	var depth: float = rect.size.y * FOOTPRINT_RATIO
+	return Rect2(rect.position.x, rect.end.y - depth, rect.size.x, depth)
+
+
+static func _height(rect: Rect2) -> float:
+	return rect.size.y * (1.0 - FOOTPRINT_RATIO) / BuildingArt.LIFT
+
+
 ## Propiedad cuyo edificio está en world_position; vacío si no hay ninguna.
 static func property_at(world_position: Vector2) -> String:
 	for info: RentalSpec in Rentals.specs():
@@ -36,19 +45,11 @@ static func property_at(world_position: Vector2) -> String:
 
 func _draw() -> void:
 	for info: RentalSpec in Rentals.specs():
+		BuildingArt.draw_shadow(self, _footprint(building_rect(info)), _height(building_rect(info)))
+	for info: RentalSpec in Rentals.specs():
 		var rect: Rect2 = building_rect(info)
 		var property: RentalProperty = Rentals.owned(info.id)
-		draw_rect(rect, OWNED_COLOR if property != null else FOR_SALE_COLOR)
-		_draw_windows(rect)
+		var color: Color = OWNED_COLOR if property != null else FOR_SALE_COLOR
+		BuildingArt.draw_block(self, _footprint(rect), _height(rect), color)
 		if property != null and property.event != RentalProperty.Event.NONE:
 			draw_circle(rect.position + Vector2(rect.size.x, 0.0), EVENT_RADIUS, EVENT_COLOR)
-
-
-func _draw_windows(rect: Rect2) -> void:
-	var y: float = rect.position.y + WINDOW_GAP
-	while y + WINDOW_SIZE.y < rect.end.y - WINDOW_GAP:
-		var x: float = rect.position.x + WINDOW_GAP
-		while x + WINDOW_SIZE.x < rect.end.x - WINDOW_GAP / 2.0:
-			draw_rect(Rect2(Vector2(x, y), WINDOW_SIZE), WINDOW_COLOR)
-			x += WINDOW_SIZE.x + WINDOW_GAP
-		y += WINDOW_SIZE.y + WINDOW_GAP

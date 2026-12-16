@@ -20,6 +20,7 @@ Bitácora del proyecto. Al empezar una sesión se lee "Estado actual"; al termin
 - El juego pasó de cuadrícula a posiciones: `CityGraph.node_position/nearest_node/path_blocks`, `CityLayout` con `block_px`, barrios por centro, lugares con punto. Se quitaron `barrio_01.json`, `districts.json` y `landmarks.json`.
 - Mapa dibujado por pedazos (`MapChunk`), calles con ancho por clase, nombres de calles, glorieta del Ángel; edificios del juego en el lote libre más cercano a su cruce (`BuildingSpots`).
 - Pedidos cerca del taxi y con tope de distancia; simulación de 30 días: primera contratación en el minuto 36,9 (meta 25 a 40). Crédito de OpenStreetMap en Ajustes.
+- Edificios con perspectiva (pedido de jhonnatan, referencia `ciudad_perspectiva_referencia.jpg`): `scenes/city/building_art.gd` dibuja sombra, fachada con ventanas y techo corrido hacia arriba; las casas tienen techo de dos aguas y jardín. Los edificios van encima de las calles.
 - 897 pruebas en verde.
 
 ### 16 dic 2026 (Mapa menos cuadrado, pedido de jhonnatan)

@@ -46,6 +46,7 @@ func _draw() -> void:
 	if not Headquarters.is_open():
 		return
 	var rect: Rect2 = building_rect()
+	BuildingArt.draw_shadow(self, rect, rect.size.y)
 	draw_rect(rect, BODY_COLOR)
 	draw_rect(rect, OUTLINE_COLOR, false, 3.0)
 	var door: Vector2 = Vector2(rect.get_center().x - DOOR_SIZE.x / 2.0, rect.end.y - DOOR_SIZE.y)

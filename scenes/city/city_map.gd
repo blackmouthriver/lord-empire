@@ -38,17 +38,22 @@ const STATION_SIGN_OFFSET: Vector2 = Vector2(0.23, 0.39)
 const STATION_SIGN_WIDTH: float = 0.54
 const SIGN_FONT_SIZE: int = 11
 const GAS_SIGN_KEY: String = "MAP_GAS"
+const STATION_SHADOW_HEIGHT: float = 24.0
 
 
 func _ready() -> void:
 	BuildingSpots.reserve_all()
 	_add_layer("Ground", _bucket_areas(), _paint_ground)
 	_add_layer("Terrain", _bucket_terrain(), _paint_terrain)
-	_add_layer("Lots", _bucket_lots(), _paint_lots)
 	var streets: Dictionary = _bucket_streets()
 	_add_layer("Curbs", streets, _paint_curbs)
 	_add_layer("Roads", streets, _paint_roads)
 	_add_layer("Marks", streets, _paint_marks)
+	# Los edificios van sobre las calles: con perspectiva, su frente tapa un poco la calle de
+	# atrás. Todas las sombras antes que todos los edificios.
+	var lots: Dictionary = _bucket_lots()
+	_add_layer("LotShadows", lots, _paint_lot_shadows)
+	_add_layer("Lots", lots, _paint_lots)
 	_add_layer("Names", _bucket_names(), _paint_names)
 	_add_layer("Places", _bucket_places(), _paint_places)
 
@@ -176,6 +181,11 @@ func _paint_terrain(canvas: CanvasItem, _area: Rect2, items: Array) -> void:
 			TerrainArt.draw_water(canvas, item[1])
 
 
+func _paint_lot_shadows(canvas: CanvasItem, _area: Rect2, items: Array) -> void:
+	for index: int in items:
+		BlockArt.draw_lot_shadow(canvas, World.lot_positions[index], World.lot_kinds[index], index)
+
+
 func _paint_lots(canvas: CanvasItem, _area: Rect2, items: Array) -> void:
 	for index: int in items:
 		BlockArt.draw_lot(canvas, World.lot_positions[index], World.lot_kinds[index], index)
@@ -243,6 +253,7 @@ static func _draw_arrow(canvas: CanvasItem, start: Vector2, end: Vector2) -> voi
 func _draw_gas_station(canvas: CanvasItem, station: int) -> void:
 	var font: Font = ThemeDB.fallback_font
 	var box: Rect2 = BuildingSpots.rect("gas:%d" % station, station, STATION_SIZE)
+	BuildingArt.draw_shadow(canvas, box, STATION_SHADOW_HEIGHT)
 	canvas.draw_texture_rect(StreetArt.texture("buildings/gas_station"), box, false)
 	var at: Vector2 = box.position + STATION_SIGN_OFFSET * box.size.x
 	var width: float = box.size.x * STATION_SIGN_WIDTH

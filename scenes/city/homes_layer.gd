@@ -26,6 +26,7 @@ func _draw() -> void:
 	var footprint: Vector2 = HOUSE_SIZE + Vector2(0.0, ROOF_HEIGHT)
 	for home: HomeSpec in Housing.catalog().homes():
 		var spot: Rect2 = BuildingSpots.rect("home:" + home.id, home.node, footprint)
+		BuildingArt.draw_shadow(self, spot, ROOF_HEIGHT)
 		var top_left: Vector2 = spot.position + Vector2(0.0, ROOF_HEIGHT)
 		_draw_house(top_left, _color_for(home))
 		if home.id == GameState.home_id:
