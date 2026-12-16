@@ -26,6 +26,8 @@ var effects: Dictionary[String, float] = {}
 var employee_salary: float = 0.0
 ## Esquina del mapa donde está su edificio (HU-48); NO_NODE si no sale en el mapa.
 var node: int = NO_NODE
+## Horas pico (HU-80): nombre de [businesses.demand.peaks]; vacío = vende igual todo el día.
+var peak: String = ""
 
 
 ## Arma el negocio desde config; null si falta un dato o no tiene sentido.
@@ -58,6 +60,7 @@ static func from_dict(data: Dictionary) -> ShopSpec:
 		spec.effects[str(key)] = float(value)
 	spec.node = int(data.get("node", NO_NODE))
 	spec.employee_salary = float(data.get("employee_salary", 0.0))
+	spec.peak = str(data.get("peak", ""))
 	return spec if spec.is_valid() else null
 
 

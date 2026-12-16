@@ -73,14 +73,20 @@ func fire_employee(shop_id: String) -> bool:
 	return true
 
 
-## Cuentas del negocio en seconds de juego: ingreso, insumos, empleados y gerente. Vacías si
+## Cuentas del negocio en seconds de juego: ingreso con la demanda, insumos, empleados, gerente
+## y arriendo (with_hour = false: demanda promedio del día, para offline). Vacías si
 ## el negocio no es del jugador.
-func ledger(shop_id: String, seconds: float) -> ShopLedger:
+func ledger(shop_id: String, seconds: float, with_hour: bool = true) -> ShopLedger:
 	var spec: ShopSpec = Shops.catalog.find(shop_id)
 	if spec == null or Shops.level(shop_id) == 0:
 		return ShopLedger.new()
 	var books: ShopLedger = Shops.rules().ledger(
-		spec, Shops.level(shop_id), Shops.price(shop_id), employees(shop_id), seconds
+		spec,
+		Shops.level(shop_id),
+		Shops.price(shop_id),
+		employees(shop_id),
+		seconds,
+		Shops.demand(shop_id, with_hour)
 	)
 	var manager: ManagerSpec = Shops.catalog.find_manager(manager_of(shop_id))
 	if manager != null:

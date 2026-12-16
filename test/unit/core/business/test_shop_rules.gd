@@ -184,3 +184,43 @@ func test_spec_reads_several_effects() -> void:
 	assert_object(ShopSpec.from_dict(data)).is_null()
 	data["effects"] = "orders"
 	assert_object(ShopSpec.from_dict(data)).is_null()
+
+
+func test_spec_reads_its_peak_hours() -> void:
+	assert_str(ShopSpec.from_dict(_spec_data()).peak).is_empty()
+	var data: Dictionary = _spec_data()
+	data["peak"] = "morning"
+	assert_str(ShopSpec.from_dict(data).peak).is_equal("morning")
+
+
+func test_demand_and_rent_change_the_books() -> void:
+	var data: Dictionary = {
+		"milestones": [],
+		"price_factors": [0.5, 1.0, 1.5],
+		"price_reputation": [1, 0, -1],
+		"supplies_ratio": 0.2,
+		"rent_ratio_per_hour": 0.01,
+	}
+	var rules: ShopRules = ShopRules.from_dict(data)
+	var spec: ShopSpec = ShopSpec.from_dict(_spec_data())
+	var normal: ShopLedger = rules.ledger(spec, 1, ShopRules.Price.NORMAL, 0, 3600.0)
+	var busy: ShopLedger = rules.ledger(spec, 1, ShopRules.Price.NORMAL, 0, 3600.0, 1.5)
+	assert_float(normal.income).is_equal(600.0)
+	assert_float(busy.income).is_equal(900.0)
+	assert_float(normal.rent).is_equal(30.0)
+	assert_float(normal.net()).is_equal(600.0 - 120.0 - 30.0)
+	assert_float(rules.rent_per_hour(spec)).is_equal(30.0)
+	assert_float(rules.payback_hours(spec)).is_equal_approx(3000.0 / 450.0, 0.001)
+	data["rent_ratio_per_hour"] = -1
+	assert_object(ShopRules.from_dict(data)).is_null()
+
+
+func test_a_shop_that_loses_money_never_pays_back() -> void:
+	var data: Dictionary = {
+		"milestones": [],
+		"price_factors": [0.5, 1.0, 1.5],
+		"price_reputation": [1, 0, -1],
+		"rent_ratio_per_hour": 1.0,
+	}
+	var rules: ShopRules = ShopRules.from_dict(data)
+	assert_float(rules.payback_hours(ShopSpec.from_dict(_spec_data()))).is_equal(INF)

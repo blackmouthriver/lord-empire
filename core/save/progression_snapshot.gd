@@ -57,6 +57,8 @@ var late: LateSections = LateSections.new()
 var goals: GoalSections = GoalSections.new()
 ## Lucha por la ciudad y fundación (sprint 23).
 var race: RaceSections = RaceSections.new()
+## Ganancia por día de cada negocio (HU-80).
+var shop_history: ShopHistory = ShopHistory.new()
 ## Sede congelada por la alcaldía (HU-44).
 var hq_frozen: bool = false
 
@@ -105,6 +107,7 @@ func write(into: Dictionary) -> void:
 	late.write(into)
 	goals.write(into)
 	race.write(into)
+	into["shop_history"] = shop_history.to_dict()
 
 
 ## Lee sus secciones del guardado; false si alguna falta o está mal formada.
@@ -124,7 +127,19 @@ func read(data: Dictionary) -> bool:
 		and late.read(data)
 		and goals.read(data)
 		and race.read(data)
+		and _read_shop_history(data.get("shop_history"))
 	)
+
+
+## Lee la ganancia por día de los negocios (HU-80); los guardados de antes no la traen.
+func _read_shop_history(raw: Variant) -> bool:
+	if raw == null:
+		return true
+	var history: ShopHistory = ShopHistory.from_dict(raw) if raw is Dictionary else null
+	if history == null:
+		return false
+	shop_history = history
+	return true
 
 
 ## Lee las propiedades para arrendar (HU-40); los guardados de antes no las traen.

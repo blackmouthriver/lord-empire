@@ -142,9 +142,10 @@ func test_managed_shops_earn_offline_apart() -> void:
 	var before: float = GameState.money.to_float()
 	var paid: float = Offline.catch_up(START, START + HOUR_S)
 	var manager: ManagerSpec = Shops.catalog.find_manager("chela")
-	# Ganancia del negocio (HU-50: ingreso menos insumos y empleados) × habilidad menos salario.
-	var books: ShopLedger = ShopStaff.ledger("fruit", HOUR_S)
-	var expected: float = manager.offline_net(books.income - books.supplies - books.staff, HOUR_S)
+	# Ganancia del negocio (HU-50: ingreso menos costos, sin el gerente) × habilidad menos salario.
+	# Offline cuenta la demanda promedio del día y el arriendo (HU-80).
+	var books: ShopLedger = ShopStaff.ledger("fruit", HOUR_S, false)
+	var expected: float = manager.offline_net(books.net() + books.manager, HOUR_S)
 	assert_float(paid).is_equal_approx(expected, 0.01)
 	assert_float(GameState.money.to_float() - before).is_equal_approx(expected, 0.01)
 	assert_float(_earned[0][2] as float).is_equal_approx(expected, 0.01)

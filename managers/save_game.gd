@@ -206,6 +206,7 @@ func _progression() -> ProgressionSnapshot:
 	_capture_goals(extra.goals)
 	extra.race.standing = PlayerStanding.from_dict(GameState.player_standing.to_dict())
 	extra.race.yesterday = GameState.share_yesterday.duplicate()
+	extra.shop_history = ShopHistory.from_dict(GameState.shop_history.to_dict())
 	extra.race.founding = CompanyFounding.from_dict(GameState.founding.to_dict())
 	return extra
 
@@ -245,6 +246,7 @@ func _apply_progression(extra: ProgressionSnapshot) -> void:
 	Profile.restore_avatar(goals.avatar_id)
 	CityRace.restore(extra.race.standing, extra.race.yesterday)
 	Founding.restore(extra.race.founding)
+	Shops.restore_history(extra.shop_history)
 
 
 ## Pase, logros y avatar (sprint 22) para el guardado.
