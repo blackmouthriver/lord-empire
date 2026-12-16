@@ -17,7 +17,7 @@ Fuente única de las historias de usuario. Cada historia tiene su issue en GitHu
 | Fase 1: MVP | Fase 1 - MVP | HU-01 a HU-21 | 204 |
 | Fase 2: Rival | Fase 2 - Rival | HU-23 a HU-33 (sprints 7 a 10) | 118 |
 | Fase 3: Empresa | Fase 3 - Empresa | HU-34 a HU-57 (sprints 11 a 18) | 264 |
-| Fase 4: Prestigio y monetización | Fase 4 - Monetizar | HU-62 a HU-80 (sprints 20 a 24 y lo de cuentas al final) | 216 |
+| Fase 4: Prestigio y monetización | Fase 4 - Monetizar | HU-62 a HU-81 (sprints 20 a 24 y lo de cuentas al final) | 216 |
 
 ---
 
@@ -674,13 +674,13 @@ Refinada el 15 dic 2026, con la fase 3 instalada y sus pruebas manuales pasadas.
 | E4-4 Servidor | HU-70 |
 | E4-5 Ranking y analítica | HU-71, HU-72 |
 | E4-6 Publicación | HU-73 |
-| E4-7 Pulido y competencia | HU-74 a HU-80 |
+| E4-7 Pulido y competencia | HU-74 a HU-81 |
 
 | Sprint | Historias | Horas |
 | --- | --- | --- |
 | 20 | HU-62 Vender o delegar la ciudad, HU-63 Bonos de Influencia, HU-64 Usos de los lingotes | 34 |
 | 21 | HU-75 Carros y pasajeros con mejor aspecto, HU-76 Edificios y letreros, HU-74 Mapa con cara de Ciudad de México | 36 |
-| 22 | HU-66 Pase de temporada (sin la compra del premium), HU-67 Logros y cofres de etapa | 22 |
+| 22 | HU-66 Pase de temporada (sin la compra del premium), HU-67 Logros y cofres de etapa, HU-81 Avatar del jugador | 30 |
 | 23 | HU-77 Todas las empresas pelean la hegemonía, HU-78 Cuándo se pierde, HU-79 Fundación de las empresas | 32 |
 | 24 | HU-80 Economía de los negocios | 12 |
 | Al final | HU-65 Tienda, HU-68 Anuncios, HU-69 Consentimiento, HU-70 Servidor, HU-71 Ranking, HU-72 Analítica, HU-73 Publicación | 92 |
@@ -732,7 +732,7 @@ Como jugador quiero que los taxis se vean bien, para que dé gusto mirar mi flot
 3. Los modelos del garaje de colección y de la agencia se distinguen entre sí.
 4. Los pedidos en la calle son pasajeros animados (personaje que saluda con la mano, con maleta o bolsa y un globito con el ícono de taxi) en vez de puntos; los especiales (Aurelio, Camila…) se reconocen.
 
-#### HU-76 Edificios variados y letreros de negocios · A · 12 h · Sprint 21 · Issue #179
+#### HU-76 Edificios variados y letreros de negocios · A · 12 h · Sprint 21 · Issue #179 · Hecha (PR 188)
 
 Como jugador quiero ver edificios y que cada negocio tenga su letrero, para reconocer en el mapa qué es de quién.
 
@@ -795,6 +795,14 @@ Como jugador quiero logros permanentes y un cofre al subir de etapa, para que ca
 
 1. Logros (primer millón, 100 viajes con lluvia, primer barrio dominado, etc.) con dinero, lingotes y puntos del pase.
 2. Al pasar de etapa se entrega un cofre con premios fijos y visibles (nunca al azar).
+
+#### HU-81 Avatar del jugador · B · 8 h · Sprint 22 · Issue #187
+
+Como jugador quiero elegir quién soy (hombre o mujer) y verlo en mi perfil, para que el personaje tenga identidad.
+
+1. Al poner el nombre se elige un avatar (al menos uno de hombre y uno de mujer) con el estilo de la referencia de jhonnatan (`arte/referencias/personajes_referencia.jpg`).
+2. El avatar se ve en el Perfil y se puede cambiar ahí entre 6 a 8 avatares (pelo, tono de piel, ropa distintos).
+3. El avatar se guarda en la partida.
 
 #### HU-68 Anuncios recompensados · A · 14 h · Al final · Issue #168
 
