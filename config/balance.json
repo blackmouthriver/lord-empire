@@ -1152,5 +1152,50 @@
         "base_cost": 5
       }
     ]
+  },
+  "gold": {
+    "repair_cost": 3,
+    "refuel_cost": 2,
+    "offline_hour_cost": 10,
+    "offline_hour_growth": 1.5,
+    "offline_max_extra_hours": 6,
+    "paints": [
+      {
+        "id": "classic",
+        "name_key": "PAINT_CLASSIC",
+        "color": "#ffcc1a",
+        "cost": 0
+      },
+      {
+        "id": "cdmx",
+        "name_key": "PAINT_CDMX",
+        "color": "#e8417a",
+        "cost": 5
+      },
+      {
+        "id": "green",
+        "name_key": "PAINT_GREEN",
+        "color": "#2e9d4f",
+        "cost": 5
+      },
+      {
+        "id": "blue",
+        "name_key": "PAINT_BLUE",
+        "color": "#2f6fd6",
+        "cost": 5
+      },
+      {
+        "id": "black",
+        "name_key": "PAINT_BLACK",
+        "color": "#2a2d34",
+        "cost": 8
+      },
+      {
+        "id": "gold",
+        "name_key": "PAINT_GOLD",
+        "color": "#d4a017",
+        "cost": 15
+      }
+    ]
   }
 }

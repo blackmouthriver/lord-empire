@@ -25,7 +25,7 @@ const ICON_PATH: String = "res://assets/art/ui/icons/nav_%s.svg"
 ## Secciones de cada pestaña. Las de Mapa son capas que se prenden o apagan.
 const ITEMS: Dictionary[String, Array] = {
 	"map": ["routes", "shops", "districts"],
-	"taxi": ["car", "upgrades", "agency"],
+	"taxi": ["car", "upgrades", "agency", "gold"],
 	"company": ["fleet", "shops", "districts", "rival", "hq"],
 	"life": ["home", "profile", "family", "rewards"],
 	"settings": [],
@@ -37,6 +37,7 @@ const ITEM_KEYS: Dictionary[String, String] = {
 	"car": "NAV_CAR",
 	"upgrades": "NAV_UPGRADES",
 	"agency": "NAV_AGENCY",
+	"gold": "NAV_GOLD",
 	"fleet": "FLEET",
 	"rival": "RIVAL",
 	"hq": "NAV_HQ",

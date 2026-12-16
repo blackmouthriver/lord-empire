@@ -679,11 +679,13 @@ Refinada el 15 dic 2026, con la fase 3 instalada y sus pruebas manuales pasadas.
 | Sprint | Historias | Horas |
 | --- | --- | --- |
 | 20 | HU-62 Vender o delegar la ciudad, HU-63 Bonos de Influencia, HU-64 Usos de los lingotes | 34 |
-| 21 | HU-66 Pase de temporada (sin la compra del premium), HU-67 Logros y cofres de etapa | 22 |
-| 22 | HU-74 Mapa con cara de Ciudad de México, HU-75 Carros con mejor aspecto, HU-76 Edificios y letreros | 36 |
+| 21 | HU-75 Carros y pasajeros con mejor aspecto, HU-76 Edificios y letreros, HU-74 Mapa con cara de Ciudad de México | 36 |
+| 22 | HU-66 Pase de temporada (sin la compra del premium), HU-67 Logros y cofres de etapa | 22 |
 | 23 | HU-77 Todas las empresas pelean la hegemonía, HU-78 Cuándo se pierde, HU-79 Fundación de las empresas | 32 |
 | 24 | HU-80 Economía de los negocios | 12 |
 | Al final | HU-65 Tienda, HU-68 Anuncios, HU-69 Consentimiento, HU-70 Servidor, HU-71 Ranking, HU-72 Analítica, HU-73 Publicación | 92 |
+
+**Orden (15 dic):** jhonnatan mandó referencias de arte (taxi, ciudad y pasajero en `/mnt/project-files/arte/referencias/`); el pulido visual sube al sprint 21 para verlo antes en el celular.
 
 **Decidido por jhonnatan (15 dic):** todo lo que necesita una cuenta o configuración suya (AdMob, consentimiento, Supabase, ranking, analítica, compras reales, publicación) queda para el final, cuando el juego esté más pulido. Primero va lo que se puede terminar sin eso y el pulido visual y de competencia (E4-7) que pidió el mismo día.
 
@@ -705,7 +707,7 @@ Como jugador quiero gastar Influencia en bonos permanentes, para que cada ciudad
 2. Cada nivel cuesta más Influencia (curva en `[prestige.bonuses]`) y el efecto se ve antes de comprar.
 3. Los bonos duran para siempre (sobreviven a vender la ciudad) y se guardan.
 
-#### HU-64 Usos de los lingotes · A · 10 h · Sprint 20 · Issue #164
+#### HU-64 Usos de los lingotes · A · 10 h · Sprint 20 · Issue #164 · Hecha (PR 185)
 
 Como jugador quiero gastar lingotes en comodidad, para que valga la pena ganarlos.
 
@@ -713,7 +715,7 @@ Como jugador quiero gastar lingotes en comodidad, para que valga la pena ganarlo
 2. Ampliar las horas offline (hasta el tope del diseño) y pintura de carros (solo cosmético).
 3. Precios en `[gold]`; nada da ventaja directa contra los rivales.
 
-#### HU-74 Mapa con cara de Ciudad de México · A · 14 h · Sprint 22 · Issue #177
+#### HU-74 Mapa con cara de Ciudad de México · A · 14 h · Sprint 21 · Issue #177
 
 Como jugador quiero que el mapa se parezca a la Ciudad de México, para sentir que construyo mi imperio en una ciudad real.
 
@@ -721,21 +723,23 @@ Como jugador quiero que el mapa se parezca a la Ciudad de México, para sentir q
 2. Parques, glorietas y camellones con árboles; colores de cada colonia distintos.
 3. Arte de relleno de Claude dibujado en código; jhonnatan puede reemplazarlo por su arte sin tocar la lógica (texturas en `assets/art/`).
 
-#### HU-75 Carros con mejor aspecto · A · 10 h · Sprint 22 · Issue #178
+#### HU-75 Carros y pasajeros con mejor aspecto · A · 10 h · Sprint 21 · Issue #178
 
 Como jugador quiero que los taxis se vean bien, para que dé gusto mirar mi flotilla.
 
 1. Taxi con forma de carro (techo, vidrios, ruedas, luces, letrero de taxi) y colores de taxi de la CDMX (rosa y blanco) para el jugador.
 2. Cada empresa rival con su color y su logo en el techo; los carros giran según la calle por la que van.
 3. Los modelos del garaje de colección y de la agencia se distinguen entre sí.
+4. Los pedidos en la calle son pasajeros animados (personaje que saluda con la mano, con maleta o bolsa y un globito con el ícono de taxi) en vez de puntos; los especiales (Aurelio, Camila…) se reconocen.
 
-#### HU-76 Edificios variados y letreros de negocios · A · 12 h · Sprint 22 · Issue #179
+#### HU-76 Edificios variados y letreros de negocios · A · 12 h · Sprint 21 · Issue #179
 
 Como jugador quiero ver edificios y que cada negocio tenga su letrero, para reconocer en el mapa qué es de quién.
 
 1. Las manzanas tienen edificios variados (casas, edificios de varios pisos, torres en Polanco y Santa Fe) en vez de bloques planos.
 2. Cada negocio se dibuja como su edificio con un letrero con su nombre (Panadería Valeria, Frutería, Radio…) y el color del dueño.
 3. La sede de cada empresa muestra su nombre y logo en un letrero.
+4. Las gasolineras se ven como estación: techo con letrero, bombas numeradas y carros cargando (referencia de jhonnatan en `arte/referencias/gasolinera_referencia.jpg`).
 
 #### HU-77 Todas las empresas pelean la hegemonía · A · 12 h · Sprint 23 · Issue #180
 
@@ -777,7 +781,7 @@ Como jugador quiero una tienda para comprar lingotes, el paquete de inicio y qui
 2. Paquetes de lingotes, paquete de inicio (una vez, se ofrece en la etapa 2) y "Sin anuncios" (compra única).
 3. Una compra se entrega una sola vez aunque se cierre la app a mitad (compras pendientes y reintento).
 
-#### HU-66 Pase de temporada · B · 12 h · Sprint 21 · Issue #166
+#### HU-66 Pase de temporada · B · 12 h · Sprint 22 · Issue #166
 
 Como jugador quiero un pase mensual con camino gratis y premium, para tener metas cada mes.
 
@@ -785,7 +789,7 @@ Como jugador quiero un pase mensual con camino gratis y premium, para tener meta
 2. El premium se compra en la tienda; la temporada dura un mes de calendario y se reinicia.
 3. Premios de dinero, lingotes y cosméticos; nada da ventaja contra los rivales.
 
-#### HU-67 Logros y cofres de etapa · B · 10 h · Sprint 21 · Issue #167
+#### HU-67 Logros y cofres de etapa · B · 10 h · Sprint 22 · Issue #167
 
 Como jugador quiero logros permanentes y un cofre al subir de etapa, para que cada hito se note.
 

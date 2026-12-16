@@ -67,3 +67,17 @@ func test_influence_bonuses_round_trip_and_reject_bad_levels() -> void:
 		)
 		. is_false()
 	)
+
+
+func test_gold_uses_round_trip() -> void:
+	var shot: GameSnapshot = _snapshot()
+	shot.extra.late.gold_offline_hours = 2
+	shot.extra.late.owned_paints = ["classic", "cdmx"]
+	shot.extra.late.taxi_paint = "cdmx"
+	var data: Dictionary = _through_json(shot.to_dict(1000.0))
+	var loaded: LateSections = GameSnapshot.from_dict(data, 0.0).extra.late
+	assert_int(loaded.gold_offline_hours).is_equal(2)
+	assert_array(loaded.owned_paints).contains_exactly(["classic", "cdmx"])
+	assert_str(loaded.taxi_paint).is_equal("cdmx")
+	data["gold"] = {"offline_hours": "x", "paints": [], "paint": ""}
+	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()

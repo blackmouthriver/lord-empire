@@ -24,7 +24,8 @@ func set_rng(rng: RandomNumberGenerator) -> void:
 ## pagar) y avisa por el EventBus si hubo ganancias.
 func catch_up(left_at: float, now: float) -> float:
 	var max_hours: float = Config.get_float("economy", "offline_max_hours")
-	var max_s: float = (max_hours + InfluenceBonuses.offline_extra_hours()) * HOUR_S
+	max_hours += InfluenceBonuses.offline_extra_hours() + GoldShop.extra_offline_hours()
+	var max_s: float = max_hours * HOUR_S
 	var period: OfflinePeriod = OfflinePeriod.between(left_at, now, max_s)
 	if period.clock_rewound:
 		push_warning("La hora del celular retrocedió: no se pagan ganancias offline.")

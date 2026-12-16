@@ -131,6 +131,11 @@ func _set_fuel(liters: float) -> void:
 	EventBus.fuel_changed.emit(liters)
 
 
+## Litros del tanque del taxi actual.
+func tank_liters() -> float:
+	return _tank()
+
+
 func _tank() -> float:
 	return Garage.current_spec().tank_liters
 
