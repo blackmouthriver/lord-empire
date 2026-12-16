@@ -24,6 +24,8 @@ var influence: int = 0
 var cities_sold: int = 0
 var cities_delegated: int = 0
 var delegated_income: float = 0.0
+## Bonos de Influencia (HU-63): id -> nivel.
+var prestige_bonuses: Dictionary = {}
 
 
 ## Agrega sus secciones al diccionario del guardado.
@@ -44,6 +46,7 @@ func write(into: Dictionary) -> void:
 		"sold": cities_sold,
 		"delegated": cities_delegated,
 		"income": delegated_income,
+		"bonuses": prestige_bonuses.duplicate(),
 	}
 
 
@@ -73,6 +76,19 @@ func _read_prestige(raw: Variant) -> bool:
 	cities_sold = maxi(int(numbers["sold"]), 0)
 	cities_delegated = maxi(int(numbers["delegated"]), 0)
 	delegated_income = maxf(numbers["income"], 0.0)
+	return _read_bonuses((raw as Dictionary).get("bonuses", {}))
+
+
+## Bonos de Influencia (HU-63): id -> nivel entero; los guardados de la HU-62 no los traen.
+func _read_bonuses(raw: Variant) -> bool:
+	if not raw is Dictionary:
+		return false
+	prestige_bonuses = {}
+	for key: Variant in raw:
+		var value: Variant = raw[key]
+		if not key is String or not (value is int or value is float):
+			return false
+		prestige_bonuses[key] = int(value)
 	return true
 
 

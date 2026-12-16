@@ -58,6 +58,13 @@ static func wire(main: Node, close_panels: Callable, toast: Callable) -> void:
 			var key: String = "HOME_REPUTATION_UP" if delta > 0 else "HOME_REPUTATION_DOWN"
 			toast.call(_tr(key) % delta, TOAST_SECONDS)
 	)
+	hq.bonuses_requested.connect(
+		_opener(
+			close_panels,
+			func() -> void:
+				upgrades.open_for(InfluenceBonuses, "PRESTIGE_BONUS_TITLE", "PRESTIGE_BONUS_HINT")
+		)
+	)
 	hq.company_requested.connect(
 		_opener(
 			close_panels,

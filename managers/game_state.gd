@@ -127,6 +127,8 @@ var influence: int = 0
 var cities_sold: int = 0
 var cities_delegated: int = 0
 var delegated_income: float = 0.0
+## Bonos de Influencia comprados (HU-63): id -> nivel. Solo los cambia InfluenceBonuses.
+var prestige_bonuses: Dictionary = {}
 
 
 func add_money(amount: BigNumber) -> void:

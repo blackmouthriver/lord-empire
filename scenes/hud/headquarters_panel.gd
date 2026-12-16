@@ -10,6 +10,8 @@ signal company_requested
 signal maintenance_requested
 ## Se tocó "Bolsa" (HU-57).
 signal stocks_requested
+## Se pidieron los bonos de Influencia (HU-63).
+signal bonuses_requested
 
 const PANEL_SIZE: Vector2 = Vector2(640.0, 0.0)
 const BACKGROUND: Color = Color(0.08, 0.1, 0.16, 0.97)
@@ -64,6 +66,7 @@ func _ready() -> void:
 	# Prestigio (HU-62): vender o delegar la ciudad ganada.
 	_prestige = PrestigeBox.new()
 	column.add_child(_prestige)
+	_prestige.bonuses_requested.connect(func() -> void: bonuses_requested.emit())
 	column.add_child(_button(tr("CLOSE"), hide))
 	EventBus.hq_upgraded.connect(func(_level: int) -> void: _refresh_if_open())
 	EventBus.money_changed.connect(func(_total: BigNumber) -> void: _refresh_if_open())

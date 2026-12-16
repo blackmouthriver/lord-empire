@@ -111,6 +111,7 @@ func fire_driver(index: int) -> bool:
 func salary_per_hour() -> float:
 	# Valeria lleva las cuentas (HU-41): salarios un poco más bajos.
 	var factor: float = Company.salary_factor() * (1.0 - Family.salary_discount())
+	factor *= InfluenceBonuses.staff_factor()
 	return Config.get_float("driver", "salary_per_hour") * factor
 
 
@@ -280,7 +281,7 @@ func _on_agent_took_order(order: Order, path: Array[int], driver: FleetDriver) -
 
 
 func _on_agent_delivered(net: float, driver: FleetDriver) -> void:
-	var amount: BigNumber = BigNumber.from_float(net)
+	var amount: BigNumber = BigNumber.from_float(net * (1.0 + InfluenceBonuses.fare_bonus()))
 	GameState.add_money(amount)
 	_count_trip(driver)
 	if _quiet:

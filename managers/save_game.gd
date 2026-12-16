@@ -199,6 +199,7 @@ func _progression() -> ProgressionSnapshot:
 	extra.late.cities_sold = GameState.cities_sold
 	extra.late.cities_delegated = GameState.cities_delegated
 	extra.late.delegated_income = GameState.delegated_income
+	extra.late.prestige_bonuses = GameState.prestige_bonuses.duplicate()
 	return extra
 
 
@@ -228,6 +229,7 @@ func _apply_progression(extra: ProgressionSnapshot) -> void:
 	var late: LateSections = extra.late
 	Ratings.restore(late.service_stars, late.service_count)
 	Prestige.restore(late.influence, late.cities_sold, late.cities_delegated, late.delegated_income)
+	InfluenceBonuses.restore(late.prestige_bonuses)
 	Collection.restore(late.collection_cars, late.collection_sets, late.collection_challenges)
 
 
