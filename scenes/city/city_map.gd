@@ -13,6 +13,8 @@ const INTERSECTION_COLOR: Color = Color(0.3, 0.31, 0.35)
 const ARROW_COLOR: Color = Color(1.0, 1.0, 1.0, 0.85)
 ## Peso por debajo del cual una calle se dibuja como avenida (más rápida).
 const AVENUE_WEIGHT: float = 1.0
+## Las avenidas se ven más anchas que las calles (HU-74); el camellón va en medio.
+const AVENUE_WIDTH_RATIO: float = 1.3
 const LANE_WIDTH: float = 3.0
 const ARROW_SIZE: float = 12.0
 const STATION_SIZE: Vector2 = Vector2(110.0, 110.0)
@@ -20,7 +22,7 @@ const STATION_GAP: float = 6.0
 ## Dónde va el texto del letrero dentro de la gasolinera (proporción del ancho).
 const STATION_SIGN_OFFSET: Vector2 = Vector2(0.23, 0.39)
 const STATION_SIGN_WIDTH: float = 0.54
-const SIGN_FONT_SIZE: int = 15
+const SIGN_FONT_SIZE: int = 11
 const GAS_SIGN_KEY: String = "MAP_GAS"
 
 
@@ -30,6 +32,8 @@ func _draw() -> void:
 	_draw_blocks(layout)
 	_draw_streets(layout)
 	_draw_intersections(layout)
+	for avenue: CityLandmarks.Avenue in World.landmarks.avenues():
+		LandmarkArt.draw_avenue(self, layout, avenue)
 	_draw_gas_stations(layout)
 
 
@@ -38,7 +42,14 @@ func _draw_blocks(layout: CityLayout) -> void:
 	var half_street: Vector2 = Vector2(layout.street_width, layout.street_width) / 2.0
 	for block: Rect2 in layout.block_rects():
 		var cell: Vector2i = layout.world_to_grid(block.position - half_street)
-		BlockArt.draw_block(self, block, cell, occupied.has(cell))
+		var district: District = World.district_map.district_at(cell)
+		var tint: Color = district.color if district != null else BlockArt.SIDEWALK_COLOR
+		var landmark: CityLandmarks.Landmark = World.landmarks.landmark_at(cell)
+		if landmark == null:
+			BlockArt.draw_block(self, block, cell, occupied.has(cell), tint)
+		else:
+			BlockArt.draw_block(self, block, cell, true, tint)
+			LandmarkArt.draw_block(self, block.grow(-BlockArt.SIDEWALK), cell, landmark)
 
 
 ## Celdas cuya manzana (abajo a la derecha de la esquina) tiene un edificio del juego: negocio,
@@ -63,11 +74,12 @@ func _draw_streets(layout: CityLayout) -> void:
 	for street: Street in graph.streets():
 		var start: Vector2 = layout.grid_to_world(graph.node_grid_position(street.from_id))
 		var end: Vector2 = layout.grid_to_world(graph.node_grid_position(street.to_id))
-		var color: Color = AVENUE_COLOR if street.weight < AVENUE_WEIGHT else STREET_COLOR
-		draw_line(start, end, color, layout.street_width)
+		var avenue: bool = street.weight < AVENUE_WEIGHT
+		var width: float = layout.street_width * (AVENUE_WIDTH_RATIO if avenue else 1.0)
+		draw_line(start, end, AVENUE_COLOR if avenue else STREET_COLOR, width)
 		if street.one_way:
 			_draw_arrow(start, end)
-		else:
+		elif not avenue:
 			draw_dashed_line(start, end, LANE_COLOR, LANE_WIDTH, ARROW_SIZE)
 
 

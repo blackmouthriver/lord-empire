@@ -28,6 +28,8 @@ const BUILDING_TINTS: Array[Color] = [
 	Color(0.9, 0.95, 0.85),
 ]
 const SIDEWALK: float = 8.0
+## Cuánto del color de la colonia toma la acera (HU-74).
+const TINT_WEIGHT: float = 0.35
 const TREE_SIZE: Vector2 = Vector2(26.0, 26.0)
 const PATH_WIDTH: float = 8.0
 const FOUNTAIN_RADIUS: float = 14.0
@@ -38,9 +40,12 @@ static func kind_for(cell: Vector2i) -> Kind:
 	return KINDS[absi(cell.x * 7 + cell.y * 13) % KINDS.size()]
 
 
-## Dibuja la manzana block: acera y, si está libre, su relleno; si no, pasto con árboles.
-static func draw_block(canvas: CanvasItem, block: Rect2, cell: Vector2i, occupied: bool) -> void:
-	canvas.draw_rect(block, SIDEWALK_COLOR)
+## Dibuja la manzana block: acera teñida con el color de su colonia (tint) y, si está libre,
+## su relleno; si no, pasto con árboles.
+static func draw_block(
+	canvas: CanvasItem, block: Rect2, cell: Vector2i, occupied: bool, tint: Color
+) -> void:
+	canvas.draw_rect(block, SIDEWALK_COLOR.lerp(tint, TINT_WEIGHT))
 	var inner: Rect2 = block.grow(-SIDEWALK)
 	if occupied:
 		canvas.draw_rect(inner, LAWN_COLOR)

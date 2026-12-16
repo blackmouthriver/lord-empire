@@ -5,6 +5,7 @@ extends Node
 
 const CITY_PATH: String = "res://data/maps/barrio_01.json"
 const DISTRICTS_PATH: String = "res://data/city/districts.json"
+const LANDMARKS_PATH: String = "res://data/city/landmarks.json"
 
 var city_graph: CityGraph
 var city_layout: CityLayout
@@ -13,6 +14,8 @@ var taxi_start_node: int = 0
 var gas_stations: Array[int] = []
 ## Barrios de la ciudad (HU-34).
 var district_map: DistrictMap
+## Lugares reconocibles y avenidas con nombre (HU-74).
+var landmarks: CityLandmarks
 
 
 func _ready() -> void:
@@ -32,6 +35,7 @@ func load_city(path: String) -> void:
 	for error: String in city_graph.errors():
 		push_error("Mapa %s: %s" % [path, error])
 	_load_districts()
+	_load_landmarks()
 
 
 ## Barrio de una esquina; null si no tiene.
@@ -46,3 +50,10 @@ func _load_districts() -> void:
 	district_map = DistrictMap.from_dict(data, city_layout.columns, city_layout.rows)
 	for error: String in district_map.errors():
 		push_error("Barrios %s: %s" % [DISTRICTS_PATH, error])
+
+
+func _load_landmarks() -> void:
+	var data: Dictionary = Config.load_json(LANDMARKS_PATH)
+	landmarks = CityLandmarks.from_dict(data, city_layout.columns, city_layout.rows)
+	for error: String in landmarks.errors():
+		push_error("Lugares %s: %s" % [LANDMARKS_PATH, error])

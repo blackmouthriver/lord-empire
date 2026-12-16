@@ -36,3 +36,21 @@ func test_every_shop_has_a_sign_name() -> void:
 	for spec: ShopSpec in Shops.catalog.shops():
 		assert_str(tr(spec.name_key)).is_not_equal(spec.name_key)
 	assert_str(tr(ShopsLayer.BAKERY_SIGN_KEY)).is_not_equal(ShopsLayer.BAKERY_SIGN_KEY)
+
+
+func test_every_landmark_has_its_texture_and_name() -> void:
+	for landmark: CityLandmarks.Landmark in World.landmarks.landmarks():
+		assert_object(StreetArt.texture("landmarks/" + landmark.texture)).is_not_null()
+		assert_str(tr(landmark.name_key)).is_not_equal(landmark.name_key)
+	for avenue: CityLandmarks.Avenue in World.landmarks.avenues():
+		assert_str(tr(avenue.name_key)).is_not_equal(avenue.name_key)
+
+
+func test_landmarks_do_not_cover_game_buildings() -> void:
+	var nodes: Array[int] = []
+	nodes.append_array(ShopsLayer.corners().values())
+	nodes.append_array(World.gas_stations)
+	nodes.append(Headquarters.node())
+	for node_id: int in nodes:
+		var cell: Vector2i = World.city_graph.node_grid_position(node_id)
+		assert_object(World.landmarks.landmark_at(cell)).is_null()
