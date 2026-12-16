@@ -19,3 +19,11 @@ func _position_of(index: int) -> Vector2:
 
 func _body_color(index: int) -> Color:
 	return Rivals.taxi_color(index)
+
+
+## Inicial de la empresa en el techo, para distinguir a los rivales de un vistazo (HU-75).
+func _logo(index: int) -> String:
+	if index < 0 or index >= GameState.rival_taxis.size():
+		return ""
+	var rival: RivalCompany = Rivals.company(GameState.rival_taxis[index].company)
+	return rival.id.left(1).to_upper() if rival != null else ""

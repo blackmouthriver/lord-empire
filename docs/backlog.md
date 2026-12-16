@@ -723,7 +723,7 @@ Como jugador quiero que el mapa se parezca a la Ciudad de México, para sentir q
 2. Parques, glorietas y camellones con árboles; colores de cada colonia distintos.
 3. Arte de relleno de Claude dibujado en código; jhonnatan puede reemplazarlo por su arte sin tocar la lógica (texturas en `assets/art/`).
 
-#### HU-75 Carros y pasajeros con mejor aspecto · A · 10 h · Sprint 21 · Issue #178
+#### HU-75 Carros y pasajeros con mejor aspecto · A · 10 h · Sprint 21 · Issue #178 · Hecha (PR 186)
 
 Como jugador quiero que los taxis se vean bien, para que dé gusto mirar mi flotilla.
 
