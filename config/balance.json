@@ -1197,5 +1197,21 @@
         "cost": 15
       }
     ]
+  },
+  "car_art": {
+    "shapes": {
+      "compact": "compact",
+      "sedan": "sedan",
+      "wagon": "sedan",
+      "executive": "executive",
+      "own_taxi": "sedan",
+      "fleet_van": "executive",
+      "bubble": "compact",
+      "bolt": "compact",
+      "cruiser": "sedan",
+      "limo": "executive",
+      "comet": "sedan",
+      "golden_cab": "executive"
+    }
   }
 }

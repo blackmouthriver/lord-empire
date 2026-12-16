@@ -1,7 +1,8 @@
 class_name OrdersLayer
 extends Node2D
-## Dibuja los pedidos visibles: el pasajero en el origen con un anillo de tiempo que se acaba,
-## el pago estimado y una bandera del mismo color en el destino. También el viaje aceptado y,
+## Dibuja los pedidos visibles: el pasajero en el origen, saludando con un globito de taxi
+## (HU-75), con un anillo de tiempo que se acaba a sus pies, el pago estimado y una bandera del
+## color de su camisa en el destino. También el viaje aceptado y,
 ## con un anillo rojo que late, los pasajeros en disputa entre dos empresas (HU-47).
 ## Arte de relleno.
 
@@ -16,8 +17,10 @@ const ACTIVE_COLOR: Color = Color(0.2, 0.75, 1.0)
 const SPECIAL_COLOR: Color = Color(1.0, 0.82, 0.1)
 const STAR_OUTER: float = 16.0
 const STAR_INNER: float = 7.0
-const STAR_OFFSET: Vector2 = Vector2(0.0, 44.0)
-const PIN_RADIUS: float = 20.0
+const STAR_OFFSET: Vector2 = Vector2(-30.0, -40.0)
+## Los pies del pasajero, un poco abajo del centro del anillo.
+const FEET_OFFSET: Vector2 = Vector2(0.0, 12.0)
+const MSEC_PER_SECOND: float = 1000.0
 const RING_RADIUS: float = 28.0
 const RING_WIDTH: float = 6.0
 const RING_POINTS: int = 32
@@ -32,7 +35,7 @@ const FLAG_SIZE: Vector2 = Vector2(22.0, 16.0)
 const FLAG_POLE: float = 34.0
 const FLAG_POLE_WIDTH: float = 4.0
 const OUTLINE_COLOR: Color = Color(1.0, 1.0, 1.0)
-const LABEL_OFFSET: Vector2 = Vector2(-40.0, -40.0)
+const LABEL_OFFSET: Vector2 = Vector2(-40.0, 40.0)
 const LABEL_WIDTH: float = 80.0
 const LABEL_FONT_SIZE: int = 26
 const LABEL_OUTLINE: int = 6
@@ -143,10 +146,12 @@ func _draw_active_trip() -> void:
 
 
 func _draw_pin(center: Vector2, color: Color, remaining: float) -> void:
-	draw_circle(center, PIN_RADIUS + RING_WIDTH / 2.0, OUTLINE_COLOR)
-	draw_circle(center, PIN_RADIUS, color)
+	# Anillo de tiempo a los pies del pasajero.
+	draw_arc(center, RING_RADIUS, 0.0, TAU, RING_POINTS, OUTLINE_COLOR, RING_WIDTH + 2.0)
 	var end_angle: float = -PI / 2.0 + TAU * remaining
 	draw_arc(center, RING_RADIUS, -PI / 2.0, end_angle, RING_POINTS, color, RING_WIDTH)
+	var seconds: float = Time.get_ticks_msec() / MSEC_PER_SECOND
+	StreetArt.draw_passenger(self, center + FEET_OFFSET, color, seconds + center.x)
 
 
 func _draw_star(center: Vector2) -> void:
