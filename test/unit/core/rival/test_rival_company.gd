@@ -60,3 +60,12 @@ func test_real_config_is_valid() -> void:
 	assert_int(companies.size()).is_equal(3)
 	for company: RivalCompany in companies:
 		assert_bool(World.city_graph.has_node(company.base_node)).is_true()
+
+
+func test_reads_the_founding_year() -> void:
+	assert_int(RivalCompany.from_dict(_data(), STYLES).founded_year).is_equal(0)
+	var data: Dictionary = _data()
+	data["founded"] = 1987
+	assert_int(RivalCompany.from_dict(data, STYLES).founded_year).is_equal(1987)
+	data["founded"] = -3
+	assert_object(RivalCompany.from_dict(data, STYLES)).is_null()

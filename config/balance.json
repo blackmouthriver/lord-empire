@@ -441,7 +441,8 @@
           3,
           3
         ],
-        "buyable": false
+        "buyable": false,
+        "founded": 1987
       },
       {
         "id": "halcon",
@@ -457,7 +458,8 @@
           2,
           3
         ],
-        "buyable": true
+        "buyable": true,
+        "founded": 2009
       },
       {
         "id": "valle",
@@ -473,31 +475,36 @@
           2,
           3
         ],
-        "buyable": true
+        "buyable": true,
+        "founded": 2016
       }
     ],
     "personalities": {
       "aggressive": {
         "decision_s": 3,
         "efficiency": 0.5,
-        "min_distance": 0
+        "min_distance": 0,
+        "shop_aggression": 1.5
       },
       "conservative": {
         "decision_s": 6,
         "efficiency": 0.6,
-        "min_distance": 6
+        "min_distance": 6,
+        "shop_aggression": 0.5
       },
       "balanced": {
         "decision_s": 4.5,
         "efficiency": 0.55,
-        "min_distance": 3
+        "min_distance": 3,
+        "shop_aggression": 1.0
       }
     },
     "defeat_days": 3,
     "buy_base_cost": 50000,
     "buy_cost_per_taxi": 15000,
     "shop_buy_chance": 0.35,
-    "shop_takeover_factor": 1.5
+    "shop_takeover_factor": 1.5,
+    "shop_steal_chance": 0.2
   },
   "weather": {
     "seed": 2027,
@@ -1609,6 +1616,43 @@
         "jacket": "#6a4fc9",
         "shirt": "#f7e2a0",
         "pants": "#2e3b55"
+      }
+    ]
+  },
+  "city_race": {
+    "shop_weight": 0.5,
+    "dominance_share": 0.6,
+    "defeat_days": 3,
+    "value_per_car": 8000,
+    "value_per_district": 20000
+  },
+  "founding": {
+    "name_min": 3,
+    "name_max": 22,
+    "logos": [
+      {
+        "shape": "shield",
+        "color": "#f2c230"
+      },
+      {
+        "shape": "circle",
+        "color": "#e63946"
+      },
+      {
+        "shape": "star",
+        "color": "#3a86ff"
+      },
+      {
+        "shape": "diamond",
+        "color": "#2ec4b6"
+      },
+      {
+        "shape": "crown",
+        "color": "#9b5de5"
+      },
+      {
+        "shape": "wing",
+        "color": "#ff7f11"
       }
     ]
   }

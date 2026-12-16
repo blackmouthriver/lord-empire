@@ -62,3 +62,12 @@ func test_never_takes_a_recurring_passenger() -> void:
 	var order: Order = _order(9, 0.0)
 	order.passenger_id = "aurelio"
 	assert_bool(personality.wants(order, 50.0, 8.0)).is_false()
+
+
+func test_reads_shop_aggression() -> void:
+	assert_float(RivalPersonality.from_dict("x", _data()).shop_aggression).is_equal(1.0)
+	var data: Dictionary = _data()
+	data["shop_aggression"] = 1.5
+	assert_float(RivalPersonality.from_dict("x", data).shop_aggression).is_equal(1.5)
+	data["shop_aggression"] = -1
+	assert_object(RivalPersonality.from_dict("x", data)).is_null()

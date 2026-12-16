@@ -143,6 +143,12 @@ var achievements_done: Array[String] = []
 var achievement_stats: Dictionary = {}
 ## Avatar del jugador (HU-81). Solo lo cambia Profile.
 var avatar_id: String = ""
+## Lucha por la ciudad (HU-78): días en peligro y derrotas del jugador, y la parte de la ciudad
+## de cada empresa al cerrar el día anterior. Solo los cambia CityRace.
+var player_standing: PlayerStanding = PlayerStanding.new()
+var share_yesterday: PackedFloat32Array = PackedFloat32Array()
+## Fundación de la empresa del jugador (HU-79). Solo la cambia Founding.
+var founding: CompanyFounding = CompanyFounding.new()
 
 
 func add_money(amount: BigNumber) -> void:

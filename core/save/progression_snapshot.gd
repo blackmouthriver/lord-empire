@@ -55,6 +55,8 @@ var rentals_elapsed_s: float = 0.0
 var late: LateSections = LateSections.new()
 ## Pase, logros y avatar (sprint 22).
 var goals: GoalSections = GoalSections.new()
+## Lucha por la ciudad y fundación (sprint 23).
+var race: RaceSections = RaceSections.new()
 ## Sede congelada por la alcaldía (HU-44).
 var hq_frozen: bool = false
 
@@ -102,6 +104,7 @@ func write(into: Dictionary) -> void:
 	into["rentals"] = {"owned": owned_rentals, "elapsed_s": rentals_elapsed_s}
 	late.write(into)
 	goals.write(into)
+	race.write(into)
 
 
 ## Lee sus secciones del guardado; false si alguna falta o está mal formada.
@@ -120,6 +123,7 @@ func read(data: Dictionary) -> bool:
 		and _read_rentals(data.get("rentals"))
 		and late.read(data)
 		and goals.read(data)
+		and race.read(data)
 	)
 
 

@@ -204,6 +204,9 @@ func _progression() -> ProgressionSnapshot:
 	extra.late.owned_paints = GameState.owned_paints.duplicate()
 	extra.late.taxi_paint = GameState.taxi_paint
 	_capture_goals(extra.goals)
+	extra.race.standing = PlayerStanding.from_dict(GameState.player_standing.to_dict())
+	extra.race.yesterday = GameState.share_yesterday.duplicate()
+	extra.race.founding = CompanyFounding.from_dict(GameState.founding.to_dict())
 	return extra
 
 
@@ -240,6 +243,8 @@ func _apply_progression(extra: ProgressionSnapshot) -> void:
 	SeasonPass.restore(goals.pass_season, goals.pass_points, goals.pass_claimed)
 	Achievements.restore(goals.achievements_done, goals.achievement_stats)
 	Profile.restore_avatar(goals.avatar_id)
+	CityRace.restore(extra.race.standing, extra.race.yesterday)
+	Founding.restore(extra.race.founding)
 
 
 ## Pase, logros y avatar (sprint 22) para el guardado.

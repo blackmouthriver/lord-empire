@@ -741,7 +741,7 @@ Como jugador quiero ver edificios y que cada negocio tenga su letrero, para reco
 3. La sede de cada empresa muestra su nombre y logo en un letrero.
 4. Las gasolineras se ven como estación: techo con letrero, bombas numeradas y carros cargando (referencia de jhonnatan en `arte/referencias/gasolinera_referencia.jpg`).
 
-#### HU-77 Todas las empresas pelean la hegemonía · A · 12 h · Sprint 23 · Issue #180
+#### HU-77 Todas las empresas pelean la hegemonía · A · 12 h · Sprint 23 · Issue #180 · Hecha (PR 192)
 
 Como jugador quiero que todas las empresas rivales compitan entre sí y conmigo, no solo Salgado, para que la ciudad se sienta viva.
 
@@ -749,7 +749,7 @@ Como jugador quiero que todas las empresas rivales compitan entre sí y conmigo,
 2. Un tablero de hegemonía muestra el porcentaje de la ciudad de cada empresa y cómo va cambiando.
 3. Noticias cuando una empresa le quita un barrio o un negocio a otra.
 
-#### HU-78 Cuándo pierde un rival y cuándo pierde el jugador · A · 10 h · Sprint 23 · Issue #181
+#### HU-78 Cuándo pierde un rival y cuándo pierde el jugador · A · 10 h · Sprint 23 · Issue #181 · Hecha (PR 192)
 
 Como jugador quiero saber claramente cuándo una empresa queda fuera y cuándo estoy perdiendo yo, para tomar decisiones a tiempo.
 
@@ -757,7 +757,7 @@ Como jugador quiero saber claramente cuándo una empresa queda fuera y cuándo e
 2. El jugador puede perder la hegemonía: avisos cuando baja de cierto porcentaje y una consecuencia clara si lo sacan (pierde la sede y vuelve a empezar la ciudad, sin perder lo personal).
 3. Pantalla de victoria o derrota con el resumen.
 
-#### HU-79 Fundación de las empresas · B · 10 h · Sprint 23 · Issue #182
+#### HU-79 Fundación de las empresas · B · 10 h · Sprint 23 · Issue #182 · Hecha (PR 192)
 
 Como jugador quiero ver cuándo se fundó mi empresa y las de los rivales, para que la historia de la ciudad tenga momentos.
 

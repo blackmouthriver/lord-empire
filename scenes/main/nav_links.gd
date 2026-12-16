@@ -59,6 +59,7 @@ static func wire(main: Node, close_panels: Callable, toast: Callable) -> void:
 	)
 	_wire_rewards(nav, toast)
 	_wire_goals(nav, toast)
+	_wire_city_race(nav, toast)
 
 
 ## Cada capa del mapa avisa a su dibujo por el EventBus (solo es vista).
@@ -115,3 +116,16 @@ static func _wire_goals(nav: NavBar, toast: Callable) -> void:
 
 static func _tr(key: String) -> String:
 	return TranslationServer.translate(key)
+
+
+## Lucha por la ciudad (HU-78): "(!)" en Rivales mientras el jugador está en peligro y aviso
+## cada día que un rival domina.
+static func _wire_city_race(nav: NavBar, toast: Callable) -> void:
+	var update: Callable = func() -> void:
+		nav.set_alert("rival", GameState.player_standing.in_danger())
+	EventBus.city_shares_changed.connect(update)
+	EventBus.player_in_danger.connect(
+		func(days_left: int) -> void:
+			toast.call(_tr("PLAYER_DANGER_TOAST") % days_left, TOAST_SECONDS * 2.0)
+	)
+	update.call()
