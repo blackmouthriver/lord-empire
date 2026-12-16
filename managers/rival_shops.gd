@@ -69,17 +69,36 @@ func take_over(shop_id: String) -> bool:
 	return true
 
 
-## Cierra un día: cada empresa en la calle que no esté vencida puede comprar un negocio libre.
+## Cierra un día: cada empresa en la calle que no esté vencida puede comprar un negocio libre
+## y, según su estilo, quitarle uno a una empresa rival más chica (HU-77).
 func end_day() -> void:
 	var chance: float = Config.get_float("rival", "shop_buy_chance")
 	for index: int in Rivals.companies().size():
 		if Hegemony.is_out(index) or Rivals.wanted_taxis(index) == 0:
 			continue
-		var shop_id: String = RivalShopRules.pick(_free_shops(), chance, _rng)
-		if shop_id.is_empty():
-			continue
-		GameState.rival_shops[shop_id] = index
-		EventBus.rival_bought_shop.emit(shop_id, index)
+		var aggression: float = Rivals.company(index).personality.shop_aggression
+		var shop_id: String = RivalShopRules.pick(_free_shops(), chance * aggression, _rng)
+		if not shop_id.is_empty():
+			GameState.rival_shops[shop_id] = index
+			EventBus.rival_bought_shop.emit(shop_id, index)
+		_try_steal(index, aggression)
+
+
+## La empresa index puede quitarle un negocio a una rival con menos parte de la ciudad.
+func _try_steal(index: int, aggression: float) -> void:
+	var shares: PackedFloat32Array = CityRace.shares()
+	var victims: Array[String] = []
+	for shop_id: String in GameState.rival_shops:
+		var victim: int = GameState.rival_shops[shop_id]
+		if victim != index and shares[victim + 1] < shares[index + 1]:
+			victims.append(shop_id)
+	var chance: float = Config.get_float("rival", "shop_steal_chance") * aggression
+	var taken: String = RivalShopRules.pick(victims, chance, _rng)
+	if taken.is_empty():
+		return
+	var previous: int = GameState.rival_shops[taken]
+	GameState.rival_shops[taken] = index
+	EventBus.rival_took_shop.emit(taken, index, previous)
 
 
 ## Negocios abiertos para la etapa del jugador que nadie tiene, en el orden del catálogo.

@@ -12,6 +12,8 @@ var personality: RivalPersonality = null
 var taxis_by_stage: Array[int] = []
 ## true si el jugador la puede comprar cuando esté vencida (HU-56); Salgado no vende.
 var buyable: bool = true
+## Año en que se fundó (HU-79); 0 = sin dato.
+var founded_year: int = 0
 
 
 ## Arma la empresa desde config; personalities es [rival.personalities]. null si falta algo.
@@ -35,11 +37,18 @@ static func from_dict(data: Dictionary, personalities: Dictionary) -> RivalCompa
 	company.name_key = data["name_key"]
 	company.color = Color.html(data["color"])
 	company.base_node = int(data["base_node"])
+	return company if company._read_extras(data) else null
+
+
+## Datos opcionales: si vende (HU-56) y año de fundación (HU-79). false si no tienen sentido.
+func _read_extras(data: Dictionary) -> bool:
 	var sells: Variant = data.get("buyable", true)
-	if not sells is bool:
-		return null
-	company.buyable = sells
-	return company
+	var year: Variant = data.get("founded", 0)
+	if not sells is bool or not SaveFields.is_number(year) or float(year) < 0.0:
+		return false
+	buyable = sells
+	founded_year = int(year)
+	return true
 
 
 ## Todas las empresas de [rival] ([rival.companies] con [rival.personalities]); vacía si alguna

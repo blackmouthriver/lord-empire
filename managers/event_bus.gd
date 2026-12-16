@@ -343,3 +343,27 @@ signal stage_chest_opened(stage: int, reward: Reward)
 ## Cambió el avatar del jugador (HU-81).
 @warning_ignore("unused_signal")
 signal avatar_changed(id: String)
+
+## Una empresa rival le quitó un negocio a otra (HU-77).
+@warning_ignore("unused_signal")
+signal rival_took_shop(shop_id: String, taker: int, victim: int)
+
+## Un rival domina la ciudad y el jugador está en peligro de perderla (HU-78).
+@warning_ignore("unused_signal")
+signal player_in_danger(days_left: int)
+
+## El jugador perdió la ciudad: pierde la sede y los barrios (HU-78).
+@warning_ignore("unused_signal")
+signal city_lost
+
+## Se cerró un día de la ciudad y cambió la parte de cada empresa (HU-77).
+@warning_ignore("unused_signal")
+signal city_shares_changed
+
+## Toca fundar la empresa del jugador: compró su primer taxi propio (HU-79).
+@warning_ignore("unused_signal")
+signal founding_ready
+
+## Se fundó la empresa del jugador (HU-79).
+@warning_ignore("unused_signal")
+signal company_founded(company_name: String)

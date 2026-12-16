@@ -72,6 +72,8 @@ Story="*res://managers/story.gd"
 News="*res://managers/news.gd"
 SeasonPass="*res://managers/season_pass.gd"
 Achievements="*res://managers/achievements.gd"
+CityRace="*res://managers/city_race.gd"
+Founding="*res://managers/founding.gd"
 SaveGame="*res://managers/save_game.gd"
 
 [debug]

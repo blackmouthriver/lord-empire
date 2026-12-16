@@ -172,8 +172,6 @@ RIVALS_TITLE,Empresas rivales,Rival companies
 RIVALS_INFO,"Víctor Salgado se quedó con las mejores rutas, y otras empresas quieren su parte de la ciudad.","Víctor Salgado took the best routes, and other companies want their share of the city."
 RIVAL_HALCON,Transportes Halcón,Halcón Transport
 RIVAL_VALLE,Taxis del Valle,Valle Taxis
-RIVAL_COMPANY_ROW,%s · %s · %d taxis · %d viajes hoy · %d barrios,%s · %s · %d taxis · %d trips today · %d districts
-RIVAL_COMPANY_SOON,%s: todavía no llega a la ciudad.,%s: not in the city yet.
 RIVAL_STYLE_BALANCED,equilibrado (viajes medianos y largos),balanced (medium and long trips)
 RIVAL_STYLE_AGGRESSIVE,agresivo (toma cualquier viaje),aggressive (takes any trip)
 RIVAL_STYLE_CONSERVATIVE,conservador (solo viajes largos),conservative (long trips only)
@@ -415,8 +413,6 @@ CHAUFFEUR_ORDER_BLOCKED,Tu taxi lo maneja un conductor. Vuelve a manejar desde l
 NEWS_RIVAL_DEFEATED,"%s se quedó sin barrios y sale de la pelea por la ciudad.","%s has no districts left and drops out of the fight for the city."
 NEWS_RIVAL_BOUGHT,{name} compró %s: sus taxis y barrios ahora son suyos,{name} bought %s: its taxis and districts are now theirs
 NEWS_CITY_WON,"¡{name} domina todos los barrios: la ciudad es suya!","{name} rules every district: the city is theirs!"
-RIVAL_DEFEATED_ROW,%s · vencida: lleva %d días sin barrios.,%s · defeated: %d days without districts.
-RIVAL_BOUGHT_ROW,%s · comprada: ahora es parte de tu empresa.,%s · bought: now part of your company.
 RIVAL_BUY,Comprar ($%s),Buy ($%s)
 RIVAL_NOT_FOR_SALE,No vende,Won't sell
 RIVAL_DEFEAT_HINT,"Un rival queda vencido si pasa %d días sin ningún barrio. Domina todos los barrios para ganar la ciudad.","A rival is defeated after %d days without any district. Rule every district to win the city."
@@ -731,3 +727,40 @@ AVATAR_MAN_3,Chico de rizos,Curly-haired guy
 AVATAR_WOMAN_3,Chica de chongo,Girl with a bun
 AVATAR_MAN_4,Chico de chaqueta gris,Guy in a gray jacket
 AVATAR_WOMAN_4,Chica rubia,Blonde girl
+NEWS_RIVAL_TOOK_SHOP,%s le quitó %s a %s.,%s took %s from %s.
+NEWS_ZONE_RIVAL_TAKEN,%s se queda con %s: %s lo pierde.,%s takes %s: %s loses it.
+NEWS_PLAYER_DANGER,Un rival domina la ciudad: {name} la pierde en %d días si nada cambia.,A rival rules the city: {name} loses it in %d days unless something changes.
+NEWS_CITY_LOST,{name} perdió la ciudad: la sede vuelve a ser garaje.,{name} lost the city: the headquarters is a garage again.
+NEWS_COMPANY_FOUNDED,"Nace %s, la nueva empresa de taxis de la ciudad.","%s is born, the city's new taxi company."
+NEWS_COMPANY_ARRIVED,%s (fundada en %d) llega a pelear la ciudad.,%s (founded in %d) arrives to fight for the city.
+FOUNDING_SUGGESTED,Taxis %s,%s Taxis
+FOUNDING_TITLE,Funda tu empresa,Found your company
+FOUNDING_TEXT,Con tu primer taxi propio ya eres dueño. Ponle nombre a tu empresa y elige su logo.,With your first own taxi you are an owner now. Name your company and pick its logo.
+FOUNDING_LOGO,Logo,Logo
+FOUNDING_CONFIRM,Fundar,Found it
+FOUNDING_BORN,Nace %s,%s is born
+FOUNDING_DATE,Fundada el %s,Founded on %s
+FOUNDING_STORY,"Un taxi, un nombre y toda la ciudad por ganar.","One taxi, one name and a whole city to win."
+CITY_RESULT_WON,¡Ganaste la ciudad!,You won the city!
+CITY_RESULT_WON_TEXT,Todos los barrios son tuyos. La ciudad habla de tu empresa.,Every district is yours. The whole city talks about your company.
+CITY_RESULT_LOST,Perdiste la ciudad,You lost the city
+CITY_RESULT_LOST_TEXT,"Un rival dominó demasiado tiempo. Tu sede vuelve a ser garaje y los barrios empiezan de cero; tu dinero, tu casa, tus carros y tus negocios se quedan.","A rival ruled for too long. Your headquarters is a garage again and districts start from zero; your money, home, cars and businesses stay."
+CITY_RESULT_DISTRICTS,Barrios: %d,Districts: %d
+CITY_RESULT_SHOPS,Negocios: %d,Businesses: %d
+CITY_RESULT_CARS,Carros: %d,Cars: %d
+CITY_RESULT_RIVALS,Rivales fuera: %d,Rivals out: %d
+CITY_RESULT_VALUE,Valor de la empresa: $%s,Company value: $%s
+HEGEMONY_TITLE,Hegemonía de la ciudad,City hegemony
+HEGEMONY_FREE,Sin dueño: %d%%,No owner: %d%%
+COMPANY_NOT_FOUNDED,Se funda al comprar tu primer taxi propio.,Founded when you buy your first own taxi.
+COMPANY_FOUNDED_ON,Fundada el %s,Founded on %s
+COMPANY_STATS,%d barrios · %d negocios · %d carros · vale $%s,%d districts · %d businesses · %d cars · worth $%s
+PLAYER_DANGER,¡Peligro! Un rival domina la ciudad: la pierdes en %d días.,Danger! A rival rules the city: you lose it in %d days.
+PLAYER_DANGER_TOAST,Un rival domina la ciudad. Gana barrios: te quedan %d días.,A rival rules the city. Win districts: %d days left.
+PLAYER_DEFEAT_HINT,"Si una empresa tiene %d%% de la ciudad durante %d días seguidos, pierdes la ciudad.","If one company holds %d%% of the city for %d days in a row, you lose the city."
+RIVAL_FOUNDED,Fundada en %d · %s,Founded in %d · %s
+RIVAL_DANGER,Peligro: %d de %d días sin barrios.,Danger: %d of %d days without districts.
+RIVAL_STATE_BOUGHT,Comprada: ahora es parte de tu empresa.,Bought: now part of your company.
+RIVAL_STATE_DEFEATED,Vencida: salió de la calle.,Defeated: off the streets.
+RIVAL_STATE_SOON,Todavía no llega a la ciudad.,Not in the city yet.
+RIVAL_STATE_ACTIVE,%d viajes hoy,%d trips today

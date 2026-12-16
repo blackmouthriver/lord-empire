@@ -59,10 +59,32 @@ func _ready() -> void:
 				)
 			)
 	)
+	_wire_city_race()
 	EventBus.rival_bought_shop.connect(
 		func(shop_id: String, company: int) -> void:
 			var shop: String = tr(Shops.catalog.find(shop_id).name_key)
 			push(Headline.new("NEWS_RIVAL_SHOP", [_rival_name(company), shop]))
+	)
+
+
+## Lucha por la ciudad (HU-77 a HU-79): negocios entre rivales, peligro, derrota y fundación.
+func _wire_city_race() -> void:
+	EventBus.rival_took_shop.connect(
+		func(shop_id: String, taker: int, victim: int) -> void:
+			var shop: String = tr(Shops.catalog.find(shop_id).name_key)
+			push(
+				Headline.new(
+					"NEWS_RIVAL_TOOK_SHOP", [_rival_name(taker), shop, _rival_name(victim)]
+				)
+			)
+	)
+	EventBus.player_in_danger.connect(
+		func(days_left: int) -> void: push(Headline.new("NEWS_PLAYER_DANGER", [days_left]))
+	)
+	EventBus.city_lost.connect(func() -> void: push(Headline.new("NEWS_CITY_LOST")))
+	EventBus.company_founded.connect(
+		func(company_name: String) -> void:
+			push(Headline.new("NEWS_COMPANY_FOUNDED", [company_name]))
 	)
 
 
@@ -128,8 +150,14 @@ func _on_rival_score(mine: int, theirs: int) -> void:
 
 
 func _on_leveled_up(_level: int, new_stage: bool) -> void:
-	if new_stage:
-		push(Headline.new("NEWS_NEW_TITLE", [Progress.stage_text("TITLE")]))
+	if not new_stage:
+		return
+	push(Headline.new("NEWS_NEW_TITLE", [Progress.stage_text("TITLE")]))
+	# Empresas que llegan a la ciudad en esta etapa (HU-79).
+	var stage: int = Progress.stage()
+	for rival: RivalCompany in Rivals.companies():
+		if rival.taxis_for_stage(stage) > 0 and rival.taxis_for_stage(stage - 1) == 0:
+			push(Headline.new("NEWS_COMPANY_ARRIVED", [tr(rival.name_key), rival.founded_year]))
 
 
 ## Barrio ganado o perdido (HU-35).
@@ -137,6 +165,10 @@ func _on_zone_owner_changed(district: int, owner: int, previous: int) -> void:
 	var name_key: String = World.district_map.district(district).name_key
 	if owner == ZoneBoard.Owner.PLAYER:
 		push(Headline.new("NEWS_ZONE_WON", [tr(name_key)]))
+	elif ZoneBoard.rival_of(previous) >= 0 and ZoneBoard.rival_of(owner) >= 0:
+		var taker: String = _rival_name(ZoneBoard.rival_of(owner))
+		var victim: String = _rival_name(ZoneBoard.rival_of(previous))
+		push(Headline.new("NEWS_ZONE_RIVAL_TAKEN", [taker, tr(name_key), victim]))
 	elif previous != ZoneBoard.Owner.PLAYER:
 		return
 	elif ZoneBoard.rival_of(owner) >= 0:

@@ -12,6 +12,8 @@ var decision_s: float = 0.0
 var efficiency: float = 1.0
 ## Cuadras mínimas del viaje para que le interese.
 var min_distance: int = 0
+## Qué tanto pelea negocios (HU-77): multiplica la probabilidad de comprar o quitar uno.
+var shop_aggression: float = 1.0
 
 
 ## Arma la personalidad id desde config; null si falta un dato o no tiene sentido.
@@ -25,6 +27,10 @@ static func from_dict(p_id: String, data: Dictionary) -> RivalPersonality:
 	personality.efficiency = data["efficiency"]
 	var distance: float = data["min_distance"]
 	personality.min_distance = int(distance)
+	var aggression: Variant = data.get("shop_aggression", 1.0)
+	if not SaveFields.is_number(aggression) or float(aggression) < 0.0:
+		return null
+	personality.shop_aggression = float(aggression)
 	return personality if personality.is_valid() else null
 
 

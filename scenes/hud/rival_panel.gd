@@ -6,8 +6,6 @@ extends PanelContainer
 ## vienen de los gestores Rivals, Zones y Hegemony.
 
 const ROW_FONT_SIZE: int = 26
-## Cuánto se aclara el color de cada empresa para que se lea sobre el fondo.
-const NAME_TINT: float = 0.45
 const BUY_BUTTON_SIZE: Vector2 = Vector2(200, 72)
 ## Color del aviso de trampa (HU-42).
 const TRICK_COLOR: Color = Color(1.0, 0.6, 0.4)
@@ -22,6 +20,9 @@ func _ready() -> void:
 	%RivalTitle.text = tr("RIVALS_TITLE")
 	var defeat_days: int = int(Config.get_float("rival", "defeat_days"))
 	%RivalInfo.text = tr("RIVALS_INFO") + " " + tr("RIVAL_DEFEAT_HINT") % defeat_days
+	var dominance: int = roundi(Config.get_float("city_race", "dominance_share") * 100.0)
+	var days: int = int(Config.get_float("city_race", "defeat_days"))
+	%RivalInfo.text += " " + tr("PLAYER_DEFEAT_HINT") % [dominance, days]
 	%ScoreTitle.text = tr("RIVAL_SCORE_TITLE")
 	%RivalClose.text = tr("CLOSE")
 	%RivalClose.pressed.connect(hide)
@@ -34,6 +35,9 @@ func _ready() -> void:
 	EventBus.money_changed.connect(func(_total: BigNumber) -> void: _gate.request())
 	EventBus.trick_rumor.connect(func(_kind: int) -> void: _gate.request())
 	EventBus.trick_landed.connect(func(_kind: int, _defended: bool) -> void: _gate.request())
+	EventBus.city_shares_changed.connect(_gate.request)
+	EventBus.rival_bought_shop.connect(func(_id: String, _company: int) -> void: _gate.request())
+	EventBus.company_founded.connect(func(_name: String) -> void: _gate.request())
 
 
 ## Abre el panel con los datos al día.
@@ -48,9 +52,13 @@ func _refresh() -> void:
 	var list: VBoxContainer = %CompanyList
 	for child: Node in list.get_children():
 		child.queue_free()
+	list.add_child(CompanyCards.hegemony_board())
+	list.add_child(HSeparator.new())
 	if Tricks.pending() != null:
 		list.add_child(_trick_row(Tricks.pending()))
+	list.add_child(CompanyCards.player_card())
 	for index: int in Rivals.companies().size():
+		list.add_child(HSeparator.new())
 		list.add_child(_company_row(index))
 	%PlayerScore.text = tr("RIVAL_SCORE_PLAYER") % Rivals.player_trips_today()
 	var top: RivalCompany = Rivals.company(Rivals.top_company())
@@ -63,38 +71,25 @@ func _refresh() -> void:
 	%LeaderLabel.text = leader_text
 
 
-## Fila de la empresa rival index: su estado y, si está vencida y vende, "Comprar".
+## Ficha de la empresa rival index (HU-79) con su estado y, si está vencida y vende, "Comprar".
 func _company_row(index: int) -> Control:
 	var rival: RivalCompany = Rivals.company(index)
-	var row: HBoxContainer = HBoxContainer.new()
-	var label: Label = Label.new()
-	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.add_theme_font_size_override("font_size", ROW_FONT_SIZE)
-	label.add_theme_color_override("font_color", rival.color.lerp(Color.WHITE, NAME_TINT))
-	label.text = _company_text(index, rival)
-	row.add_child(label)
 	var standing: RivalStanding = Hegemony.standing(index)
+	var action: Control = null
 	if standing != null and standing.defeated and not standing.bought:
-		row.add_child(_buy_button(index, rival))
-	return row
+		action = _buy_button(index, rival)
+	return CompanyCards.rival_card(index, _company_text(index), action)
 
 
-func _company_text(index: int, rival: RivalCompany) -> String:
-	var who: String = tr(rival.name_key)
+func _company_text(index: int) -> String:
 	var standing: RivalStanding = Hegemony.standing(index)
 	if standing != null and standing.bought:
-		return tr("RIVAL_BOUGHT_ROW") % who
+		return tr("RIVAL_STATE_BOUGHT")
 	if standing != null and standing.defeated:
-		return tr("RIVAL_DEFEATED_ROW") % [who, standing.days_without]
+		return tr("RIVAL_STATE_DEFEATED")
 	if Rivals.wanted_taxis(index) == 0 and Rivals.taxi_count(index) == 0:
-		return tr("RIVAL_COMPANY_SOON") % who
-	var style: String = tr("RIVAL_STYLE_" + rival.personality.id.to_upper())
-	var districts: int = Zones.board().count_of(ZoneBoard.rival_owner(index))
-	return (
-		tr("RIVAL_COMPANY_ROW")
-		% [who, style, Rivals.taxi_count(index), Rivals.rival_trips_today(index), districts]
-	)
+		return tr("RIVAL_STATE_SOON")
+	return tr("RIVAL_STATE_ACTIVE") % Rivals.rival_trips_today(index)
 
 
 func _buy_button(index: int, rival: RivalCompany) -> Button:

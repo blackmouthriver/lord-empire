@@ -1,4 +1,4 @@
-[gd_scene load_steps=37 format=3]
+[gd_scene load_steps=39 format=3]
 
 [ext_resource type="Script" path="res://scenes/main/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/city/city.tscn" id="2_city"]
@@ -36,6 +36,8 @@
 [ext_resource type="Script" path="res://scenes/hud/top_bar.gd" id="34_top"]
 [ext_resource type="Script" path="res://scenes/hud/gold_panel.gd" id="35_gold"]
 [ext_resource type="Script" path="res://scenes/hud/goals_panel.gd" id="36_goals"]
+[ext_resource type="Script" path="res://scenes/hud/founding_panel.gd" id="37_founding"]
+[ext_resource type="Script" path="res://scenes/hud/city_result_panel.gd" id="38_result"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
@@ -177,6 +179,14 @@ unique_name_in_owner = true
 [node name="OfflinePanel" parent="Hud" instance=ExtResource("12_offline")]
 
 [node name="LevelUp" parent="Hud" instance=ExtResource("8_levelup")]
+
+[node name="CityResultPanel" type="PanelContainer" parent="Hud"]
+unique_name_in_owner = true
+script = ExtResource("38_result")
+
+[node name="FoundingPanel" type="PanelContainer" parent="Hud"]
+unique_name_in_owner = true
+script = ExtResource("37_founding")
 
 [node name="RentalPanel" parent="Hud" instance=ExtResource("14_rental")]
 unique_name_in_owner = true
