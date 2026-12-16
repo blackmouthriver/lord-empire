@@ -133,6 +133,16 @@ var prestige_bonuses: Dictionary = {}
 var gold_offline_hours: int = 0
 var owned_paints: Array[String] = []
 var taxi_paint: String = ""
+## Pase de temporada (HU-66): temporada (año × 12 + mes - 1), puntos y niveles gratis cobrados.
+## Solo los cambia SeasonPass.
+var pass_season: int = -1
+var pass_points: int = 0
+var pass_claimed: Array[int] = []
+## Logros (HU-67): cumplidos y contadores que miran. Solo los cambia Achievements.
+var achievements_done: Array[String] = []
+var achievement_stats: Dictionary = {}
+## Avatar del jugador (HU-81). Solo lo cambia Profile.
+var avatar_id: String = ""
 
 
 func add_money(amount: BigNumber) -> void:

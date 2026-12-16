@@ -96,6 +96,16 @@ func buy_paint(id: String) -> bool:
 	return true
 
 
+## Regala la pintura id (premio del pase, HU-66): queda comprada pero no se pone sola.
+## false si no existe o ya era suya.
+func give_paint(id: String) -> bool:
+	if not _rules.has_paint(id) or GameState.owned_paints.has(id):
+		return false
+	GameState.owned_paints.append(id)
+	EventBus.paint_changed.emit(GameState.taxi_paint)
+	return true
+
+
 ## Color del taxi del jugador.
 func paint_color() -> Color:
 	return _rules.paint_color(GameState.taxi_paint)

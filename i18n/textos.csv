@@ -679,3 +679,55 @@ RIVER_PIEDAD,Río de la Piedad,Piedad River
 ORDER_CORNER_STREETS,%s y %s,%s & %s
 ORDER_CORNER_UNKNOWN,Una esquina,A corner
 SETTINGS_MAP_CREDITS,"Mapa: © colaboradores de OpenStreetMap (ODbL), vía Overture Maps","Map: © OpenStreetMap contributors (ODbL), via Overture Maps"
+NAV_GOALS,Metas,Goals
+GOALS_TITLE,Metas,Goals
+GOALS_PASS,Pase del mes,Monthly pass
+GOALS_ACHIEVEMENTS,Logros,Achievements
+PASS_HEADER,Temporada de %s · nivel %d de %d,%s season · level %d of %d
+PASS_NEXT,Faltan %d puntos para el nivel %d,%d points to level %d
+PASS_MAX,¡Llegaste al último nivel de este mes!,You reached this month's last level!
+PASS_HOW,Ganas puntos con cada reto diario (+%d) y con los logros. Al cambiar de mes empieza otra temporada.,Earn points with each daily challenge (+%d) and with achievements. A new season starts each month.
+PASS_ROW,Nivel %d: %s,Level %d: %s
+PASS_PREMIUM,Premium: %s (pronto en la tienda),Premium: %s (coming to the shop)
+PASS_CLAIM,Cobrar,Claim
+PASS_CLAIMED,Cobrado,Claimed
+PASS_LOCKED,Bloqueado,Locked
+REWARD_PAINT,pintura %s,%s paint
+ACH_HEADER,Logros cumplidos: %d de %d,Achievements done: %d of %d
+ACH_ROW,%s (%s de %s) · %s,%s (%s of %s) · %s
+ACH_DONE,✓ %s,✓ %s
+ACH_UNLOCKED,¡Logro cumplido! %s,Achievement unlocked! %s
+CHEST_TITLE,Cofres de etapa,Stage chests
+CHEST_ROW,Cofre de %s: %s,%s chest: %s
+CHEST_OPENED,¡Cofre de %s! %s,%s chest! %s
+ACH_FIRST_TRIP,Primer viaje,First ride
+ACH_TRIPS_100,100 viajes,100 rides
+ACH_TRIPS_1000,1.000 viajes,"1,000 rides"
+ACH_RAIN_100,100 viajes con lluvia,100 rides in the rain
+ACH_FIRST_DISTRICT,Primer barrio dominado,First district ruled
+ACH_ALL_DISTRICTS,Todos los barrios,Every district
+ACH_FIRST_DRIVER,Primer conductor,First driver
+ACH_FIRST_SHOP,Primer negocio,First business
+ACH_MILLION,Primer millón,First million
+ACH_LEVEL_30,Nivel 30,Level 30
+MONTH_1,enero,January
+MONTH_2,febrero,February
+MONTH_3,marzo,March
+MONTH_4,abril,April
+MONTH_5,mayo,May
+MONTH_6,junio,June
+MONTH_7,julio,July
+MONTH_8,agosto,August
+MONTH_9,septiembre,September
+MONTH_10,octubre,October
+MONTH_11,noviembre,November
+MONTH_12,diciembre,December
+NAME_AVATAR,¿Quién eres?,Who are you?
+AVATAR_MAN_1,Chico de gorra,Guy with a cap
+AVATAR_WOMAN_1,Chica de cola de caballo,Girl with a ponytail
+AVATAR_MAN_2,Chico de pelo corto,Short-haired guy
+AVATAR_WOMAN_2,Chica de pelo largo,Long-haired girl
+AVATAR_MAN_3,Chico de rizos,Curly-haired guy
+AVATAR_WOMAN_3,Chica de chongo,Girl with a bun
+AVATAR_MAN_4,Chico de chaqueta gris,Guy in a gray jacket
+AVATAR_WOMAN_4,Chica rubia,Blonde girl

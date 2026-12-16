@@ -331,3 +331,15 @@ signal influence_changed(total: int)
 ## Se vendió (sold) o delegó la ciudad y empieza una nueva; gained es la Influencia ganada.
 @warning_ignore("unused_signal")
 signal city_left(sold: bool, gained: int)
+## Cambiaron los puntos o los premios cobrados del pase de temporada (HU-66).
+@warning_ignore("unused_signal")
+signal season_pass_changed
+## Se cumplió un logro y se pagó su premio (HU-67).
+@warning_ignore("unused_signal")
+signal achievement_unlocked(id: String)
+## Se abrió el cofre de la etapa stage con su premio (HU-67).
+@warning_ignore("unused_signal")
+signal stage_chest_opened(stage: int, reward: Reward)
+## Cambió el avatar del jugador (HU-81).
+@warning_ignore("unused_signal")
+signal avatar_changed(id: String)

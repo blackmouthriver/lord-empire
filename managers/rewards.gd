@@ -70,7 +70,7 @@ func claim_daily() -> Reward:
 	return reward
 
 
-## Entrega un premio: dinero y lingotes.
+## Entrega un premio: dinero, lingotes y, si trae, una pintura del taxi (HU-66).
 func grant(reward: Reward) -> void:
 	if reward == null:
 		return
@@ -79,6 +79,8 @@ func grant(reward: Reward) -> void:
 	if reward.gold > 0:
 		GameState.gold_bars += reward.gold
 		EventBus.gold_changed.emit(GameState.gold_bars)
+	if not reward.paint.is_empty():
+		GoldShop.give_paint(reward.paint)
 
 
 ## Lingotes que tiene el jugador.

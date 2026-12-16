@@ -781,7 +781,7 @@ Como jugador quiero una tienda para comprar lingotes, el paquete de inicio y qui
 2. Paquetes de lingotes, paquete de inicio (una vez, se ofrece en la etapa 2) y "Sin anuncios" (compra única).
 3. Una compra se entrega una sola vez aunque se cierre la app a mitad (compras pendientes y reintento).
 
-#### HU-66 Pase de temporada · B · 12 h · Sprint 22 · Issue #166
+#### HU-66 Pase de temporada · B · 12 h · Sprint 22 · Issue #166 · Hecha (PR 191)
 
 Como jugador quiero un pase mensual con camino gratis y premium, para tener metas cada mes.
 
@@ -789,14 +789,14 @@ Como jugador quiero un pase mensual con camino gratis y premium, para tener meta
 2. El premium se compra en la tienda; la temporada dura un mes de calendario y se reinicia.
 3. Premios de dinero, lingotes y cosméticos; nada da ventaja contra los rivales.
 
-#### HU-67 Logros y cofres de etapa · B · 10 h · Sprint 22 · Issue #167
+#### HU-67 Logros y cofres de etapa · B · 10 h · Sprint 22 · Issue #167 · Hecha (PR 191)
 
 Como jugador quiero logros permanentes y un cofre al subir de etapa, para que cada hito se note.
 
 1. Logros (primer millón, 100 viajes con lluvia, primer barrio dominado, etc.) con dinero, lingotes y puntos del pase.
 2. Al pasar de etapa se entrega un cofre con premios fijos y visibles (nunca al azar).
 
-#### HU-81 Avatar del jugador · B · 8 h · Sprint 22 · Issue #187
+#### HU-81 Avatar del jugador · B · 8 h · Sprint 22 · Issue #187 · Hecha (PR 191)
 
 Como jugador quiero elegir quién soy (hombre o mujer) y verlo en mi perfil, para que el personaje tenga identidad.
 

@@ -1,8 +1,11 @@
 class_name NameScreen
 extends Control
-## Pantalla de nombre de una partida nueva: "Mateo Rivas" sugerido y editable.
+## Pantalla de nombre de una partida nueva: "Mateo Rivas" sugerido y editable, y quién eres
+## (avatar de hombre o mujer, HU-81).
 ##
 ## Muestra por qué un nombre no sirve y solo envía el comando Profile.confirm_name().
+
+const AVATAR_LABEL_SIZE: int = 26
 
 @onready var _input: LineEdit = %NameInput
 @onready var _reason: Label = %NameReason
@@ -22,6 +25,22 @@ func _ready() -> void:
 	_input.text_submitted.connect(func(_text: String) -> void: _on_continue_pressed())
 	_continue.pressed.connect(_on_continue_pressed)
 	_on_text_changed(_input.text)
+	_add_avatar_picker()
+
+
+## Elegir avatar entre el campo del nombre y el aviso (HU-81).
+func _add_avatar_picker() -> void:
+	var label: Label = Label.new()
+	label.text = tr("NAME_AVATAR")
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.add_theme_font_size_override("font_size", AVATAR_LABEL_SIZE)
+	var picker: AvatarPicker = AvatarPicker.new()
+	picker.chosen.connect(func(id: String) -> void: Profile.set_avatar(id))
+	var column: Node = _input.get_parent()
+	column.add_child(label)
+	column.move_child(label, _input.get_index() + 1)
+	column.add_child(picker)
+	column.move_child(picker, label.get_index() + 1)
 
 
 func _on_text_changed(text: String) -> void:
