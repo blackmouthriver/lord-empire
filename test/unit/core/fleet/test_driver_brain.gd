@@ -67,7 +67,7 @@ func test_evaluate_score_is_net_per_cost() -> void:
 	# 2 cuadras a recoger + 2 de viaje = 4; neto 40 - 4 × 0.48 = 38.08.
 	var pick: DriverPick = DriverBrain.evaluate(_order(1, 2, 4, 40.0), 0, _graph(), FUEL_PER_BLOCK)
 	assert_float(pick.score).is_equal_approx(38.08 / 4.0, 0.0001)
-	assert_int(pick.total_blocks()).is_equal(4)
+	assert_int(pick.total_blocks(_graph())).is_equal(4)
 	assert_float(pick.total_cost()).is_equal(4.0)
 	assert_array(pick.path()).contains_exactly([0, 1, 2, 3, 4])
 

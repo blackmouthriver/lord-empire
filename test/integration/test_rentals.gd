@@ -63,8 +63,8 @@ func test_tenant_event_needs_a_choice() -> void:
 func test_sells_for_more_in_a_dominated_district() -> void:
 	Rentals.buy(LOFT)
 	var plain: float = Rentals.sale_price(LOFT)
-	var cell: Vector2i = World.city_graph.node_grid_position(Rentals.spec(LOFT).node)
-	Zones.board().add_player(World.district_map.index_at(cell))
+	var at: Vector2 = World.city_graph.node_position(Rentals.spec(LOFT).node)
+	Zones.board().add_player(World.district_map.index_at(at))
 	assert_float(Rentals.sale_price(LOFT)).is_greater(plain)
 	var money: float = GameState.money.to_float()
 	assert_bool(Rentals.sell(LOFT)).is_true()

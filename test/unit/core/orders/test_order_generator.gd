@@ -80,3 +80,22 @@ func test_graph_without_routes_gives_no_order() -> void:
 	var graph: CityGraph = CityGraph.from_dict({"nodes": nodes, "edges": []})
 	var generator: OrderGenerator = OrderGenerator.new(graph, _rules(), _rng(1))
 	assert_object(generator.generate(1, 0.0)).is_null()
+
+
+func test_orders_start_near_the_focus_and_stay_short() -> void:
+	var rules: OrderRules = _rules()
+	rules.spawn_radius_blocks = 1.0
+	rules.max_trip_blocks = 1.0
+	var generator: OrderGenerator = OrderGenerator.new(_graph(), rules, _rng(7))
+	generator.focus = 0
+	for i: int in SAMPLES:
+		var order: Order = generator.generate(i, 0.0)
+		assert_array([0, 1]).contains([order.origin])
+		assert_int(absi(order.destination - order.origin)).is_equal(1)
+		assert_int(order.distance).is_equal(1)
+
+
+func test_rules_read_spawn_radius_and_trip_cap() -> void:
+	var rules: OrderRules = OrderRules.from_dict({"spawn_radius_blocks": 8, "max_trip_blocks": 12})
+	assert_float(rules.spawn_radius_blocks).is_equal(8.0)
+	assert_float(rules.max_trip_blocks).is_equal(12.0)

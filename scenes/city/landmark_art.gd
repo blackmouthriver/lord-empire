@@ -1,102 +1,76 @@
 class_name LandmarkArt
 extends RefCounted
-## Lugares reconocibles y avenidas de la Ciudad de México en el mapa (HU-74): el bosque de
-## Chapultepec con su castillo, el Ángel, Bellas Artes y el Zócalo, y avenidas con camellón,
-## árboles y su nombre. Texturas en `assets/art/landmarks` (reemplazables por el arte de
-## jhonnatan); los datos en data/city/landmarks.json.
+## Lugares reconocibles de la ciudad (HU-74): el castillo de Chapultepec, Bellas Artes, el
+## Zócalo y las glorietas con monumento (el Ángel), y los nombres reales de las calles. Texturas
+## en `assets/art/landmarks` (reemplazables por el arte de jhonnatan); los puntos vienen del
+## mapa (data/maps/).
 
-const LAWN_COLOR: Color = Color(0.42, 0.66, 0.33)
-const MEDIAN_COLOR: Color = Color(0.4, 0.62, 0.32)
-const MEDIAN_WIDTH: float = 10.0
-const MEDIAN_TREE_RADIUS: float = 7.0
-const TREE_COLOR: Color = Color(0.25, 0.54, 0.23)
-const TREE_OUTLINE: Color = Color(0.11, 0.12, 0.15)
-const FOREST_TREES: int = 3
-const FOREST_TREE_RADIUS: float = 13.0
-const LABEL_FONT_SIZE: int = 17
-const LABEL_OUTLINE: int = 5
-const AVENUE_FONT_SIZE: int = 17
-const AVENUE_LABEL_EVERY: int = 4
+const LABEL_FONT_SIZE: int = 22
+const LABEL_OUTLINE: int = 6
+const STREET_FONT_SIZE: int = 15
+const STREET_OUTLINE: int = 4
 const TEXT_COLOR: Color = Color.WHITE
 const OUTLINE_COLOR: Color = Color(0.05, 0.05, 0.1)
+const STREET_TEXT_COLOR: Color = Color(0.15, 0.15, 0.18)
+const STREET_TEXT_OUTLINE: Color = Color(1.0, 1.0, 1.0, 0.9)
+const PLAZA_COLOR: Color = Color(0.9, 0.86, 0.74)
+const GLORIETA_LAWN: Color = Color(0.45, 0.68, 0.36)
+## La glorieta es un círculo de calle un poco más ancho que el monumento.
+const GLORIETA_ROAD_RATIO: float = 1.5
+const GLORIETA_LAWN_RATIO: float = 0.95
 
 
-## Dibuja la manzana cell del lugar landmark: bosque o plaza y, en su primera manzana, el
-## dibujo del lugar con su nombre.
-static func draw_block(
-	canvas: CanvasItem, inner: Rect2, cell: Vector2i, landmark: CityLandmarks.Landmark
-) -> void:
-	var first: bool = cell == landmark.cells[0]
-	if landmark.cells.size() > 1:
-		_forest(canvas, inner)
-	if first:
-		var texture: Texture2D = StreetArt.texture("landmarks/" + landmark.texture)
-		if texture != null:
-			canvas.draw_texture_rect(texture, inner, false)
-		_label(canvas, inner, TranslationServer.translate(landmark.name_key))
-
-
-## Camellón con árboles a lo largo de la avenida y su nombre cada pocas cuadras.
-static func draw_avenue(
-	canvas: CanvasItem, layout: CityLayout, avenue: CityLandmarks.Avenue
-) -> void:
-	var count: int = layout.columns if avenue.horizontal else layout.rows
-	var step: Vector2i = Vector2i(1, 0) if avenue.horizontal else Vector2i(0, 1)
-	var origin: Vector2i = (
-		Vector2i(0, avenue.index) if avenue.horizontal else Vector2i(avenue.index, 0)
+## Dibuja el lugar famoso con su plaza y su nombre abajo.
+static func draw_landmark(canvas: CanvasItem, landmark: CityLandmarks.Landmark) -> void:
+	var box: Rect2 = Rect2(
+		landmark.at - Vector2.ONE * landmark.size / 2.0, Vector2.ONE * landmark.size
 	)
-	var half_street: float = layout.street_width / 2.0
-	var label: String = TranslationServer.translate(avenue.name_key)
-	for index: int in count - 1:
-		var start: Vector2 = layout.grid_to_world(origin + step * index)
-		var end: Vector2 = layout.grid_to_world(origin + step * (index + 1))
-		var direction: Vector2 = (end - start).normalized()
-		var from: Vector2 = start + direction * half_street
-		var to: Vector2 = end - direction * half_street
-		canvas.draw_line(from, to, MEDIAN_COLOR, MEDIAN_WIDTH)
-		if index % AVENUE_LABEL_EVERY != 1:
-			_median_tree(canvas, from.lerp(to, 0.25))
-			_median_tree(canvas, from.lerp(to, 0.75))
-		else:
-			_avenue_label(canvas, from.lerp(to, 0.5), direction, to.distance_to(from), label)
+	canvas.draw_circle(landmark.at, landmark.size * 0.55, PLAZA_COLOR)
+	var texture: Texture2D = StreetArt.texture("landmarks/" + landmark.texture)
+	if texture != null:
+		canvas.draw_texture_rect(texture, box, false)
+	var label_at: Vector2 = Vector2(box.position.x - box.size.x, box.end.y + LABEL_FONT_SIZE)
+	_label(canvas, label_at, box.size.x * 3.0, TranslationServer.translate(landmark.name_key))
 
 
-static func _forest(canvas: CanvasItem, inner: Rect2) -> void:
-	canvas.draw_rect(inner, LAWN_COLOR)
-	var spacing: Vector2 = inner.size / FOREST_TREES
-	for row: int in FOREST_TREES:
-		for column: int in FOREST_TREES:
-			var center: Vector2 = (
-				inner.position + spacing * (Vector2(column, row) + Vector2(0.5, 0.5))
-			)
-			canvas.draw_circle(center, FOREST_TREE_RADIUS, TREE_COLOR)
-			canvas.draw_circle(center, FOREST_TREE_RADIUS, TREE_OUTLINE, false, 1.5)
+## Glorieta: anillo de calle, pasto y el monumento en medio.
+static func draw_glorieta(
+	canvas: CanvasItem, glorieta: CityLandmarks.Landmark, road: Color
+) -> void:
+	var radius: float = (
+		glorieta.size * GLORIETA_ROAD_RATIO / 2.0 + CityMapView.road_width("primary") / 2.0
+	)
+	canvas.draw_circle(glorieta.at, radius, road)
+	canvas.draw_circle(glorieta.at, glorieta.size * GLORIETA_LAWN_RATIO, GLORIETA_LAWN)
+	var texture: Texture2D = StreetArt.texture("landmarks/" + glorieta.texture)
+	if texture != null:
+		var box: Rect2 = Rect2(
+			glorieta.at - Vector2.ONE * glorieta.size / 2.0, Vector2.ONE * glorieta.size
+		)
+		canvas.draw_texture_rect(texture, box, false)
 
 
-static func _median_tree(canvas: CanvasItem, center: Vector2) -> void:
-	canvas.draw_circle(center, MEDIAN_TREE_RADIUS, TREE_COLOR)
-	canvas.draw_circle(center, MEDIAN_TREE_RADIUS, TREE_OUTLINE, false, 1.5)
-
-
-static func _label(canvas: CanvasItem, inner: Rect2, text: String) -> void:
+## Nombre de una calle a lo largo de su tramo más largo, derecho para que se lea.
+static func draw_street_name(canvas: CanvasItem, from: Vector2, to: Vector2, text: String) -> void:
+	var direction: Vector2 = to - from
+	if direction.x < 0.0:
+		direction = -direction
+	var width: float = from.distance_to(to)
 	var font: Font = ThemeDB.fallback_font
-	var at: Vector2 = Vector2(inner.position.x, inner.end.y - 4.0)
+	canvas.draw_set_transform((from + to) / 2.0, direction.angle())
+	var at: Vector2 = Vector2(-width / 2.0, STREET_FONT_SIZE / 3.0)
 	var align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_CENTER
 	canvas.draw_string_outline(
-		font, at, text, align, inner.size.x, LABEL_FONT_SIZE, LABEL_OUTLINE, OUTLINE_COLOR
+		font, at, text, align, width, STREET_FONT_SIZE, STREET_OUTLINE, STREET_TEXT_OUTLINE
 	)
-	canvas.draw_string(font, at, text, align, inner.size.x, LABEL_FONT_SIZE, TEXT_COLOR)
-
-
-static func _avenue_label(
-	canvas: CanvasItem, center: Vector2, direction: Vector2, width: float, text: String
-) -> void:
-	var font: Font = ThemeDB.fallback_font
-	canvas.draw_set_transform(center, direction.angle())
-	var at: Vector2 = Vector2(-width / 2.0, AVENUE_FONT_SIZE / 3.0)
-	var align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_CENTER
-	canvas.draw_string_outline(
-		font, at, text, align, width, AVENUE_FONT_SIZE, LABEL_OUTLINE, OUTLINE_COLOR
-	)
-	canvas.draw_string(font, at, text, align, width, AVENUE_FONT_SIZE, TEXT_COLOR)
+	canvas.draw_string(font, at, text, align, width, STREET_FONT_SIZE, STREET_TEXT_COLOR)
 	canvas.draw_set_transform(Vector2.ZERO)
+
+
+static func _label(canvas: CanvasItem, at: Vector2, width: float, text: String) -> void:
+	var font: Font = ThemeDB.fallback_font
+	var align: HorizontalAlignment = HORIZONTAL_ALIGNMENT_CENTER
+	canvas.draw_string_outline(
+		font, at, text, align, width, LABEL_FONT_SIZE, LABEL_OUTLINE, OUTLINE_COLOR
+	)
+	canvas.draw_string(font, at, text, align, width, LABEL_FONT_SIZE, TEXT_COLOR)

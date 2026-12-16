@@ -36,9 +36,7 @@ func test_traffic_slows_its_street_until_it_ends() -> void:
 func test_protest_removes_free_orders_of_its_district() -> void:
 	var board: OrderBoard = GameState.order_board
 	var order: Order = board.spawn_extra(Services.clock.now_unix())
-	var district: int = World.district_map.index_at(
-		World.city_graph.node_grid_position(order.origin)
-	)
+	var district: int = World.district_map.index_at(World.city_graph.node_position(order.origin))
 	_begin(CityEvent.Kind.PROTEST, district)
 	assert_bool(CityNews.is_protest(district)).is_true()
 	assert_object(board.find(order.id)).is_null()

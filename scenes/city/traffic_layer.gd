@@ -4,6 +4,7 @@ extends Node2D
 ## la ruta las esquiva. Solo dibuja: escucha weather_changed.
 
 const JAM_COLOR: Color = Color(0.9, 0.15, 0.1, 0.35)
+const JAM_WIDTH: float = 40.0
 
 var _rush: bool = false
 
@@ -23,15 +24,6 @@ func _draw() -> void:
 	var rules: WeatherRules = Weather.rules()
 	if not _rush or rules == null:
 		return
-	var graph: CityGraph = World.city_graph
-	var layout: CityLayout = World.city_layout
-	for street: Street in graph.streets():
-		var from_cell: Vector2i = graph.node_grid_position(street.from_id)
-		var to_cell: Vector2i = graph.node_grid_position(street.to_id)
-		if rules.is_avenue_street(from_cell, to_cell):
-			draw_line(
-				layout.grid_to_world(from_cell),
-				layout.grid_to_world(to_cell),
-				JAM_COLOR,
-				layout.street_width
-			)
+	for street: Street in World.city_graph.streets():
+		if rules.is_avenue_street(street.kind):
+			draw_polyline(street.points, JAM_COLOR, JAM_WIDTH)

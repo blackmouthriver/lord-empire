@@ -1,74 +1,40 @@
 class_name CityLayout
 extends RefCounted
-## Geometría del barrio dibujado: dónde cae cada intersección y cada manzana en el mapa.
+## Medidas del mapa de la ciudad (HU-74): tamaño en píxeles del mundo, cuántos píxeles mide una
+## "cuadra" (la unidad del juego para gasolina, distancias y pagos) y píxeles por metro real.
 ##
-## La cuadrícula tiene columns × rows intersecciones separadas cell_size, con un margen
-## alrededor. Las manzanas (edificios) quedan entre cuatro intersecciones.
+## Las posiciones de los cruces y la forma de las calles están en CityGraph.
 
-var columns: int
-var rows: int
-var cell_size: float
-var margin: float
-var street_width: float
+var size: Vector2 = Vector2.ZERO
+var block_px: float = 1.0
+var px_per_m: float = 1.0
 
 
-func _init(
-	p_columns: int, p_rows: int, p_cell_size: float, p_margin: float, p_street_width: float
-) -> void:
-	columns = p_columns
-	rows = p_rows
-	cell_size = p_cell_size
-	margin = p_margin
-	street_width = p_street_width
+func _init(p_size: Vector2, p_block_px: float, p_px_per_m: float) -> void:
+	size = p_size
+	block_px = maxf(p_block_px, 1.0)
+	px_per_m = maxf(p_px_per_m, 0.001)
 
 
-## Crea la geometría desde los datos del mapa.
+## Crea las medidas desde los datos del mapa ("size", "block_px", "px_per_m").
 static func from_dict(data: Dictionary) -> CityLayout:
-	var p_columns: int = data.get("columns", 0)
-	var p_rows: int = data.get("rows", 0)
-	var p_cell_size: float = data.get("cell_size", 0.0)
-	var p_margin: float = data.get("margin", 0.0)
-	var p_street_width: float = data.get("street_width", 0.0)
-	return CityLayout.new(p_columns, p_rows, p_cell_size, p_margin, p_street_width)
+	var raw_size: Array = data.get("size", [0.0, 0.0])
+	var p_size: Vector2 = Vector2(float(raw_size[0]), float(raw_size[1]))
+	return CityLayout.new(
+		p_size, float(data.get("block_px", 1.0)), float(data.get("px_per_m", 1.0))
+	)
 
 
 ## Tamaño total del mapa en píxeles del mundo.
 func map_size() -> Vector2:
-	var width: float = (columns - 1) * cell_size + 2.0 * margin
-	var height: float = (rows - 1) * cell_size + 2.0 * margin
-	return Vector2(width, height)
+	return size
 
 
 ## Rectángulo del mapa, con origen en (0, 0).
 func map_rect() -> Rect2:
-	return Rect2(Vector2.ZERO, map_size())
+	return Rect2(Vector2.ZERO, size)
 
 
-## Posición en el mundo de la intersección (columna, fila).
-func grid_to_world(cell: Vector2i) -> Vector2:
-	return Vector2(margin + cell.x * cell_size, margin + cell.y * cell_size)
-
-
-## Intersección (columna, fila) más cercana a un punto del mundo, dentro de la cuadrícula.
-func world_to_grid(world_position: Vector2) -> Vector2i:
-	var relative: Vector2 = (world_position - Vector2(margin, margin)) / cell_size
-	var column: int = clampi(roundi(relative.x), 0, columns - 1)
-	var row: int = clampi(roundi(relative.y), 0, rows - 1)
-	return Vector2i(column, row)
-
-
-## true si (columna, fila) está dentro de la cuadrícula.
-func contains(cell: Vector2i) -> bool:
-	return cell.x >= 0 and cell.y >= 0 and cell.x < columns and cell.y < rows
-
-
-## Rectángulos de las manzanas, fila por fila, sin invadir las calles.
-func block_rects() -> Array[Rect2]:
-	var blocks: Array[Rect2] = []
-	var half_street: float = street_width / 2.0
-	var side: float = cell_size - street_width
-	for y: int in rows - 1:
-		for x: int in columns - 1:
-			var corner: Vector2 = grid_to_world(Vector2i(x, y)) + Vector2(half_street, half_street)
-			blocks.append(Rect2(corner, Vector2(side, side)))
-	return blocks
+## Cuadras que mide una distancia en píxeles del mapa.
+func blocks(distance_px: float) -> float:
+	return distance_px / block_px

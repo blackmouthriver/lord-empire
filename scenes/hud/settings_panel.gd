@@ -6,6 +6,7 @@ extends PanelContainer
 
 const GAME_FONT_SIZE: int = 28
 const GAME_BUTTON_HEIGHT: float = 80.0
+const CREDITS_FONT_SIZE: int = 18
 const DANGER_COLOR: Color = Color(1.0, 0.55, 0.5)
 const BENCHMARK_SCENE: String = "res://spikes/rendimiento/benchmark.tscn"
 
@@ -26,6 +27,7 @@ func _ready() -> void:
 	%EnglishButton.pressed.connect(func() -> void: Settings.set_language("en"))
 	%SettingsClose.pressed.connect(hide)
 	_add_game_buttons()
+	_add_map_credits()
 	if OS.is_debug_build():
 		_add_dev_section()
 
@@ -61,6 +63,18 @@ func _add_game_buttons() -> void:
 		column.add_child(added[index])
 		column.move_child(added[index], close_index + index)
 	_set_confirming(false)
+
+
+## Créditos del mapa real (HU-74): la licencia ODbL de OpenStreetMap pide nombrarlos.
+func _add_map_credits() -> void:
+	var label: Label = Label.new()
+	label.text = tr("SETTINGS_MAP_CREDITS")
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.add_theme_font_size_override("font_size", CREDITS_FONT_SIZE)
+	var column: VBoxContainer = %SettingsClose.get_parent()
+	column.add_child(label)
+	column.move_child(label, %SettingsClose.get_index())
 
 
 ## Solo en depuración: la prueba de rendimiento del Moto G22, arriba de "Cerrar".

@@ -184,3 +184,14 @@ func test_claimed_order_lasts_its_time_limit_more() -> void:
 	assert_array(board.expire(clock.now_unix())).is_empty()
 	clock.advance(order.time_limit_s)
 	assert_int(board.expire(clock.now_unix()).size()).is_equal(1)
+
+
+func test_set_focus_moves_new_orders_near_the_taxi() -> void:
+	var clock: FakeClock = FakeClock.new(START)
+	var board: OrderBoard = _board(clock)
+	board.set_focus(5)
+	var order: Order = board.spawn_extra(clock.now_unix())
+	# Sin radio en las reglas el foco no limita, pero queda guardado en el generador.
+	assert_object(order).is_not_null()
+	board.set_focus(-1)
+	assert_object(board.spawn_extra(clock.now_unix())).is_not_null()

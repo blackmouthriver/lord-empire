@@ -4,6 +4,8 @@ extends Node2D
 ## centro. Se muestra u oculta con el botón Barrios. Arte de relleno.
 
 const FILL_ALPHA: float = 0.32
+## Lado de cada celda del mosaico de barrios.
+const CELL_SIZE: float = 120.0
 const NAME_FONT_SIZE: int = 64
 const NAME_OUTLINE: int = 14
 const NAME_COLOR: Color = Color(1.0, 1.0, 1.0)
@@ -16,24 +18,26 @@ func _ready() -> void:
 
 
 func _draw() -> void:
-	var layout: CityLayout = World.city_layout
-	var half: Vector2 = Vector2(layout.cell_size, layout.cell_size) / 2.0
-	for node_id: int in World.city_graph.node_ids():
-		var district: District = World.district_of_node(node_id)
-		if district == null:
-			continue
-		var cell: Vector2i = World.city_graph.node_grid_position(node_id)
-		var fill: Color = district.color
-		fill.a = FILL_ALPHA
-		draw_rect(Rect2(layout.grid_to_world(cell) - half, half * 2.0), fill)
+	var size: Vector2 = World.city_layout.map_size()
+	# Mosaico: cada celda del color del barrio más cercano a su centro.
+	var cells: Vector2i = Vector2i((size / CELL_SIZE).ceil())
+	for y: int in cells.y:
+		for x: int in cells.x:
+			var cell: Rect2 = Rect2(Vector2(x, y) * CELL_SIZE, Vector2.ONE * CELL_SIZE)
+			var district: District = World.district_map.district_at(cell.get_center())
+			if district == null:
+				continue
+			var fill: Color = district.color
+			fill.a = FILL_ALPHA
+			draw_rect(cell, fill)
 	for i: int in World.district_map.size():
-		_draw_name(World.district_map.district(i), layout)
+		_draw_name(World.district_map.district(i))
 
 
-func _draw_name(district: District, layout: CityLayout) -> void:
+func _draw_name(district: District) -> void:
 	var font: Font = ThemeDB.fallback_font
 	var text: String = tr(district.name_key)
-	var center: Vector2 = layout.grid_to_world(Vector2i.ZERO) + district.center() * layout.cell_size
+	var center: Vector2 = district.center
 	var text_size: Vector2 = font.get_string_size(
 		text, HORIZONTAL_ALIGNMENT_LEFT, -1, NAME_FONT_SIZE
 	)

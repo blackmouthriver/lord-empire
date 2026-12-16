@@ -8,17 +8,28 @@ func test_world_loads_a_valid_city() -> void:
 	assert_int(World.city_graph.node_count()).is_greater(0)
 
 
-func test_every_graph_node_matches_a_drawn_intersection() -> void:
-	var layout: CityLayout = World.city_layout
-	var seen: Dictionary = {}
+func test_every_intersection_is_inside_the_map_and_alone() -> void:
+	var rect: Rect2 = World.city_layout.map_rect()
+	var seen: Dictionary[Vector2, int] = {}
 	for node_id: int in World.city_graph.node_ids():
-		var cell: Vector2i = World.city_graph.node_grid_position(node_id)
-		assert_bool(layout.contains(cell)).is_true()
-		assert_bool(seen.has(cell)).is_false()
-		seen[cell] = node_id
-		assert_bool(layout.map_rect().has_point(layout.grid_to_world(cell))).is_true()
-	# La cuadrícula dibujada tiene exactamente una intersección por nodo.
-	assert_int(seen.size()).is_equal(layout.columns * layout.rows)
+		var at: Vector2 = World.city_graph.node_position(node_id)
+		assert_bool(rect.has_point(at)).is_true()
+		assert_bool(seen.has(at)).is_false()
+		seen[at] = node_id
+
+
+func test_streets_follow_their_real_shape() -> void:
+	for street: Street in World.city_graph.streets():
+		assert_int(street.points.size()).is_greater_equal(2)
+		(
+			assert_float(
+				street.points[0].distance_to(World.city_graph.node_position(street.from_id))
+			)
+			. is_less(1.0)
+		)
+	assert_int(World.lot_positions.size()).is_equal(World.lot_kinds.size())
+	assert_int(World.lot_positions.size()).is_greater(0)
+	assert_int(World.parks.size()).is_greater(0)
 
 
 func test_every_intersection_has_a_street() -> void:

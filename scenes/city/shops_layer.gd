@@ -40,6 +40,8 @@ const SIGN_FONT_SIZE: int = 14
 const SIGN_MIN_FONT_SIZE: int = 8
 const SIGN_TEXT_COLOR: Color = Color(0.11, 0.12, 0.15)
 const BAKERY_SIGN_KEY: String = "MAP_BAKERY"
+## Alto que se usa para la sombra del edificio (BuildingArt).
+const SHADOW_HEIGHT: float = 40.0
 
 
 func _ready() -> void:
@@ -61,19 +63,16 @@ static func corners() -> Dictionary[String, int]:
 	return result
 
 
-## Rectángulo del edificio en la manzana que queda abajo a la derecha de la esquina node_id.
-static func building_rect(node_id: int) -> Rect2:
-	var layout: CityLayout = World.city_layout
-	var corner: Vector2 = layout.grid_to_world(World.city_graph.node_grid_position(node_id))
-	var far: float = layout.cell_size - layout.street_width / 2.0 - STREET_GAP
-	return Rect2(corner + Vector2(far, far) - BUILDING_SIZE, BUILDING_SIZE)
+## Rectángulo del edificio del negocio shop_id, en el lote libre más cercano a su esquina node_id.
+static func building_rect(shop_id: String, node_id: int) -> Rect2:
+	return BuildingSpots.rect("shop:" + shop_id, node_id, BUILDING_SIZE)
 
 
 ## Negocio cuyo edificio está en world_position; vacío si no hay ninguno.
 static func shop_at(world_position: Vector2) -> String:
 	var all: Dictionary[String, int] = corners()
 	for shop_id: String in all:
-		if building_rect(all[shop_id]).grow(STREET_GAP).has_point(world_position):
+		if building_rect(shop_id, all[shop_id]).grow(STREET_GAP).has_point(world_position):
 			return shop_id
 	return ""
 
@@ -81,7 +80,9 @@ static func shop_at(world_position: Vector2) -> String:
 func _draw() -> void:
 	var all: Dictionary[String, int] = corners()
 	for shop_id: String in all:
-		var rect: Rect2 = building_rect(all[shop_id])
+		BuildingArt.draw_shadow(self, building_rect(shop_id, all[shop_id]), SHADOW_HEIGHT)
+	for shop_id: String in all:
+		var rect: Rect2 = building_rect(shop_id, all[shop_id])
 		if shop_id == BAKERY_ID:
 			_draw_bakery(rect)
 			_draw_sign(rect, tr(BAKERY_SIGN_KEY))

@@ -183,4 +183,4 @@ func _draw_pay(origin: Vector2, pay: BigNumber) -> void:
 
 
 func _node_position(node_id: int) -> Vector2:
-	return World.city_layout.grid_to_world(World.city_graph.node_grid_position(node_id))
+	return World.city_graph.node_position(node_id)

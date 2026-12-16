@@ -1,0 +1,4 @@
+# Solo para las herramientas de mapas (no las usa el juego).
+pyarrow==26.0.1
+shapely==2.2.0
+pillow==13.0.0

@@ -50,6 +50,12 @@ func spawn_extra(now: float) -> Order:
 	return order
 
 
+## Los pedidos nuevos salen cerca del cruce node_id (el taxi del jugador, HU-74); -1 = en
+## cualquier parte.
+func set_focus(node_id: int) -> void:
+	_generator.focus = node_id
+
+
 ## Cambia cómo salen los pedidos nuevos (clima). El turno ya agendado no cambia.
 func set_conditions(conditions: OrderConditions) -> void:
 	_conditions = conditions if conditions != null else OrderConditions.new()

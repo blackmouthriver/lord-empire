@@ -1,11 +1,10 @@
 extends Node
-## Datos fijos del mundo: el barrio actual, su grafo, su geometría y sus gasolineras.
+## Datos fijos del mundo: la ciudad actual (calles reales de OpenStreetMap, HU-74), su grafo,
+## sus medidas, gasolineras, barrios y lugares famosos.
 ##
 ## No es estado de la partida (eso vive en GameState): se carga de data/ y no cambia.
 
-const CITY_PATH: String = "res://data/maps/barrio_01.json"
-const DISTRICTS_PATH: String = "res://data/city/districts.json"
-const LANDMARKS_PATH: String = "res://data/city/landmarks.json"
+const CITY_PATH: String = "res://data/maps/cdmx.json"
 
 var city_graph: CityGraph
 var city_layout: CityLayout
@@ -14,8 +13,13 @@ var taxi_start_node: int = 0
 var gas_stations: Array[int] = []
 ## Barrios de la ciudad (HU-34).
 var district_map: DistrictMap
-## Lugares reconocibles y avenidas con nombre (HU-74).
+## Lugares famosos y glorietas (HU-74).
 var landmarks: CityLandmarks
+## Relleno del mapa (HU-74): parques y agua (polígonos) y lotes de edificios decorativos.
+var parks: Array[PackedVector2Array] = []
+var water: Array[PackedVector2Array] = []
+var lot_positions: PackedVector2Array = PackedVector2Array()
+var lot_kinds: PackedStringArray = PackedStringArray()
 
 
 func _ready() -> void:
@@ -34,26 +38,44 @@ func load_city(path: String) -> void:
 		gas_stations.append(station)
 	for error: String in city_graph.errors():
 		push_error("Mapa %s: %s" % [path, error])
-	_load_districts()
-	_load_landmarks()
+	district_map = DistrictMap.from_dict(data)
+	for error: String in district_map.errors():
+		push_error("Barrios %s: %s" % [path, error])
+	landmarks = CityLandmarks.from_dict(data)
+	for error: String in landmarks.errors():
+		push_error("Lugares %s: %s" % [path, error])
+	parks = _polygons(data.get("parks", []))
+	water = _polygons(data.get("water", []))
+	_load_lots(data.get("lots", []))
 
 
 ## Barrio de una esquina; null si no tiene.
 func district_of_node(node_id: int) -> District:
 	if district_map == null or not city_graph.has_node(node_id):
 		return null
-	return district_map.district_at(city_graph.node_grid_position(node_id))
+	return district_map.district_at(city_graph.node_position(node_id))
 
 
-func _load_districts() -> void:
-	var data: Dictionary = Config.load_json(DISTRICTS_PATH)
-	district_map = DistrictMap.from_dict(data, city_layout.columns, city_layout.rows)
-	for error: String in district_map.errors():
-		push_error("Barrios %s: %s" % [DISTRICTS_PATH, error])
+static func _polygons(raw: Variant) -> Array[PackedVector2Array]:
+	var result: Array[PackedVector2Array] = []
+	if not raw is Array:
+		return result
+	for shape: Variant in raw:
+		var points: PackedVector2Array = PackedVector2Array()
+		for pair: Variant in shape if shape is Array else []:
+			if pair is Array and (pair as Array).size() == 2:
+				points.append(Vector2(float(pair[0]), float(pair[1])))
+		if points.size() >= 3:
+			result.append(points)
+	return result
 
 
-func _load_landmarks() -> void:
-	var data: Dictionary = Config.load_json(LANDMARKS_PATH)
-	landmarks = CityLandmarks.from_dict(data, city_layout.columns, city_layout.rows)
-	for error: String in landmarks.errors():
-		push_error("Lugares %s: %s" % [LANDMARKS_PATH, error])
+func _load_lots(raw: Variant) -> void:
+	lot_positions.clear()
+	lot_kinds.clear()
+	if not raw is Array:
+		return
+	for lot: Variant in raw:
+		if lot is Array and (lot as Array).size() == 3:
+			lot_positions.append(Vector2(float(lot[0]), float(lot[1])))
+			lot_kinds.append(str(lot[2]))

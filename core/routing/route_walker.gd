@@ -27,6 +27,16 @@ func is_finished(progress: float) -> bool:
 	return progress >= total_cost()
 
 
+## Cantidad de puntos de la ruta.
+func point_count() -> int:
+	return _points.size()
+
+
+## Punto number index de la ruta; Vector2.ZERO si no existe.
+func point(index: int) -> Vector2:
+	return _points[index] if index >= 0 and index < _points.size() else Vector2.ZERO
+
+
 ## Costo acumulado desde el inicio hasta el punto point_index.
 func cost_to_point(point_index: int) -> float:
 	return _cumulative[point_index]

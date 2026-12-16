@@ -28,16 +28,13 @@ func _ready() -> void:
 	EventBus.driver_hired.connect(func(_first: bool) -> void: queue_redraw())
 
 
-## Rectángulo de la sede en su nivel actual, dentro de la manzana de abajo a la derecha de su
-## esquina; apoyado en el borde de abajo de la manzana.
+## Rectángulo de la sede en su nivel actual, en el lote libre más cercano a su esquina; crece
+## hacia arriba desde el mismo piso.
 static func building_rect() -> Rect2:
-	var layout: CityLayout = World.city_layout
-	var node_id: int = Headquarters.node()
-	var corner: Vector2 = layout.grid_to_world(World.city_graph.node_grid_position(node_id))
 	var height: float = HEIGHTS[clampi(GameState.hq_level, 0, HEIGHTS.size() - 1)]
-	var near: float = layout.street_width / 2.0 + STREET_GAP
-	var bottom: float = layout.cell_size - near
-	return Rect2(corner + Vector2(near, bottom - height), Vector2(WIDTH, height))
+	var floor_y: float = HEIGHTS[0] / 2.0
+	var center: Vector2 = BuildingSpots.center("hq", Headquarters.node())
+	return Rect2(center.x - WIDTH / 2.0, center.y + floor_y - height, WIDTH, height)
 
 
 ## true si world_position cae sobre la sede (solo cuando ya existe).
@@ -49,6 +46,7 @@ func _draw() -> void:
 	if not Headquarters.is_open():
 		return
 	var rect: Rect2 = building_rect()
+	BuildingArt.draw_shadow(self, rect, rect.size.y)
 	draw_rect(rect, BODY_COLOR)
 	draw_rect(rect, OUTLINE_COLOR, false, 3.0)
 	var door: Vector2 = Vector2(rect.get_center().x - DOOR_SIZE.x / 2.0, rect.end.y - DOOR_SIZE.y)

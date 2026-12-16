@@ -45,11 +45,12 @@ func _rainy_day() -> int:
 	return -1
 
 
-func _avenue_and_street() -> Array[Vector2i]:
-	var rules: WeatherRules = Weather.rules()
-	var column: int = rules.avenue_columns[0]
-	var row: int = 1 if rules.avenue_rows[0] != 1 else 2
-	return [Vector2i(column, row), Vector2i(column, row + 1)]
+## Primera avenida del mapa (la que la hora pico hace más lenta).
+func _avenue() -> Street:
+	for street: Street in World.city_graph.streets():
+		if Weather.rules().is_avenue_street(street.kind):
+			return street
+	return null
 
 
 func test_new_game_starts_at_the_start_hour() -> void:
@@ -71,9 +72,9 @@ func test_time_only_runs_with_a_started_game() -> void:
 
 func test_rush_hour_slows_only_avenues() -> void:
 	var rules: WeatherRules = Weather.rules()
-	var cells: Array[Vector2i] = _avenue_and_street()
-	var from_id: int = World.city_graph.node_at(cells[0])
-	var to_id: int = World.city_graph.node_at(cells[1])
+	var avenue: Street = _avenue()
+	var from_id: int = avenue.from_id
+	var to_id: int = avenue.to_id
 	var base: float = World.city_graph.base_weight(from_id, to_id)
 	# Busca una hora pico de un día sin lluvia.
 	for day: int in range(1, 60):

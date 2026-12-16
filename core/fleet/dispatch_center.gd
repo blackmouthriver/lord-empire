@@ -45,11 +45,12 @@ static func priority(order: Order, now: float, urgency_weight: float) -> float:
 	return -per_block + remaining * maxf(urgency_weight, 0.0)
 
 
-## Cuadras de la cuadrícula entre dos esquinas (sin contar calles cerradas ni de un sentido).
+## Cuadras aproximadas entre dos cruces: distancia "de cuadra en cuadra" (en L) dividida por el
+## largo de una cuadra, sin contar calles cerradas ni de un sentido.
 static func grid_blocks(graph: CityGraph, from_node: int, to_node: int) -> int:
-	var a: Vector2i = graph.node_grid_position(from_node)
-	var b: Vector2i = graph.node_grid_position(to_node)
-	return absi(a.x - b.x) + absi(a.y - b.y)
+	var a: Vector2 = graph.node_position(from_node)
+	var b: Vector2 = graph.node_position(to_node)
+	return roundi((absf(a.x - b.x) + absf(a.y - b.y)) / graph.block_px)
 
 
 ## Posición en free del conductor más cercano que llega a tiempo; -1 si ninguno.

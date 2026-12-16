@@ -8,6 +8,8 @@ extends RefCounted
 var order: Order
 ## Intersecciones del recorrido (recoger + llevar).
 var path: Array[int]
+## Cuadras reales del recorrido (para la gasolina); si es -1 se cuentan los cruces.
+var blocks: int = -1
 var drive_s: float
 var rest_s: float
 var elapsed: float = 0.0
@@ -23,6 +25,11 @@ func _init(p_order: Order, p_path: Array[int], p_drive_s: float, p_rest_s: float
 	path = p_path
 	drive_s = p_drive_s
 	rest_s = p_rest_s
+
+
+## Cuadras del recorrido: las reales si se conocen, si no un tramo por cruce.
+func path_blocks() -> int:
+	return blocks if blocks >= 0 else maxi(path.size() - 1, 0)
 
 
 ## Descanso para que el rendimiento sea efficiency (0 a 1) frente a manejar sin parar.

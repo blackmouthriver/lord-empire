@@ -58,15 +58,15 @@ func test_rush_only_slows_avenues() -> void:
 	rules.rain_chance = 0.0
 	var rush: WeatherState = WeatherState.at(DAY_S * 8.0 / 24.0, DAY_S, rules)
 	assert_bool(rush.rush).is_true()
-	assert_float(rush.street_factor(Vector2i(4, 1), Vector2i(4, 2), rules)).is_equal(2.5)
-	assert_float(rush.street_factor(Vector2i(3, 1), Vector2i(3, 2), rules)).is_equal(1.0)
+	assert_float(rush.street_factor("primary", rules)).is_equal(2.5)
+	assert_float(rush.street_factor("tertiary", rules)).is_equal(1.0)
 
 
 func test_rain_slows_every_street_and_changes_orders() -> void:
 	var rules: WeatherRules = _rules()
 	var state: WeatherState = WeatherState.new()
 	state.raining = true
-	assert_float(state.street_factor(Vector2i(3, 1), Vector2i(3, 2), rules)).is_equal(1.3)
+	assert_float(state.street_factor("tertiary", rules)).is_equal(1.3)
 	var conditions: OrderConditions = state.order_conditions(rules)
 	assert_float(conditions.spawn_factor).is_equal(0.7)
 	assert_float(conditions.pay_factor).is_equal(1.3)

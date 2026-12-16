@@ -60,3 +60,10 @@ func test_remaining_points_start_at_the_taxi() -> void:
 	assert_that(rest[2]).is_equal(Vector2(100, 100))
 	assert_int(walker.remaining_points(2.0).size()).is_equal(2)
 	assert_int(walker.remaining_points(3.0).size()).is_equal(1)
+
+
+func test_points_are_readable_by_index() -> void:
+	var walker: RouteWalker = _walker()
+	assert_int(walker.point_count()).is_equal(3)
+	assert_that(walker.point(1)).is_equal(Vector2(100, 0))
+	assert_that(walker.point(9)).is_equal(Vector2.ZERO)

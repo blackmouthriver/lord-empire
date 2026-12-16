@@ -21,9 +21,9 @@ func total_cost() -> float:
 	return pickup.cost + trip.cost
 
 
-## Cuadras recorridas en total (para la gasolina).
-func total_blocks() -> int:
-	return (pickup.nodes.size() - 1) + (trip.nodes.size() - 1)
+## Cuadras recorridas en total sobre graph (para la gasolina).
+func total_blocks(graph: CityGraph) -> int:
+	return graph.path_blocks(pickup.nodes) + graph.path_blocks(trip.nodes)
 
 
 ## Intersecciones de todo el recorrido, sin repetir el origen del pedido.

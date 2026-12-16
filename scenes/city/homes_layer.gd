@@ -23,14 +23,14 @@ func _ready() -> void:
 
 
 func _draw() -> void:
-	var layout: CityLayout = World.city_layout
-	var offset: Vector2 = Vector2(layout.street_width / 2.0 + CORNER_GAP, 0.0)
-	offset.y = offset.x + ROOF_HEIGHT
+	var footprint: Vector2 = HOUSE_SIZE + Vector2(0.0, ROOF_HEIGHT)
 	for home: HomeSpec in Housing.catalog().homes():
-		var corner: Vector2 = layout.grid_to_world(World.city_graph.node_grid_position(home.node))
-		_draw_house(corner + offset, _color_for(home))
+		var spot: Rect2 = BuildingSpots.rect("home:" + home.id, home.node, footprint)
+		BuildingArt.draw_shadow(self, spot, ROOF_HEIGHT)
+		var top_left: Vector2 = spot.position + Vector2(0.0, ROOF_HEIGHT)
+		_draw_house(top_left, _color_for(home))
 		if home.id == GameState.home_id:
-			var top: Vector2 = corner + offset + Vector2(HOUSE_SIZE.x / 2.0, -ROOF_HEIGHT)
+			var top: Vector2 = top_left + Vector2(HOUSE_SIZE.x / 2.0, -ROOF_HEIGHT)
 			draw_circle(top, MARK_RADIUS, MARK_COLOR)
 
 

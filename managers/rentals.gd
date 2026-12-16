@@ -156,8 +156,8 @@ func _end_day() -> void:
 
 func _dominated(id: String) -> bool:
 	var info: RentalSpec = spec(id)
-	var cell: Vector2i = World.city_graph.node_grid_position(info.node)
-	return Zones.board().owner(World.district_map.index_at(cell)) == ZoneBoard.Owner.PLAYER
+	var at: Vector2 = World.city_graph.node_position(info.node)
+	return Zones.board().owner(World.district_map.index_at(at)) == ZoneBoard.Owner.PLAYER
 
 
 func _settings() -> Dictionary:

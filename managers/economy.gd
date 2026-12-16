@@ -116,9 +116,8 @@ func _nearest_station() -> int:
 	var best: int = World.taxi_start_node
 	var best_distance: float = INF
 	for station: int in World.gas_stations:
-		var cell: Vector2i = World.city_graph.node_grid_position(station)
 		var distance: float = Driving.taxi_position().distance_to(
-			World.city_layout.grid_to_world(cell)
+			World.city_graph.node_position(station)
 		)
 		if distance < best_distance:
 			best = station

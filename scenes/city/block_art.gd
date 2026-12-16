@@ -1,19 +1,17 @@
 class_name BlockArt
 extends RefCounted
-## Relleno de las manzanas (HU-76): cada manzana libre es una colonia de casas con techos de
-## colores, edificios medianos, una torre o un parque, elegido sin azar a partir de su
-## posición para que el mapa se vea igual siempre. Las manzanas con negocio, casa, propiedad,
-## sede o gasolinera quedan con pasto y árboles para no tapar esos edificios. Texturas en
-## `assets/art/buildings` (reemplazables por el arte de jhonnatan).
+## Relleno de la ciudad (HU-76, HU-74): en cada lote libre del mapa va un grupo de casas con
+## techos de colores, edificios medianos, una torre, un parque o un árbol, según lo que diga el
+## mapa. Se dibujan con volumen (BuildingArt): primero todas las sombras y luego los edificios.
 
-enum Kind { HOUSES, MIDRISE, TOWER, PARK }
+enum Part { HOUSE, BLOCK }
 
-const KINDS: Array[Kind] = [
-	Kind.HOUSES, Kind.MIDRISE, Kind.HOUSES, Kind.PARK, Kind.MIDRISE, Kind.TOWER
-]
-const SIDEWALK_COLOR: Color = Color(0.84, 0.82, 0.76)
+const LOT_SIZE: Vector2 = Vector2(64.0, 64.0)
 const LAWN_COLOR: Color = Color(0.45, 0.68, 0.36)
 const PATH_COLOR: Color = Color(0.86, 0.8, 0.62)
+const TREE_COLOR: Color = Color(0.27, 0.58, 0.27)
+const TREE_RADIUS: float = 11.0
+const PATH_WIDTH: float = 6.0
 const ROOF_COLORS: Array[Color] = [
 	Color(0.85, 0.36, 0.3),
 	Color(0.36, 0.5, 0.78),
@@ -21,89 +19,103 @@ const ROOF_COLORS: Array[Color] = [
 	Color(0.55, 0.42, 0.7),
 	Color(0.4, 0.62, 0.45),
 ]
-const BUILDING_TINTS: Array[Color] = [
-	Color(1.0, 0.95, 0.85),
-	Color(0.85, 0.92, 1.0),
-	Color(1.0, 0.86, 0.8),
-	Color(0.9, 0.95, 0.85),
+const BUILDING_COLORS: Array[Color] = [
+	Color(0.93, 0.88, 0.78),
+	Color(0.78, 0.84, 0.92),
+	Color(0.9, 0.76, 0.68),
+	Color(0.82, 0.86, 0.76),
+	Color(0.7, 0.72, 0.78),
 ]
-const SIDEWALK: float = 8.0
-## Cuánto del color de la colonia toma la acera (HU-74).
-const TINT_WEIGHT: float = 0.35
-const TREE_SIZE: Vector2 = Vector2(26.0, 26.0)
-const PATH_WIDTH: float = 8.0
-const FOUNTAIN_RADIUS: float = 14.0
+const HOUSE_SIZE: Vector2 = Vector2(27.0, 26.0)
+const HOUSE_HEIGHT: float = 20.0
+const YARD_COLOR: Color = Color(0.56, 0.74, 0.44)
+const MIDRISE_SIZE: Vector2 = Vector2(27.0, 38.0)
+const MIDRISE_HEIGHTS: Array[float] = [26.0, 32.0, 38.0]
+const TOWER_SIZE: Vector2 = Vector2(42.0, 40.0)
+const TOWER_HEIGHTS: Array[float] = [56.0, 68.0, 80.0]
 
 
-## Tipo de relleno de la manzana en la celda cell (siempre el mismo para la misma celda).
-static func kind_for(cell: Vector2i) -> Kind:
-	return KINDS[absi(cell.x * 7 + cell.y * 13) % KINDS.size()]
-
-
-## Dibuja la manzana block: acera teñida con el color de su colonia (tint) y, si está libre,
-## su relleno; si no, pasto con árboles.
-static func draw_block(
-	canvas: CanvasItem, block: Rect2, cell: Vector2i, occupied: bool, tint: Color
+## Sombras del lote de tipo kind con centro en center (van antes que los edificios).
+static func draw_lot_shadow(
+	canvas: CanvasItem, center: Vector2, kind: String, variant: int
 ) -> void:
-	canvas.draw_rect(block, SIDEWALK_COLOR.lerp(tint, TINT_WEIGHT))
-	var inner: Rect2 = block.grow(-SIDEWALK)
-	if occupied:
-		canvas.draw_rect(inner, LAWN_COLOR)
-		_tree(canvas, inner.position + Vector2(0.0, inner.size.y - TREE_SIZE.y))
-		return
-	var variant: int = absi(cell.x * 3 + cell.y * 5)
-	match kind_for(cell):
-		Kind.HOUSES:
-			_houses(canvas, inner, variant)
-		Kind.MIDRISE:
-			_midrise(canvas, inner, variant)
-		Kind.TOWER:
-			_tower(canvas, inner)
-		Kind.PARK:
-			_park(canvas, inner)
+	for part: Array in _parts(center, kind, variant):
+		BuildingArt.draw_shadow(canvas, part[1], part[2])
 
 
-static func _houses(canvas: CanvasItem, inner: Rect2, variant: int) -> void:
-	canvas.draw_rect(inner, LAWN_COLOR)
-	var half: Vector2 = inner.size / 2.0
-	for index: int in 4:
-		var cell: Rect2 = Rect2(inner.position + half * Vector2(index % 2, index / 2), half)
-		var house: Rect2 = cell.grow(-4.0)
-		var roof: Color = ROOF_COLORS[(variant + index) % ROOF_COLORS.size()]
-		canvas.draw_texture_rect(StreetArt.texture("buildings/house_roof"), house, false, roof)
-		canvas.draw_texture_rect(StreetArt.texture("buildings/house_front"), house, false)
+## Dibuja el lote de tipo kind ("houses", "midrise", "tower", "park", "tree") con centro en
+## center; variant cambia colores y alturas para que no se vean todos iguales.
+static func draw_lot(canvas: CanvasItem, center: Vector2, kind: String, variant: int) -> void:
+	match kind:
+		"park":
+			_park(canvas, Rect2(center - LOT_SIZE / 2.0, LOT_SIZE))
+		"tree":
+			BuildingArt.draw_tree(canvas, center, TREE_RADIUS, TREE_COLOR)
+		"houses":
+			_yard(canvas, center, variant)
+			_draw_parts(canvas, _parts(center, kind, variant))
+		_:
+			_draw_parts(canvas, _parts(center, kind, variant))
 
 
-static func _midrise(canvas: CanvasItem, inner: Rect2, variant: int) -> void:
-	var half: Vector2 = Vector2(inner.size.x / 2.0, inner.size.y)
-	for index: int in 2:
-		var spot: Rect2 = Rect2(inner.position + Vector2(half.x * index, 0.0), half).grow(-3.0)
-		var tint: Color = BUILDING_TINTS[(variant + index) % BUILDING_TINTS.size()]
-		canvas.draw_texture_rect(StreetArt.texture("buildings/midrise"), spot, false, tint)
+static func _draw_parts(canvas: CanvasItem, parts: Array) -> void:
+	for part: Array in parts:
+		if part[0] == Part.HOUSE:
+			BuildingArt.draw_house(canvas, part[1], part[2], part[3])
+		else:
+			BuildingArt.draw_block(canvas, part[1], part[2], part[3])
 
 
-static func _tower(canvas: CanvasItem, inner: Rect2) -> void:
-	canvas.draw_rect(inner, LAWN_COLOR)
-	var width: float = inner.size.x * 0.6
-	var left: Vector2 = inner.position + Vector2((inner.size.x - width) / 2.0, 0.0)
-	var spot: Rect2 = Rect2(left, Vector2(width, inner.size.y))
-	canvas.draw_texture_rect(StreetArt.texture("buildings/tower"), spot, false)
-	_tree(canvas, inner.position + Vector2(0.0, inner.size.y - TREE_SIZE.y))
-	_tree(canvas, inner.end - TREE_SIZE)
+## Jardín de las casas con un árbol atrás (de un lado o del otro según variant).
+static func _yard(canvas: CanvasItem, center: Vector2, variant: int) -> void:
+	canvas.draw_rect(Rect2(center - LOT_SIZE / 2.0, LOT_SIZE).grow(-1.0), YARD_COLOR)
+	var side: float = -1.0 if variant % 2 == 0 else 1.0
+	BuildingArt.draw_tree(canvas, center + Vector2(side * 20.0, -22.0), 8.0, TREE_COLOR)
 
 
-static func _park(canvas: CanvasItem, inner: Rect2) -> void:
-	canvas.draw_rect(inner, LAWN_COLOR)
-	var center: Vector2 = inner.get_center()
-	var west: Vector2 = Vector2(inner.position.x, center.y)
-	var north: Vector2 = Vector2(center.x, inner.position.y)
-	canvas.draw_line(west, Vector2(inner.end.x, center.y), PATH_COLOR, PATH_WIDTH)
-	canvas.draw_line(north, Vector2(center.x, inner.end.y), PATH_COLOR, PATH_WIDTH)
-	canvas.draw_circle(center, FOUNTAIN_RADIUS, PATH_COLOR)
-	var quarter: Vector2 = inner.size / 4.0
-	for corner: Vector2 in [Vector2(1, 1), Vector2(3, 1), Vector2(1, 3), Vector2(3, 3)]:
-		_tree(canvas, inner.position + quarter * corner - TREE_SIZE / 2.0)
+## Piezas del lote: [tipo, piso, alto, color], de atrás hacia adelante.
+static func _parts(center: Vector2, kind: String, variant: int) -> Array:
+	var parts: Array = []
+	match kind:
+		"houses":
+			for index: int in 2:
+				var spot: Vector2 = center + Vector2((index - 0.5) * (HOUSE_SIZE.x + 6.0), 8.0)
+				var roof: Color = ROOF_COLORS[(variant + index) % ROOF_COLORS.size()]
+				parts.append(
+					[Part.HOUSE, Rect2(spot - HOUSE_SIZE / 2.0, HOUSE_SIZE), HOUSE_HEIGHT, roof]
+				)
+		"midrise":
+			for index: int in 2:
+				var spot: Vector2 = center + Vector2((index - 0.5) * (MIDRISE_SIZE.x + 4.0), 10.0)
+				var height: float = MIDRISE_HEIGHTS[(variant + index) % MIDRISE_HEIGHTS.size()]
+				var color: Color = BUILDING_COLORS[(variant + index) % BUILDING_COLORS.size()]
+				parts.append(
+					[Part.BLOCK, Rect2(spot - MIDRISE_SIZE / 2.0, MIDRISE_SIZE), height, color]
+				)
+		"tower":
+			var height: float = TOWER_HEIGHTS[variant % TOWER_HEIGHTS.size()]
+			var color: Color = BUILDING_COLORS[variant % BUILDING_COLORS.size()]
+			var spot: Vector2 = center + Vector2(0.0, 16.0)
+			parts.append([Part.BLOCK, Rect2(spot - TOWER_SIZE / 2.0, TOWER_SIZE), height, color])
+	return parts
 
 
-static func _tree(canvas: CanvasItem, top_left: Vector2) -> void:
-	canvas.draw_texture_rect(StreetArt.texture("buildings/tree"), Rect2(top_left, TREE_SIZE), false)
+static func _park(canvas: CanvasItem, spot: Rect2) -> void:
+	canvas.draw_rect(spot.grow(-4.0), LAWN_COLOR)
+	var center: Vector2 = spot.get_center()
+	canvas.draw_line(
+		Vector2(spot.position.x + 4.0, center.y),
+		Vector2(spot.end.x - 4.0, center.y),
+		PATH_COLOR,
+		PATH_WIDTH
+	)
+	canvas.draw_line(
+		Vector2(center.x, spot.position.y + 4.0),
+		Vector2(center.x, spot.end.y - 4.0),
+		PATH_COLOR,
+		PATH_WIDTH
+	)
+	for corner: Vector2 in [
+		Vector2(0.25, 0.25), Vector2(0.75, 0.25), Vector2(0.25, 0.75), Vector2(0.75, 0.75)
+	]:
+		BuildingArt.draw_tree(canvas, spot.position + spot.size * corner, TREE_RADIUS, TREE_COLOR)

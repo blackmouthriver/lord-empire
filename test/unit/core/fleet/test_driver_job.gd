@@ -64,3 +64,10 @@ func test_pickup_is_waited_until_the_taxi_arrives() -> void:
 	assert_bool(job.needs_pickup()).is_false()
 	job.wait_pickup(50.0)
 	assert_float(job.pickup_s).is_equal(10.0)
+
+
+func test_path_blocks_uses_real_blocks_when_known() -> void:
+	var job: DriverJob = DriverJob.new(Order.new(1, 0, 2, 2), [0, 1, 2] as Array[int], 1.0, 0.0)
+	assert_int(job.path_blocks()).is_equal(2)
+	job.blocks = 7
+	assert_int(job.path_blocks()).is_equal(7)

@@ -6,6 +6,8 @@ extends Node2D
 ## Un toque que se mueve más que esto (píxeles de pantalla) es arrastre, no toque.
 const TAP_MAX_MOVE: float = 24.0
 const NO_ORDER: int = -1
+## Distancia máxima (píxeles del mundo) entre el toque y el cruce para ir ahí.
+const TAP_RADIUS: float = 120.0
 
 var _press_position: Vector2 = Vector2.ZERO
 var _pressed_fingers: int = 0
@@ -52,9 +54,11 @@ func _on_tap(screen_position: Vector2) -> void:
 	if not shop_id.is_empty():
 		EventBus.shop_tapped.emit(shop_id)
 		return
-	var cell: Vector2i = World.city_layout.world_to_grid(world_position)
-	var node_id: int = World.city_graph.node_at(cell)
+	var node_id: int = World.city_graph.nearest_node(world_position)
 	if node_id == CityGraph.NO_NODE:
+		return
+	# Solo cuenta si se tocó cerca del cruce (no en medio de una manzana).
+	if World.city_graph.node_position(node_id).distance_to(world_position) > TAP_RADIUS:
 		return
 	var order_id: int = _order_at(node_id)
 	if order_id != NO_ORDER:

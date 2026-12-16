@@ -147,7 +147,7 @@ func _drop_order(order: Order) -> void:
 func _district_index(node_id: int) -> int:
 	if World.district_map == null or not World.city_graph.has_node(node_id):
 		return -1
-	return World.district_map.index_at(World.city_graph.node_grid_position(node_id))
+	return World.district_map.index_at(World.city_graph.node_position(node_id))
 
 
 func _touches_streets() -> bool:

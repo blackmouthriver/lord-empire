@@ -63,7 +63,9 @@ func _init(config: Dictionary, graph: CityGraph, start_node: int, stations: Arra
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	rng.seed = int(_value("balance_sim", "seed"))
 	var rules: OrderRules = OrderRules.from_dict(config.get("orders", {}))
-	_board = OrderBoard.new(OrderGenerator.new(graph, rules, rng), rules, 0.0)
+	var generator: OrderGenerator = OrderGenerator.new(graph, rules, rng)
+	generator.router = _routes.find
+	_board = OrderBoard.new(generator, rules, 0.0)
 	_money = _value("economy", "start_money")
 	var cars: Array = []
 	var rental_section: Dictionary = config.get("rental", {})
@@ -123,6 +125,7 @@ func _away_until(end_time: float) -> void:
 func _step(seconds: float, active: bool) -> void:
 	_now += seconds
 	_board.expire(_now)
+	_board.set_focus(_player.node)
 	_board.try_spawn(_now)
 	if active:
 		report.active_minutes += seconds / 60.0
@@ -217,12 +220,7 @@ func _update_weather() -> void:
 		return
 	_weather = now
 	_graph.apply_street_factors(
-		func(street: Street) -> float:
-			return now.street_factor(
-				_graph.node_grid_position(street.from_id),
-				_graph.node_grid_position(street.to_id),
-				_weather_rules
-			)
+		func(street: Street) -> float: return now.street_factor(street.kind, _weather_rules)
 	)
 	_routes.clear()
 	_board.set_conditions(now.order_conditions(_weather_rules))
@@ -256,15 +254,15 @@ func _on_player_delivered() -> void:
 		_money = maxf(_money, 0.0)
 		_wear = 0.0
 		report.repairs += 1
-	var blocks: int = _player.job.path.size() - 1
+	var blocks: int = _graph.path_blocks(_player.job.path)
 	_fuel = FuelRules.burn(_fuel, FuelRules.consumption(blocks, _value("fuel", "per_unit")))
 
 
 ## Filtro del bot: solo toma un pedido si la gasolina alcanza para recogerlo y llevarlo.
 ## Si no alcanza, lo anota para ir a tanquear.
 func _has_fuel_for(pick: DriverPick) -> bool:
-	var pickup_blocks: int = pick.pickup.nodes.size() - 1
-	var trip_blocks: int = pick.trip.nodes.size() - 1
+	var pickup_blocks: int = _graph.path_blocks(pick.pickup.nodes)
+	var trip_blocks: int = _graph.path_blocks(pick.trip.nodes)
 	var enough: bool = TripRules.is_fuel_enough(
 		_fuel, pickup_blocks, trip_blocks, _value("fuel", "per_unit")
 	)
@@ -282,7 +280,7 @@ func _refuel() -> void:
 	if best == null:
 		return
 	var per_unit: float = _value("fuel", "per_unit")
-	_fuel = FuelRules.burn(_fuel, FuelRules.consumption(best.nodes.size() - 1, per_unit))
+	_fuel = FuelRules.burn(_fuel, FuelRules.consumption(_graph.path_blocks(best.nodes), per_unit))
 	var tank: float = _value("fuel", "tank_liters")
 	_money -= FuelRules.refill_cost(_fuel, tank, _value("fuel", "price_per_liter")).to_float()
 	_money = maxf(_money, 0.0)

@@ -47,4 +47,4 @@ func _draw_job(agent: DriverAgent, walker: RouteWalker, color: Color) -> void:
 
 
 func _node_position(node_id: int) -> Vector2:
-	return MapPaths.node_position(World.city_graph, World.city_layout, node_id)
+	return MapPaths.node_position(World.city_graph, node_id)
