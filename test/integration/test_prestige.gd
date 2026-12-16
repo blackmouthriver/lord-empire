@@ -27,6 +27,7 @@ func before_test() -> void:
 
 func after_test() -> void:
 	EventBus.city_left.disconnect(_on_left)
+	InfluenceBonuses.start()
 	Prestige.start()
 	Prestige._reset_city()
 	Progress.start()
@@ -84,3 +85,11 @@ func test_delegating_gives_less_influence_and_income() -> void:
 func test_company_value_counts_money_and_fleet() -> void:
 	var rules: PrestigeRules = Prestige.rules()
 	assert_float(Prestige.company_value()).is_greater_equal(RICH + 2.0 * rules.car_value)
+
+
+func test_start_money_bonus_survives_selling() -> void:
+	GameState.prestige_bonuses = {"start": 2}
+	assert_bool(Prestige.sell()).is_true()
+	var expected: float = Config.get_float("economy", "start_money") + 2000.0
+	assert_float(GameState.money.to_float()).is_equal(expected)
+	assert_dict(GameState.prestige_bonuses).is_equal({"start": 2})

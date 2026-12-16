@@ -39,3 +39,31 @@ func test_bad_prestige_is_rejected_or_clamped() -> void:
 	assert_int(GameSnapshot.from_dict(data, 0.0).extra.late.influence).is_equal(0)
 	data["prestige"] = {"influence": "mucha", "sold": 0, "delegated": 0, "income": 0}
 	assert_object(GameSnapshot.from_dict(data, 0.0)).is_null()
+
+
+func test_influence_bonuses_round_trip_and_reject_bad_levels() -> void:
+	var shot: GameSnapshot = _snapshot()
+	shot.extra.late.prestige_bonuses = {"fare": 2, "start": 1}
+	var data: Dictionary = _through_json(shot.to_dict(1000.0))
+	var loaded: GameSnapshot = GameSnapshot.from_dict(data, 0.0)
+	assert_dict(loaded.extra.late.prestige_bonuses).is_equal({"fare": 2, "start": 1})
+	data["prestige"].erase("bonuses")
+	assert_dict(GameSnapshot.from_dict(data, 0.0).extra.late.prestige_bonuses).is_empty()
+	var bad: LateSections = LateSections.new()
+	(
+		assert_bool(
+			bad.read(
+				{
+					"prestige":
+					{
+						"influence": 1,
+						"sold": 0,
+						"delegated": 0,
+						"income": 0,
+						"bonuses": {"fare": "x"}
+					}
+				}
+			)
+		)
+		. is_false()
+	)

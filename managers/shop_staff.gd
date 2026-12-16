@@ -84,5 +84,6 @@ func ledger(shop_id: String, seconds: float) -> ShopLedger:
 	)
 	var manager: ManagerSpec = Shops.catalog.find_manager(manager_of(shop_id))
 	if manager != null:
-		books.manager = manager.salary_per_hour * maxf(seconds, 0.0) / SECONDS_PER_HOUR
+		var hours: float = maxf(seconds, 0.0) / SECONDS_PER_HOUR
+		books.manager = manager.salary_per_hour * hours * InfluenceBonuses.staff_factor()
 	return books

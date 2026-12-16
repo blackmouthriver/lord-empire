@@ -2,7 +2,11 @@ class_name PrestigeBox
 extends VBoxContainer
 ## Parte de la sede para el prestigio (HU-62): la Influencia que se tiene y, con la ciudad
 ## ganada, vender o delegar con lo que da cada opción. Cada botón pide un segundo toque para
-## confirmar. Solo muestra y manda comandos a Prestige.
+## confirmar. Solo muestra y manda comandos a Prestige. Con Influencia, un botón abre los bonos
+## (HU-63).
+
+## Se pidió abrir los bonos de Influencia.
+signal bonuses_requested
 
 const TEXT_SIZE: int = 22
 const BUTTON_HEIGHT: float = 72.0
@@ -15,6 +19,7 @@ const WIDTH: float = 580.0
 var _info: Label
 var _sell: Button
 var _delegate: Button
+var _bonuses: Button
 ## Opción que espera el segundo toque: "sell", "delegate" o vacío.
 var _confirming: String = ""
 
@@ -35,6 +40,9 @@ func _ready() -> void:
 	_delegate = _button(func() -> void: _on_pressed("delegate"))
 	row.add_child(_sell)
 	row.add_child(_delegate)
+	_bonuses = _button(func() -> void: bonuses_requested.emit())
+	_bonuses.text = tr("PRESTIGE_BONUS_OPEN")
+	add_child(_bonuses)
 
 
 ## Vuelve a mostrar los datos; olvida una confirmación a medias.
@@ -48,6 +56,7 @@ func _update() -> void:
 	_info.text = tr("PRESTIGE_INFLUENCE") % GameState.influence
 	if won:
 		_info.text += "\n" + tr("PRESTIGE_CITY_WON")
+	_bonuses.visible = GameState.influence > 0 or not GameState.prestige_bonuses.is_empty()
 	_sell.get_parent().visible = won
 	if not won:
 		return

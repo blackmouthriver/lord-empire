@@ -72,3 +72,9 @@ func test_eventually_worn_cabs_break_down() -> void:
 	for i: int in 200:
 		broke = Maintenance.after_trip(driver) or broke
 	assert_bool(broke).is_true()
+
+
+func test_offline_panel_counts_broken_cabs() -> void:
+	assert_int(OfflinePanel.broken_taxis()).is_equal(0)
+	GameState.drivers[0].broken = true
+	assert_int(OfflinePanel.broken_taxis()).is_equal(1)

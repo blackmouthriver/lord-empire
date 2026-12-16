@@ -7,7 +7,24 @@ extends RefCounted
 ## Qué cambia cada nivel: datos del taxi, bonos de la vivienda (más experiencia por viaje y
 ## reparaciones más baratas) o de la empresa (HU-31: pedidos más seguidos, conductores más
 ## rápidos y salarios más bajos) y la central de despacho (HU-36: los conductores rinden más).
-enum Stat { SPEED, TANK, FUEL, WEAR, XP, REPAIR, DISPATCH, DRIVER_SPEED, SALARY, CENTRAL }
+## Los bonos de Influencia (HU-63): más pago por viaje, personal más barato, más horas offline
+## y dinero extra al empezar una ciudad.
+enum Stat {
+	SPEED,
+	TANK,
+	FUEL,
+	WEAR,
+	XP,
+	REPAIR,
+	DISPATCH,
+	DRIVER_SPEED,
+	SALARY,
+	CENTRAL,
+	FARE,
+	STAFF_COST,
+	OFFLINE_HOURS,
+	START_MONEY,
+}
 
 const STAT_NAMES: Dictionary[String, Stat] = {
 	"speed": Stat.SPEED,
@@ -20,6 +37,10 @@ const STAT_NAMES: Dictionary[String, Stat] = {
 	"driver_speed": Stat.DRIVER_SPEED,
 	"salary": Stat.SALARY,
 	"central": Stat.CENTRAL,
+	"fare": Stat.FARE,
+	"staff_cost": Stat.STAFF_COST,
+	"offline_hours": Stat.OFFLINE_HOURS,
+	"start_money": Stat.START_MONEY,
 }
 
 var id: String = ""

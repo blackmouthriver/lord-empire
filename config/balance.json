@@ -1116,6 +1116,41 @@
     "value_unit": 1000,
     "sale_factor": 10,
     "delegate_share": 0.4,
-    "delegate_income_rate": 0.0005
+    "delegate_income_rate": 0.0005,
+    "bonus_growth": 1.5,
+    "bonuses": [
+      {
+        "id": "fare",
+        "name_key": "PRESTIGE_BONUS_FARE",
+        "stat": "fare",
+        "step": 0.05,
+        "max_level": 10,
+        "base_cost": 10
+      },
+      {
+        "id": "staff",
+        "name_key": "PRESTIGE_BONUS_STAFF",
+        "stat": "staff_cost",
+        "step": 0.04,
+        "max_level": 10,
+        "base_cost": 10
+      },
+      {
+        "id": "offline",
+        "name_key": "PRESTIGE_BONUS_OFFLINE",
+        "stat": "offline_hours",
+        "step": 1,
+        "max_level": 10,
+        "base_cost": 15
+      },
+      {
+        "id": "start",
+        "name_key": "PRESTIGE_BONUS_START",
+        "stat": "start_money",
+        "step": 1000,
+        "max_level": 10,
+        "base_cost": 5
+      }
+    ]
   }
 }

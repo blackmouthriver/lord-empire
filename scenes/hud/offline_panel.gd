@@ -1,7 +1,8 @@
 class_name OfflinePanel
 extends ColorRect
 ## Ventana al volver al juego: cuánto dejó el conductor mientras no se jugaba (HU-12) y, aparte,
-## los negocios con gerente (HU-38).
+## los negocios con gerente (HU-38). Si hay taxis dañados, lo dice: su conductor cobró sin
+## trabajar.
 
 const SECONDS_PER_MINUTE: float = 60.0
 const MINUTES_PER_HOUR: int = 60
@@ -37,7 +38,20 @@ func _on_offline_earned(net: float, seconds: float, shops: float) -> void:
 			tr(key) % [BigNumber.from_float(absf(shops)).to_short_string(), time_text]
 		)
 		_message.text = line if _message.text.is_empty() else _message.text + "\n\n" + line
+	var broken: int = broken_taxis()
+	if broken > 0:
+		_message.text += "\n\n" + tr("OFFLINE_BROKEN") % broken
 	show()
+
+
+## Taxis de la flotilla dañados (HU-53): su conductor cobra sin trabajar, así que explican una
+## pérdida mientras no se jugaba.
+static func broken_taxis() -> int:
+	var count: int = 0
+	for index: int in Fleet.driver_count():
+		if Maintenance.is_broken(index):
+			count += 1
+	return count
 
 
 ## Tiempo legible: "45 min" o "1 h 30 min".

@@ -116,6 +116,7 @@ func _leave(gained: int, sold: bool) -> void:
 func _reset_city() -> void:
 	Garage.start()
 	Economy.start()
+	GameState.add_money(BigNumber.from_float(InfluenceBonuses.start_money()))
 	Fleet.start()
 	Headquarters.start()
 	Company.start()

@@ -18,6 +18,14 @@ const EFFECT_KEYS: Dictionary[UpgradeTrack.Stat, String] = {
 	UpgradeTrack.Stat.DRIVER_SPEED: "UPGRADE_EFFECT_DRIVER_SPEED",
 	UpgradeTrack.Stat.SALARY: "UPGRADE_EFFECT_SALARY",
 	UpgradeTrack.Stat.CENTRAL: "UPGRADE_EFFECT_CENTRAL",
+	UpgradeTrack.Stat.FARE: "UPGRADE_EFFECT_FARE",
+	UpgradeTrack.Stat.STAFF_COST: "UPGRADE_EFFECT_STAFF_COST",
+}
+## Ramas cuyo efecto es una cantidad y no un porcentaje: clave del texto.
+const AMOUNT_KEYS: Dictionary[UpgradeTrack.Stat, String] = {
+	UpgradeTrack.Stat.TANK: "UPGRADE_EFFECT_TANK",
+	UpgradeTrack.Stat.OFFLINE_HOURS: "UPGRADE_EFFECT_OFFLINE_HOURS",
+	UpgradeTrack.Stat.START_MONEY: "UPGRADE_EFFECT_START_MONEY",
 }
 
 var _buttons: Dictionary[String, Button] = {}
@@ -29,6 +37,7 @@ func _ready() -> void:
 	%UpgradeClose.text = tr("CLOSE")
 	%UpgradeClose.pressed.connect(hide)
 	EventBus.money_changed.connect(func(_total: BigNumber) -> void: _refresh_buttons_if_open())
+	EventBus.influence_changed.connect(func(_total: int) -> void: _refresh_buttons_if_open())
 
 
 ## Abre las mejoras del taxi propio.
@@ -90,8 +99,8 @@ func _label(text: String, font_size: int) -> Label:
 
 
 func _effect_text(track: UpgradeTrack, level: int) -> String:
-	if track.stat == UpgradeTrack.Stat.TANK:
-		return tr("UPGRADE_EFFECT_TANK") % (track.step * level)
+	if AMOUNT_KEYS.has(track.stat):
+		return tr(AMOUNT_KEYS[track.stat]) % (track.step * level)
 	var key: String = EFFECT_KEYS.get(track.stat, "UPGRADE_EFFECT_WEAR")
 	return tr(key) % roundi(track.step * level * PERCENT)
 
@@ -116,7 +125,7 @@ func _button_text(track_id: String, check: UpgradeTree.Check) -> String:
 		var required: UpgradeTrack = _shop.tree().find(_shop.tree().find(track_id).requires)
 		if required != null:
 			return tr("UPGRADE_LOCKED") % tr(required.name_key)
-	return tr("UPGRADE_BUY") % _shop.upgrade_cost(track_id).to_short_string()
+	return _shop.cost_text(_shop.upgrade_cost(track_id))
 
 
 func _on_upgrade_pressed(track_id: String) -> void:

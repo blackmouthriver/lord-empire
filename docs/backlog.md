@@ -17,7 +17,7 @@ Fuente única de las historias de usuario. Cada historia tiene su issue en GitHu
 | Fase 1: MVP | Fase 1 - MVP | HU-01 a HU-21 | 204 |
 | Fase 2: Rival | Fase 2 - Rival | HU-23 a HU-33 (sprints 7 a 10) | 118 |
 | Fase 3: Empresa | Fase 3 - Empresa | HU-34 a HU-57 (sprints 11 a 18) | 264 |
-| Fase 4: Prestigio y monetización | Fase 4 - Monetizar | HU-62 a HU-73 (sprints 20 a 24) | 134 |
+| Fase 4: Prestigio y monetización | Fase 4 - Monetizar | HU-62 a HU-80 (sprints 20 a 24 y lo de cuentas al final) | 216 |
 
 ---
 
@@ -674,14 +674,18 @@ Refinada el 15 dic 2026, con la fase 3 instalada y sus pruebas manuales pasadas.
 | E4-4 Servidor | HU-70 |
 | E4-5 Ranking y analítica | HU-71, HU-72 |
 | E4-6 Publicación | HU-73 |
+| E4-7 Pulido y competencia | HU-74 a HU-80 |
 
 | Sprint | Historias | Horas |
 | --- | --- | --- |
 | 20 | HU-62 Vender o delegar la ciudad, HU-63 Bonos de Influencia, HU-64 Usos de los lingotes | 34 |
-| 21 | HU-65 Tienda, HU-66 Pase de temporada, HU-67 Logros y cofres de etapa | 34 |
-| 22 | HU-68 Anuncios recompensados, HU-69 Consentimiento y privacidad | 24 |
-| 23 | HU-70 Hora confiable y compras validadas, HU-71 Ranking, HU-72 Analítica y errores | 30 |
-| 24 | HU-73 Publicación en Play Store | 12 |
+| 21 | HU-66 Pase de temporada (sin la compra del premium), HU-67 Logros y cofres de etapa | 22 |
+| 22 | HU-74 Mapa con cara de Ciudad de México, HU-75 Carros con mejor aspecto, HU-76 Edificios y letreros | 36 |
+| 23 | HU-77 Todas las empresas pelean la hegemonía, HU-78 Cuándo se pierde, HU-79 Fundación de las empresas | 32 |
+| 24 | HU-80 Economía de los negocios | 12 |
+| Al final | HU-65 Tienda, HU-68 Anuncios, HU-69 Consentimiento, HU-70 Servidor, HU-71 Ranking, HU-72 Analítica, HU-73 Publicación | 92 |
+
+**Decidido por jhonnatan (15 dic):** todo lo que necesita una cuenta o configuración suya (AdMob, consentimiento, Supabase, ranking, analítica, compras reales, publicación) queda para el final, cuando el juego esté más pulido. Primero va lo que se puede terminar sin eso y el pulido visual y de competencia (E4-7) que pidió el mismo día.
 
 #### HU-62 Vender o delegar la ciudad · A · 12 h · Sprint 20 · Issue #162 · Hecha (PR 175)
 
@@ -693,7 +697,7 @@ Como jugador quiero, al ganar la ciudad, venderla o dejarla a un CEO, para ganar
 4. Se conservan nivel, título, ropa, colección, familia, lingotes e Influencia. La historia no se repite.
 5. Pide confirmación y se guarda (sección nueva opcional del guardado).
 
-#### HU-63 Bonos de Influencia · A · 12 h · Sprint 20 · Issue #163
+#### HU-63 Bonos de Influencia · A · 12 h · Sprint 20 · Issue #163 · Hecha (PR 184)
 
 Como jugador quiero gastar Influencia en bonos permanentes, para que cada ciudad nueva vaya más rápido.
 
@@ -709,7 +713,63 @@ Como jugador quiero gastar lingotes en comodidad, para que valga la pena ganarlo
 2. Ampliar las horas offline (hasta el tope del diseño) y pintura de carros (solo cosmético).
 3. Precios en `[gold]`; nada da ventaja directa contra los rivales.
 
-#### HU-65 Tienda · A · 12 h · Sprint 21 · Issue #165
+#### HU-74 Mapa con cara de Ciudad de México · A · 14 h · Sprint 22 · Issue #177
+
+Como jugador quiero que el mapa se parezca a la Ciudad de México, para sentir que construyo mi imperio en una ciudad real.
+
+1. Barrios con nombres y estilo de colonias reales (Centro, Roma, Condesa, Polanco, Coyoacán, Santa Fe…), avenidas anchas (Reforma, Insurgentes) además de calles, y lugares reconocibles dibujados (Zócalo, Ángel de la Independencia, Bellas Artes, Chapultepec).
+2. Parques, glorietas y camellones con árboles; colores de cada colonia distintos.
+3. Arte de relleno de Claude dibujado en código; jhonnatan puede reemplazarlo por su arte sin tocar la lógica (texturas en `assets/art/`).
+
+#### HU-75 Carros con mejor aspecto · A · 10 h · Sprint 22 · Issue #178
+
+Como jugador quiero que los taxis se vean bien, para que dé gusto mirar mi flotilla.
+
+1. Taxi con forma de carro (techo, vidrios, ruedas, luces, letrero de taxi) y colores de taxi de la CDMX (rosa y blanco) para el jugador.
+2. Cada empresa rival con su color y su logo en el techo; los carros giran según la calle por la que van.
+3. Los modelos del garaje de colección y de la agencia se distinguen entre sí.
+
+#### HU-76 Edificios variados y letreros de negocios · A · 12 h · Sprint 22 · Issue #179
+
+Como jugador quiero ver edificios y que cada negocio tenga su letrero, para reconocer en el mapa qué es de quién.
+
+1. Las manzanas tienen edificios variados (casas, edificios de varios pisos, torres en Polanco y Santa Fe) en vez de bloques planos.
+2. Cada negocio se dibuja como su edificio con un letrero con su nombre (Panadería Valeria, Frutería, Radio…) y el color del dueño.
+3. La sede de cada empresa muestra su nombre y logo en un letrero.
+
+#### HU-77 Todas las empresas pelean la hegemonía · A · 12 h · Sprint 23 · Issue #180
+
+Como jugador quiero que todas las empresas rivales compitan entre sí y conmigo, no solo Salgado, para que la ciudad se sienta viva.
+
+1. Halcón y Valle también disputan barrios y negocios, entre ellas, con Salgado y con el jugador, cada una con su estilo.
+2. Un tablero de hegemonía muestra el porcentaje de la ciudad de cada empresa y cómo va cambiando.
+3. Noticias cuando una empresa le quita un barrio o un negocio a otra.
+
+#### HU-78 Cuándo pierde un rival y cuándo pierde el jugador · A · 10 h · Sprint 23 · Issue #181
+
+Como jugador quiero saber claramente cuándo una empresa queda fuera y cuándo estoy perdiendo yo, para tomar decisiones a tiempo.
+
+1. Regla visible de derrota de un rival (sin barrios ni negocios por X días, o en quiebra) con barra de "peligro" en su ficha.
+2. El jugador puede perder la hegemonía: avisos cuando baja de cierto porcentaje y una consecuencia clara si lo sacan (pierde la sede y vuelve a empezar la ciudad, sin perder lo personal).
+3. Pantalla de victoria o derrota con el resumen.
+
+#### HU-79 Fundación de las empresas · B · 10 h · Sprint 23 · Issue #182
+
+Como jugador quiero ver cuándo se fundó mi empresa y las de los rivales, para que la historia de la ciudad tenga momentos.
+
+1. Al comprar el primer taxi propio se funda la empresa del jugador: nombre (elige uno) y logo, viñeta y noticia.
+2. Cada rival tiene fecha de fundación y aparece en el mapa con su sede; las nuevas (si llegan) se anuncian en las noticias.
+3. La ficha de cada empresa muestra fundación, barrios, negocios, carros y valor.
+
+#### HU-80 Economía de los negocios · A · 12 h · Sprint 24 · Issue #183
+
+Como jugador quiero que los negocios sean una decisión de economía interesante, no solo comprar y esperar.
+
+1. Ingresos que dependen del barrio, del precio que pongo, de la competencia cercana y de la hora (y de las noticias de la ciudad).
+2. Costos claros (sueldos, insumos, arriendo) y gráfico simple de ganancia por día; un negocio puede dar pérdida si se maneja mal.
+3. Revisado con el modelo económico (`docs/balance/`) para que comprar un negocio se pague en un tiempo razonable.
+
+#### HU-65 Tienda · A · 12 h · Al final · Issue #165
 
 Como jugador quiero una tienda para comprar lingotes, el paquete de inicio y quitar los anuncios.
 
@@ -732,7 +792,7 @@ Como jugador quiero logros permanentes y un cofre al subir de etapa, para que ca
 1. Logros (primer millón, 100 viajes con lluvia, primer barrio dominado, etc.) con dinero, lingotes y puntos del pase.
 2. Al pasar de etapa se entrega un cofre con premios fijos y visibles (nunca al azar).
 
-#### HU-68 Anuncios recompensados · A · 14 h · Sprint 22 · Issue #168
+#### HU-68 Anuncios recompensados · A · 14 h · Al final · Issue #168
 
 Como jugador quiero ver un video opcional a cambio de un premio, para avanzar sin pagar.
 
@@ -740,7 +800,7 @@ Como jugador quiero ver un video opcional a cambio de un premio, para avanzar si
 2. Cofre publicitario cada pocas horas; duplicar ganancias offline; duplicar un reto; reparar al instante.
 3. Límite diario en `[ads]`; con "Sin anuncios" los premios se dan sin video.
 
-#### HU-69 Consentimiento y privacidad · A · 10 h · Sprint 22 · Issue #169
+#### HU-69 Consentimiento y privacidad · A · 10 h · Al final · Issue #169
 
 Como jugador quiero decidir qué datos comparto, como exige la ley y la tienda.
 
@@ -748,7 +808,7 @@ Como jugador quiero decidir qué datos comparto, como exige la ley y la tienda.
 2. Política de privacidad enlazada desde Ajustes, y opción para cambiar el consentimiento.
 3. Menores de edad: anuncios no personalizados (público 13+).
 
-#### HU-70 Hora confiable y compras validadas · A · 12 h · Sprint 23 · Issue #170
+#### HU-70 Hora confiable y compras validadas · A · 12 h · Al final · Issue #170
 
 Como dueño del juego quiero validar las compras y la hora en un servidor, para frenar trampas con el reloj y compras falsas.
 
@@ -756,21 +816,21 @@ Como dueño del juego quiero validar las compras y la hora en un servidor, para 
 2. Hora del servidor para la recompensa diaria y las ganancias offline; sin red se usa la hora local con los topes actuales.
 3. Claves fuera del repositorio.
 
-#### HU-71 Ranking · B · 8 h · Sprint 23 · Issue #171
+#### HU-71 Ranking · B · 8 h · Al final · Issue #171
 
 Como jugador quiero compararme con otros jugadores, para tener una meta más allá de la IA.
 
 1. Interfaz `RankingService` con versión falsa y real (Google Play Games).
 2. Tablas de valor de la empresa e Influencia total; se envía al guardar.
 
-#### HU-72 Analítica y errores · B · 10 h · Sprint 23 · Issue #172
+#### HU-72 Analítica y errores · B · 10 h · Al final · Issue #172
 
 Como equipo queremos saber dónde se traban los jugadores y qué falla, para mejorar el juego.
 
 1. Eventos de analítica (retención, etapa, compras, anuncios vistos) solo con consentimiento.
 2. Reporte de errores (Sentry) en las versiones de prueba y de tienda.
 
-#### HU-73 Publicación en Play Store · A · 12 h · Sprint 24 · Issue #173
+#### HU-73 Publicación en Play Store · A · 12 h · Al final · Issue #173
 
 Como equipo queremos publicar el juego, para la prueba cerrada y el lanzamiento.
 

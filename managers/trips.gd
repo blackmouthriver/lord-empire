@@ -135,6 +135,8 @@ func _complete(trip: Trip) -> void:
 	var on_time: bool = not trip.is_late(Services.clock.now_unix())
 	var late_ratio: float = Config.get_float("orders", "late_pay_ratio")
 	var paid: BigNumber = Fare.payout(trip.order.pay, on_time, late_ratio)
+	# Bono de Influencia (HU-63): más pago por viaje.
+	paid = paid.multiply_float(1.0 + InfluenceBonuses.fare_bonus())
 	GameState.active_trip = null
 	GameState.add_money(paid)
 	# La calificación del servicio (HU-58) es la que mueve la reputación.

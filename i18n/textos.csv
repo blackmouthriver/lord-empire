@@ -637,3 +637,16 @@ NAV_FAMILY,Familia,Family
 NAV_REWARDS,Premios,Rewards
 NAV_ALERT,%s (!),%s (!)
 SETTINGS_DEV,Desarrollador (solo pruebas),Developer (test builds only)
+OFFLINE_BROKEN,"Taxis dañados: %d. Sus conductores cobraron sin poder trabajar; repáralos en Empresa > Sede > Mantenimiento.","Broken taxis: %d. Their drivers were paid but could not work; repair them in Company > HQ > Maintenance."
+UPGRADE_EFFECT_FARE,Cada viaje paga %d %% más,Each ride pays %d %% more
+UPGRADE_EFFECT_STAFF_COST,Sueldos de conductores y gerentes %d %% más bajos,Driver and manager wages %d %% lower
+UPGRADE_EFFECT_OFFLINE_HOURS,+%.0f horas de ganancias offline,+%.0f hours of offline earnings
+UPGRADE_EFFECT_START_MONEY,+$%.0f al empezar cada ciudad,+$%.0f when starting each city
+PRESTIGE_BONUS_OPEN,Bonos de Influencia,Influence bonuses
+PRESTIGE_BONUS_TITLE,Bonos de Influencia,Influence bonuses
+PRESTIGE_BONUS_HINT,"Se pagan con Influencia y duran para siempre, aunque vendas la ciudad.","Paid with Influence and kept forever, even after selling the city."
+PRESTIGE_BONUS_BUY,Mejorar (%d Influencia),Upgrade (%d Influence)
+PRESTIGE_BONUS_FARE,Tarifa,Fare
+PRESTIGE_BONUS_STAFF,Personal,Staff
+PRESTIGE_BONUS_OFFLINE,Horas offline,Offline hours
+PRESTIGE_BONUS_START,Capital inicial,Starting capital
