@@ -29,6 +29,8 @@ const SHOP_COLORS: Dictionary[String, Color] = {
 }
 const LOCK_SIZE: Vector2 = Vector2(18.0, 14.0)
 const LOCK_LOOP: float = 7.0
+## Dónde va el candado, en fracción del edificio.
+const LOCK_SPOT: Vector2 = Vector2(0.5, 0.2)
 const LOCK_COLOR: Color = Color(0.95, 0.85, 0.3)
 const LABEL_FONT_SIZE: int = 26
 const LABEL_OUTLINE: int = 6
@@ -144,7 +146,8 @@ func _draw_sign(rect: Rect2, text: String) -> void:
 
 
 func _draw_lock(rect: Rect2) -> void:
-	var center: Vector2 = rect.get_center()
+	# En el techo, arriba del letrero, para no tapar el nombre.
+	var center: Vector2 = rect.position + LOCK_SPOT * rect.size
 	var body: Rect2 = Rect2(center - LOCK_SIZE / 2.0, LOCK_SIZE)
 	draw_arc(center - Vector2(0.0, LOCK_SIZE.y / 2.0), LOCK_LOOP, PI, TAU, 12, LOCK_COLOR, 3.0)
 	draw_rect(body, LOCK_COLOR)

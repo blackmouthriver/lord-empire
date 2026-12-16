@@ -715,7 +715,7 @@ Como jugador quiero gastar lingotes en comodidad, para que valga la pena ganarlo
 2. Ampliar las horas offline (hasta el tope del diseño) y pintura de carros (solo cosmético).
 3. Precios en `[gold]`; nada da ventaja directa contra los rivales.
 
-#### HU-74 Mapa con cara de Ciudad de México · A · 14 h · Sprint 21 · Issue #177
+#### HU-74 Mapa con cara de Ciudad de México · A · 14 h · Sprint 21 · Issue #177 · Hecha (PR 189)
 
 Como jugador quiero que el mapa se parezca a la Ciudad de México, para sentir que construyo mi imperio en una ciudad real.
 

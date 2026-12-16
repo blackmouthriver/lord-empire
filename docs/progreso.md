@@ -9,10 +9,19 @@ Bitácora del proyecto. Al empezar una sesión se lee "Estado actual"; al termin
 - **En curso:** sprints 1 a 4 terminados (PR 47 a 73) y sus pruebas manuales pasadas en el motorola edge 30 neo (la agencia de alquiler no se vio en el celular porque la partida ya tenía taxi). Falta repetir todo en el Moto G22. Sprint 5: precios nuevos y barra de nivel en dos filas (PR 75 fusionado), HU-22 Flotilla (PR 76), HU-20 Mejoras del taxi (PR 77) fusionadas; HU-21 Vivienda (PR 78) fusionadas y probadas en el celular.
 - **Siguiente:** fase 2 (Rival), sprints 7 y 8 hechos (HU-23 a HU-27) fase 2 terminada y probada en el celular (13 de 13 pruebas manuales pasaron). Fase 3 refinada: sprints 11 a 14, HU-34 a HU-45; sprint 11 terminado (HU-34 a HU-36); sprint 12 terminado (HU-37 a HU-39). jhonnatan mandó 17 mejoras de estrategia y economía y decidió meterlas en la fase 3: sprints 13 a 16 (HU-46 a HU-57, issues 123 a 134); los sprints 13 y 14 originales pasan a 17 y 18. Sprint 13 terminado (HU-46 a HU-48); sprint 14 terminado (HU-49 a HU-51); sprint 15 terminado (HU-52 a HU-54); sprint 16 terminado (HU-55, HU-56, HU-61 y HU-57); sprint 17 terminado (HU-40 a HU-42); sprint 18 terminado (HU-43 a HU-45); sprint 19 terminado (HU-58 a HU-60): fase 3 programada completa, instalada y con todas sus pruebas manuales pasadas; tras las pruebas se arreglaron botones que perdían toques y se rediseñó la pantalla (barra de navegación abajo, mapa entre barras, Pausa/Salir/Empezar de nuevo en Ajustes); jhonnatan agregó 3 mejoras más como sprint 19 (HU-58 a HU-60, issues 145 a 147). jhonnatan pidió encadenar los sprints y hacer las pruebas manuales al final de la fase; deja sus sugerencias para el final de todas las fases. F0-05 y F0-06 siguen pendientes.
 - **Fase 4 refinada (15 dic):** prestigio y monetización, HU-62 a HU-73 (issues 162 a 173), sprints 20 a 24. Las integraciones reales (Play Billing, AdMob, Play Games, Supabase, Sentry) esperan las cuentas de jhonnatan; se programan con servicios falsos.
-- **Fase 4 en curso:** HU-62, HU-63 y HU-64 hechas (vender o delegar la ciudad; bonos de Influencia; usos de los lingotes). HU-75 y HU-76 hechas (carros y pasajeros; edificios y letreros). Sigue HU-74 (mapa con cara de CDMX). jhonnatan pidió avatar de hombre o mujer en el Perfil: HU-81 (issue 187) en el sprint 22. Lo que pide cuentas de jhonnatan queda al final; se agregó la épica E4-7 de pulido visual y competencia (HU-74 a HU-80, sprints 22 a 24). Antes de seguir, la barra de abajo pasó a 5 pestañas con ícono (Mapa, Taxi, Empresa, Vida, Ajustes) a pedido de jhonnatan.
+- **Fase 4 en curso:** HU-62, HU-63 y HU-64 hechas (vender o delegar la ciudad; bonos de Influencia; usos de los lingotes). HU-75, HU-76 y HU-74 hechas: sprint 21 (pulido visual) terminado. Sigue el sprint 22 (HU-66 pase gratis, HU-67 logros, HU-81 avatar). jhonnatan pidió avatar de hombre o mujer en el Perfil: HU-81 (issue 187) en el sprint 22. Lo que pide cuentas de jhonnatan queda al final; se agregó la épica E4-7 de pulido visual y competencia (HU-74 a HU-80, sprints 22 a 24). Antes de seguir, la barra de abajo pasó a 5 pestañas con ícono (Mapa, Taxi, Empresa, Vida, Ajustes) a pedido de jhonnatan.
 - **Bloqueos:** ninguno.
 
 ## Bitácora
+
+### 16 dic 2026 (HU-74 Mapa con cara de CDMX)
+
+- `data/city/landmarks.json` + `core/map/city_landmarks.gd` (CityLandmarks, en `World.landmarks`): lugares reconocibles por manzana y avenidas con nombre.
+- `scenes/city/landmark_art.gd`: bosque de Chapultepec con su castillo (4 manzanas), el Ángel en glorieta junto a Reforma e Insurgentes, Bellas Artes y el Zócalo con la bandera en el Centro. Texturas en `assets/art/landmarks`.
+- Avenidas Reforma (fila 8) e Insurgentes (columna 4) más anchas, con camellón, árboles y su nombre; las aceras toman el color de su colonia.
+- Candado de los negocios movido al techo para no tapar el letrero; "GASOLINA" cabe en el letrero.
+- La cuadrícula de calles no cambia (la IA de los taxis va por esquinas).
+- 892 pruebas en verde.
 
 ### 16 dic 2026 (HU-76 Edificios y letreros)
 
