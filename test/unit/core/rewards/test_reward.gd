@@ -17,3 +17,10 @@ func test_bad_data_and_negatives() -> void:
 	var reward: Reward = Reward.new(-5.0, -2)
 	assert_bool(reward.is_empty()).is_true()
 	assert_bool(Reward.from_dict({"gold": 1}).is_empty()).is_false()
+
+
+func test_paint_is_a_reward_that_survives_scaling() -> void:
+	var reward: Reward = Reward.from_dict({"paint": "cdmx"})
+	assert_str(reward.paint).is_equal("cdmx")
+	assert_bool(reward.is_empty()).is_false()
+	assert_str(reward.scaled(2.0).paint).is_equal("cdmx")
