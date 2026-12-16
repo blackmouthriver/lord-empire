@@ -16,6 +16,7 @@ const ITEM_PANELS: Dictionary[String, String] = {
 	"car": "CarPanel",
 	"upgrades": "UpgradePanel",
 	"agency": "RentalPanel",
+	"gold": "GoldPanel",
 	"fleet": "FleetPanel",
 	"shops": "BusinessPanel",
 	"districts": "DistrictsPanel",

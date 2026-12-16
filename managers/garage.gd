@@ -209,6 +209,11 @@ func emergency_repair() -> bool:
 	return true
 
 
+## Comando: reparar ya sin cobrar dinero (lo usa GoldShop, que cobra en lingotes).
+func repair_now() -> void:
+	_fix(0.0)
+
+
 func _fix(new_wear: float) -> void:
 	GameState.broken = false
 	_set_wear(new_wear)

@@ -129,6 +129,10 @@ var cities_delegated: int = 0
 var delegated_income: float = 0.0
 ## Bonos de Influencia comprados (HU-63): id -> nivel. Solo los cambia InfluenceBonuses.
 var prestige_bonuses: Dictionary = {}
+## Lingotes (HU-64): horas offline compradas, pinturas del taxi compradas y la elegida.
+var gold_offline_hours: int = 0
+var owned_paints: Array[String] = []
+var taxi_paint: String = ""
 
 
 func add_money(amount: BigNumber) -> void:

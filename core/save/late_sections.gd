@@ -26,6 +26,10 @@ var cities_delegated: int = 0
 var delegated_income: float = 0.0
 ## Bonos de Influencia (HU-63): id -> nivel.
 var prestige_bonuses: Dictionary = {}
+## Lingotes (HU-64): horas offline compradas, pinturas compradas y la elegida.
+var gold_offline_hours: int = 0
+var owned_paints: Array[String] = []
+var taxi_paint: String = ""
 
 
 ## Agrega sus secciones al diccionario del guardado.
@@ -41,6 +45,11 @@ func write(into: Dictionary) -> void:
 		"closed": closed_shops.duplicate(),
 	}
 	into["service"] = {"stars": service_stars, "count": service_count}
+	into["gold"] = {
+		"offline_hours": gold_offline_hours,
+		"paints": Array(owned_paints),
+		"paint": taxi_paint,
+	}
 	into["prestige"] = {
 		"influence": influence,
 		"sold": cities_sold,
@@ -58,7 +67,28 @@ func read(data: Dictionary) -> bool:
 		and _read_collection(data.get("collection"))
 		and _read_service(data.get("service"))
 		and _read_prestige(data.get("prestige"))
+		and _read_gold(data.get("gold"))
 	)
+
+
+## Lee los usos de los lingotes (HU-64); los guardados de antes no los traen.
+func _read_gold(raw: Variant) -> bool:
+	if raw == null:
+		return true
+	if not raw is Dictionary:
+		return false
+	var hours: Variant = raw.get("offline_hours")
+	var paints: Variant = raw.get("paints")
+	var paint: Variant = raw.get("paint")
+	if not (hours is int or hours is float) or not paints is Array or not paint is String:
+		return false
+	gold_offline_hours = maxi(int(hours), 0)
+	owned_paints.clear()
+	for id: Variant in paints:
+		if id is String:
+			owned_paints.append(id)
+	taxi_paint = paint
+	return true
 
 
 ## Lee el prestigio (HU-62); los guardados de antes no lo traen.

@@ -650,3 +650,19 @@ PRESTIGE_BONUS_FARE,Tarifa,Fare
 PRESTIGE_BONUS_STAFF,Personal,Staff
 PRESTIGE_BONUS_OFFLINE,Horas offline,Offline hours
 PRESTIGE_BONUS_START,Capital inicial,Starting capital
+NAV_GOLD,Lingotes,Gold
+GOLD_TITLE,Lingotes,Gold bars
+GOLD_REPAIR,Reparar el taxi ya (%d lingotes),Repair the cab now (%d gold)
+GOLD_REFUEL,Llenar el tanque aquí (%d lingotes),Fill the tank here (%d gold)
+GOLD_OFFLINE,"Horas offline extra: %d. +1 hora (%d lingotes)","Extra offline hours: %d. +1 hour (%d gold)"
+GOLD_OFFLINE_MAX,Horas offline extra al máximo,Extra offline hours maxed out
+GOLD_PAINTS,Pintura del taxi (solo se ve),Cab paint (looks only)
+GOLD_PAINT_IN_USE,%s (puesta),%s (in use)
+GOLD_PAINT_USE,Usar %s,Use %s
+GOLD_PAINT_BUY,%s (%d lingotes),%s (%d gold)
+PAINT_CLASSIC,Amarillo clásico,Classic yellow
+PAINT_CDMX,Rosa CDMX,Mexico City pink
+PAINT_GREEN,Verde,Green
+PAINT_BLUE,Azul,Blue
+PAINT_BLACK,Negro ejecutivo,Executive black
+PAINT_GOLD,Dorado,Gold
