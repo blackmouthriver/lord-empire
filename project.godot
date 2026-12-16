@@ -70,6 +70,8 @@ Prestige="*res://managers/prestige.gd"
 Lifecycle="*res://managers/lifecycle.gd"
 Story="*res://managers/story.gd"
 News="*res://managers/news.gd"
+SeasonPass="*res://managers/season_pass.gd"
+Achievements="*res://managers/achievements.gd"
 SaveGame="*res://managers/save_game.gd"
 
 [debug]

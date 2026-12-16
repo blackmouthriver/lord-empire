@@ -27,7 +27,7 @@ const ITEMS: Dictionary[String, Array] = {
 	"map": ["routes", "shops", "districts"],
 	"taxi": ["car", "upgrades", "agency", "gold"],
 	"company": ["fleet", "shops", "districts", "rival", "hq"],
-	"life": ["home", "profile", "family", "rewards"],
+	"life": ["home", "profile", "family", "rewards", "goals"],
 	"settings": [],
 }
 const ITEM_KEYS: Dictionary[String, String] = {
@@ -45,6 +45,7 @@ const ITEM_KEYS: Dictionary[String, String] = {
 	"profile": "PROFILE",
 	"family": "NAV_FAMILY",
 	"rewards": "NAV_REWARDS",
+	"goals": "NAV_GOALS",
 }
 ## Capas prendidas al empezar: los negocios se ven; las rutas y los barrios, no.
 const LAYERS_ON: Array[String] = ["shops"]

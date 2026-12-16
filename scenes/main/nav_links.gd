@@ -26,6 +26,7 @@ const ITEM_PANELS: Dictionary[String, String] = {
 	"profile": "ProfilePanel",
 	"family": "FamilyPanel",
 	"rewards": "TodayPanel",
+	"goals": "GoalsPanel",
 	"settings": "SettingsPanel",
 }
 const TOAST_SECONDS: float = 2.0
@@ -57,6 +58,7 @@ static func wire(main: Node, close_panels: Callable, toast: Callable) -> void:
 			nav.set_layer("districts", true)
 	)
 	_wire_rewards(nav, toast)
+	_wire_goals(nav, toast)
 
 
 ## Cada capa del mapa avisa a su dibujo por el EventBus (solo es vista).
@@ -85,6 +87,27 @@ static func _wire_rewards(nav: NavBar, toast: Callable) -> void:
 			toast.call(
 				_tr("CHALLENGE_DONE") % (_tr(challenge.spec.text_key) % challenge.target),
 				TOAST_SECONDS
+			)
+	)
+	update.call()
+
+
+## Pase y logros (HU-66, HU-67): "(!)" en Metas si hay premios del pase; avisos de logros y
+## cofres de etapa.
+static func _wire_goals(nav: NavBar, toast: Callable) -> void:
+	var update: Callable = func() -> void: nav.set_alert("goals", SeasonPass.has_unclaimed())
+	EventBus.season_pass_changed.connect(update)
+	EventBus.achievement_unlocked.connect(
+		func(id: String) -> void:
+			var spec: AchievementRules.Spec = Achievements.rules().find(id)
+			var text: String = _tr(spec.name_key) + " · " + GoalsPanel.reward_text(spec.reward)
+			toast.call(_tr("ACH_UNLOCKED") % text, TOAST_SECONDS * 2.0)
+	)
+	EventBus.stage_chest_opened.connect(
+		func(stage: int, reward: Reward) -> void:
+			var title: String = _tr("STAGE_TITLE_%d" % (stage + 1))
+			toast.call(
+				_tr("CHEST_OPENED") % [title, GoalsPanel.reward_text(reward)], TOAST_SECONDS * 2.0
 			)
 	)
 	update.call()

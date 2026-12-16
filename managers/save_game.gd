@@ -203,6 +203,7 @@ func _progression() -> ProgressionSnapshot:
 	extra.late.gold_offline_hours = GameState.gold_offline_hours
 	extra.late.owned_paints = GameState.owned_paints.duplicate()
 	extra.late.taxi_paint = GameState.taxi_paint
+	_capture_goals(extra.goals)
 	return extra
 
 
@@ -235,6 +236,20 @@ func _apply_progression(extra: ProgressionSnapshot) -> void:
 	InfluenceBonuses.restore(late.prestige_bonuses)
 	GoldShop.restore(late.gold_offline_hours, late.owned_paints, late.taxi_paint)
 	Collection.restore(late.collection_cars, late.collection_sets, late.collection_challenges)
+	var goals: GoalSections = extra.goals
+	SeasonPass.restore(goals.pass_season, goals.pass_points, goals.pass_claimed)
+	Achievements.restore(goals.achievements_done, goals.achievement_stats)
+	Profile.restore_avatar(goals.avatar_id)
+
+
+## Pase, logros y avatar (sprint 22) para el guardado.
+func _capture_goals(goals: GoalSections) -> void:
+	goals.pass_season = GameState.pass_season
+	goals.pass_points = GameState.pass_points
+	goals.pass_claimed = GameState.pass_claimed.duplicate()
+	goals.achievements_done = GameState.achievements_done.duplicate()
+	goals.achievement_stats = GameState.achievement_stats.duplicate()
+	goals.avatar_id = GameState.avatar_id
 
 
 ## El tanque más grande (agencia o taxi propio con todas las mejoras): el guardado no puede

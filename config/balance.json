@@ -1214,5 +1214,402 @@
       "comet": "sedan",
       "golden_cab": "executive"
     }
+  },
+  "season_pass": {
+    "points_per_level": 100,
+    "points_per_challenge": 40,
+    "stage_bonus": 1.0,
+    "levels": [
+      {
+        "free": {
+          "money": 200
+        },
+        "premium": {
+          "gold": 2
+        }
+      },
+      {
+        "free": {
+          "money": 400
+        },
+        "premium": {
+          "gold": 2
+        }
+      },
+      {
+        "free": {
+          "money": 600
+        },
+        "premium": {
+          "gold": 2
+        }
+      },
+      {
+        "free": {
+          "money": 800
+        },
+        "premium": {
+          "gold": 2
+        }
+      },
+      {
+        "free": {
+          "gold": 3
+        },
+        "premium": {
+          "money": 7500
+        }
+      },
+      {
+        "free": {
+          "money": 1200
+        },
+        "premium": {
+          "gold": 3
+        }
+      },
+      {
+        "free": {
+          "money": 1400
+        },
+        "premium": {
+          "gold": 3
+        }
+      },
+      {
+        "free": {
+          "money": 1600
+        },
+        "premium": {
+          "gold": 3
+        }
+      },
+      {
+        "free": {
+          "money": 1800
+        },
+        "premium": {
+          "gold": 3
+        }
+      },
+      {
+        "free": {
+          "money": 0,
+          "paint": "green"
+        },
+        "premium": {
+          "money": 15000
+        }
+      },
+      {
+        "free": {
+          "money": 2200
+        },
+        "premium": {
+          "gold": 4
+        }
+      },
+      {
+        "free": {
+          "money": 2400
+        },
+        "premium": {
+          "gold": 4
+        }
+      },
+      {
+        "free": {
+          "money": 2600
+        },
+        "premium": {
+          "gold": 4
+        }
+      },
+      {
+        "free": {
+          "money": 2800
+        },
+        "premium": {
+          "gold": 4
+        }
+      },
+      {
+        "free": {
+          "gold": 3
+        },
+        "premium": {
+          "money": 22500
+        }
+      },
+      {
+        "free": {
+          "money": 3200
+        },
+        "premium": {
+          "gold": 5
+        }
+      },
+      {
+        "free": {
+          "money": 3400
+        },
+        "premium": {
+          "gold": 5
+        }
+      },
+      {
+        "free": {
+          "money": 3600
+        },
+        "premium": {
+          "gold": 5
+        }
+      },
+      {
+        "free": {
+          "money": 3800
+        },
+        "premium": {
+          "gold": 5
+        }
+      },
+      {
+        "free": {
+          "gold": 10,
+          "paint": "blue"
+        },
+        "premium": {
+          "money": 30000
+        }
+      }
+    ]
+  },
+  "achievements": {
+    "list": [
+      {
+        "id": "first_trip",
+        "name_key": "ACH_FIRST_TRIP",
+        "stat": "trips",
+        "goal": 1,
+        "reward": {
+          "money": 100
+        },
+        "pass_points": 20
+      },
+      {
+        "id": "trips_100",
+        "name_key": "ACH_TRIPS_100",
+        "stat": "trips",
+        "goal": 100,
+        "reward": {
+          "money": 2000,
+          "gold": 2
+        },
+        "pass_points": 60
+      },
+      {
+        "id": "trips_1000",
+        "name_key": "ACH_TRIPS_1000",
+        "stat": "trips",
+        "goal": 1000,
+        "reward": {
+          "money": 50000,
+          "gold": 10
+        },
+        "pass_points": 150
+      },
+      {
+        "id": "rain_100",
+        "name_key": "ACH_RAIN_100",
+        "stat": "rain_trips",
+        "goal": 100,
+        "reward": {
+          "money": 10000,
+          "gold": 5
+        },
+        "pass_points": 100
+      },
+      {
+        "id": "first_district",
+        "name_key": "ACH_FIRST_DISTRICT",
+        "stat": "districts",
+        "goal": 1,
+        "reward": {
+          "money": 3000,
+          "gold": 2
+        },
+        "pass_points": 60
+      },
+      {
+        "id": "all_districts",
+        "name_key": "ACH_ALL_DISTRICTS",
+        "stat": "districts",
+        "goal": 6,
+        "reward": {
+          "money": 100000,
+          "gold": 15
+        },
+        "pass_points": 200
+      },
+      {
+        "id": "first_driver",
+        "name_key": "ACH_FIRST_DRIVER",
+        "stat": "drivers",
+        "goal": 1,
+        "reward": {
+          "money": 1000,
+          "gold": 2
+        },
+        "pass_points": 40
+      },
+      {
+        "id": "first_shop",
+        "name_key": "ACH_FIRST_SHOP",
+        "stat": "shops",
+        "goal": 1,
+        "reward": {
+          "money": 2000,
+          "gold": 2
+        },
+        "pass_points": 40
+      },
+      {
+        "id": "million",
+        "name_key": "ACH_MILLION",
+        "stat": "max_money",
+        "goal": 1000000,
+        "reward": {
+          "gold": 10
+        },
+        "pass_points": 150
+      },
+      {
+        "id": "level_30",
+        "name_key": "ACH_LEVEL_30",
+        "stat": "level",
+        "goal": 30,
+        "reward": {
+          "money": 20000,
+          "gold": 5
+        },
+        "pass_points": 100
+      }
+    ],
+    "stage_chests": [
+      {},
+      {
+        "money": 1000,
+        "gold": 3
+      },
+      {
+        "money": 10000,
+        "gold": 5
+      },
+      {
+        "money": 50000,
+        "gold": 8
+      },
+      {
+        "money": 200000,
+        "gold": 12
+      },
+      {
+        "money": 1000000,
+        "gold": 20
+      }
+    ]
+  },
+  "avatars": {
+    "default": "man_1",
+    "list": [
+      {
+        "id": "man_1",
+        "name_key": "AVATAR_MAN_1",
+        "female": false,
+        "skin": "#c68c5a",
+        "hair": "#2b1a10",
+        "hair_style": "cap",
+        "jacket": "#2f4a7a",
+        "shirt": "#1f1f22",
+        "pants": "#c9b27c"
+      },
+      {
+        "id": "woman_1",
+        "name_key": "AVATAR_WOMAN_1",
+        "female": true,
+        "skin": "#b97a50",
+        "hair": "#3a2216",
+        "hair_style": "ponytail",
+        "jacket": "#d4498f",
+        "shirt": "#f5f0e6",
+        "pants": "#34466e"
+      },
+      {
+        "id": "man_2",
+        "name_key": "AVATAR_MAN_2",
+        "female": false,
+        "skin": "#8d5a3b",
+        "hair": "#141010",
+        "hair_style": "short",
+        "jacket": "#5b7a3a",
+        "shirt": "#f2e8d0",
+        "pants": "#2f3440"
+      },
+      {
+        "id": "woman_2",
+        "name_key": "AVATAR_WOMAN_2",
+        "female": true,
+        "skin": "#e0b08a",
+        "hair": "#7a4a22",
+        "hair_style": "long",
+        "jacket": "#2e8a8a",
+        "shirt": "#ffffff",
+        "pants": "#2a2d34"
+      },
+      {
+        "id": "man_3",
+        "name_key": "AVATAR_MAN_3",
+        "female": false,
+        "skin": "#e8c19c",
+        "hair": "#a5632d",
+        "hair_style": "curly",
+        "jacket": "#b8452e",
+        "shirt": "#ece3cf",
+        "pants": "#3a4a6a"
+      },
+      {
+        "id": "woman_3",
+        "name_key": "AVATAR_WOMAN_3",
+        "female": true,
+        "skin": "#6e4429",
+        "hair": "#120c0a",
+        "hair_style": "bun",
+        "jacket": "#f0a020",
+        "shirt": "#2a2a30",
+        "pants": "#5a3e7a"
+      },
+      {
+        "id": "man_4",
+        "name_key": "AVATAR_MAN_4",
+        "female": false,
+        "skin": "#5c3a24",
+        "hair": "#0f0c0a",
+        "hair_style": "short",
+        "jacket": "#3c3c46",
+        "shirt": "#d9483b",
+        "pants": "#1e2a44"
+      },
+      {
+        "id": "woman_4",
+        "name_key": "AVATAR_WOMAN_4",
+        "female": true,
+        "skin": "#d9a27a",
+        "hair": "#c98a3a",
+        "hair_style": "ponytail",
+        "jacket": "#6a4fc9",
+        "shirt": "#f7e2a0",
+        "pants": "#2e3b55"
+      }
+    ]
   }
 }
