@@ -17,15 +17,22 @@ func _ready() -> void:
 
 func _draw() -> void:
 	var layout: CityLayout = World.city_layout
-	var half: Vector2 = Vector2(layout.cell_size, layout.cell_size) / 2.0
-	for node_id: int in World.city_graph.node_ids():
-		var district: District = World.district_of_node(node_id)
-		if district == null:
-			continue
-		var cell: Vector2i = World.city_graph.node_grid_position(node_id)
-		var fill: Color = district.color
-		fill.a = FILL_ALPHA
-		draw_rect(Rect2(layout.grid_to_world(cell) - half, half * 2.0), fill)
+	# Cada manzana con sus calles alrededor, del color del barrio de su esquina de arriba.
+	for y: int in layout.rows - 1:
+		for x: int in layout.columns - 1:
+			var cell: Vector2i = Vector2i(x, y)
+			var district: District = World.district_map.district_at(cell)
+			if district == null:
+				continue
+			var fill: Color = district.color
+			fill.a = FILL_ALPHA
+			var area: PackedVector2Array = [
+				layout.grid_to_world(cell),
+				layout.grid_to_world(cell + Vector2i(1, 0)),
+				layout.grid_to_world(cell + Vector2i(1, 1)),
+				layout.grid_to_world(cell + Vector2i(0, 1)),
+			]
+			draw_colored_polygon(area, fill)
 	for i: int in World.district_map.size():
 		_draw_name(World.district_map.district(i), layout)
 
@@ -33,7 +40,7 @@ func _draw() -> void:
 func _draw_name(district: District, layout: CityLayout) -> void:
 	var font: Font = ThemeDB.fallback_font
 	var text: String = tr(district.name_key)
-	var center: Vector2 = layout.grid_to_world(Vector2i.ZERO) + district.center() * layout.cell_size
+	var center: Vector2 = layout.grid_point(district.center())
 	var text_size: Vector2 = font.get_string_size(
 		text, HORIZONTAL_ALIGNMENT_LEFT, -1, NAME_FONT_SIZE
 	)

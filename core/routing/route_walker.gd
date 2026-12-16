@@ -40,6 +40,17 @@ func segment_index_at(progress: float) -> int:
 	return maxi(_costs.size() - 1, 0)
 
 
+## Cuadras recorridas con ese avance (tramo entero + fracción del actual), sin importar el
+## largo dibujado del tramo ni su costo: la gasolina se gasta por cuadra.
+func blocks_at(progress: float) -> float:
+	if _costs.is_empty() or progress <= 0.0:
+		return 0.0
+	if is_finished(progress):
+		return float(_costs.size())
+	var index: int = segment_index_at(progress)
+	return index + (progress - _cumulative[index]) / _costs[index]
+
+
 ## Posición en el mundo con ese avance, interpolada dentro del tramo.
 func position_at(progress: float) -> Vector2:
 	if _costs.is_empty() or progress <= 0.0:

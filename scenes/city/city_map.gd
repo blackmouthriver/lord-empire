@@ -5,17 +5,17 @@ extends Node2D
 ## Manzanas con casas, edificios, torres y parques (HU-76, BlockArt). Se dibuja una sola vez;
 ## Godot guarda el resultado.
 
-const GROUND_COLOR: Color = Color(0.36, 0.55, 0.32)
 const STREET_COLOR: Color = Color(0.25, 0.26, 0.3)
 const AVENUE_COLOR: Color = Color(0.32, 0.33, 0.38)
 const LANE_COLOR: Color = Color(0.95, 0.85, 0.3)
-const INTERSECTION_COLOR: Color = Color(0.3, 0.31, 0.35)
 const ARROW_COLOR: Color = Color(1.0, 1.0, 1.0, 0.85)
 ## Peso por debajo del cual una calle se dibuja como avenida (más rápida).
 const AVENUE_WEIGHT: float = 1.0
 ## Las avenidas se ven más anchas que las calles (HU-74); el camellón va en medio.
 const AVENUE_WIDTH_RATIO: float = 1.3
 const LANE_WIDTH: float = 3.0
+## Las intersecciones son círculos un poco más anchos que la calle para tapar las uniones.
+const INTERSECTION_RATIO: float = 1.0
 const ARROW_SIZE: float = 12.0
 const STATION_SIZE: Vector2 = Vector2(110.0, 110.0)
 const STATION_GAP: float = 6.0
@@ -28,28 +28,38 @@ const GAS_SIGN_KEY: String = "MAP_GAS"
 
 func _draw() -> void:
 	var layout: CityLayout = World.city_layout
-	draw_rect(layout.map_rect(), GROUND_COLOR)
+	var landmarks: CityLandmarks = World.landmarks
+	TerrainArt.draw_ground(self, layout)
 	_draw_blocks(layout)
-	_draw_streets(layout)
+	TerrainArt.draw_river(self, layout, landmarks)
+	# Las intersecciones van debajo de las calles: tapan las uniones en ángulo sin manchar las
+	# avenidas.
 	_draw_intersections(layout)
-	for avenue: CityLandmarks.Avenue in World.landmarks.avenues():
-		LandmarkArt.draw_avenue(self, layout, avenue)
+	_draw_streets(layout)
+	TerrainArt.draw_bridges(self, layout, landmarks)
+	for avenue: CityLandmarks.Avenue in landmarks.avenues():
+		LandmarkArt.draw_avenue(self, layout, avenue, landmarks.river_row)
+	TerrainArt.draw_glorietas(self, layout, landmarks)
 	_draw_gas_stations(layout)
 
 
 func _draw_blocks(layout: CityLayout) -> void:
 	var occupied: Dictionary[Vector2i, bool] = _occupied_cells()
-	var half_street: Vector2 = Vector2(layout.street_width, layout.street_width) / 2.0
-	for block: Rect2 in layout.block_rects():
-		var cell: Vector2i = layout.world_to_grid(block.position - half_street)
-		var district: District = World.district_map.district_at(cell)
-		var tint: Color = district.color if district != null else BlockArt.SIDEWALK_COLOR
-		var landmark: CityLandmarks.Landmark = World.landmarks.landmark_at(cell)
-		if landmark == null:
-			BlockArt.draw_block(self, block, cell, occupied.has(cell), tint)
-		else:
-			BlockArt.draw_block(self, block, cell, true, tint)
-			LandmarkArt.draw_block(self, block.grow(-BlockArt.SIDEWALK), cell, landmark)
+	for y: int in layout.rows - 1:
+		for x: int in layout.columns - 1:
+			var cell: Vector2i = Vector2i(x, y)
+			if World.landmarks.is_river(cell):
+				continue
+			var district: District = World.district_map.district_at(cell)
+			var tint: Color = district.color if district != null else BlockArt.SIDEWALK_COLOR
+			var quad: PackedVector2Array = layout.block_quad(cell)
+			var rect: Rect2 = layout.block_rect(cell)
+			var landmark: CityLandmarks.Landmark = World.landmarks.landmark_at(cell)
+			BlockArt.draw_block(
+				self, quad, rect, cell, occupied.has(cell) or landmark != null, tint
+			)
+			if landmark != null:
+				LandmarkArt.draw_block(self, rect.grow(-BlockArt.SIDEWALK), cell, landmark)
 
 
 ## Celdas cuya manzana (abajo a la derecha de la esquina) tiene un edificio del juego: negocio,
@@ -96,20 +106,15 @@ func _draw_intersections(layout: CityLayout) -> void:
 	var half: float = layout.street_width / 2.0
 	for node_id: int in graph.node_ids():
 		var center: Vector2 = layout.grid_to_world(graph.node_grid_position(node_id))
-		draw_rect(
-			Rect2(center - Vector2(half, half), Vector2(half, half) * 2.0), INTERSECTION_COLOR
-		)
+		draw_circle(center, half * INTERSECTION_RATIO, STREET_COLOR)
 
 
 ## Gasolinera (HU-76): techo con letrero, bombas y franja de color, en la esquina de la manzana.
 func _draw_gas_stations(layout: CityLayout) -> void:
-	var corner_offset: Vector2 = Vector2(layout.street_width, layout.street_width) / 2.0
 	var font: Font = ThemeDB.fallback_font
 	for station: int in World.gas_stations:
-		var center: Vector2 = layout.grid_to_world(World.city_graph.node_grid_position(station))
-		var box: Rect2 = Rect2(
-			center + corner_offset + Vector2(STATION_GAP, STATION_GAP), STATION_SIZE
-		)
+		var cell: Vector2i = World.city_graph.node_grid_position(station)
+		var box: Rect2 = layout.place_in_block(cell, STATION_SIZE, Vector2.ZERO, STATION_GAP)
 		draw_texture_rect(StreetArt.texture("buildings/gas_station"), box, false)
 		var at: Vector2 = box.position + STATION_SIGN_OFFSET * box.size.x
 		var width: float = box.size.x * STATION_SIGN_WIDTH

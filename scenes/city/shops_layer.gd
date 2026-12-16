@@ -63,10 +63,8 @@ static func corners() -> Dictionary[String, int]:
 
 ## Rectángulo del edificio en la manzana que queda abajo a la derecha de la esquina node_id.
 static func building_rect(node_id: int) -> Rect2:
-	var layout: CityLayout = World.city_layout
-	var corner: Vector2 = layout.grid_to_world(World.city_graph.node_grid_position(node_id))
-	var far: float = layout.cell_size - layout.street_width / 2.0 - STREET_GAP
-	return Rect2(corner + Vector2(far, far) - BUILDING_SIZE, BUILDING_SIZE)
+	var cell: Vector2i = World.city_graph.node_grid_position(node_id)
+	return World.city_layout.place_in_block(cell, BUILDING_SIZE, Vector2.ONE, STREET_GAP)
 
 
 ## Negocio cuyo edificio está en world_position; vacío si no hay ninguno.

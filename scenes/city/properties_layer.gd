@@ -23,11 +23,8 @@ func _ready() -> void:
 
 ## Rectángulo del edificio de la propiedad en la esquina node_id (arriba a la derecha).
 static func building_rect(node_id: int) -> Rect2:
-	var layout: CityLayout = World.city_layout
-	var corner: Vector2 = layout.grid_to_world(World.city_graph.node_grid_position(node_id))
-	var far: float = layout.cell_size - layout.street_width / 2.0 - CORNER_GAP
-	var top: float = layout.street_width / 2.0 + CORNER_GAP
-	return Rect2(corner + Vector2(far - BUILDING_SIZE.x, top), BUILDING_SIZE)
+	var cell: Vector2i = World.city_graph.node_grid_position(node_id)
+	return World.city_layout.place_in_block(cell, BUILDING_SIZE, Vector2(1.0, 0.0), CORNER_GAP)
 
 
 ## Propiedad cuyo edificio está en world_position; vacío si no hay ninguna.

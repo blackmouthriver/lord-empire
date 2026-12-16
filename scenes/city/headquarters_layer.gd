@@ -31,13 +31,11 @@ func _ready() -> void:
 ## Rectángulo de la sede en su nivel actual, dentro de la manzana de abajo a la derecha de su
 ## esquina; apoyado en el borde de abajo de la manzana.
 static func building_rect() -> Rect2:
-	var layout: CityLayout = World.city_layout
-	var node_id: int = Headquarters.node()
-	var corner: Vector2 = layout.grid_to_world(World.city_graph.node_grid_position(node_id))
+	var cell: Vector2i = World.city_graph.node_grid_position(Headquarters.node())
 	var height: float = HEIGHTS[clampi(GameState.hq_level, 0, HEIGHTS.size() - 1)]
-	var near: float = layout.street_width / 2.0 + STREET_GAP
-	var bottom: float = layout.cell_size - near
-	return Rect2(corner + Vector2(near, bottom - height), Vector2(WIDTH, height))
+	return World.city_layout.place_in_block(
+		cell, Vector2(WIDTH, height), Vector2(0.0, 1.0), STREET_GAP
+	)
 
 
 ## true si world_position cae sobre la sede (solo cuando ya existe).

@@ -14,6 +14,14 @@ Bitácora del proyecto. Al empezar una sesión se lee "Estado actual"; al termin
 
 ## Bitácora
 
+### 16 dic 2026 (Mapa menos cuadrado, pedido de jhonnatan)
+
+- jhonnatan no quería el mapa cuadrado. Cada intersección se mueve un poco (`node_offsets` en `data/maps/barrio_01.json`): calles inclinadas, manzanas de formas distintas y Reforma en diagonal. Las conexiones no cambian, así que la IA de los taxis sigue igual.
+- `CityLayout`: `block_quad`, `block_rect`, `place_in_block` y `grid_point`; los edificios se acomodan dentro de su manzana y se achican si no caben.
+- `scenes/city/terrain_art.gd`: orilla irregular de la ciudad sobre cerros, río de la Piedad con puentes y glorieta del Ángel en el cruce de Reforma e Insurgentes; Chapultepec con lago.
+- La gasolina se gasta por cuadra (`RouteWalker.blocks_at`), no por largo dibujado.
+- 898 pruebas en verde.
+
 ### 16 dic 2026 (HU-74 Mapa con cara de CDMX)
 
 - `data/city/landmarks.json` + `core/map/city_landmarks.gd` (CityLandmarks, en `World.landmarks`): lugares reconocibles por manzana y avenidas con nombre.

@@ -40,15 +40,22 @@ static func kind_for(cell: Vector2i) -> Kind:
 	return KINDS[absi(cell.x * 7 + cell.y * 13) % KINDS.size()]
 
 
-## Dibuja la manzana block: acera teñida con el color de su colonia (tint) y, si está libre,
-## su relleno; si no, pasto con árboles.
+## Dibuja la manzana de la celda cell con forma quad (sus cuatro esquinas) y el rectángulo
+## rect que cabe adentro: acera teñida con el color de su colonia (tint), pasto y, si está
+## libre, su relleno; si no, un árbol.
 static func draw_block(
-	canvas: CanvasItem, block: Rect2, cell: Vector2i, occupied: bool, tint: Color
+	canvas: CanvasItem,
+	quad: PackedVector2Array,
+	rect: Rect2,
+	cell: Vector2i,
+	occupied: bool,
+	tint: Color
 ) -> void:
-	canvas.draw_rect(block, SIDEWALK_COLOR.lerp(tint, TINT_WEIGHT))
-	var inner: Rect2 = block.grow(-SIDEWALK)
+	canvas.draw_colored_polygon(quad, SIDEWALK_COLOR.lerp(tint, TINT_WEIGHT))
+	for lawn: PackedVector2Array in Geometry2D.offset_polygon(quad, -SIDEWALK):
+		canvas.draw_colored_polygon(lawn, LAWN_COLOR)
+	var inner: Rect2 = rect.grow(-SIDEWALK)
 	if occupied:
-		canvas.draw_rect(inner, LAWN_COLOR)
 		_tree(canvas, inner.position + Vector2(0.0, inner.size.y - TREE_SIZE.y))
 		return
 	var variant: int = absi(cell.x * 3 + cell.y * 5)

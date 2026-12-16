@@ -4,6 +4,7 @@ Todas las decisiones del proyecto, la más nueva arriba. Las de arquitectura tie
 
 | Fecha | Decisión | Detalle |
 | --- | --- | --- |
+| 16 dic 2026 | El mapa deja de ser cuadrícula perfecta: cada intersección tiene un desplazamiento fijo en el JSON del mapa (mismas conexiones, la IA no cambia). Río en una fila de manzanas con puentes; la gasolina se cobra por cuadra recorrida. | jhonnatan / Claude |
 | 16 dic 2026 | Mapa con cara de CDMX sin cambiar la cuadrícula: lugares (Chapultepec, Ángel, Bellas Artes, Zócalo) ocupan manzanas libres y las avenidas con peso menor se dibujan anchas con camellón (Reforma, Insurgentes). Lugares y avenidas en data/city/landmarks.json. | Claude (propuesto) |
 | 16 dic 2026 | Avatar del jugador (hombre o mujer, varios para cambiar en el Perfil) como HU-81 en el sprint 22, con la referencia de personajes de jhonnatan. Relleno de manzanas elegido por posición (sin azar) para que el mapa se vea igual siempre. | jhonnatan / Claude |
 | 16 dic 2026 | Lingotes (HU-64): reparar ya 3, llenar tanque 2, hora offline extra 10 con crecimiento 1,5 y tope 6 h, pinturas 5 a 15 (solo cosméticas). No se incluyó "terminar ya una mejora" porque la sede y la casa mejoran al instante. | Propuesto por Claude, sin confirmar. |

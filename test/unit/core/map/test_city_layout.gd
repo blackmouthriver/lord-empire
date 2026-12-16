@@ -46,3 +46,29 @@ func test_world_to_grid_returns_nearest_intersection() -> void:
 	assert_that(layout.world_to_grid(Vector2(240.0, 160.0))).is_equal(Vector2i(2, 1))
 	# Fuera del mapa se queda en el borde de la cuadrícula.
 	assert_that(layout.world_to_grid(Vector2(-500.0, 900.0))).is_equal(Vector2i(0, 1))
+
+
+func test_offsets_move_intersections_and_nearest_still_works() -> void:
+	var data: Dictionary = {
+		"columns": 3,
+		"rows": 2,
+		"cell_size": 100,
+		"margin": 50,
+		"street_width": 20,
+		"node_offsets": [[0, 0], [30, -10], [0, 0], [0, 0], [0, 0], [0, 0]],
+	}
+	var layout: CityLayout = CityLayout.from_dict(data)
+	assert_that(layout.grid_to_world(Vector2i(1, 0))).is_equal(Vector2(180.0, 40.0))
+	assert_that(layout.world_to_grid(Vector2(178.0, 42.0))).is_equal(Vector2i(1, 0))
+	assert_that(layout.grid_point(Vector2(0.5, 0.0))).is_equal(Vector2(115.0, 45.0))
+
+
+func test_place_in_block_anchors_and_shrinks_to_fit() -> void:
+	var layout: CityLayout = _layout()
+	# Manzana (0,0): de 60 a 140.
+	assert_that(layout.place_in_block(Vector2i.ZERO, Vector2(20, 10), Vector2.ONE, 0.0)).is_equal(
+		Rect2(120.0, 130.0, 20.0, 10.0)
+	)
+	var big: Rect2 = layout.place_in_block(Vector2i.ZERO, Vector2(160, 80), Vector2.ZERO, 0.0)
+	assert_that(big).is_equal(Rect2(60.0, 60.0, 80.0, 40.0))
+	assert_that(layout.block_quad(Vector2i.ZERO)[0]).is_equal(Vector2(60.0, 60.0))

@@ -70,11 +70,12 @@ func request_drive_to(node_id: int) -> bool:
 func advance(delta: float) -> void:
 	if not is_driving():
 		return
+	var previous_progress: float = _progress
 	_progress += delta / Garage.current_spec().seconds_per_unit
-	var previous: Vector2 = _position
 	_position = _walker.position_at(_progress)
 	EventBus.taxi_moved.emit(_position, _walker.heading_at(_progress))
-	Economy.consume(previous.distance_to(_position) / World.city_layout.cell_size)
+	# Por cuadra, no por largo dibujado: las calles del mapa no miden todas lo mismo (HU-74).
+	Economy.consume(_walker.blocks_at(_progress) - _walker.blocks_at(previous_progress))
 	if GameState.stranded:
 		_stop_here()
 		return

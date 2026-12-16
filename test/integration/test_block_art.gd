@@ -54,3 +54,19 @@ func test_landmarks_do_not_cover_game_buildings() -> void:
 	for node_id: int in nodes:
 		var cell: Vector2i = World.city_graph.node_grid_position(node_id)
 		assert_object(World.landmarks.landmark_at(cell)).is_null()
+
+
+func test_river_does_not_flood_game_buildings() -> void:
+	var nodes: Array[int] = []
+	nodes.append_array(ShopsLayer.corners().values())
+	nodes.append_array(World.gas_stations)
+	nodes.append(Headquarters.node())
+	for home: HomeSpec in Housing.catalog().homes():
+		nodes.append(home.node)
+	for info: RentalSpec in Rentals.specs():
+		nodes.append(info.node)
+	for node_id: int in nodes:
+		(
+			assert_bool(World.landmarks.is_river(World.city_graph.node_grid_position(node_id)))
+			. is_false()
+		)

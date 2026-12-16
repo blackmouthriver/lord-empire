@@ -54,4 +54,30 @@ func test_real_map_data_has_no_errors() -> void:
 		data, World.city_layout.columns, World.city_layout.rows
 	)
 	assert_array(city.errors()).is_empty()
-	assert_int(city.landmarks().size()).is_greater_equal(4)
+	assert_int(city.landmarks().size()).is_greater_equal(3)
+	assert_int(city.glorietas().size()).is_greater_equal(1)
+	assert_int(city.river_row).is_not_equal(CityLandmarks.NO_INDEX)
+
+
+func test_glorietas_river_and_lake() -> void:
+	var data: Dictionary = {
+		"landmarks": [{"id": "park", "cells": [[0, 0], [1, 0]], "lake": [1, 0]}],
+		"glorietas": [{"cell": [1, 1], "name_key": "G", "texture": "angel"}],
+		"river": {"row": 2, "name_key": "R"},
+	}
+	var city: CityLandmarks = CityLandmarks.from_dict(data, 4, 4)
+	assert_array(city.errors()).is_empty()
+	assert_that(city.landmarks()[0].lake).is_equal(Vector2i(1, 0))
+	assert_that(city.glorietas()[0].cell).is_equal(Vector2i(1, 1))
+	assert_bool(city.is_river(Vector2i(3, 2))).is_true()
+	assert_bool(city.is_river(Vector2i(3, 1))).is_false()
+
+
+func test_river_cannot_cross_a_landmark() -> void:
+	var data: Dictionary = {
+		"landmarks": [{"id": "park", "cells": [[0, 1]]}],
+		"river": {"row": 1},
+	}
+	var city: CityLandmarks = CityLandmarks.from_dict(data, 4, 4)
+	assert_int(city.errors().size()).is_equal(1)
+	assert_int(city.river_row).is_equal(CityLandmarks.NO_INDEX)

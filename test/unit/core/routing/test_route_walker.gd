@@ -60,3 +60,12 @@ func test_remaining_points_start_at_the_taxi() -> void:
 	assert_that(rest[2]).is_equal(Vector2(100, 100))
 	assert_int(walker.remaining_points(2.0).size()).is_equal(2)
 	assert_int(walker.remaining_points(3.0).size()).is_equal(1)
+
+
+func test_blocks_count_segments_whatever_their_cost() -> void:
+	var walker: RouteWalker = _walker()
+	assert_float(walker.blocks_at(0.0)).is_equal(0.0)
+	assert_float(walker.blocks_at(0.5)).is_equal(0.5)
+	# El segundo tramo cuesta 2: avanzar 1 de costo es media cuadra.
+	assert_float(walker.blocks_at(2.0)).is_equal(1.5)
+	assert_float(walker.blocks_at(99.0)).is_equal(2.0)
