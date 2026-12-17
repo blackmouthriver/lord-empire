@@ -24,7 +24,7 @@ const ROOF_BOX: Vector2 = Vector2(9.0, 7.0)
 
 ## Sombra de un edificio de alto height sobre el piso footprint. Se dibuja antes que todos
 ## los edificios de la zona para que ninguna sombra tape un techo.
-static func draw_shadow(canvas: CanvasItem, footprint: Rect2, height: float) -> void:
+static func draw_shadow(canvas: BatchCanvas, footprint: Rect2, height: float) -> void:
 	var offset: Vector2 = SHADOW_DIRECTION * height
 	var points: PackedVector2Array = PackedVector2Array(
 		[
@@ -40,7 +40,7 @@ static func draw_shadow(canvas: CanvasItem, footprint: Rect2, height: float) -> 
 
 
 ## Bloque de techo plano: fachada con ventanas y techo de color roof con borde.
-static func draw_block(canvas: CanvasItem, footprint: Rect2, height: float, roof: Color) -> void:
+static func draw_block(canvas: BatchCanvas, footprint: Rect2, height: float, roof: Color) -> void:
 	var lift: float = height * LIFT
 	var top: Rect2 = Rect2(footprint.position - Vector2(0.0, lift), footprint.size)
 	var wall: Rect2 = Rect2(
@@ -59,7 +59,7 @@ static func draw_block(canvas: CanvasItem, footprint: Rect2, height: float, roof
 
 
 ## Casa con techo de dos aguas: fachada clara con puerta y techo de color roof con su cumbrera.
-static func draw_house(canvas: CanvasItem, footprint: Rect2, height: float, roof: Color) -> void:
+static func draw_house(canvas: BatchCanvas, footprint: Rect2, height: float, roof: Color) -> void:
 	var lift: float = height * LIFT
 	var eave: float = footprint.end.y - lift
 	var wall: Rect2 = Rect2(Vector2(footprint.position.x, eave), Vector2(footprint.size.x, lift))
@@ -86,14 +86,14 @@ static func draw_house(canvas: CanvasItem, footprint: Rect2, height: float, roof
 
 
 ## Árbol redondo con sombra.
-static func draw_tree(canvas: CanvasItem, center: Vector2, radius: float, color: Color) -> void:
+static func draw_tree(canvas: BatchCanvas, center: Vector2, radius: float, color: Color) -> void:
 	canvas.draw_circle(center + Vector2(radius * 0.35, radius * 0.25), radius, SHADOW_COLOR)
 	canvas.draw_circle(center, radius, color)
 	canvas.draw_circle(center - Vector2(radius, radius) * 0.3, radius * 0.45, color.lightened(0.18))
 	canvas.draw_circle(center, radius, OUTLINE_COLOR, false, 1.0)
 
 
-static func _windows(canvas: CanvasItem, wall: Rect2) -> void:
+static func _windows(canvas: BatchCanvas, wall: Rect2) -> void:
 	var inner: Rect2 = wall.grow(-3.0)
 	if inner.size.y < WINDOW_SIZE.y or inner.size.x < WINDOW_SIZE.x:
 		return

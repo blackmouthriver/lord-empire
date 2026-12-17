@@ -79,8 +79,10 @@ static func shop_at(world_position: Vector2) -> String:
 
 func _draw() -> void:
 	var all: Dictionary[String, int] = corners()
+	var shadows: BatchCanvas = BatchCanvas.new()
 	for shop_id: String in all:
-		BuildingArt.draw_shadow(self, building_rect(shop_id, all[shop_id]), SHADOW_HEIGHT)
+		BuildingArt.draw_shadow(shadows, building_rect(shop_id, all[shop_id]), SHADOW_HEIGHT)
+	shadows.flush(self)
 	for shop_id: String in all:
 		var rect: Rect2 = building_rect(shop_id, all[shop_id])
 		if shop_id == BAKERY_ID:

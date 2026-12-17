@@ -44,12 +44,18 @@ static func property_at(world_position: Vector2) -> String:
 
 
 func _draw() -> void:
+	var batch: BatchCanvas = BatchCanvas.new()
 	for info: RentalSpec in Rentals.specs():
-		BuildingArt.draw_shadow(self, _footprint(building_rect(info)), _height(building_rect(info)))
+		var rect: Rect2 = building_rect(info)
+		BuildingArt.draw_shadow(batch, _footprint(rect), _height(rect))
 	for info: RentalSpec in Rentals.specs():
 		var rect: Rect2 = building_rect(info)
 		var property: RentalProperty = Rentals.owned(info.id)
 		var color: Color = OWNED_COLOR if property != null else FOR_SALE_COLOR
-		BuildingArt.draw_block(self, _footprint(rect), _height(rect), color)
+		BuildingArt.draw_block(batch, _footprint(rect), _height(rect), color)
+	batch.flush(self)
+	for info: RentalSpec in Rentals.specs():
+		var rect: Rect2 = building_rect(info)
+		var property: RentalProperty = Rentals.owned(info.id)
 		if property != null and property.event != RentalProperty.Event.NONE:
 			draw_circle(rect.position + Vector2(rect.size.x, 0.0), EVENT_RADIUS, EVENT_COLOR)

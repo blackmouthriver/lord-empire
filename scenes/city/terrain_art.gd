@@ -13,31 +13,25 @@ const EDGE_WIDTH: float = 3.0
 
 
 ## Suelo de toda el área area.
-static func draw_ground(canvas: CanvasItem, area: Rect2) -> void:
+static func draw_ground(canvas: BatchCanvas, area: Rect2) -> void:
 	canvas.draw_rect(area, CITY_GROUND)
 
 
 ## Parque relleno de verde con su borde.
-static func draw_park(canvas: CanvasItem, shape: PackedVector2Array) -> void:
+static func draw_park(canvas: BatchCanvas, shape: PackedVector2Array) -> void:
 	fill(canvas, shape, PARK_COLOR)
 	_outline(canvas, shape, PARK_EDGE)
 
 
 ## Lago o río relleno de azul con un borde claro.
-static func draw_water(canvas: CanvasItem, shape: PackedVector2Array) -> void:
+static func draw_water(canvas: BatchCanvas, shape: PackedVector2Array) -> void:
 	fill(canvas, shape, WATER_COLOR)
 	_outline(canvas, shape, WATER_LIGHT)
 
 
 ## Rellena un polígono cualquiera (cóncavo incluido); si no se puede triangular, no dibuja nada.
-static func fill(canvas: CanvasItem, shape: PackedVector2Array, color: Color) -> void:
-	var indices: PackedInt32Array = Geometry2D.triangulate_polygon(shape)
-	if indices.is_empty():
-		return
-	var colors: PackedColorArray = PackedColorArray()
-	colors.resize(shape.size())
-	colors.fill(color)
-	RenderingServer.canvas_item_add_triangle_array(canvas.get_canvas_item(), indices, shape, colors)
+static func fill(canvas: BatchCanvas, shape: PackedVector2Array, color: Color) -> void:
+	canvas.draw_colored_polygon(shape, color)
 
 
 ## Rectángulo que encierra un polígono.
@@ -48,7 +42,7 @@ static func bounds(shape: PackedVector2Array) -> Rect2:
 	return rect
 
 
-static func _outline(canvas: CanvasItem, shape: PackedVector2Array, color: Color) -> void:
+static func _outline(canvas: BatchCanvas, shape: PackedVector2Array, color: Color) -> void:
 	var closed: PackedVector2Array = shape.duplicate()
 	closed.append(shape[0])
 	canvas.draw_polyline(closed, color, EDGE_WIDTH)

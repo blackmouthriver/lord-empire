@@ -54,8 +54,8 @@ func _ready() -> void:
 	var lots: Dictionary = _bucket_lots()
 	_add_layer("LotShadows", lots, _paint_lot_shadows)
 	_add_layer("Lots", lots, _paint_lots)
-	_add_layer("Names", _bucket_names(), _paint_names)
-	_add_layer("Places", _bucket_places(), _paint_places)
+	_add_layer("Names", _bucket_names(), _paint_names, false)
+	_add_layer("Places", _bucket_places(), _paint_places, false)
 
 
 ## Ancho de una calle de clase kind.
@@ -63,14 +63,16 @@ static func road_width(kind: String) -> float:
 	return ROAD_WIDTHS.get(kind, DEFAULT_ROAD_WIDTH)
 
 
-func _add_layer(layer_name: String, buckets: Dictionary, painter: Callable) -> void:
+func _add_layer(
+	layer_name: String, buckets: Dictionary, painter: Callable, batched: bool = true
+) -> void:
 	var layer: Node2D = Node2D.new()
 	layer.name = layer_name
 	add_child(layer)
 	for cell: Vector2i in buckets:
 		var area: Rect2 = Rect2(Vector2(cell) * CHUNK_SIZE, Vector2.ONE * CHUNK_SIZE)
 		var items: Array = buckets[cell]
-		layer.add_child(MapChunk.new(area, painter.bind(items)))
+		layer.add_child(MapChunk.new(area, painter.bind(items), batched))
 
 
 static func _cell_of(point: Vector2) -> Vector2i:
@@ -169,11 +171,11 @@ static func _is_close(points: PackedVector2Array, point: Vector2, distance: floa
 	return false
 
 
-func _paint_ground(canvas: CanvasItem, area: Rect2, _items: Array) -> void:
+func _paint_ground(canvas: BatchCanvas, area: Rect2, _items: Array) -> void:
 	TerrainArt.draw_ground(canvas, area.intersection(World.city_layout.map_rect()))
 
 
-func _paint_terrain(canvas: CanvasItem, _area: Rect2, items: Array) -> void:
+func _paint_terrain(canvas: BatchCanvas, _area: Rect2, items: Array) -> void:
 	for item: Array in items:
 		if item[0]:
 			TerrainArt.draw_park(canvas, item[1])
@@ -181,30 +183,30 @@ func _paint_terrain(canvas: CanvasItem, _area: Rect2, items: Array) -> void:
 			TerrainArt.draw_water(canvas, item[1])
 
 
-func _paint_lot_shadows(canvas: CanvasItem, _area: Rect2, items: Array) -> void:
+func _paint_lot_shadows(canvas: BatchCanvas, _area: Rect2, items: Array) -> void:
 	for index: int in items:
 		BlockArt.draw_lot_shadow(canvas, World.lot_positions[index], World.lot_kinds[index], index)
 
 
-func _paint_lots(canvas: CanvasItem, _area: Rect2, items: Array) -> void:
+func _paint_lots(canvas: BatchCanvas, _area: Rect2, items: Array) -> void:
 	for index: int in items:
 		BlockArt.draw_lot(canvas, World.lot_positions[index], World.lot_kinds[index], index)
 
 
 ## Banqueta: la calle un poco más ancha y clara, debajo de todas las calles.
-func _paint_curbs(canvas: CanvasItem, _area: Rect2, items: Array) -> void:
+func _paint_curbs(canvas: BatchCanvas, _area: Rect2, items: Array) -> void:
 	for street: Street in items:
 		_stroke(canvas, street.points, road_width(street.kind) + CURB_WIDTH * 2.0, CURB_COLOR)
 
 
-func _paint_roads(canvas: CanvasItem, _area: Rect2, items: Array) -> void:
+func _paint_roads(canvas: BatchCanvas, _area: Rect2, items: Array) -> void:
 	for street: Street in items:
 		var color: Color = AVENUE_COLOR if street.is_avenue() else ROAD_COLOR
 		_stroke(canvas, street.points, road_width(street.kind), color)
 
 
 ## Líneas de carril y flechas de sentido único.
-func _paint_marks(canvas: CanvasItem, _area: Rect2, items: Array) -> void:
+func _paint_marks(canvas: BatchCanvas, _area: Rect2, items: Array) -> void:
 	for street: Street in items:
 		var lane: Color = AVENUE_LANE_COLOR if street.is_avenue() else LANE_COLOR
 		for i: int in range(1, street.points.size()):
@@ -234,14 +236,14 @@ func _paint_places(canvas: CanvasItem, _area: Rect2, items: Array) -> void:
 
 ## Calle gruesa con las uniones redondas para que las curvas no se vean cortadas.
 static func _stroke(
-	canvas: CanvasItem, points: PackedVector2Array, width: float, color: Color
+	canvas: BatchCanvas, points: PackedVector2Array, width: float, color: Color
 ) -> void:
 	canvas.draw_polyline(points, color, width)
 	for point: Vector2 in points:
 		canvas.draw_circle(point, width / 2.0, color)
 
 
-static func _draw_arrow(canvas: CanvasItem, start: Vector2, end: Vector2) -> void:
+static func _draw_arrow(canvas: BatchCanvas, start: Vector2, end: Vector2) -> void:
 	var direction: Vector2 = (end - start).normalized()
 	var tip: Vector2 = (start + end) / 2.0 + direction * ARROW_SIZE
 	var side: Vector2 = direction.orthogonal() * ARROW_SIZE
@@ -253,7 +255,9 @@ static func _draw_arrow(canvas: CanvasItem, start: Vector2, end: Vector2) -> voi
 func _draw_gas_station(canvas: CanvasItem, station: int) -> void:
 	var font: Font = ThemeDB.fallback_font
 	var box: Rect2 = BuildingSpots.rect("gas:%d" % station, station, STATION_SIZE)
-	BuildingArt.draw_shadow(canvas, box, STATION_SHADOW_HEIGHT)
+	var shadow: BatchCanvas = BatchCanvas.new()
+	BuildingArt.draw_shadow(shadow, box, STATION_SHADOW_HEIGHT)
+	shadow.flush(canvas)
 	canvas.draw_texture_rect(StreetArt.texture("buildings/gas_station"), box, false)
 	var at: Vector2 = box.position + STATION_SIGN_OFFSET * box.size.x
 	var width: float = box.size.x * STATION_SIGN_WIDTH
