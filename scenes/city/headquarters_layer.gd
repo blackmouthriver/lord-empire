@@ -57,7 +57,9 @@ func _draw() -> void:
 	if not Headquarters.is_open():
 		return
 	var rect: Rect2 = building_rect()
-	BuildingArt.draw_shadow(self, rect, rect.size.y)
+	var shadow: BatchCanvas = BatchCanvas.new()
+	BuildingArt.draw_shadow(shadow, rect, rect.size.y)
+	shadow.flush(self)
 	draw_rect(rect, BODY_COLOR)
 	draw_rect(rect, OUTLINE_COLOR, false, 3.0)
 	_draw_windows(rect)
@@ -114,7 +116,9 @@ func _draw_rival_headquarters() -> void:
 		var floor_y: float = center.y + HEIGHTS[0] / 2.0
 		var rect: Rect2 = Rect2(center.x - WIDTH / 2.0, floor_y - RIVAL_HEIGHT, WIDTH, RIVAL_HEIGHT)
 		var body: Color = OUT_TINT if out else rival.color
-		BuildingArt.draw_shadow(self, rect, rect.size.y)
+		var shadow: BatchCanvas = BatchCanvas.new()
+		BuildingArt.draw_shadow(shadow, rect, rect.size.y)
+		shadow.flush(self)
 		draw_rect(rect, body)
 		draw_rect(rect, OUTLINE_COLOR, false, 3.0)
 		_draw_windows(rect)

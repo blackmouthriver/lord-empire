@@ -37,7 +37,7 @@ const TOWER_HEIGHTS: Array[float] = [56.0, 68.0, 80.0]
 
 ## Sombras del lote de tipo kind con centro en center (van antes que los edificios).
 static func draw_lot_shadow(
-	canvas: CanvasItem, center: Vector2, kind: String, variant: int
+	canvas: BatchCanvas, center: Vector2, kind: String, variant: int
 ) -> void:
 	for part: Array in _parts(center, kind, variant):
 		BuildingArt.draw_shadow(canvas, part[1], part[2])
@@ -45,7 +45,7 @@ static func draw_lot_shadow(
 
 ## Dibuja el lote de tipo kind ("houses", "midrise", "tower", "park", "tree") con centro en
 ## center; variant cambia colores y alturas para que no se vean todos iguales.
-static func draw_lot(canvas: CanvasItem, center: Vector2, kind: String, variant: int) -> void:
+static func draw_lot(canvas: BatchCanvas, center: Vector2, kind: String, variant: int) -> void:
 	match kind:
 		"park":
 			_park(canvas, Rect2(center - LOT_SIZE / 2.0, LOT_SIZE))
@@ -58,7 +58,7 @@ static func draw_lot(canvas: CanvasItem, center: Vector2, kind: String, variant:
 			_draw_parts(canvas, _parts(center, kind, variant))
 
 
-static func _draw_parts(canvas: CanvasItem, parts: Array) -> void:
+static func _draw_parts(canvas: BatchCanvas, parts: Array) -> void:
 	for part: Array in parts:
 		if part[0] == Part.HOUSE:
 			BuildingArt.draw_house(canvas, part[1], part[2], part[3])
@@ -67,7 +67,7 @@ static func _draw_parts(canvas: CanvasItem, parts: Array) -> void:
 
 
 ## Jardín de las casas con un árbol atrás (de un lado o del otro según variant).
-static func _yard(canvas: CanvasItem, center: Vector2, variant: int) -> void:
+static func _yard(canvas: BatchCanvas, center: Vector2, variant: int) -> void:
 	canvas.draw_rect(Rect2(center - LOT_SIZE / 2.0, LOT_SIZE).grow(-1.0), YARD_COLOR)
 	var side: float = -1.0 if variant % 2 == 0 else 1.0
 	BuildingArt.draw_tree(canvas, center + Vector2(side * 20.0, -22.0), 8.0, TREE_COLOR)
@@ -100,7 +100,7 @@ static func _parts(center: Vector2, kind: String, variant: int) -> Array:
 	return parts
 
 
-static func _park(canvas: CanvasItem, spot: Rect2) -> void:
+static func _park(canvas: BatchCanvas, spot: Rect2) -> void:
 	canvas.draw_rect(spot.grow(-4.0), LAWN_COLOR)
 	var center: Vector2 = spot.get_center()
 	canvas.draw_line(

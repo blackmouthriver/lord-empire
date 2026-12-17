@@ -4,6 +4,7 @@ Todas las decisiones del proyecto, la más nueva arriba. Las de arquitectura tie
 
 | Fecha | Decisión | Detalle |
 | --- | --- | --- |
+| 16 dic 2026 | El arte del mapa (edificios, calles, suelo) se dibuja sobre BatchCanvas: un envío de triángulos por pedazo y no una llamada de dibujo por figura. Meta: menos de ~500 llamadas por cuadro. Motivo: con ~9000 el controlador Adreno cerraba el juego. | Claude |
 | 16 dic 2026 | Economía de los negocios: demanda = barrio × competencia × hora × noticias (ver docs/balance/negocios.md); arriendo 0,5 % del precio por hora; meta de recuperar un negocio en 3 a 24 horas de juego. | Claude (valores, sin confirmar) |
 | 16 dic 2026 | Hegemonía: barrio vale 1 y negocio 0,5. El jugador pierde la ciudad si una empresa tiene el 60 % durante 3 días seguidos; pierde la sede (vuelve a garaje) y los barrios, pero no lo personal ni los negocios. Rivales se quitan negocios entre ellas (20 % diario por estilo). Valor de empresa: $8.000 por carro y $20.000 por barrio más sus negocios. Fundación con nombre y 6 logos al comprar el taxi propio. | Claude (valores, sin confirmar) |
 | 16 dic 2026 | Pase de temporada mensual: 20 niveles de 100 puntos, +40 por reto diario y puntos por logro; premio en dinero escala con la etapa; pintura verde en el nivel 10 y lingotes más pintura azul en el 20. 10 logros y un cofre por etapa. 8 avatares (4 hombres, 4 mujeres) elegibles en el nombre y en el Perfil. La parte premium se compra al final, con la tienda real. | jhonnatan (avatar) / Claude (valores, sin confirmar) |
